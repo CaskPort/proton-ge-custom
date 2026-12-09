@@ -21,7 +21,7 @@ $(eval $(call rules-source,nvenc32,$(SRCDIR)/nvidia-libs/nvenc32))
 $(eval $(call rules-nvidia-libs,nvenc32,i386,windows))
 
 $(OBJ)/.nvenc32-post-source: $(OBJ)/.wine-wine-requests
-	$(foreach i,$(shell find $(NVENC32_SRC)/include/wine -type f | sort),cp $(WINE_SRC)/include/wine/$(notdir $(i)) $(i) &&) true
+	$(foreach i,$(shell find $(NVENC32_SRC)/include/wine -type f | sort),test ! -f $(WINE_SRC)/include/wine/$(notdir $(i)) || cp $(WINE_SRC)/include/wine/$(notdir $(i)) $(i) &&) true
 	mkdir -p $(DST_LIBDIR)/wine/nvidia-libs/nvenc
 	rm -rf $(DST_LIBDIR)/wine/nvidia-libs/nvenc/version-i386
 	echo "$(shell git -C $(SRCDIR) submodule status -- nvidia-libs/nvenc32)" > $(DST_LIBDIR)/wine/nvidia-libs/nvenc/version-i386
@@ -48,7 +48,7 @@ $(eval $(call rules-nvidia-libs,nvenc,x86_64,windows))
 
 
 $(OBJ)/.nvenc-post-source: $(OBJ)/.wine-wine-requests
-	$(foreach i,$(shell find $(NVENC_SRC)/include/wine -type f | sort),cp $(WINE_SRC)/include/wine/$(notdir $(i)) $(i) &&) true
+	$(foreach i,$(shell find $(NVENC_SRC)/include/wine -type f | sort),test ! -f $(WINE_SRC)/include/wine/$(notdir $(i)) || cp $(WINE_SRC)/include/wine/$(notdir $(i)) $(i) &&) true
 	mkdir -p $(DST_LIBDIR)/wine/nvidia-libs/nvenc
 	rm -rf $(DST_LIBDIR)/wine/nvidia-libs/nvenc/version
 	echo "$(shell git -C $(SRCDIR) submodule status -- nvidia-libs/nvenc)" > $(DST_LIBDIR)/wine/nvidia-libs/nvenc/version
