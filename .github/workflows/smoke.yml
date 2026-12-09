@@ -1,0 +1,47 @@
+name: Smoke
+
+# End-to-end boot smoke of the assembled Proton (Issue #8, prototype).
+# Manual dispatch only for now: every run pays a full Proton build, so an
+# automatic per-PR trigger is a follow-up cost decision (see PR body).
+# Never merged without review; runs only on GitHub-hosted runners.
+
+on: workflow_dispatch
+
+concurrency:
+  group: ${{ github.ref_name }}-smoke
+  cancel-in-progress: true
+
+jobs:
+  version:
+    name: Version
+    runs-on: ubuntu-latest
+    outputs:
+      full_desc: ${{ steps.version.outputs.full_desc }}
+      branch: ${{ steps.version.outputs.branch }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          fetch-tags: true
+
+      - name: Version
+        id: version
+        shell: bash
+        run: |
+          echo "full_desc=$(git describe --long --tags)" >> $GITHUB_OUTPUT
+          echo "branch=${GITHUB_HEAD_REF:-${GITHUB_REF#refs/heads/}}" >> $GITHUB_OUTPUT
+
+  build:
+    name: Build
+    needs: version
+    uses: ./.github/workflows/_job_build.yml
+    with:
+      name: ${{ needs.version.outputs.full_desc }}-${{ needs.version.outputs.branch }}
+
+  smoke:
+    name: Smoke
+    needs: [version, build]
+    uses: ./.github/workflows/_job_smoke.yml
+    with:
+      name: ${{ needs.version.outputs.full_desc }}-${{ needs.version.outputs.branch }}

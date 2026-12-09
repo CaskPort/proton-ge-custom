@@ -1,0 +1,109 @@
+name: _job_smoke
+
+# Reusable end-to-end boot smoke for the assembled Proton product.
+# Tests the thing _job_build ships (wine submodule pin + protonprep layers +
+# packaged tarball), which the wine-side --check gate never sees.
+# Issue: FurDra64/proton-ge-custom#8 (prototype: t_f6dba11f).
+
+on:
+  workflow_call:
+    inputs:
+      name:
+        required: true
+        type: string
+        description: "Build name; must match the _job_build artifact '<name>.tar.gz'."
+
+jobs:
+  smoke:
+    name: Smoke ${{ inputs.name }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      SENTINEL: PROTON_SMOKE_OK_${{ github.run_id }}_${{ github.run_attempt }}
+    steps:
+      - name: Download assembled Proton
+        uses: actions/download-artifact@v6
+        with:
+          name: ${{ inputs.name }}.tar.gz
+
+      - name: Ensure Xvfb
+        run: |
+          if ! command -v xvfb-run >/dev/null 2>&1; then
+            sudo apt update && sudo apt-get install -y xvfb
+          fi
+          xvfb-run --help | head -2
+
+      - name: Extract and locate proton
+        id: extract
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p product && tar xzf "${{ inputs.name }}.tar.gz" -C product
+          # The tarball must contain exactly one top-level product dir.
+          mapfile -t tops < <(find product -mindepth 1 -maxdepth 1)
+          echo "top-level entries: ${tops[*]}"
+          if [ "${#tops[@]}" -ne 1 ] || [ ! -d "${tops[0]}" ]; then
+            echo "expected exactly one top-level directory in the tarball" >&2
+            exit 1
+          fi
+          if [ ! -x "${tops[0]}/proton" ]; then
+            echo "no executable 'proton' script at tarball top level" >&2
+            ls -la "${tops[0]}" >&2
+            exit 1
+          fi
+          echo "proton_dir=${tops[0]}" >> "$GITHUB_OUTPUT"
+
+      - name: Boot prefix and run trivial PE
+        id: run
+        shell: bash
+        env:
+          PROTON_LOG: "1"
+        run: |
+          set -u
+          PROTON_DIR="${{ steps.extract.outputs.proton_dir }}"
+          export STEAM_COMPAT_DATA_PATH="$PWD/smoke-compat"
+          export STEAM_COMPAT_CLIENT_INSTALL_PATH="$PWD/smoke-steam"
+          mkdir -p "$STEAM_COMPAT_DATA_PATH" "$STEAM_COMPAT_CLIENT_INSTALL_PATH"
+          # `proton run` self-bootstraps the prefix (make_default_prefix) on
+          # first launch. Builtin cmd.exe needs no toolchain: it is the
+          # trivial PE. Xvfb because wineboot on a headless runner may need
+          # a display; harmless when it does not.
+          set +e
+          timeout 10m xvfb-run -a "$PROTON_DIR/proton" run cmd /c "echo %SENTINEL%" \
+            > smoke-stdout.log 2> smoke-stderr.log
+          rc=$?
+          set -e
+          echo "proton exit code: $rc"
+          echo "rc=$rc" >> "$GITHUB_OUTPUT"
+          tail -20 smoke-stdout.log || true
+          tail -20 smoke-stderr.log || true
+          if [ "$rc" -eq 124 ]; then
+            echo "proton run timed out after 10m (hang)" >&2
+            exit 1
+          fi
+          if [ "$rc" -ne 0 ]; then
+            echo "proton run exited non-zero: $rc" >&2
+            exit 1
+          fi
+
+      - name: Assert sentinel and prefix
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo "--- sentinel ---"
+          grep -F "$SENTINEL" smoke-stdout.log
+          echo "--- prefix ---"
+          test -d "$PWD/smoke-compat/pfx"
+          test -f "$PWD/smoke-compat/pfx/system.reg"
+          test -f "$PWD/smoke-compat/pfx/user.reg"
+          echo "smoke green: exit=0 sentinel=found prefix=present"
+
+      - name: Upload smoke diagnostics
+        if: always()
+        uses: actions/upload-artifact@v5
+        with:
+          name: smoke-diag-${{ inputs.name }}
+          path: |
+            smoke-stdout.log
+            smoke-stderr.log
+            steam-*.log
