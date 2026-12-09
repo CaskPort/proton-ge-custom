@@ -1,11 +1,22 @@
 name: Smoke
 
 # End-to-end boot smoke of the assembled Proton (Issue #8, prototype).
-# Manual dispatch only for now: every run pays a full Proton build, so an
-# automatic per-PR trigger is a follow-up cost decision (see PR body).
+# Runs on PRs touching the assembly (patches, build, or the smoke itself)
+# plus manual dispatch. Every run pays a full Proton build; keep the paths
+# filter tight and revisit cost after the first green runs (see PR body).
 # Never merged without review; runs only on GitHub-hosted runners.
 
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - .github/workflows/smoke.yml
+      - .github/workflows/_job_smoke.yml
+      - .github/workflows/_job_build.yml
+      - patches/**
+      - configure.sh
+      - proton
+      - wine
 
 concurrency:
   group: ${{ github.ref_name }}-smoke
