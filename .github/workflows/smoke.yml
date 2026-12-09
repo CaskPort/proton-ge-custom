@@ -41,7 +41,9 @@ jobs:
         shell: bash
         run: |
           echo "full_desc=$(git describe --long --tags)" >> $GITHUB_OUTPUT
-          echo "branch=${GITHUB_HEAD_REF:-${GITHUB_REF#refs/heads/}}" >> $GITHUB_OUTPUT
+          branch="${GITHUB_HEAD_REF:-${GITHUB_REF#refs/heads/}}"
+          # '/' breaks BUILD_NAME (mv/tar path) and artifact names: flatten it.
+          echo "branch=${branch//\//-}" >> $GITHUB_OUTPUT
 
   build:
     name: Build
