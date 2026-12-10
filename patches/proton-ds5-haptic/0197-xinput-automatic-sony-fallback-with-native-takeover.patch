@@ -630,13 +630,25 @@ index 1a06300c9de..222748df813 100644
  
      struct
      {
-@@ -121,12 +127,16 @@ static HMODULE xinput_instance;
+@@ -121,24 +127,28 @@ static HMODULE xinput_instance;
  static HANDLE start_event;
  static HANDLE update_event;
- static HANDLE steam_overlay_event;
 +static HANDLE steam_input_event;
 +static BOOL auto_sony_xinput;
 +static LONG steam_virtual_present;
+ 
+ /* Open-only probe, no cached handle: owner death destroys the named object,
+  * so open failure means "owner gone" and must fail open (issue #22). */
+ static BOOL steam_overlay_is_active(void)
+ {
+     HANDLE event = OpenEventA( SYNCHRONIZE, FALSE, "__wine_steamclient_GameOverlayActivated" );
+     BOOL active;
+ 
+     if (!event) return FALSE; /* no owner: fail open */
+     active = WaitForSingleObject( event, 0 ) == WAIT_OBJECT_0;
+     CloseHandle( event );
+     return active;
+ }
  
  static HKEY deviface_key;
  static HANDLE key_changed_event;
@@ -946,13 +958,12 @@ index 1a06300c9de..222748df813 100644
      HANDLE thread;
      HMODULE module;
      int i;
-@@ -969,6 +1107,8 @@ static BOOL WINAPI start_update_thread_once( INIT_ONCE *once, void *param, void
+@@ -969,4 +1107,7 @@ static BOOL WINAPI start_update_thread_once( INIT_ONCE *once, void *param, void
          WARN("Failed to increase module's reference count, error: %lu\n", GetLastError());
  
-     steam_overlay_event = CreateEventA(NULL, TRUE, FALSE, "__wine_steamclient_GameOverlayActivated");
 +    swprintf(name, ARRAY_SIZE(name), L"Local\\__wine_xinput_steam_input_%08lx", GetCurrentProcessId());
 +    steam_input_event = CreateEventW(NULL, TRUE, FALSE, name);
- 
++
      start_event = CreateEventA(NULL, FALSE, FALSE, NULL);
      if (!start_event) ERR("failed to create start event, error %lu\n", GetLastError());
 @@ -1006,6 +1146,7 @@ BOOL WINAPI DllMain(HINSTANCE inst, DWORD reason, LPVOID reserved)
@@ -970,7 +981,7 @@ index 1a06300c9de..222748df813 100644
 -    if (!controllers[index].device)
 +    if (!controller_available(&controllers[index]))
          ret = is_persistent_player1(index) ? ERROR_SUCCESS : ERROR_DEVICE_NOT_CONNECTED;
-     else if (WaitForSingleObject(steam_overlay_event, 0) == WAIT_OBJECT_0)
+     else if (steam_overlay_is_active())
          ret = ERROR_SUCCESS;
 @@ -1106,8 +1247,8 @@ static DWORD xinput_get_state(DWORD index, XINPUT_STATE *state)
      ret = get_current_state(index, state) ? ERROR_SUCCESS : ERROR_DEVICE_NOT_CONNECTED;

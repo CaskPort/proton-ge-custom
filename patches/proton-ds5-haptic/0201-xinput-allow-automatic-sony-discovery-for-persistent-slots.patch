@@ -37,9 +37,9 @@ index 4aec4220..49facd58 100644
      {
          /* Keep the logical state separate: a placeholder must not hide device
           * removal from discovery or reset its packet number on reconnection. */
--        get_persistent_state(state, WaitForSingleObject(steam_overlay_event, 0) == WAIT_OBJECT_0);
+-        get_persistent_state(state, steam_overlay_is_active());
 +        get_persistent_state(state, ret != ERROR_SUCCESS ||
-+                WaitForSingleObject(steam_overlay_event, 0) == WAIT_OBJECT_0);
++                steam_overlay_is_active());
          return ERROR_SUCCESS;
      }
-     if (ret == ERROR_SUCCESS && WaitForSingleObject(steam_overlay_event, 0) == WAIT_OBJECT_0)
+     if (ret == ERROR_SUCCESS && steam_overlay_is_active())
