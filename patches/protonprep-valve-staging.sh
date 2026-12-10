@@ -1,8 +1,63 @@
 #!/bin/bash
 
-# patch functions
+# These retargeted patches must be applied in section order, without fuzz.
+# The exact paths below are both the strict allowlist and the coverage check.
+readonly STRICT_WINE_PATCH_EXIT=42
+declare -A strict_wine_patches=(
+    [../patches/wine-hotfixes/em-fixups/0048-winewayland-preserve-em11-output-and-token-lifetimes.patch]=pending
+    [../patches/proton-ds5-haptic/0195-xinput-keep-player-one-connected-across-hotplug.patch]=pending
+    [../patches/proton-ds5-haptic/0197-xinput-automatic-sony-fallback-with-native-takeover.patch]=pending
+    [../patches/proton-ds5-haptic/0201-xinput-allow-automatic-sony-discovery-for-persistent-slots.patch]=pending
+    [../patches/proton-ds5-haptic/0208-xinput-throttle-sony-hid-rescans-from-public-calls.patch]=pending
+)
+
+strict_wine_patch_failure() {
+    printf 'FAILED patch=%s (mandatory strict Wine patch: %s)\n' "$1" "$2" >&2
+    if [ "$CHECK_MODE" = "1" ]; then
+        FAIL_COUNT=$((FAIL_COUNT + 1))
+        return 0
+    fi
+    exit "$STRICT_WINE_PATCH_EXIT"
+}
+
+apply_strict_wine_patch() {
+    local patch_path="$1" targets
+    if [ "${strict_wine_patches[$patch_path]}" != pending ]; then
+        strict_wine_patch_failure "$patch_path" "visited more than once"
+        return
+    fi
+    strict_wine_patches[$patch_path]=visited
+
+    if targets=$(git apply --numstat "$patch_path") &&
+       [ -n "$targets" ] &&
+       git apply -p1 --whitespace=fix "$patch_path" &&
+       git apply --check -R -p1 "$patch_path"; then
+        if [ "$CHECK_MODE" = "1" ]; then
+            PASS_COUNT=$((PASS_COUNT + 1))
+        fi
+    else
+        strict_wine_patch_failure "$patch_path" "forward/reverse git apply required"
+    fi
+}
+
+# Called outside a pipeline or subshell, including the two ordered Wine loops.
+# This also catches a mandatory file removed/renamed or accidentally skipped.
+check_strict_wine_patch_coverage() {
+    local patch_path
+    for patch_path in "${!strict_wine_patches[@]}"; do
+        if [ "${strict_wine_patches[$patch_path]}" = pending ]; then
+            strict_wine_patch_failure "$patch_path" "not reached in patch series"
+        fi
+    done
+}
+
+# Other patches keep their existing non-interactive GNU fallback.
 apply_patch() {
     local patch_path="$1"
+    if [ -n "${strict_wine_patches[$patch_path]-}" ]; then
+        apply_strict_wine_patch "$patch_path"
+        return
+    fi
     # Guard against empty-PASS regressions (git apply exiting 0 in a pushd
     # subdirectory without touching anything): every patch must name at
     # least one target file, and the tree must show it applied afterwards.
@@ -106,15 +161,15 @@ FAIL_COUNT=0
 # Known residuals are reported as FAILED, never repaired here.
 if [ "${1:-}" = "--check" ]; then
     CHECK_MODE=1
-    SHADOW="$(mktemp -d "${PWD}/.wine-check-XXXXXX")"
+    SHADOW="$(mktemp -d "${PWD}/.wine-check-XXXXXX")" || exit 1
     trap 'cd / && rm -rf "$SHADOW"' EXIT
-    git -C wine archive HEAD | tar -x -C "$SHADOW"
+    (set -o pipefail; git -C wine archive HEAD | tar -x -C "$SHADOW") || exit 1
     # Make the shadow a git repo with committed base: bare `git apply`
     # silently skips `diff --git` patches in an untracked dir (verified:
     # 766 silent skips), which corrupts --check into cascade failures.
-    git -C "$SHADOW" init -q
-    git -C "$SHADOW" -c user.email=check@local -c user.name=check add -A
-    git -C "$SHADOW" -c user.email=check@local -c user.name=check commit -qm base
+    git -C "$SHADOW" init -q &&
+    git -C "$SHADOW" -c user.email=check@local -c user.name=check add -A &&
+    git -C "$SHADOW" -c user.email=check@local -c user.name=check commit -qm base || exit 1
     echo "check: running WINE sections (2-0 through 2-7) against $SHADOW"
 fi
 
@@ -228,11 +283,10 @@ fi
 ### (2) WINE PATCHING ###
 
     if [ "$CHECK_MODE" = "1" ]; then
-        pushd "$SHADOW" > /dev/null
+        pushd "$SHADOW" > /dev/null || exit 1
     else
-        pushd wine
-        git reset --hard HEAD
-        git clean -xdf
+        pushd wine || exit 1
+        git reset --hard HEAD && git clean -xdf || exit 1
     fi
 
 ### (2-0) FURDRA64/WINE-OWNED PATCHSET SECTION ###
@@ -790,6 +844,8 @@ fi
     # https://github.com/evanjt/wine
     echo "WINE: -HOTFIX- Add Bluetooth LE GATT and WinRT BLE support"
     apply_all_in_dir "../patches/wine-hotfixes/bluetooth-le/"
+
+    check_strict_wine_patch_coverage
 
     if [ "$CHECK_MODE" != "1" ]; then
         echo "WINE: RUN AUTOCONF TOOLS/MAKE_REQUESTS"
