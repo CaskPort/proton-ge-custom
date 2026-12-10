@@ -1,8 +1,12 @@
 #!/bin/bash
 
+# Reserved for mandatory strict Wine patch failures in production.
+readonly STRICT_WINE_PATCH_EXIT=42
+
 # patch functions
 apply_patch() {
     local patch_path="$1"
+    local apply_mode="${2:-fallback}"
     # Guard against empty-PASS regressions (git apply exiting 0 in a pushd
     # subdirectory without touching anything): every patch must name at
     # least one target file, and the tree must show it applied afterwards.
@@ -25,6 +29,16 @@ apply_patch() {
             return 0
         fi
         echo "FAILED patch=$patch_path (not applied)" >&2
+        if [ "${CHECK_MODE:-0}" = "1" ]; then
+            FAIL_COUNT=$((FAIL_COUNT + 1))
+            return 0
+        fi
+        return 1
+    fi
+    # These patches were retargeted against their actual predecessors.
+    # A fallback would hide ordering/context drift from the build.
+    if [ "$apply_mode" = "strict" ]; then
+        echo "FAILED patch=$patch_path (strict git apply required)" >&2
         if [ "${CHECK_MODE:-0}" = "1" ]; then
             FAIL_COUNT=$((FAIL_COUNT + 1))
             return 0
@@ -59,6 +73,12 @@ apply_patch() {
         return 0
     fi
     return 1
+}
+
+# Called at top level (not in a pipeline or subshell). In --check the
+# helper collects errors instead; production must stop before configure.
+require_strict_wine_patch() {
+    apply_patch "$1" strict || exit "$STRICT_WINE_PATCH_EXIT"
 }
 
 # Directories known to legitimately contain no *.patch files. An empty,
@@ -768,14 +788,14 @@ fi
     done
 
     echo "WINE: expose mapped Switch Pro controllers as Xbox when Steam Input is disabled"
-    apply_patch "../patches/wine-hotfixes/pending/winebus-switch-pro-xinput-identity.patch"
+    require_strict_wine_patch "../patches/wine-hotfixes/pending/winebus-switch-pro-xinput-identity.patch"
 
     echo "WINE: expose native DualSense Edge as DualSense for Diablo IV"
-    apply_patch "../patches/wine-hotfixes/pending/winebus-diablo-iv-dualsense-edge-identity.patch"
+    require_strict_wine_patch "../patches/wine-hotfixes/pending/winebus-diablo-iv-dualsense-edge-identity.patch"
 
     # https://github.com/GloriousEggroll/proton-ge-custom/issues/837
     echo "WINE: -GAME FIXES- win32u: release swapchain images presented to hidden windows instead of blocking the host present (RuneScape Vulkan on winewayland)"
-    apply_patch "../patches/wine-hotfixes/pending/win32u-release-images-presented-to-hidden-windows.patch"
+    require_strict_wine_patch "../patches/wine-hotfixes/pending/win32u-release-images-presented-to-hidden-windows.patch"
 
     # https://github.com/GloriousEggroll/proton-ge-custom/issues/837
 

@@ -3,6 +3,7 @@
 # patch functions
 apply_patch() {
     local patch_path="$1"
+    local apply_mode="${2:-fallback}"
     # Guard against empty-PASS regressions (git apply exiting 0 in a pushd
     # subdirectory without touching anything): every patch must name at
     # least one target file, and the tree must show it applied afterwards.
@@ -25,6 +26,16 @@ apply_patch() {
             return 0
         fi
         echo "FAILED patch=$patch_path (not applied)" >&2
+        if [ "${CHECK_MODE:-0}" = "1" ]; then
+            FAIL_COUNT=$((FAIL_COUNT + 1))
+            return 0
+        fi
+        return 1
+    fi
+    # Retargeted patches must match the exact state supplied by earlier patches.
+    # Falling back here would hide drift and can leave a partially patched tree.
+    if [ "$apply_mode" = "strict" ]; then
+        echo "FAILED patch=$patch_path (strict git apply required)" >&2
         if [ "${CHECK_MODE:-0}" = "1" ]; then
             FAIL_COUNT=$((FAIL_COUNT + 1))
             return 0
@@ -818,14 +829,14 @@ fi
     done
 
     echo "WINE: expose mapped Switch Pro controllers as Xbox when Steam Input is disabled"
-    apply_patch "../patches/wine-hotfixes/pending/winebus-switch-pro-xinput-identity.patch"
+    apply_patch "../patches/wine-hotfixes/pending/winebus-switch-pro-xinput-identity.patch" strict
 
     echo "WINE: expose native DualSense Edge as DualSense for Diablo IV"
-    apply_patch "../patches/wine-hotfixes/pending/winebus-diablo-iv-dualsense-edge-identity.patch"
+    apply_patch "../patches/wine-hotfixes/pending/winebus-diablo-iv-dualsense-edge-identity.patch" strict
 
     # https://github.com/GloriousEggroll/proton-ge-custom/issues/837
     echo "WINE: -GAME FIXES- win32u: release swapchain images presented to hidden windows instead of blocking the host present (RuneScape Vulkan on winewayland)"
-    apply_patch "../patches/wine-hotfixes/pending/win32u-release-images-presented-to-hidden-windows.patch"
+    apply_patch "../patches/wine-hotfixes/pending/win32u-release-images-presented-to-hidden-windows.patch" strict
 
     # https://github.com/GloriousEggroll/proton-ge-custom/issues/837
 
