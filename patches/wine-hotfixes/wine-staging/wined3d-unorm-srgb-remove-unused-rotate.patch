@@ -1,0 +1,122 @@
+diff --git a/dlls/wined3d/swapchain.c b/dlls/wined3d/swapchain.c
+index 6ce0862037894a80b99a6e73bb2262fd3bdb38e3..000075ce7061aaaf4e452051a33130b4db044682 100644
+--- a/dlls/wined3d/swapchain.c
++++ b/dlls/wined3d/swapchain.c
+@@ -586,54 +586,6 @@ static void swapchain_gl_set_swap_interval(struct wined3d_swapchain *swapchain,
+     }
+ }
+ 
+-/* Context activation is done by the caller. */
+-static void wined3d_swapchain_gl_rotate(struct wined3d_swapchain *swapchain, struct wined3d_context *context)
+-{
+-    struct wined3d_texture_sub_resource *sub_resource;
+-    struct wined3d_texture_gl *texture, *texture_prev;
+-    struct gl_texture tex0;
+-    GLuint rb0;
+-    DWORD locations0;
+-    unsigned int i;
+-    static const DWORD supported_locations = WINED3D_LOCATION_TEXTURE_RGB | WINED3D_LOCATION_RB_MULTISAMPLE;
+-
+-    if (swapchain->state.desc.swap_effect == WINED3D_SWAP_EFFECT_DISCARD
+-            || swapchain->state.desc.backbuffer_count < 2)
+-         return;
+-
+-    texture_prev = wined3d_texture_gl(swapchain->back_buffers[0]);
+-
+-    /* Back buffer 0 is already in the draw binding. */
+-    tex0 = texture_prev->texture_rgb;
+-    rb0 = texture_prev->rb_multisample;
+-    locations0 = texture_prev->t.sub_resources[0].locations;
+-
+-    for (i = 1; i < swapchain->state.desc.backbuffer_count; ++i)
+-    {
+-        texture = wined3d_texture_gl(swapchain->back_buffers[i]);
+-        sub_resource = &texture->t.sub_resources[0];
+-
+-        if (!(sub_resource->locations & supported_locations))
+-            wined3d_texture_load_location(&texture->t, 0, context, texture->t.resource.draw_binding);
+-
+-        texture_prev->texture_rgb = texture->texture_rgb;
+-        texture_prev->rb_multisample = texture->rb_multisample;
+-
+-        wined3d_texture_validate_location(&texture_prev->t, 0, sub_resource->locations & supported_locations);
+-        wined3d_texture_invalidate_location(&texture_prev->t, 0, ~(sub_resource->locations & supported_locations));
+-
+-        texture_prev = texture;
+-    }
+-
+-    texture_prev->texture_rgb = tex0;
+-    texture_prev->rb_multisample = rb0;
+-
+-    wined3d_texture_validate_location(&texture_prev->t, 0, locations0 & supported_locations);
+-    wined3d_texture_invalidate_location(&texture_prev->t, 0, ~(locations0 & supported_locations));
+-
+-    device_invalidate_state(swapchain->device, STATE_FRAMEBUFFER);
+-}
+-
+ static void wined3d_gl_hwnd_dmabuf_close_fd(struct wined3d_gl_hwnd_dmabuf_ring *ring, int *fd)
+ {
+     if (*fd < 0)
+@@ -1979,62 +1931,6 @@ static VkResult wined3d_swapchain_vk_blit(struct wined3d_swapchain_vk *swapchain
+     return vr;
+ }
+ 
+-static void wined3d_swapchain_vk_rotate(struct wined3d_swapchain *swapchain, struct wined3d_context_vk *context_vk)
+-{
+-    struct wined3d_texture_sub_resource *sub_resource;
+-    struct wined3d_texture_vk *texture, *texture_prev;
+-    struct wined3d_image_vk image0;
+-    VkDescriptorImageInfo vk_info0;
+-    VkImageLayout vk_layout0;
+-    uint32_t bind_mask0;
+-    DWORD locations0;
+-    unsigned int i;
+-
+-    static const DWORD supported_locations = WINED3D_LOCATION_TEXTURE_RGB | WINED3D_LOCATION_RB_MULTISAMPLE;
+-
+-    if (swapchain->state.desc.swap_effect == WINED3D_SWAP_EFFECT_DISCARD
+-            || swapchain->state.desc.backbuffer_count < 2)
+-        return;
+-
+-    texture_prev = wined3d_texture_vk(swapchain->back_buffers[0]);
+-
+-    /* Back buffer 0 is already in the draw binding. */
+-    image0 = texture_prev->image;
+-    vk_layout0 = texture_prev->layout;
+-    bind_mask0 = texture_prev->bind_mask;
+-    vk_info0 = texture_prev->default_image_info;
+-    locations0 = texture_prev->t.sub_resources[0].locations;
+-
+-    for (i = 1; i < swapchain->state.desc.backbuffer_count; ++i)
+-    {
+-        texture = wined3d_texture_vk(swapchain->back_buffers[i]);
+-        sub_resource = &texture->t.sub_resources[0];
+-
+-        if (!(sub_resource->locations & supported_locations))
+-            wined3d_texture_load_location(&texture->t, 0, &context_vk->c, texture->t.resource.draw_binding);
+-
+-        texture_prev->image = texture->image;
+-        texture_prev->layout = texture->layout;
+-        texture_prev->bind_mask = texture->bind_mask;
+-        texture_prev->default_image_info = texture->default_image_info;
+-
+-        wined3d_texture_validate_location(&texture_prev->t, 0, sub_resource->locations & supported_locations);
+-        wined3d_texture_invalidate_location(&texture_prev->t, 0, ~(sub_resource->locations & supported_locations));
+-
+-        texture_prev = texture;
+-    }
+-
+-    texture_prev->image = image0;
+-    texture_prev->layout = vk_layout0;
+-    texture_prev->bind_mask = bind_mask0;
+-    texture_prev->default_image_info = vk_info0;
+-
+-    wined3d_texture_validate_location(&texture_prev->t, 0, locations0 & supported_locations);
+-    wined3d_texture_invalidate_location(&texture_prev->t, 0, ~(locations0 & supported_locations));
+-
+-    device_invalidate_state(swapchain->device, STATE_FRAMEBUFFER);
+-}
+-
+ static void swapchain_vk_present(struct wined3d_swapchain *swapchain, const RECT *src_rect,
+         const RECT *dst_rect, unsigned int swap_interval, uint32_t flags)
+ {

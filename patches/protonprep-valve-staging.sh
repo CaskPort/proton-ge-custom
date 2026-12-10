@@ -5,6 +5,7 @@
 readonly STRICT_WINE_PATCH_EXIT=42
 declare -A strict_wine_patches=(
     [../patches/wine-hotfixes/em-fixups/0048-winewayland-preserve-em11-output-and-token-lifetimes.patch]=pending
+    [../patches/wine-hotfixes/wine-staging/wined3d-unorm-srgb-remove-unused-rotate.patch]=pending
     [../patches/proton-ds5-haptic/0195-xinput-keep-player-one-connected-across-hotplug.patch]=pending
     [../patches/proton-ds5-haptic/0197-xinput-automatic-sony-fallback-with-native-takeover.patch]=pending
     [../patches/proton-ds5-haptic/0201-xinput-allow-automatic-sony-discovery-for-persistent-slots.patch]=pending
@@ -607,6 +608,10 @@ fi
     # moved the ERR format itself from %d to %lu inside premise 0001).
     # Patch deleted; wiring removed.
 
+
+    # Staging's wined3d_unorm_srgb/0003 intentionally skips both rotate calls.
+    # Remove the two private helpers after Staging to keep that behavior with -Werror.
+    apply_patch "../patches/wine-hotfixes/wine-staging/wined3d-unorm-srgb-remove-unused-rotate.patch"
 
 ### END WINE STAGING APPLY SECTION ###
 
