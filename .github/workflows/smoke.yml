@@ -45,6 +45,14 @@ jobs:
           # '/' breaks BUILD_NAME (mv/tar path) and artifact names: flatten it.
           echo "branch=${branch//\//-}" >> $GITHUB_OUTPUT
 
+      - name: Record the Wine gitlink tested by this assembly
+        shell: bash
+        run: |
+          set -euo pipefail
+          wine_pin=$(git rev-parse --verify HEAD:wine)
+          [[ "$wine_pin" =~ ^[a-f0-9]{40}$ ]]
+          printf 'Wine submodule pin: `%s`\n' "$wine_pin" >> "$GITHUB_STEP_SUMMARY"
+
   build:
     name: Build
     needs: version
