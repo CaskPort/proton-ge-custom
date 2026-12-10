@@ -327,15 +327,17 @@ diff --git a/dlls/setupapi/devinst.c b/dlls/setupapi/devinst.c
 index 1b8d735..5f48379 100644
 --- a/dlls/setupapi/devinst.c
 +++ b/dlls/setupapi/devinst.c
-@@ -49,6 +49,7 @@
+@@ -49,6 +49,9 @@
  #include "mmdeviceapi.h"
  #include "initguid.h"
  #include "devpkey.h"
-+#include "ksuuids.h"
++static const GUID AM_KSCATEGORY_AUDIO =
++    {0x6994ad04, 0x93ef, 0x11d0, {0xa3, 0xcc, 0x00, 0xa0, 0xc9, 0x22, 0x31, 0x96}};
++
  /* Instantiate only these two: including mmdeviceapi.h under INITGUID
   * would also instantiate all propsys/msxml GUIDs and conflict with libuuid. */
  DEFINE_GUID(DEVINTERFACE_AUDIO_RENDER, 0xe6327cad,0xdcec,0x4949,0xae,0x8a,0x99,0x1e,0x97,0x6a,0x79,0xd2);
-@@ -507,7 +508,8 @@ static struct device_iface *SETUPDI_CreateDeviceInterface(struct device *device,
+@@ -507,7 +510,8 @@ static struct device_iface *SETUPDI_CreateDeviceInterface(struct device *device,
      if (is_linked(key))
          iface->flags |= SPINT_ACTIVE;
      else if (IsEqualGUID(class, &DEVINTERFACE_AUDIO_RENDER)
