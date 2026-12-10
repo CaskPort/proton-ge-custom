@@ -151,7 +151,7 @@ index 9ab4adf..e72306b 100644
                          ext->last_reports[reports[i].ReportID] = report;
                      }
                  }
-@@ -2387,6 +2440,54 @@ static void sony_set_output_report_crc(BYTE *report, ULONG report_len)
+@@ -2387,6 +2440,55 @@ static void sony_set_output_report_crc(BYTE *report, ULONG report_len)
      report[report_len - 1] = crc >> 24;
  }
  
@@ -191,7 +191,8 @@ index 9ab4adf..e72306b 100644
 +    else
 +    {
 +        /* A per-device, locally administered synthetic address, stored LSB first. */
-+        address = RtlComputeCrc32(0, (BYTE *)&ext->container_id, sizeof(ext->container_id));
++        address = RtlComputeCrc32(0, (const BYTE *)ext->parent_hash, sizeof(ext->parent_hash));
++        address = RtlComputeCrc32(address, (const BYTE *)&ext->index, sizeof(ext->index));
 +        packet->reportBuffer[0] = packet->reportId;
 +        packet->reportBuffer[1] = address;
 +        packet->reportBuffer[2] = address >> 8;
@@ -206,7 +207,7 @@ index 9ab4adf..e72306b 100644
  static BOOL hidraw_get_spoofed_dualshock4_feature_report(DEVICE_OBJECT *device,
          HID_XFER_PACKET *packet, IO_STATUS_BLOCK *io)
  {
-@@ -2434,6 +2535,12 @@ static BOOL hidraw_get_spoofed_dualshock4_feature_report(DEVICE_OBJECT *device,
+@@ -2434,6 +2536,12 @@ static BOOL hidraw_get_spoofed_dualshock4_feature_report(DEVICE_OBJECT *device,
          return TRUE;
      }
  
@@ -219,7 +220,7 @@ index 9ab4adf..e72306b 100644
      if (!ext->desc.spoof_dualshock4)
      {
          /* DS4 v1 and v2 share their report layout. Bluetooth calibration is
-@@ -2521,10 +2628,17 @@ static BOOL hidraw_get_spoofed_dualshock4_feature_report(DEVICE_OBJECT *device,
+@@ -2521,10 +2629,17 @@ static BOOL hidraw_get_spoofed_dualshock4_feature_report(DEVICE_OBJECT *device,
  static BOOL hidraw_set_spoofed_dualshock4_feature_report(struct device_extension *ext,
          HID_XFER_PACKET *packet, IO_STATUS_BLOCK *io)
  {
@@ -239,7 +240,7 @@ index 9ab4adf..e72306b 100644
      if (packet->reportBufferLen != DUALSHOCK4_FEATURE_REPORT_USB_INIT_SIZE ||
              packet->reportBuffer[0] != DUALSHOCK4_FEATURE_REPORT_USB_INIT)
      {
-@@ -2795,6 +2909,22 @@ static NTSTATUS WINAPI hid_internal_dispatch(DEVICE_OBJECT *device, IRP *irp)
+@@ -2795,6 +2910,22 @@ static NTSTATUS WINAPI hid_internal_dispatch(DEVICE_OBJECT *device, IRP *irp)
              HID_XFER_PACKET *packet = (HID_XFER_PACKET *)irp->UserBuffer;
              HID_XFER_PACKET fixed_packet;
              BYTE fixed_report[DUALSENSE_OUTPUT_REPORT_BT_SIZE];

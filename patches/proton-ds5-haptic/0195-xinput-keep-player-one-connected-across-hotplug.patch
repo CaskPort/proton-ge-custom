@@ -95,7 +95,7 @@ diff --git a/dlls/xinput1_3/main.c b/dlls/xinput1_3/main.c
      if (!controllers[index].device)
 -        ret = ERROR_DEVICE_NOT_CONNECTED;
 +        ret = is_persistent_player1(index) ? ERROR_SUCCESS : ERROR_DEVICE_NOT_CONNECTED;
-     else if (WaitForSingleObject(steam_overlay_event, 0) == WAIT_OBJECT_0)
+     else if (steam_overlay_is_active())
          ret = ERROR_SUCCESS;
      else
 @@ -1057,6 +1084,13 @@
@@ -106,10 +106,10 @@ diff --git a/dlls/xinput1_3/main.c b/dlls/xinput1_3/main.c
 +    {
 +        /* Keep the logical state separate: a placeholder must not hide device
 +         * removal from discovery or reset its packet number on reconnection. */
-+        get_persistent_state(state, WaitForSingleObject(steam_overlay_event, 0) == WAIT_OBJECT_0);
++        get_persistent_state(state, steam_overlay_is_active());
 +        return ERROR_SUCCESS;
 +    }
-     if (ret == ERROR_SUCCESS && WaitForSingleObject(steam_overlay_event, 0) == WAIT_OBJECT_0)
+     if (ret == ERROR_SUCCESS && steam_overlay_is_active())
          memset(state, 0, sizeof(*state));
      return ret;
 @@ -1370,7 +1404,7 @@

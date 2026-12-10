@@ -1,0 +1,71 @@
+name: Smoke
+
+# End-to-end boot smoke of the assembled Proton (Issue #8, prototype).
+# Runs on PRs touching the assembly (patches, build, or the smoke itself)
+# plus manual dispatch. Every run pays a full Proton build; keep the paths
+# filter tight and revisit cost after the first green runs (see PR body).
+# Never merged without review; runs only on GitHub-hosted runners.
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - .github/workflows/smoke.yml
+      - .github/workflows/_job_smoke.yml
+      - .github/workflows/_job_build.yml
+      - scripts/ci/proton-smoke-build-excerpt.py
+      - patches/**
+      - configure.sh
+      - proton
+      - wine
+
+concurrency:
+  group: ${{ github.ref_name }}-smoke
+  cancel-in-progress: true
+
+jobs:
+  version:
+    name: Version
+    runs-on: ubuntu-latest
+    outputs:
+      full_desc: ${{ steps.version.outputs.full_desc }}
+      branch: ${{ steps.version.outputs.branch }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          fetch-tags: true
+
+      - name: Version
+        id: version
+        shell: bash
+        run: |
+          echo "full_desc=$(git describe --long --tags)" >> $GITHUB_OUTPUT
+          branch="${GITHUB_HEAD_REF:-${GITHUB_REF#refs/heads/}}"
+          # '/' breaks BUILD_NAME (mv/tar path) and artifact names: flatten it.
+          echo "branch=${branch//\//-}" >> $GITHUB_OUTPUT
+
+      - name: Record the Wine gitlink tested by this assembly
+        shell: bash
+        run: |
+          set -euo pipefail
+          wine_pin=$(git rev-parse --verify HEAD:wine)
+          [[ "$wine_pin" =~ ^[a-f0-9]{40}$ ]]
+          printf 'Wine submodule pin: `%s`\n' "$wine_pin" >> "$GITHUB_STEP_SUMMARY"
+
+  build:
+    name: Build
+    needs: version
+    uses: ./.github/workflows/_job_build.yml
+    with:
+      name: ${{ needs.version.outputs.full_desc }}-${{ needs.version.outputs.branch }}
+      # Temporary diagnostic for the same-repository prototype only.
+      smoke_failure_excerpt: ${{ github.event.pull_request.number == 9 && github.event.pull_request.head.repo.full_name == github.repository }}
+
+  smoke:
+    name: Smoke
+    needs: [version, build]
+    uses: ./.github/workflows/_job_smoke.yml
+    with:
+      name: ${{ needs.version.outputs.full_desc }}-${{ needs.version.outputs.branch }}

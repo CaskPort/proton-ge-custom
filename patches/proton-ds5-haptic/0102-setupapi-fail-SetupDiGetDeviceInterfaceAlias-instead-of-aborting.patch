@@ -26,7 +26,7 @@ used during HID and controller discovery.
 diff --git a/dlls/setupapi/devinst.c b/dlls/setupapi/devinst.c
 --- a/dlls/setupapi/devinst.c
 +++ b/dlls/setupapi/devinst.c
-@@ -2877,6 +2877,66 @@ BOOL WINAPI SetupDiEnumDeviceInterfaces(HDEVINFO devinfo,
+@@ -2877,6 +2877,67 @@ BOOL WINAPI SetupDiEnumDeviceInterfaces(HDEVINFO devinfo,
      return FALSE;
  }
  
@@ -83,7 +83,8 @@ diff --git a/dlls/setupapi/devinst.c b/dlls/setupapi/devinst.c
 +         * were created. Load this device's requested alias class before the
 +         * second lookup. create_device() reuses the existing device object. */
 +        if (!pass)
-+            SETUPDI_EnumerateInterfaces(devinfo, alias_class, iface->device->instanceId, 0);
++            SETUPDI_EnumerateMatchingInterfaces(iface->device->set, alias_class,
++                    iface->device->instanceId, 0);
 +    }
 +
 +    SetLastError(ERROR_NO_SUCH_DEVICE_INTERFACE);

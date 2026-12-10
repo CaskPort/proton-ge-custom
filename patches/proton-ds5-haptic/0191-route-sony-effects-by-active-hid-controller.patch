@@ -36,7 +36,7 @@ index e851ff8..f4bd018 100644
      UINT64 unix_device;
  };
  
-@@ -304,15 +307,189 @@ static CRITICAL_SECTION device_list_cs = { &critsect_debug, -1, 0, 0, 0, 0 };
+@@ -304,15 +307,192 @@ static CRITICAL_SECTION device_list_cs = { &critsect_debug, -1, 0, 0, 0, 0 };
  
  static struct list device_list = LIST_INIT(device_list);
  
@@ -48,11 +48,14 @@ index e851ff8..f4bd018 100644
      return WINE_UNIX_CALL(code, args);
  }
  
-+static const GUID *sony_physical_container_id(const struct device_extension *ext)
++static GUID sony_physical_container_id(const struct device_extension *ext)
 +{
++    GUID container_id;
++
 +    if (!IsEqualGUID(&ext->desc.bus_container_id, &GUID_NULL))
-+        return &ext->desc.bus_container_id;
-+    return &ext->container_id;
++        return ext->desc.bus_container_id;
++    memcpy(&container_id, ext->parent_hash, sizeof(container_id));
++    return container_id;
 +}
 +
 +static BOOL is_sony_hidraw_gamepad(const struct device_extension *ext)
@@ -86,49 +89,49 @@ index e851ff8..f4bd018 100644
 +
 +static void sony_active_controller_publish(const struct device_extension *ext)
 +{
-+    const GUID *container_id;
++    GUID container_id;
 +    NTSTATUS status;
 +
 +    if (!is_sony_hidraw_gamepad(ext))
 +        return;
 +
 +    container_id = sony_physical_container_id(ext);
-+    if (IsEqualGUID(container_id, &GUID_NULL))
++    if (IsEqualGUID(&container_id, &GUID_NULL))
 +        return;
 +
-+    if (sony_active_controller_valid && IsEqualGUID(container_id, &sony_active_controller))
++    if (sony_active_controller_valid && IsEqualGUID(&container_id, &sony_active_controller))
 +        return;
 +
-+    if ((status = sony_active_controller_update(container_id, TRUE)))
++    if ((status = sony_active_controller_update(&container_id, TRUE)))
 +    {
 +        WARN("Failed to publish active Sony controller %s, status %#lx.\n",
-+                debugstr_guid(container_id), status);
++                debugstr_guid(&container_id), status);
 +        return;
 +    }
 +
-+    sony_active_controller = *container_id;
++    sony_active_controller = container_id;
 +    sony_active_controller_valid = TRUE;
-+    TRACE("Sony controller input is now active on container %s.\n", debugstr_guid(container_id));
++    TRACE("Sony controller input is now active on container %s.\n", debugstr_guid(&container_id));
 +}
 +
 +static void sony_active_controller_remove(const struct device_extension *ext)
 +{
-+    const GUID *container_id;
++    GUID container_id;
 +
 +    if (!sony_active_controller_valid || !is_sony_hidraw_gamepad(ext))
 +        return;
 +
 +    container_id = sony_physical_container_id(ext);
-+    if (!IsEqualGUID(container_id, &sony_active_controller))
++    if (!IsEqualGUID(&container_id, &sony_active_controller))
 +        return;
 +
-+    if (sony_active_controller_update(container_id, FALSE))
++    if (sony_active_controller_update(&container_id, FALSE))
 +        WARN("Failed to clear removed Sony controller %s from shared state.\n",
-+                debugstr_guid(container_id));
++                debugstr_guid(&container_id));
 +    sony_active_controller = GUID_NULL;
 +    sony_active_controller_valid = FALSE;
 +    TRACE("Cleared active Sony controller container %s after removal.\n",
-+            debugstr_guid(container_id));
++            debugstr_guid(&container_id));
 +}
 +
 +static BOOL get_sony_control_state(const struct device_extension *ext,
@@ -226,8 +229,8 @@ index e851ff8..f4bd018 100644
      winebus_call(device_remove, &params);
  }
  
-@@ -1298,6 +1475,9 @@ static void process_hid_report(DEVICE_OBJECT *device, BYTE *report_buf, DWORD re
-         return;
+@@ -1298,6 +1478,9 @@ static void process_hid_report(DEVICE_OBJECT *device, BYTE *report_buf, DWORD re
+         }
      }
  
 +    if (sony_controls_became_active(ext, report_buf, report_len))
@@ -236,7 +239,7 @@ index e851ff8..f4bd018 100644
      list_add_tail(&ext->reports, &report->entry);
  
      if (ext->desc.spoof_dualshock4 || ext->desc.spoof_dualshock4_v1)
-@@ -2672,6 +2852,7 @@ static NTSTATUS WINAPI driver_add_device(DRIVER_OBJECT *driver, DEVICE_OBJECT *p
+@@ -2672,6 +2855,7 @@ static NTSTATUS WINAPI driver_add_device(DRIVER_OBJECT *driver, DEVICE_OBJECT *p
  
  static void WINAPI driver_unload(DRIVER_OBJECT *driver)
  {
@@ -244,7 +247,7 @@ index e851ff8..f4bd018 100644
      NtClose(driver_key);
  }
  
-@@ -2684,6 +2865,9 @@ NTSTATUS WINAPI DriverEntry( DRIVER_OBJECT *driver, UNICODE_STRING *path )
+@@ -2684,6 +2868,9 @@ NTSTATUS WINAPI DriverEntry( DRIVER_OBJECT *driver, UNICODE_STRING *path )
  
      if ((ret = __wine_init_unix_call())) return ret;
  

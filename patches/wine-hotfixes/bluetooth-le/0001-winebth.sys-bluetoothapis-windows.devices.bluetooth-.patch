@@ -6243,7 +6243,7 @@ diff --git a/dlls/winebth.sys/dbus.c b/dlls/winebth.sys/dbus.c
  /* The status of a pairing session initiated by BlueZ. */
  enum bluez_pairing_session_status
  {
-@@ -1746,6 +2012,67 @@
+@@ -1746,6 +2012,75 @@
      return STATUS_PENDING;
  }
  
@@ -6307,11 +6307,19 @@ diff --git a/dlls/winebth.sys/dbus.c b/dlls/winebth.sys/dbus.c
 +    if (!p_dbus_pending_call_set_notify( pending_call, bluez_device_connect_callback, data, free ))
 +    {
 +        free( data );
++        p_dbus_pending_call_cancel( pending_call );
++        p_dbus_pending_call_unref( pending_call );
++        return STATUS_NO_MEMORY;
++    }
++
++    p_dbus_pending_call_unref( pending_call );
++    return STATUS_PENDING;
++}
 +
  struct bluez_watcher_event
  {
      struct list entry;
-@@ -1922,6 +2249,8 @@
+@@ -1922,6 +2257,8 @@
              unix_name_free( (struct unix_name *)event->device_props_changed.device.handle );
          break;
      case BLUETOOTH_WATCHER_EVENT_TYPE_PAIRING_FINISHED:
@@ -6320,7 +6328,7 @@ diff --git a/dlls/winebth.sys/dbus.c b/dlls/winebth.sys/dbus.c
          break;
      case BLUETOOTH_WATCHER_EVENT_TYPE_DEVICE_GATT_SERVICE_ADDED:
          if (event->gatt_service_added.device.handle)
-@@ -1958,6 +2287,30 @@
+@@ -1958,6 +2295,30 @@
      }
  }
  
@@ -6351,7 +6359,7 @@ diff --git a/dlls/winebth.sys/dbus.c b/dlls/winebth.sys/dbus.c
  /* Examine a new BlueZ DBus object available at path and queue a BLUETOOTH_WATCHER_* event if it is an object we
   * are interested in.
   * ifaces_iter should point to the start of the interfaces + properties dict.
-@@ -1994,6 +2347,12 @@
+@@ -1994,6 +2355,12 @@
                                                    &event.radio_added.props_mask,
                                                    WINEBLUETOOTH_RADIO_ALL_PROPERTIES );
              }
@@ -6364,7 +6372,7 @@ diff --git a/dlls/winebth.sys/dbus.c b/dlls/winebth.sys/dbus.c
              event_type = BLUETOOTH_WATCHER_EVENT_TYPE_RADIO_ADDED;
              new_object = TRUE;
              TRACE( "New BlueZ org.bluez.Adapter1 object %s: %#" PRIxPTR "\n", debugstr_a( path ),
-@@ -2049,6 +2408,8 @@
+@@ -2049,6 +2416,8 @@
  
              while ((prop_name = bluez_next_dict_entry( &props_iter, &variant )))
                  bluez_gatt_service_props_from_dict_entry( prop_name, &variant, &event.gatt_service_added );
@@ -6373,7 +6381,7 @@ diff --git a/dlls/winebth.sys/dbus.c b/dlls/winebth.sys/dbus.c
              if (!event.gatt_service_added.device.handle)
              {
                  unix_name_free( (struct unix_name *)event.gatt_service_added.service.handle );
-@@ -2079,6 +2440,8 @@
+@@ -2079,6 +2448,8 @@
                      goto done;
                  }
              }
@@ -6382,7 +6390,7 @@ diff --git a/dlls/winebth.sys/dbus.c b/dlls/winebth.sys/dbus.c
              if (!event.gatt_characteristic_added.service.handle)
              {
                  unix_name_free( (struct unix_name *)event.gatt_characteristic_added.characteristic.handle );
-@@ -2283,6 +2646,8 @@
+@@ -2283,6 +2654,8 @@
                  { "Version", WINEBLUETOOTH_RADIO_PROPERTY_VERSION },
                  { "Discovering", WINEBLUETOOTH_RADIO_PROPERTY_DISCOVERING },
                  { "Pairable", WINEBLUETOOTH_RADIO_PROPERTY_PAIRABLE },
@@ -6391,7 +6399,7 @@ diff --git a/dlls/winebth.sys/dbus.c b/dlls/winebth.sys/dbus.c
              };
              const char *object_path;
  
-@@ -2366,7 +2731,15 @@
+@@ -2366,7 +2739,15 @@
                  { "Paired", WINEBLUETOOTH_DEVICE_PROPERTY_PAIRED },
                  { "LegacyPairing", WINEBLUETOOTH_DEVICE_PROPERTY_LEGACY_PAIRING },
                  { "Trusted", WINEBLUETOOTH_DEVICE_PROPERTY_TRUSTED },
@@ -6408,7 +6416,7 @@ diff --git a/dlls/winebth.sys/dbus.c b/dlls/winebth.sys/dbus.c
              };
  
              p_dbus_message_iter_next( &iter );
-@@ -2743,7 +3116,7 @@
+@@ -2743,7 +3124,7 @@
  {
      return STATUS_NOT_SUPPORTED;
  }
@@ -6417,12 +6425,10 @@ diff --git a/dlls/winebth.sys/dbus.c b/dlls/winebth.sys/dbus.c
  {
      return STATUS_NOT_SUPPORTED;
  }
-@@ -2772,6 +3145,22 @@
+@@ -2772,6 +3153,20 @@
  {
      return STATUS_NOT_SUPPORTED;
  }
-+void bluez_gatt_characteristic_value_move( struct winebluetooth_gatt_characteristic_value *value, BYTE *buf ) {}
-+void bluez_gatt_characteristic_value_free( void *val ) {}
 +NTSTATUS bluez_device_connect( void *connection, void *watcher_ctx, struct unix_name *device, IRP *irp )
 +{
 +    return STATUS_NOT_SUPPORTED;
@@ -6478,17 +6484,10 @@ diff --git a/dlls/winebth.sys/unixlib.c b/dlls/winebth.sys/unixlib.c
  static NTSTATUS bluetooth_gatt_service_free( void *args )
  {
      struct bluetooth_gatt_service_free_params *params = args;
-@@ -282,6 +290,47 @@
+@@ -282,6 +290,24 @@
      return bluez_gatt_characteristic_read( dbus_connection, bluetooth_watcher, params->chrc, params->irp );
  }
  
-+static NTSTATUS bluetooth_gatt_characteristic_read( void *args )
-+{
-+    struct bluetooth_gatt_characteristic_read_params *params = args;
-+    if (!dbus_connection) return STATUS_NOT_SUPPORTED;
-+    return bluez_gatt_characteristic_read( dbus_connection, bluetooth_watcher, params->chrc, params->irp );
-+}
-+
 +static NTSTATUS bluetooth_gatt_characteristic_write( void *args )
 +{
 +    struct bluetooth_gatt_characteristic_write_params *params = args;
@@ -6507,26 +6506,10 @@ diff --git a/dlls/winebth.sys/unixlib.c b/dlls/winebth.sys/unixlib.c
 +                                                 params->enable );
 +}
 +
-+static NTSTATUS bluetooth_gatt_characteristic_value_move( void *args )
-+{
-+    struct bluetooth_gatt_characteristic_value_move_params *params = args;
-+    if (!dbus_connection) return STATUS_NOT_SUPPORTED;
-+    bluez_gatt_characteristic_value_move( params->val, params->buf );
-+    return STATUS_SUCCESS;
-+}
-+
-+static NTSTATUS bluetooth_gatt_characteristic_value_free( void *args )
-+{
-+    struct bluetooth_gatt_characteristic_value_free_params *params = args;
-+    if (!dbus_connection) return STATUS_NOT_SUPPORTED;
-+    bluez_gatt_characteristic_value_free( (void *)params->handle );
-+    return STATUS_SUCCESS;
-+}
-+
  static NTSTATUS bluetooth_gatt_characteristic_value_move( void *args )
  {
      struct bluetooth_gatt_characteristic_value_move_params *params = args;
-@@ -323,6 +372,7 @@
+@@ -323,6 +349,7 @@
      bluetooth_device_dup,
      bluetooth_device_disconnect,
      bluetooth_device_start_pairing,
@@ -6534,7 +6517,7 @@ diff --git a/dlls/winebth.sys/unixlib.c b/dlls/winebth.sys/unixlib.c
  
      bluetooth_auth_agent_enable_incoming,
      bluetooth_auth_send_response,
-@@ -331,6 +381,9 @@
+@@ -331,6 +358,9 @@
  
      bluetooth_gatt_characteristic_free,
      bluetooth_gatt_characteristic_read,
@@ -6555,19 +6538,13 @@ diff --git a/dlls/winebth.sys/unixlib.h b/dlls/winebth.sys/unixlib.h
  };
  
  struct bluetooth_adapter_stop_discovery_params
-@@ -148,6 +149,34 @@
+@@ -148,6 +149,28 @@
      IRP *irp;
  };
  
 +struct bluetooth_device_connect_params
 +{
 +    unix_name_t device;
-+    IRP *irp;
-+};
-+
-+struct bluetooth_gatt_characteristic_read_params
-+{
-+    unix_name_t chrc;
 +    IRP *irp;
 +};
 +
@@ -6590,7 +6567,7 @@ diff --git a/dlls/winebth.sys/unixlib.h b/dlls/winebth.sys/unixlib.h
  struct bluetooth_get_event_params
  {
      struct winebluetooth_event result;
-@@ -170,6 +199,7 @@
+@@ -170,6 +193,7 @@
      unix_bluetooth_device_dup,
      unix_bluetooth_device_disconnect,
      unix_bluetooth_device_start_pairing,
@@ -6598,7 +6575,7 @@ diff --git a/dlls/winebth.sys/unixlib.h b/dlls/winebth.sys/unixlib.h
  
      unix_bluetooth_auth_agent_enable_incoming,
      unix_bluetooth_auth_send_response,
-@@ -178,6 +208,9 @@
+@@ -178,6 +202,9 @@
  
      unix_bluetooth_gatt_characteristic_free,
      unix_bluetooth_gatt_characteristic_read,
@@ -6633,9 +6610,10 @@ diff --git a/dlls/winebth.sys/unixlib_priv.h b/dlls/winebth.sys/unixlib_priv.h
  extern void bluez_gatt_characteristic_value_move( struct winebluetooth_gatt_characteristic_value *value, BYTE *buf );
  extern void bluez_gatt_characteristic_value_free( void *val );
 diff --git a/dlls/winebth.sys/winebluetooth.c b/dlls/winebth.sys/winebluetooth.c
+index 5bab7230fa32e84a61741aec85d277074064fb94..066e9e9b89c043b79ef4c407f52c890faa2ad1b9 100644
 --- a/dlls/winebth.sys/winebluetooth.c
 +++ b/dlls/winebth.sys/winebluetooth.c
-@@ -65,13 +65,14 @@
+@@ -65,13 +65,14 @@ NTSTATUS winebluetooth_radio_set_property( winebluetooth_radio_t radio,
      return UNIX_BLUETOOTH_CALL( bluetooth_adapter_set_prop, &params );
  }
  
@@ -6652,7 +6630,7 @@ diff --git a/dlls/winebth.sys/winebluetooth.c b/dlls/winebth.sys/winebluetooth.c
      return UNIX_BLUETOOTH_CALL( bluetooth_adapter_start_discovery, &params );
  }
  
-@@ -203,6 +204,17 @@
+@@ -203,6 +204,17 @@ NTSTATUS winebluetooth_device_start_pairing( winebluetooth_device_t device, IRP
      return UNIX_BLUETOOTH_CALL( bluetooth_device_start_pairing, &args );
  }
  
@@ -6670,20 +6648,10 @@ diff --git a/dlls/winebth.sys/winebluetooth.c b/dlls/winebth.sys/winebluetooth.c
  void winebluetooth_gatt_service_free( winebluetooth_gatt_service_t service )
  {
      struct bluetooth_gatt_service_free_params args = {0};
-@@ -233,6 +245,72 @@
+@@ -233,6 +245,35 @@ NTSTATUS winebluetooth_gatt_characteristic_read_async( winebluetooth_gatt_charac
      return UNIX_BLUETOOTH_CALL( bluetooth_gatt_characteristic_read, &params );
  }
  
-+NTSTATUS winebluetooth_gatt_characteristic_read_async( winebluetooth_gatt_characteristic_t chrc, IRP *irp )
-+{
-+    struct bluetooth_gatt_characteristic_read_params params = {0};
-+
-+    TRACE( "(%p, %p)\n", (void *)chrc.handle, irp );
-+    params.chrc = chrc.handle;
-+    params.irp = irp;
-+    return UNIX_BLUETOOTH_CALL( bluetooth_gatt_characteristic_read, &params );
-+}
-+
 +NTSTATUS winebluetooth_gatt_characteristic_write_async( winebluetooth_gatt_characteristic_t chrc, IRP *irp,
 +                                                        const BYTE *data, ULONG size, BOOL without_response )
 +{
@@ -6712,41 +6680,15 @@ diff --git a/dlls/winebth.sys/winebluetooth.c b/dlls/winebth.sys/winebluetooth.c
 +    return UNIX_BLUETOOTH_CALL( bluetooth_gatt_characteristic_set_notify, &params );
 +}
 +
-+static const char *
-+debugstr_winebluetooth_gatt_characteristic_value( const struct winebluetooth_gatt_characteristic_value *val )
-+{
-+    return val ? wine_dbg_sprintf( "{ %I32u { %#Ix } }", val->size, val->handle ) : "(null)";
-+}
-+
-+void winebluetooth_gatt_characteristic_value_move( struct winebluetooth_gatt_characteristic_value *val, BYTE *dest )
-+{
-+    struct bluetooth_gatt_characteristic_value_move_params args = {0};
-+
-+    TRACE( "(%s, %p)\n", debugstr_winebluetooth_gatt_characteristic_value( val ), dest );
-+
-+    args.val = val;
-+    args.buf = dest;
-+    UNIX_BLUETOOTH_CALL( bluetooth_gatt_characteristic_value_move, &args );
-+}
-+
-+void winebluetooth_gatt_characteristic_value_free( struct winebluetooth_gatt_characteristic_value *val )
-+{
-+    struct bluetooth_gatt_characteristic_value_free_params args = {0};
-+
-+    TRACE( "(%#Ix)\n", val->handle );
-+
-+    args.handle = val->handle;
-+    UNIX_BLUETOOTH_CALL( bluetooth_gatt_characteristic_value_free, &args );
-+}
-+
 +
  static const char *
  debugstr_winebluetooth_gatt_characteristic_value( const struct winebluetooth_gatt_characteristic_value *val )
  {
 diff --git a/dlls/winebth.sys/winebth.c b/dlls/winebth.sys/winebth.c
+index 21bcdaa0b048d2fdce25059b2bb023826b9302d2..f535816f57e2bb255d6684cea89adeecbd6ed98c 100644
 --- a/dlls/winebth.sys/winebth.c
 +++ b/dlls/winebth.sys/winebth.c
-@@ -66,6 +66,9 @@
+@@ -66,6 +66,9 @@ static DEVICE_OBJECT *bus_fdo, *bus_pdo, *device_auth;
      static CRITICAL_SECTION cs = { &cs##_debug, -1, 0, 0, 0, 0 };
  
  DECLARE_CRITICAL_SECTION( device_list_cs );
@@ -6756,7 +6698,7 @@ diff --git a/dlls/winebth.sys/winebth.c b/dlls/winebth.sys/winebth.c
  
  static struct list device_list = LIST_INIT( device_list );
  
-@@ -87,6 +90,7 @@
+@@ -87,6 +90,7 @@ struct bluetooth_radio
  
      /* Guarded by device_list_cs */
      LIST_ENTRY irp_list;
@@ -6764,7 +6706,7 @@ diff --git a/dlls/winebth.sys/winebth.c b/dlls/winebth.sys/winebth.c
  };
  
  struct bluetooth_remote_device
-@@ -105,6 +109,11 @@
+@@ -105,6 +109,11 @@ struct bluetooth_remote_device
      BOOL le; /* Guarded by props_cs */
      UNICODE_STRING bthle_symlink_name; /* Guarded by props_cs */
      struct list gatt_services; /* Guarded by props_cs */
@@ -6776,7 +6718,7 @@ diff --git a/dlls/winebth.sys/winebth.c b/dlls/winebth.sys/winebth.c
  };
  
  struct bluetooth_gatt_service
-@@ -133,6 +142,7 @@
+@@ -133,6 +142,7 @@ struct bluetooth_gatt_characteristic
      winebluetooth_gatt_characteristic_t characteristic;
      BTH_LE_GATT_CHARACTERISTIC props;
      BTH_LE_GATT_CHARACTERISTIC_VALUE *value;
@@ -6784,7 +6726,7 @@ diff --git a/dlls/winebth.sys/winebth.c b/dlls/winebth.sys/winebth.c
  };
  
  enum bluetooth_pdo_ext_type
-@@ -323,6 +333,70 @@
+@@ -323,6 +333,70 @@ static NTSTATUS bluetooth_gatt_service_dispatch( DEVICE_OBJECT *device, struct b
          LeaveCriticalSection( &ext->chars_cs );
          break;
      }
@@ -6855,7 +6797,7 @@ diff --git a/dlls/winebth.sys/winebth.c b/dlls/winebth.sys/winebth.c
      default:
          FIXME( "Unimplemented IOCTL code: %#lx\n", code );
      }
-@@ -334,6 +408,64 @@
+@@ -334,6 +408,64 @@ static NTSTATUS bluetooth_gatt_service_dispatch( DEVICE_OBJECT *device, struct b
      return status;
  }
  
@@ -6920,16 +6862,15 @@ diff --git a/dlls/winebth.sys/winebth.c b/dlls/winebth.sys/winebth.c
  static NTSTATUS bluetooth_remote_device_dispatch( DEVICE_OBJECT *device, struct bluetooth_remote_device *ext, IRP *irp )
  {
      IO_STACK_LOCATION *stack = IoGetCurrentIrpStackLocation( irp );
-@@ -348,42 +480,35 @@
+@@ -348,42 +480,35 @@ static NTSTATUS bluetooth_remote_device_dispatch( DEVICE_OBJECT *device, struct
      case IOCTL_WINEBTH_LE_DEVICE_GET_GATT_SERVICES:
      {
          const SIZE_T min_size = offsetof( struct winebth_le_device_get_gatt_services_params, services[0] );
 -        struct winebth_le_device_get_gatt_services_params *services = irp->AssociatedIrp.SystemBuffer;
 -        struct bluetooth_gatt_service *svc;
 -        SIZE_T rem;
--
+ 
 -        if (!services || outsize < min_size)
-+
 +       if (!irp->AssociatedIrp.SystemBuffer || outsize < min_size)
          {
              status = STATUS_INVALID_USER_BUFFER;
@@ -6942,12 +6883,19 @@ diff --git a/dlls/winebth.sys/winebth.c b/dlls/winebth.sys/winebth.c
 -
          EnterCriticalSection( &ext->props_cs );
 -        LIST_FOR_EACH_ENTRY( svc, &ext->gatt_services, struct bluetooth_gatt_service, entry )
--        {
++       if (ext->props.connected && ext->props.services_resolved)
++           status = bluetooth_device_fill_gatt_services( ext, irp );
++       else
+         {
 -            if (!svc->primary)
 -                continue;
 -            services->count++;
 -            if (rem)
--            {
++           /* Windows connects on demand when services are requested. Keep the request pending until BlueZ
++            * has resolved the device's services. */
++           status = STATUS_PENDING;
++           if (!ext->props.connected && !ext->connecting)
+             {
 -                BTH_LE_GATT_SERVICE *info;
 -
 -                info = &services->services[services->count - 1];
@@ -6955,15 +6903,6 @@ diff --git a/dlls/winebth.sys/winebth.c b/dlls/winebth.sys/winebth.c
 -                uuid_to_le( &svc->uuid, &info->ServiceUuid );
 -                info->AttributeHandle = svc->handle;
 -                rem--;
-+       if (ext->props.connected && ext->props.services_resolved)
-+           status = bluetooth_device_fill_gatt_services( ext, irp );
-+       else
-+        {
-+           /* Windows connects on demand when services are requested. Keep the request pending until BlueZ
-+            * has resolved the device's services. */
-+           status = STATUS_PENDING;
-+           if (!ext->props.connected && !ext->connecting)
-+            {
 +               winebluetooth_device_dup( ext->device );
 +               status = winebluetooth_device_connect( ext->device, irp );
 +               ext->connecting = status == STATUS_PENDING;
@@ -6984,7 +6923,7 @@ diff --git a/dlls/winebth.sys/winebth.c b/dlls/winebth.sys/winebth.c
          break;
      }
      case IOCTL_WINEBTH_LE_DEVICE_GET_GATT_CHARACTERISTICS:
-@@ -417,11 +542,19 @@
+@@ -417,11 +542,19 @@ static NTSTATUS bluetooth_remote_device_dispatch( DEVICE_OBJECT *device, struct
          FIXME( "Unimplemented IOCTL code: %#lx\n", code );
      }
  
@@ -7006,7 +6945,7 @@ diff --git a/dlls/winebth.sys/winebth.c b/dlls/winebth.sys/winebth.c
  static NTSTATUS bluetooth_radio_dispatch( DEVICE_OBJECT *device, struct bluetooth_radio *ext, IRP *irp )
  {
      IO_STACK_LOCATION *stack = IoGetCurrentIrpStackLocation( irp );
-@@ -587,10 +720,75 @@
+@@ -587,10 +720,75 @@ static NTSTATUS bluetooth_radio_dispatch( DEVICE_OBJECT *device, struct bluetoot
          break;
      }
      case IOCTL_WINEBTH_RADIO_START_DISCOVERY:
@@ -7084,7 +7023,7 @@ diff --git a/dlls/winebth.sys/winebth.c b/dlls/winebth.sys/winebth.c
          break;
      case IOCTL_WINEBTH_RADIO_SEND_AUTH_RESPONSE:
      {
-@@ -898,6 +1096,7 @@
+@@ -898,6 +1096,7 @@ static void add_bluetooth_radio( struct winebluetooth_watcher_event_radio_added
      InitializeListHead( &ext->radio.irp_list );
  
      list_add_tail( &device_list, &ext->radio.entry );
@@ -7092,7 +7031,7 @@ diff --git a/dlls/winebth.sys/winebth.c b/dlls/winebth.sys/winebth.c
      LeaveCriticalSection( &device_list_cs );
  
      IoInvalidateDeviceRelations( bus_pdo, BusRelations );
-@@ -928,6 +1127,20 @@
+@@ -928,6 +1127,20 @@ static void bluetooth_radio_set_properties( DEVICE_OBJECT *obj,
                                              winebluetooth_radio_props_mask_t mask,
                                              struct winebluetooth_radio_properties *props );
  
@@ -7113,7 +7052,7 @@ diff --git a/dlls/winebth.sys/winebth.c b/dlls/winebth.sys/winebth.c
  static void update_bluetooth_radio_properties( struct winebluetooth_watcher_event_radio_props_changed event )
  {
      struct bluetooth_radio *device;
-@@ -959,6 +1172,14 @@
+@@ -959,6 +1172,14 @@ static void update_bluetooth_radio_properties( struct winebluetooth_watcher_even
                  device->props.discovering = event.props.discovering;
              if (event.changed_props_mask & WINEBLUETOOTH_RADIO_PROPERTY_PAIRABLE)
                  device->props.pairable = event.props.pairable;
@@ -7128,7 +7067,7 @@ diff --git a/dlls/winebth.sys/winebth.c b/dlls/winebth.sys/winebth.c
              if (device->started)
                  bluetooth_radio_set_properties( device->device_obj, device->props_mask,
                                                  &device->props );
-@@ -998,6 +1219,58 @@
+@@ -998,6 +1219,58 @@ static void bluetooth_radio_report_radio_in_range_event( DEVICE_OBJECT *radio_ob
      ExFreePool( notification );
  }
  
@@ -7187,7 +7126,7 @@ diff --git a/dlls/winebth.sys/winebth.c b/dlls/winebth.sys/winebth.c
  static void bluetooth_radio_add_remote_device( struct winebluetooth_watcher_event_device_added event )
  {
      struct bluetooth_radio *radio;
-@@ -1044,16 +1317,22 @@
+@@ -1044,16 +1317,22 @@ static void bluetooth_radio_add_remote_device( struct winebluetooth_watcher_even
              ext->remote_device.removed = FALSE;
              ext->remote_device.started = FALSE;
  
@@ -7212,7 +7151,7 @@ diff --git a/dlls/winebth.sys/winebth.c b/dlls/winebth.sys/winebth.c
              list_add_tail( &radio->remote_devices, &ext->remote_device.entry );
              if (radio->started)
                  IoInvalidateDeviceRelations( radio->device_obj, BusRelations );
-@@ -1163,6 +1442,13 @@
+@@ -1163,6 +1442,13 @@ static void bluetooth_device_set_properties( struct bluetooth_remote_device *dev
      if (mask & WINEBLUETOOTH_DEVICE_PROPERTY_CLASS)
           IoSetDevicePropertyData( device->device_obj, &DEVPKEY_Bluetooth_ClassOfDevice, LOCALE_NEUTRAL, 0,
                                    DEVPROP_TYPE_UINT32, sizeof( props->class ), (void *)&props->class );
@@ -7226,7 +7165,7 @@ diff --git a/dlls/winebth.sys/winebth.c b/dlls/winebth.sys/winebth.c
      if (mask & WINEBLUETOOTH_DEVICE_PROPERTY_CONNECTED && props->connected)
      {
          FILETIME time = {0};
-@@ -1181,6 +1467,8 @@
+@@ -1181,6 +1467,8 @@ static void bluetooth_radio_update_device_props( struct winebluetooth_watcher_ev
  {
      BTH_DEVICE_INFO device_new_info = {0};
      DEVICE_OBJECT *radio_obj = NULL; /* The radio PDO the remote device exists on. */
@@ -7235,7 +7174,7 @@ diff --git a/dlls/winebth.sys/winebth.c b/dlls/winebth.sys/winebth.c
      struct bluetooth_radio *radio;
      ULONG device_old_flags = 0;
  
-@@ -1195,11 +1483,14 @@
+@@ -1195,11 +1483,14 @@ static void bluetooth_radio_update_device_props( struct winebluetooth_watcher_ev
              {
                  BTH_DEVICE_INFO old_info = {0};
                  BLUETOOTH_ADDRESS adapter_addr;
@@ -7250,7 +7189,7 @@ diff --git a/dlls/winebth.sys/winebth.c b/dlls/winebth.sys/winebth.c
                  winebluetooth_device_properties_to_info( device->props_mask, &device->props, &old_info );
  
                  device->props_mask |= event.changed_props_mask;
-@@ -1218,8 +1509,61 @@
+@@ -1218,8 +1509,61 @@ static void bluetooth_radio_update_device_props( struct winebluetooth_watcher_ev
                      device->props.trusted = event.props.trusted;
                  if (event.changed_props_mask & WINEBLUETOOTH_DEVICE_PROPERTY_CLASS)
                      device->props.class = event.props.class;
@@ -7313,7 +7252,7 @@ diff --git a/dlls/winebth.sys/winebth.c b/dlls/winebth.sys/winebth.c
                  LeaveCriticalSection( &device->props_cs );
  
                  device_old_flags = old_info.flags;
-@@ -1231,7 +1575,14 @@
+@@ -1231,7 +1575,14 @@ done:
      winebluetooth_device_free( event.device );
  
      if (radio_obj)
@@ -7329,103 +7268,10 @@ diff --git a/dlls/winebth.sys/winebth.c b/dlls/winebth.sys/winebth.c
  
      LeaveCriticalSection( &device_list_cs );
  }
-@@ -1649,6 +2000,208 @@
-     LeaveCriticalSection( &ext->gatt_service.chars_cs );
+@@ -1553,6 +1904,70 @@ static void bluetooth_gatt_characteristic_remove( winebluetooth_gatt_characteris
+     winebluetooth_gatt_characteristic_free( handle );
  }
  
-+/* Caller must hold svc->chars_cs. */
-+static void bluetooth_gatt_service_report_value_changed( struct bluetooth_gatt_service *svc,
-+                                                         struct bluetooth_gatt_characteristic *chrc )
-+{
-+    TARGET_DEVICE_CUSTOM_NOTIFICATION *notification;
-+    struct winebth_gatt_value_changed *changed;
-+    SIZE_T data_size, notif_size;
-+    NTSTATUS ret;
-+
-+    data_size = offsetof( struct winebth_gatt_value_changed, data[chrc->value->DataSize] );
-+    notif_size = offsetof( TARGET_DEVICE_CUSTOM_NOTIFICATION, CustomDataBuffer[data_size] );
-+    if (!(notification = ExAllocatePool( PagedPool, notif_size )))
-+        return;
-+    notification->Version = 1;
-+    notification->Size = notif_size;
-+    notification->Event = GUID_WINEBTH_GATT_VALUE_CHANGED;
-+    notification->FileObject = NULL;
-+    notification->NameBufferOffset = -1;
-+    changed = (struct winebth_gatt_value_changed *)notification->CustomDataBuffer;
-+    changed->uuid = chrc->props.CharacteristicUuid;
-+    changed->handle = chrc->props.AttributeHandle;
-+    changed->size = chrc->value->DataSize;
-+    memcpy( changed->data, chrc->value->Data, chrc->value->DataSize );
-+
-+    ret = IoReportTargetDeviceChange( svc->device_obj, notification );
-+    if (ret)
-+        ERR( "IoReportTargetDeviceChange failed: %#lx\n", ret );
-+    ExFreePool( notification );
-+}
-+
-+static void bluetooth_gatt_characteristic_value_update( struct winebluetooth_watcher_event_gatt_characteristic_value_changed event )
-+{
-+    struct bluetooth_radio *radio;
-+    BOOL free_chrc_val = TRUE;
-+
-+    EnterCriticalSection( &device_list_cs );
-+    LIST_FOR_EACH_ENTRY( radio, &device_list, struct bluetooth_radio, entry )
-+    {
-+        struct bluetooth_remote_device *device;
-+
-+        LIST_FOR_EACH_ENTRY( device, &radio->remote_devices, struct bluetooth_remote_device, entry )
-+        {
-+            struct bluetooth_gatt_service *svc;
-+
-+            EnterCriticalSection( &device->props_cs );
-+            if (!device->le)
-+            {
-+                LeaveCriticalSection( &device->props_cs );
-+                continue;
-+            }
-+            LIST_FOR_EACH_ENTRY( svc, &device->gatt_services, struct bluetooth_gatt_service, entry )
-+            {
-+                struct bluetooth_gatt_characteristic *chrc;
-+
-+                EnterCriticalSection( &svc->chars_cs );
-+                LIST_FOR_EACH_ENTRY( chrc, &svc->characteristics, struct bluetooth_gatt_characteristic, entry )
-+                {
-+                    if (winebluetooth_gatt_characteristic_equal( chrc->characteristic, event.characteristic ))
-+                    {
-+                        if (!chrc->value || chrc->value->DataSize < event.value.size)
-+                        {
-+                            void *tmp;
-+
-+                            tmp = realloc( chrc->value, offsetof( BTH_LE_GATT_CHARACTERISTIC_VALUE, Data[event.value.size] ) );
-+                            if (!tmp)
-+                            {
-+                                LeaveCriticalSection( &svc->chars_cs );
-+                                LeaveCriticalSection( &device->props_cs );
-+                                goto done;
-+                            }
-+                            chrc->value = tmp;
-+                        }
-+                        chrc->value->DataSize = event.value.size;
-+                        winebluetooth_gatt_characteristic_value_move( &event.value, chrc->value->Data );
-+                        free_chrc_val = FALSE;
-+                        bluetooth_gatt_service_report_value_changed( svc, chrc );
-+                        LeaveCriticalSection( &svc->chars_cs );
-+                        LeaveCriticalSection( &device->props_cs );
-+                        goto done;
-+                    }
-+                }
-+                LeaveCriticalSection( &svc->chars_cs );
-+            }
-+            LeaveCriticalSection( &device->props_cs );
-+        }
-+    }
-+done:
-+    LeaveCriticalSection( &device_list_cs );
-+    if (free_chrc_val)
-+        winebluetooth_gatt_characteristic_value_free( &event.value );
-+    winebluetooth_gatt_characteristic_free( event.characteristic );
-+}
-+
 +static void bluetooth_gatt_characteristic_value_read_complete_irp(
 +    struct winebluetooth_watcher_event_gatt_characteristic_value_read read )
 +{
@@ -7460,23 +7306,84 @@ diff --git a/dlls/winebth.sys/winebth.c b/dlls/winebth.sys/winebth.c
 +    LeaveCriticalSection( &ext->gatt_service.chars_cs );
 +}
 +
-+static void bluetooth_gatt_operation_complete_irp( struct winebluetooth_watcher_event_gatt_operation_finished finished )
++/* Caller must hold svc->chars_cs. */
++static void bluetooth_gatt_service_report_value_changed( struct bluetooth_gatt_service *svc,
++                                                         struct bluetooth_gatt_characteristic *chrc )
 +{
-+    IO_STACK_LOCATION *stack = IoGetCurrentIrpStackLocation( finished.irp );
-+    struct bluetooth_pdo_ext *ext = stack->DeviceObject->DeviceExtension;
++    TARGET_DEVICE_CUSTOM_NOTIFICATION *notification;
++    struct winebth_gatt_value_changed *changed;
++    SIZE_T data_size, notif_size;
++    NTSTATUS ret;
 +
-+    assert( ext->type == BLUETOOTH_PDO_EXT_GATT_SERVICE );
++    data_size = offsetof( struct winebth_gatt_value_changed, data[chrc->value->DataSize] );
++    notif_size = offsetof( TARGET_DEVICE_CUSTOM_NOTIFICATION, CustomDataBuffer[data_size] );
++    if (!(notification = ExAllocatePool( PagedPool, notif_size )))
++        return;
++    notification->Version = 1;
++    notification->Size = notif_size;
++    notification->Event = GUID_WINEBTH_GATT_VALUE_CHANGED;
++    notification->FileObject = NULL;
++    notification->NameBufferOffset = -1;
++    changed = (struct winebth_gatt_value_changed *)notification->CustomDataBuffer;
++    changed->uuid = chrc->props.CharacteristicUuid;
++    changed->handle = chrc->props.AttributeHandle;
++    changed->size = chrc->value->DataSize;
++    memcpy( changed->data, chrc->value->Data, chrc->value->DataSize );
++
++    ret = IoReportTargetDeviceChange( svc->device_obj, notification );
++    if (ret)
++        ERR( "IoReportTargetDeviceChange failed: %#lx\n", ret );
++    ExFreePool( notification );
++}
++
+ static void bluetooth_gatt_characteristic_value_update( struct winebluetooth_watcher_event_gatt_characteristic_value_changed event )
+ {
+     struct bluetooth_radio *radio;
+@@ -1598,6 +2013,7 @@ static void bluetooth_gatt_characteristic_value_update( struct winebluetooth_wat
+                         chrc->value->DataSize = event.value.size;
+                         winebluetooth_gatt_characteristic_value_move( &event.value, chrc->value->Data );
+                         free_chrc_val = FALSE;
++                        bluetooth_gatt_service_report_value_changed( svc, chrc );
+                         LeaveCriticalSection( &svc->chars_cs );
+                         LeaveCriticalSection( &device->props_cs );
+                         goto done;
+@@ -1615,38 +2031,79 @@ done:
+     winebluetooth_gatt_characteristic_free( event.characteristic );
+ }
+ 
+-static void bluetooth_gatt_characteristic_value_read_complete_irp(
+-    struct winebluetooth_watcher_event_gatt_characteristic_value_read read )
++static void bluetooth_gatt_operation_complete_irp( struct winebluetooth_watcher_event_gatt_operation_finished finished )
+ {
+-    IO_STACK_LOCATION *stack = IoGetCurrentIrpStackLocation( read.irp );
++    IO_STACK_LOCATION *stack = IoGetCurrentIrpStackLocation( finished.irp );
+     struct bluetooth_pdo_ext *ext = stack->DeviceObject->DeviceExtension;
+-    NTSTATUS status;
+ 
+     assert( ext->type == BLUETOOTH_PDO_EXT_GATT_SERVICE );
 +    EnterCriticalSection( &ext->gatt_service.chars_cs );
 +    complete_irp( finished.irp, finished.result );
 +    LeaveCriticalSection( &ext->gatt_service.chars_cs );
 +}
-+
+ 
+-    if (!(status = read.result))
+-    {
+-        ULONG needed = offsetof( struct winebth_gatt_service_read_characterisitic_value_params, buf[read.value.size] );
+-        struct winebth_gatt_service_read_characterisitic_value_params *params = read.irp->AssociatedIrp.SystemBuffer;
+-        ULONG outsize = stack->Parameters.DeviceIoControl.OutputBufferLength;
 +/* Whether the link has no owner left: every client closed and no Connect is in flight. Caller must hold props_cs. */
 +static BOOL bluetooth_device_unowned( struct bluetooth_remote_device *device )
 +{
 +    return !device->open_handles && !device->connecting && device->props.connected;
 +}
-+
+ 
+-        params->size = read.value.size;
+-        if (outsize >= needed)
+-        {
+-            read.irp->IoStatus.Information = needed;
+-            winebluetooth_gatt_characteristic_value_move( &read.value, params->buf );
+-        }
+-        else
 +static void bluetooth_device_connect_finished( struct winebluetooth_watcher_event_connect_finished event )
 +{
 +    struct bluetooth_radio *radio;
@@ -7489,7 +7396,10 @@ diff --git a/dlls/winebth.sys/winebth.c b/dlls/winebth.sys/winebth.c
 +    {
 +        struct bluetooth_remote_device *device;
 +        LIST_FOR_EACH_ENTRY( device, &radio->remote_devices, struct bluetooth_remote_device, entry )
-+        {
+         {
+-            status = STATUS_MORE_ENTRIES;
+-            read.irp->IoStatus.Information = sizeof( *params );
+-            winebluetooth_gatt_characteristic_value_free( &read.value );
 +            if (!winebluetooth_device_equal( event.device, device->device )) continue;
 +            EnterCriticalSection( &device->props_cs );
 +            device->connecting = FALSE;
@@ -7521,8 +7431,12 @@ diff --git a/dlls/winebth.sys/winebth.c b/dlls/winebth.sys/winebth.c
 +            drop = bluetooth_device_unowned( device );
 +            LeaveCriticalSection( &device->props_cs );
 +            goto done;
-+        }
-+    }
+         }
+     }
+-
+-    EnterCriticalSection( &ext->gatt_service.chars_cs );
+-    complete_irp( read.irp, status );
+-    LeaveCriticalSection( &ext->gatt_service.chars_cs );
 +    /* The device went away while connecting. Its request queue is drained by remote_device_destroy.
 +     * event.irp may also have completed on ServicesResolved already, so never complete it here. */
 +done:
@@ -7533,12 +7447,10 @@ diff --git a/dlls/winebth.sys/winebth.c b/dlls/winebth.sys/winebth.c
 +        winebluetooth_device_disconnect( event.device );
 +    }
 +    winebluetooth_device_free( event.device );
-+}
-+
+ }
+ 
  static DWORD CALLBACK bluetooth_event_loop_thread_proc( void *arg )
- {
-     NTSTATUS status;
-@@ -1693,6 +2246,12 @@
+@@ -1693,6 +2150,12 @@ static DWORD CALLBACK bluetooth_event_loop_thread_proc( void *arg )
                                        event->event_data.pairing_finished.result );
                          LeaveCriticalSection( &device_list_cs );
                          break;
@@ -7551,7 +7463,7 @@ diff --git a/dlls/winebth.sys/winebth.c b/dlls/winebth.sys/winebth.c
                      case BLUETOOTH_WATCHER_EVENT_TYPE_DEVICE_GATT_SERVICE_ADDED:
                          bluetooth_device_add_gatt_service( event->event_data.gatt_service_added );
                          break;
-@@ -2060,6 +2619,9 @@
+@@ -2060,6 +2523,9 @@ static NTSTATUS WINAPI gatt_service_pdo_pnp( DEVICE_OBJECT *device_obj, struct b
  
  static void remote_device_destroy( struct bluetooth_remote_device *ext )
  {
@@ -7561,7 +7473,7 @@ diff --git a/dlls/winebth.sys/winebth.c b/dlls/winebth.sys/winebth.c
      if (ext->bthle_symlink_name.Buffer)
      {
          IoSetDeviceInterfaceState( &ext->bthle_symlink_name, FALSE );
-@@ -2349,8 +2911,53 @@
+@@ -2349,8 +2815,53 @@ static NTSTATUS WINAPI bluetooth_pnp( DEVICE_OBJECT *device, IRP *irp )
      }
  }
  
@@ -7615,7 +7527,7 @@ diff --git a/dlls/winebth.sys/winebth.c b/dlls/winebth.sys/winebth.c
      irp->IoStatus.Status = STATUS_SUCCESS;
      IoCompleteRequest( irp, IO_NO_INCREMENT );
      return STATUS_SUCCESS;
-@@ -2395,6 +3002,7 @@
+@@ -2395,6 +2906,7 @@ NTSTATUS WINAPI DriverEntry( DRIVER_OBJECT *driver, UNICODE_STRING *path )
      driver->MajorFunction[IRP_MJ_CREATE] = bluetooth_create;
      driver->MajorFunction[IRP_MJ_PNP] = bluetooth_pnp;
      driver->MajorFunction[IRP_MJ_DEVICE_CONTROL] = dispatch_bluetooth;

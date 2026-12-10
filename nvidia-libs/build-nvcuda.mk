@@ -21,7 +21,7 @@ $(eval $(call rules-source,nvcuda32,$(SRCDIR)/nvidia-libs/nvcuda32))
 $(eval $(call rules-nvidia-libs,nvcuda32,i386,windows))
 
 $(OBJ)/.nvcuda32-post-source: $(OBJ)/.wine-wine-requests
-	$(foreach i,$(shell find $(NVCUDA32_SRC)/include/wine -type f | sort),cp $(WINE_SRC)/include/wine/$(notdir $(i)) $(i) &&) true
+	$(foreach i,$(shell find $(NVCUDA32_SRC)/include/wine -type f | sort),test ! -f $(WINE_SRC)/include/wine/$(notdir $(i)) || cp $(WINE_SRC)/include/wine/$(notdir $(i)) $(i) &&) true
 	mkdir -p $(DST_LIBDIR)/wine/nvidia-libs/nvcuda
 	rm -rf $(DST_LIBDIR)/wine/nvidia-libs/nvcuda/version-i386
 	echo "$(shell git -C $(SRCDIR) submodule status -- nvidia-libs/nvcuda32)" > $(DST_LIBDIR)/wine/nvidia-libs/nvcuda/version-i386
@@ -47,7 +47,7 @@ $(eval $(call rules-source,nvcuda,$(SRCDIR)/nvidia-libs/nvcuda))
 $(eval $(call rules-nvidia-libs,nvcuda,x86_64,windows))
 
 $(OBJ)/.nvcuda-post-source: $(OBJ)/.wine-wine-requests
-	$(foreach i,$(shell find $(NVCUDA_SRC)/include/wine -type f | sort),cp $(WINE_SRC)/include/wine/$(notdir $(i)) $(i) &&) true
+	$(foreach i,$(shell find $(NVCUDA_SRC)/include/wine -type f | sort),test ! -f $(WINE_SRC)/include/wine/$(notdir $(i)) || cp $(WINE_SRC)/include/wine/$(notdir $(i)) $(i) &&) true
 	mkdir -p $(DST_LIBDIR)/wine/nvidia-libs/nvcuda
 	rm -rf $(DST_LIBDIR)/wine/nvidia-libs/nvcuda/version
 	echo "$(shell git -C $(SRCDIR) submodule status -- nvidia-libs/nvcuda)" > $(DST_LIBDIR)/wine/nvidia-libs/nvcuda/version

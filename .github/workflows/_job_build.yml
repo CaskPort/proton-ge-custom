@@ -6,6 +6,11 @@ on:
       name:
         required: true
         type: string
+      smoke_failure_excerpt:
+        description: Publish a bounded, filtered Make failure excerpt (Smoke PR #9 only)
+        required: false
+        type: boolean
+        default: false
 
 jobs:
   proton:
@@ -49,12 +54,14 @@ jobs:
           fetch-depth: 0
           fetch-tags: true
           submodules: false
+          persist-credentials: ${{ !inputs.smoke_failure_excerpt }}
 
       - name: Patch
+        shell: bash
         run: |
           git submodule update --init --filter=tree:0 --recursive
-          # apply proton-ge-custom patches
-          ./patches/protonprep-valve-staging.sh || true
+          # Legacy fallback stays inside protonprep; mandatory failures stop before Make.
+          ./patches/protonprep-valve-staging.sh
           # strip binaries at compile time to save space in the runner
           patch -Np1 -i ./.github/patches/0001-build-strip-binaries-early.patch
           mkdir ./build
@@ -65,9 +72,40 @@ jobs:
           ../configure.sh --build-name=${{ inputs.name }} --container-engine=docker
 
       - name: Make ${{ inputs.name }}
+        id: make-redist
+        shell: bash
         working-directory: ./build
+        env:
+          SMOKE_FAILURE_EXCERPT: ${{ inputs.smoke_failure_excerpt }}
         run: |
-          make -j$(nproc) redist
+          set -euo pipefail
+          if [[ "$SMOKE_FAILURE_EXCERPT" != true ]]; then
+            exec make -j"$(nproc)" redist
+          fi
+          raw_log="$(mktemp "$RUNNER_TEMP/proton-smoke-make.XXXXXX")"
+          trap 'rm -f -- "$raw_log"' EXIT
+          # The temporary full log is never published. Return Make's status, not tee's.
+          set +e
+          make -j"$(nproc)" redist 2>&1 | tee "$raw_log"
+          status=${PIPESTATUS[0]}
+          set -e
+          if (( status != 0 )); then
+            excerpt="$RUNNER_TEMP/proton-smoke-make-excerpt.txt"
+            if ! python3 ../scripts/ci/proton-smoke-build-excerpt.py "$raw_log" >"$excerpt"; then
+              printf 'Diagnostic extraction failed; Make exit %s. See the Make step log.\n' \
+                "$status" >"$excerpt"
+            fi
+          fi
+          exit "$status"
+
+      - name: Upload filtered Make failure evidence
+        if: failure() && steps.make-redist.outcome == 'failure' && inputs.smoke_failure_excerpt
+        uses: actions/upload-artifact@v5
+        with:
+          name: proton-smoke-make-failure-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/proton-smoke-make-excerpt.txt
+          if-no-files-found: warn
+          retention-days: 3
 
       - name: Save cache
         id: ccache-save
@@ -88,4 +126,3 @@ jobs:
         with:
           name: ${{ inputs.name }}.sha512sum
           path: ./build/${{ inputs.name }}.sha512sum
-

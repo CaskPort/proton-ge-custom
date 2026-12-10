@@ -12,16 +12,20 @@ Keep the startup activation token until a valid toplevel can consume it, and
 handle activation-token allocation failure before registering its listener.
 Declare the new refresh helper without changing when activation is requested.
 
+
+In the pinned Wine tree GE patch 0299 already checks token creation.
+Keep that guard and transplant only the missing lifecycle changes.
+
 ---
- dlls/winewayland.drv/wayland_surface.c | 20 +++++++++++++++++---
+ dlls/winewayland.drv/wayland_surface.c | 18 ++++++++++++++++--
  dlls/winewayland.drv/waylanddrv.h      |  1 +
- 2 files changed, 18 insertions(+), 3 deletions(-)
+ 2 files changed, 17 insertions(+), 2 deletions(-)
 
 diff --git a/dlls/winewayland.drv/wayland_surface.c b/dlls/winewayland.drv/wayland_surface.c
-index 36f2a897fe2440e959b1e98a50cb898e86e1a1a3..a2b39f66342d0202dfed6f667b0695b4b19a171a 100644
+index ab474f34ca1c05d55f159a92cb8e2559ccdd46a1..e30c424b3705e5fbfb5d101d4192200825b3b0af 100644
 --- a/dlls/winewayland.drv/wayland_surface.c
 +++ b/dlls/winewayland.drv/wayland_surface.c
-@@ -895,7 +895,10 @@ static void wayland_surface_handle_enter(void *private, struct wl_surface *wl_su
+@@ -981,7 +981,10 @@ static void wayland_surface_handle_enter(void *private, struct wl_surface *wl_su
  
      if (!(data = wayland_win_data_get(hwnd))) return;
      if (!(surface = data->wayland_surface)) goto err;
@@ -32,7 +36,7 @@ index 36f2a897fe2440e959b1e98a50cb898e86e1a1a3..a2b39f66342d0202dfed6f667b0695b4
      if (!(output_entry = calloc(1, sizeof(*output_entry)))) goto err;
  
      wl_list_init(&output_entry->entry);
-@@ -923,7 +926,7 @@ static void wayland_surface_handle_leave(void *private, struct wl_surface *wl_su
+@@ -1009,7 +1012,7 @@ static void wayland_surface_handle_leave(void *private, struct wl_surface *wl_su
  
      if (!(data = wayland_win_data_get(hwnd))) return;
      if (!(surface = data->wayland_surface)) goto err;
@@ -41,7 +45,7 @@ index 36f2a897fe2440e959b1e98a50cb898e86e1a1a3..a2b39f66342d0202dfed6f667b0695b4
  
      wl_list_for_each_safe(pos, tmp, &surface->output_list, entry)
      {
-@@ -1502,9 +1505,19 @@ err:
+@@ -1567,9 +1570,19 @@ err:
   */
  void wayland_surface_destroy(struct wayland_surface *surface)
  {
@@ -61,7 +65,7 @@ index 36f2a897fe2440e959b1e98a50cb898e86e1a1a3..a2b39f66342d0202dfed6f667b0695b4
      if (surface->wp_alpha_modifier_surface_v1)
      {
          wp_alpha_modifier_surface_v1_destroy(surface->wp_alpha_modifier_surface_v1);
-@@ -5510,11 +5523,12 @@ void wayland_surface_refresh_token(struct wayland_surface *surface)
+@@ -5294,11 +5307,12 @@ void wayland_surface_refresh_token(struct wayland_surface *surface)
  void wayland_surface_activate(struct wayland_surface *surface)
  {
      struct xdg_activation_token_v1 *token;
@@ -75,20 +79,11 @@ index 36f2a897fe2440e959b1e98a50cb898e86e1a1a3..a2b39f66342d0202dfed6f667b0695b4
      if (token_str)
      {
          xdg_activation_v1_activate(process_wayland.xdg_activation_v1, token_str, surface->wl_surface);
-@@ -5522,7 +5536,7 @@ void wayland_surface_activate(struct wayland_surface *surface)
-     }
-     else
-     {
--        token = wayland_surface_create_token(surface, TRUE);
-+        if (!(token = wayland_surface_create_token(surface, TRUE))) return;
-         xdg_activation_token_v1_add_listener(token, &activate_listener, surface->hwnd);
-         xdg_activation_token_v1_commit(token);
-     }
 diff --git a/dlls/winewayland.drv/waylanddrv.h b/dlls/winewayland.drv/waylanddrv.h
-index 7a41961eda40fe176ff7c5193935821ea1a520ad..aace6fd9db0f07b35985fed5a8bbfb0f239e2664 100644
+index fd0a2065733bfccd724f64a79575475a4c906a98..840626adad01b319fd73c7b90ae9f74598c725d8 100644
 --- a/dlls/winewayland.drv/waylanddrv.h
 +++ b/dlls/winewayland.drv/waylanddrv.h
-@@ -632,6 +632,7 @@ void wayland_surface_set_icon_buffer(struct wayland_surface *surface, UINT type,
+@@ -631,6 +631,7 @@ void wayland_surface_set_icon_buffer(struct wayland_surface *surface, UINT type,
  void wayland_surface_set_opacity(struct wayland_surface *surface, BYTE alpha, UINT flags);
  void wayland_surface_flash_window(struct wayland_surface *surface);
  void wayland_surface_activate(struct wayland_surface *surface);
