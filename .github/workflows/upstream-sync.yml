@@ -91,19 +91,26 @@ jobs:
         if: env.BEHIND != '0' && steps.dedup.outputs.skip == 'false'
         shell: bash
         run: |
-          set -u
+          set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git config rerere.enabled true
-          if git merge --no-commit --no-ff "upstream/${UPSTREAM_REF}" 2>merge-err.txt; then
-            echo "result=clean" >> "$GITHUB_OUTPUT"
-            git merge --abort
+          if git merge --no-commit --no-ff "$UPSTREAM_SHA" 2>merge-err.txt; then
+            result=clean
           else
-            echo "result=conflict" >> "$GITHUB_OUTPUT"
-            git diff --name-only --diff-filter=U > conflict-files.txt || true
-            git merge --abort
+            result=conflict
           fi
-          cat merge-err.txt >> "$GITHUB_STEP_SUMMARY" || true
+          cat merge-err.txt >> "$GITHUB_STEP_SUMMARY"
+          if [ "$(git rev-parse --verify -q MERGE_HEAD)" != "$UPSTREAM_SHA" ]; then
+            echo "Probe did not establish a merge with the pinned upstream." >&2
+            exit 1
+          fi
+          if [ "$result" = conflict ]; then
+            git diff --name-only --diff-filter=U > conflict-files.txt
+            test -s conflict-files.txt
+          fi
+          git merge --abort
+          echo "result=$result" >> "$GITHUB_OUTPUT"
 
       - name: Clean — open sync PR
         if: steps.merge.outputs.result == 'clean'
@@ -171,14 +178,41 @@ jobs:
         run: |
           set -euo pipefail
           branch="sync/upstream-${SHORT_SHA}"
+          test "$(git rev-parse HEAD)" = "$BASE_SHA"
+          test -s conflict-files.txt
           git checkout -b "$branch"
-          # 自明ファイルは upstream 側を採用して解決
+          # The probe aborted its merge. Reproduce it using the same two commit IDs.
+          if git merge --no-commit --no-ff "$UPSTREAM_SHA"; then
+            echo "Expected the same conflict; refusing a different merge result." >&2
+            exit 1
+          fi
+          if [ "$(git rev-parse --verify -q MERGE_HEAD)" != "$UPSTREAM_SHA" ]; then
+            echo "Replay did not establish a merge with the pinned upstream." >&2
+            exit 1
+          fi
+          git diff --name-only --diff-filter=U > replay-conflict-files.txt
+          if ! cmp -s conflict-files.txt replay-conflict-files.txt; then
+            echo "Conflict set changed after classification." >&2
+            exit 1
+          fi
+          # Check all upstream stages before resolving any path.
           while IFS= read -r f; do
-            [ -z "$f" ] && continue
-            git checkout --theirs -- "$f"
-            git add -- "$f"
-          done < conflict-files.txt
+            if ! git rev-parse --verify -q ":3:$f" >/dev/null; then
+              printf 'No upstream stage for %s; resolve manually.\n' "$f" >&2
+              exit 1
+            fi
+          done < replay-conflict-files.txt
+          while IFS= read -r f; do
+            git --literal-pathspecs checkout --theirs -- "$f"
+            git --literal-pathspecs add -- "$f"
+          done < replay-conflict-files.txt
           git commit -m "chore(sync): merge ${UPSTREAM_REPO}@${SHORT_SHA} (trivial auto-resolve)"
+          parents="$(git rev-list --parents -n 1 HEAD)"
+          read -r commit first_parent second_parent extra <<< "$parents"
+          if [ "$first_parent" != "$BASE_SHA" ] || [ "$second_parent" != "$UPSTREAM_SHA" ] || [ -n "$extra" ]; then
+            echo "Refusing to publish a sync branch without the expected two parents." >&2
+            exit 1
+          fi
           git push -u origin "$branch"
           {
             echo "upstream \`${UPSTREAM_SHA}\` との conflict は自明ファイルのみのため自動解決しました。"
