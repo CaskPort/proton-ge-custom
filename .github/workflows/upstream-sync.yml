@@ -112,6 +112,10 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
+          optional_labels="$(bash scripts/upstream-sync-pr-preflight.sh "sync/upstream-${SHORT_SHA}" "$UPSTREAM_SHA" clean)"
+          if [ "$optional_labels" = skip ]; then exit 0; fi
+          labels=()
+          if [ -n "$optional_labels" ]; then labels=(--label "$optional_labels"); fi
           branch="sync/upstream-${SHORT_SHA}"
           git checkout -b "$branch"
           git merge --no-ff "upstream/${UPSTREAM_REF}" \
@@ -128,7 +132,7 @@ jobs:
             } > pr-body.md
           gh pr create --title "[upstream-sync] merge upstream/${SHORT_SHA}" \
             --body-file pr-body.md --base master --head "$branch" \
-            --label upstream-sync
+            "${labels[@]}"
 
       - name: Classify conflict (trivial-only?)
         id: classify
@@ -170,6 +174,10 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
+          optional_labels="$(bash scripts/upstream-sync-pr-preflight.sh "sync/upstream-${SHORT_SHA}" "$UPSTREAM_SHA" trivial)"
+          if [ "$optional_labels" = skip ]; then exit 0; fi
+          labels=()
+          if [ -n "$optional_labels" ]; then labels=(--label "$optional_labels"); fi
           branch="sync/upstream-${SHORT_SHA}"
           git checkout -b "$branch"
           # 自明ファイルは upstream 側を採用して解決
@@ -188,7 +196,7 @@ jobs:
           } > pr-body-trivial.md
           gh pr create --title "[upstream-sync] merge upstream/${SHORT_SHA} (trivial auto-resolved)" \
             --body-file pr-body-trivial.md --base master --head "$branch" \
-            --label "upstream-sync,automerge-trivial"
+            "${labels[@]}"
 
       - name: Non-trivial — open conflict Issue
         if: steps.merge.outputs.result == 'conflict' && steps.classify.outputs.trivial_only != 'true'
