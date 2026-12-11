@@ -75,13 +75,25 @@ jobs:
           set -euo pipefail
           short="$(git rev-parse --short "$UPSTREAM_SHA")"
           echo "SHORT_SHA=$short" >> "$GITHUB_ENV"
-          open_issue="$(gh issue list --state open --label upstream-sync \
-            --search "$short in:title" --json number --jq 'length')"
-          open_pr="$(gh pr list --state open --label upstream-sync \
-            --search "$short in:title" --json number --jq 'length')"
-          if [ "$open_issue" != "0" ] || [ "$open_pr" != "0" ]; then
+          # Match existing workflow reports even when optional labels were absent.
+          # The REST issues listing includes pull requests and does not use search indexing.
+          existing="$(gh api --paginate "repos/$GITHUB_REPOSITORY/issues?state=open&per_page=100" |
+            jq -rs --arg sha "$UPSTREAM_SHA" '
+              if length == 0 or any(.[]; type != "array") then
+                error("unexpected open issue listing")
+              else
+                .[][]
+                | select(.title | test("^\\[upstream-sync\\] (conflict with|merge) upstream/[0-9a-f]{4,40}( \\(trivial auto-resolved\\))?$"))
+                | select((.body // "") | split("\n") | any(.[];
+                    (startswith("- upstream: ") and endswith(" (`" + $sha + "`)"))
+                    or startswith("upstream `" + $sha + "` との conflict")))
+                | .html_url
+                | if type == "string" and startswith("https://github.com/") then .
+                  else error("missing GitHub URL for existing sync report") end
+              end')"
+          if [ -n "$existing" ]; then
             echo "skip=true" >> "$GITHUB_OUTPUT"
-            echo "Already reported for $short — skipping." >> "$GITHUB_STEP_SUMMARY"
+            printf 'Already reported for %s — skipping:\n%s\n' "$short" "$existing" >> "$GITHUB_STEP_SUMMARY"
           else
             echo "skip=false" >> "$GITHUB_OUTPUT"
           fi
@@ -225,5 +237,15 @@ jobs:
             echo "# resolve conflicts, then open a PR"
             echo '```'
           } > issue-body.md
-          gh issue create --title "[upstream-sync] conflict with upstream/${SHORT_SHA}" \
-            --body-file issue-body.md --label "upstream-sync,conflict"
+          available_labels="$(gh api --paginate "repos/$GITHUB_REPOSITORY/labels?per_page=100" |
+            jq -rs 'if length == 0 or any(.[]; type != "array") then
+                      error("unexpected label listing")
+                    else .[][] | .name end')"
+          report_labels=()
+          for label in upstream-sync conflict; do
+            if grep -Fqx -- "$label" <<< "$available_labels"; then
+              report_labels+=(--label "$label")
+            fi
+          done
+          gh issue create --repo "$GITHUB_REPOSITORY" --title "[upstream-sync] conflict with upstream/${SHORT_SHA}" \
+            --body-file issue-body.md "${report_labels[@]}"
