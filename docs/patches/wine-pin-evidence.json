@@ -1,0 +1,1207 @@
+{
+  "apply_blob": "f298d5a596e349fed98d64d24c4324b9db3819be",
+  "matches": {
+    "01fb7000a1b152f008a61506879f26f9379b67bf": [
+      {
+        "path": "patches/ge-bluetooth-le-0006-windows.devices.bluetooth-Wait-for-GATT-service-devi/0006-windows.devices.bluetooth-Wait-for-GATT-service-devi.patch",
+        "series_line": null
+      }
+    ],
+    "038f71aab960399bc6eb6f384989358e5adac672": [
+      {
+        "path": "patches/ge-ds5-haptic/0131-winepulse-route-s16-dualsense-haptic-streams.patch",
+        "series_line": 33
+      }
+    ],
+    "065f99bfd94f7db978b73efd88afda20713f8175": [
+      {
+        "path": "patches/ge-staging-winex11-fixed-scancodes/0002-winex11-Always-create-the-HKCU-configuration-registr.patch",
+        "series_line": 109
+      }
+    ],
+    "0751f2caf1dade3bc01d1cac1ef150e4a8c52b39": [
+      {
+        "path": "patches/ge-ds5-haptic/disabled/0102-setupapi-fail-SetupDiGetDeviceInterfaceAlias-instead-of-aborting.patch",
+        "series_line": 33
+      }
+    ],
+    "096465182d1d965ee46200d4e212c01cf2d74e4a": [
+      {
+        "path": "patches/ge-em-fixups/0053-win32u-preserve-overlay-cursor-ownership.patch",
+        "series_line": 32
+      }
+    ],
+    "0b7cff48ac022c2bea77be567330d9283d0d7d25": [
+      {
+        "path": "patches/ge-ds5-haptic/0207-mmdevapi-preserve-shared-sony-endpoint-properties-on-startup.patch",
+        "series_line": 33
+      }
+    ],
+    "0c9f266962b2e1b1783b11dae38300d79b644fed": [
+      {
+        "path": "patches/ge-ds5-haptic/disabled/0089-mmdevapi-resignal-current-default-after-sony-mono-hotplug.patch",
+        "series_line": 33
+      }
+    ],
+    "0cea6b8ad9c82efa97573e75325490b48e5e0cec": [
+      {
+        "path": "patches/ge-em-fixups/disabled/0064-winewayland-preserve-fixed-size-configure-geometry.patch",
+        "series_line": 32
+      }
+    ],
+    "0d9ea310e5dd55032677bbb6bb37de26d21cd2d6": [
+      {
+        "path": "patches/ge-game-vgsoh/0001-vgsoh.patch",
+        "series_line": 36
+      }
+    ],
+    "101125960e44723ffa2a427d1b73fcb5d0fce434": [
+      {
+        "path": "patches/ge-game-silence-starcitizen-unsupported-os/0001-silence-starcitizen-unsupported-os.patch",
+        "series_line": 37
+      }
+    ],
+    "1089eb297d802ac853de9e20824bac6a5667566f": [
+      {
+        "path": "patches/ge-ds5-haptic/disabled/0166-ds5-separate-death-stranding-environment-override.patch",
+        "series_line": 33
+      }
+    ],
+    "117a0069f6831324e20d5821ef40acc61c860b3f": [
+      {
+        "path": "patches/ge-ds5-haptic/disabled/0099-sechost-release-sony-hid-after-speaker-in-all-processes.patch",
+        "series_line": 33
+      }
+    ],
+    "135858640c2b329dd7fdbcc4a12e7c8a95202290": [
+      {
+        "path": "patches/ge-pending-crypt32-wc3-preserve-exclusive-root-and-test-layouts/0001-crypt32-wc3-preserve-exclusive-root-and-test-layouts.patch",
+        "series_line": 58
+      }
+    ],
+    "143491fdad590bcdb7ae12dca7188e32ef6bec38": [
+      {
+        "path": "patches/ge-em-fixups/0062-winex11-restore-tray-icons-after-host-recreation.patch",
+        "series_line": 32
+      }
+    ],
+    "1450e6a66e9880a7cbf0c24c679e9329b4484bc2": [
+      {
+        "path": "patches/ge-ds5-haptic/disabled/0112-sechost-resolve-sony-hid-container-through-usb-parent.patch",
+        "series_line": 33
+      }
+    ],
+    "1628f4e905d381fed62c15afdb754a634b34b02d": [
+      {
+        "path": "patches/ge-ds5-haptic/0033-mmdevapi-cap-overlong-endpoint-property-names.patch",
+        "series_line": 33
+      }
+    ],
+    "16b81fcbe6268ada88307b195461319acb44abbf": [
+      {
+        "path": "patches/ge-bluetooth-le-0003-windows.devices.bluetooth-Add-BluetoothUuidHelper/0003-windows.devices.bluetooth-Add-BluetoothUuidHelper.patch",
+        "series_line": null
+      }
+    ],
+    "17d5c713c632b56125eef7da090b63ea747ef730": [
+      {
+        "path": "patches/ge-em-fixups/disabled/0048-winewayland-preserve-em11-output-and-token-lifetimes.patch",
+        "series_line": 32
+      }
+    ],
+    "18a92d167f8baa5f4f49d88d7c9ae9a026878f12": [
+      {
+        "path": "patches/ge-em-fixups/disabled/0052-winewayland-dispatch-clipboard-work-on-windows-thread.patch",
+        "series_line": 32
+      }
+    ],
+    "18e81d511580b0b289107d824c4247b81e9702f6": [
+      {
+        "path": "patches/ge-ds5-haptic/disabled/0080-mmdevapi-keep-dualsense-mono-endpoint-active-on-unplug.patch",
+        "series_line": 33
+      }
+    ],
+    "19eca99df36dc43a921ff9715169b24632f20f70": [
+      {
+        "path": "patches/ge-proton-ntdll-Implement-IOCTL_SERIAL_GET_DTRRTS-for-serial-dev/0001-ntdll-Implement-IOCTL_SERIAL_GET_DTRRTS-for-serial-dev.patch",
+        "series_line": 102
+      }
+    ],
+    "1a3e6296714a3aff342c22e6d1fe0b67be7f40ca": [
+      {
+        "path": "patches/ge-pending-registry_RRF_RT_REG_SZ-RRF_RT_REG_EXPAND_SZ/0001-registry_RRF_RT_REG_SZ-RRF_RT_REG_EXPAND_SZ.patch",
+        "series_line": 85
+      }
+    ],
+    "1b26011d800190fb701b6e7853ec869e092d2c92": [
+      {
+        "path": "patches/ge-ds5-haptic/disabled/0146-mmdevapi-preapply-death-stranding-output-selection.patch",
+        "series_line": 33
+      }
+    ],
+    "1b3443750cdd126531c7c2a691530d6b884fa9d3": [
+      {
+        "path": "patches/ge-pending-unity_crash_hotfix/0001-unity_crash_hotfix.patch",
+        "series_line": 82
+      }
+    ],
+    "1b4d3a9a346b14572fc1478c79847a51ffbf69e5": [
+      {
+        "path": "patches/ge-ds5-haptic/disabled/0147-winepulse-pace-split-dualsense-stream-logically.patch",
+        "series_line": 33
+      }
+    ],
+    "1c5f9717e7811400bb2e3568466fd6eeff952fcd": [
+      {
+        "path": "patches/ge-em-fixups/0075-winewayland-render-ddb-cursors-to-32bit-dib.patch",
+        "series_line": 32
+      }
+    ],
+    "1e76025bf79b532d86fffae18eb4128efef0b9e6": [
+      {
+        "path": "patches/ge-ds5-haptic/disabled/0162-mmdevapi-detect-direct-profile-sony-audio-mode.patch",
+        "series_line": 33
+      }
+    ],
+    "208644fd638c5c3724ad78e55f38a33eab48b9ae": [
+      {
+        "path": "patches/ge-ds5-haptic/disabled/0027-winepulse-skip-unchanged-dualsense-mono-reconnect.patch",
+        "series_line": 33
+      }
+    ],
+    "23720d1c9d7ec003bd1d66a01d03be3afbe882ef": [
+      {
+        "path": "patches/ge-ds5-haptic/disabled/0121-sechost-limit-sony-parent-fallback-to-opt-in-audio-path.patch",
+        "series_line": 33
+      }
+    ],
+    "238ac34caee281e8afddea051e0953bb87ce8d23": [
+      {
+        "path": "patches/ge-ds5-haptic/disabled/0069-winepulse-retarget-dualsense-mono-after-committing-hotplug.patch",
+        "series_line": 33
+      }
+    ],
+    "23febedfb12f4876dd77500bab387f862d8fec69": [
+      {
+        "path": "patches/ge-ds5-haptic/disabled/0094-mmdevapi-refresh-stale-collections-with-current-sony-speaker.patch",
+        "series_line": 33
+      }
+    ],
+    "24a710a4eee7182e19b8a80fbc1be311749c29b4": [
+      {
+        "path": "patches/ge-ds5-haptic/disabled/0050-mmdevapi-filter-hidden-dualsense-mono-in-existing-collections.patch",
+        "series_line": 33
+      }
+    ],
+    "24cc4b76b87aed194154a42850e2b1085390692c": [
+      {
+        "path": "patches/ge-em-fixups/disabled/0060-winewayland-preserve-cursor-across-surface-recreation.patch",
+        "series_line": 32
+      }
+    ],
+    "2668ebfcef5eefeaa47435ecdfde9e2856fa9bf1": [
+      {
+        "path": "patches/ge-ds5-haptic/disabled/0169-mmdevapi-keep-sony-streams-alive-across-profile-replacement.patch",
+        "series_line": 33
+      }
+    ],
+    "272d04b83e7e6fb42110cb642daa092fe924ac2c": [
+      {
+        "path": "patches/ge-bluetooth-le-0007-windows.devices.bluetooth-Retry-GATT-connection-fast/0007-windows.devices.bluetooth-Retry-GATT-connection-fast.patch",
+        "series_line": null
+      }
+    ],
+    "286eb15adb9c5be0deea1c959093da95b61c8826": [
+      {
+        "path": "patches/ge-ds5-haptic/disabled/0174-mmdevapi-keep-sony-speaker-identity-in-direct-profile.patch",
+        "series_line": 33
+      }
+    ],
+    "2bf0ae425878c735ded76312cfcf53e35f9a23ab": [
+      {
+        "path": "patches/ge-ds5-haptic/disabled/0076-mmdevapi-retire-old-hidden-dualsense-mono-endpoints.patch",
+        "series_line": 33
+      }
+    ],
+    "2c54b33af76f1420b507d74230246bdd7b4ce866": [
+      {
+        "path": "patches/ge-ds5-haptic/disabled/0167-winepulse-retarget-sony-effects-during-device-refresh.patch",
+        "series_line": 33
+      }
+    ],
+    "2d32cb43d51acb4d4fd2dbdfbe81b99107ca37cc": [
+      {
+        "path": "patches/ge-em-fixups/0059-winewayland-release-tray-menu-keyboard-focus.patch",
+        "series_line": 32
+      }
+    ],
+    "2e7877c42e96dc5ac8586d058f72d0662958bd49": [
+      {
+        "path": "patches/ge-llvm-libc-0001-ntdll-Ask-the-kernel-for-the-thread-ID-on-Linux/0001-ntdll-Ask-the-kernel-for-the-thread-ID-on-Linux.patch",
+        "series_line": 83
+      }
+    ],
+    "3020f1a9fcf8d3c108c1ecd37a56e66ee63d50a2": [
+      {
+        "path": "patches/ge-game-assettocorsa-hud/0001-assettocorsa-hud.patch",
+        "series_line": 34
+      }
+    ],
+    "321d8c408a5812ea8d8e66060cfb91f806a459a3": [
+      {
+        "path": "patches/ge-em-fixups/0058-win32u-omit-unimplemented-sni-menu-property.patch",
+        "series_line": 32
+      }
+    ],
+    "35ca93a2aa375b066c1707693e834a03da0b5c99": [
+      {
+        "path": "patches/ge-ds5-haptic/disabled/0073-winepulse-force-preferred-dualsense-mono-retarget.patch",
+        "series_line": 33
+      }
+    ],
+    "39df00bf28bcf258781f9742c959c58229cbd250": [
+      {
+        "path": "patches/ge-staging-winex11-fixed-scancodes/0004-winecfg-Add-a-keyboard-layout-selection-config-optio.patch",
+        "series_line": 109
+      }
+    ],
+    "3ad1407c7798572fd719f5f6821eedfa56ba9ba2": [
+      {
+        "path": "patches/ge-ds5-haptic/0057-mmdevapi-wait-for-pending-dualsense-render-hotplug.patch",
+        "series_line": 33
+      }
+    ],
+    "3ad7e1bf658c914bcdaed5b2371aa9a5871d7c28": [
+      {
+        "path": "patches/ge-staging-winedevice-default-drivers/0002-dxgkrnl.sys-Add-stub-driver.patch",
+        "series_line": 103
+      }
+    ],
+    "3e168663d3ad56db38e47882aba7c4b5874e64a4": [
+      {
+        "path": "patches/ge-em-fixups/disabled/0022-winewayland-host-fullscreen-backing-windows-below-render-owner.patch",
+        "series_line": 32
+      }
+    ],
+    "3f11d742d332237c62943ed90f8e38943b65a4b5": [
+      {
+        "path": "patches/ge-ds5-haptic/disabled/0067-mmdevapi-reactivate-hidden-dualsense-mono-endpoint-on-hotplug.patch",
+        "series_line": 33
+      }
+    ],
+    "403e83bb84cf2d5a19ad12355f14299fcd0c19b6": [
+      {
+        "path": "patches/ge-pending-crypt32-support-sha256-certificate-properties/0001-crypt32-support-sha256-certificate-properties.patch",
+        "series_line": 59
+      }
+    ],
+    "4066bec82841154d4622608f2e3c235900e2b8fa": [
+      {
+        "path": "patches/ge-ds5-haptic/0018-winebus-remove-hidraw-device-on-fatal-read-error.patch",
+        "series_line": 33
+      }
+    ],
+    "422d7dcab7577385bc81ae71b879e516fe5b71c3": [
+      {
+        "path": "patches/ge-ds5-haptic/disabled/0083-winepulse-keep-standard-sony-mono-endpoint-id-stable.patch",
+        "series_line": 33
+      }
+    ],
+    "45aa12b74b60e42a1a4d81d554704138b255f4fe": [
+      {
+        "path": "patches/ge-ds5-haptic/disabled/0171-mmdevapi-drop-stale-sony-profile-backend-names.patch",
+        "series_line": 33
+      }
+    ],
+    "4cb7c1f39dfec77ed9dc698e0ed0488e0aa2f447": [
+      {
+        "path": "patches/ge-ds5-haptic/0007-hid-mmdevapi-full-name-for-DualSense-Wireless-Contro.patch",
+        "series_line": 33
+      }
+    ],
+    "4cff8f6b21ca99de2b7fb117e00191ef7cfb3b96": [
+      {
+        "path": "patches/ge-ds5-haptic/0024-winepulse-keep-audio-hotplug-worker-alive-before-mainloop.patch",
+        "series_line": 33
+      }
+    ],
+    "4f593935f8555ea8b07ee882ae68d93f6822280e": [
+      {
+        "path": "patches/ge-ds5-haptic/0056-winepulse-dont-starve-current-hotplug-flow.patch",
+        "series_line": 33
+      }
+    ],
+    "511dc66e6718968bd163edf32dffe98d83b05272": [
+      {
+        "path": "patches/ge-ds5-haptic/disabled/0128-xinput-translate-sony-fallback-rumble.patch",
+        "series_line": 33
+      }
+    ],
+    "5145ca1b51a847301c2c0d8e4fae66c74d3b77af": [
+      {
+        "path": "patches/ge-ds5-haptic/disabled/0151-winepulse-route-death-stranding-speaker-through-raw-pcm.patch",
+        "series_line": 33
+      }
+    ],
+    "5146f34ae4c1357011042135489d1954b4c2c400": [
+      {
+        "path": "patches/ge-ds5-haptic/disabled/0059-mmdevapi-resignal-dualsense-mono-after-hotplug-batch.patch",
+        "series_line": 33
+      }
+    ],
+    "5156fbb224d711ce7399ccc31eaae1cc5267e306": [
+      {
+        "path": "patches/ge-proton-nv_low_latency_wine/0083-nv_low_latency_wine.patch",
+        "series_line": null
+      }
+    ],
+    "538fbb872b5107a5d46e6ae9ae8392dfbc3d44ea": [
+      {
+        "path": "patches/ge-staging-winex11-fixed-scancodes/0006-winecfg-Add-a-keyboard-scancode-detection-toggle-opt.patch",
+        "series_line": 109
+      }
+    ],
+    "5468d12def00ac23860a348d1062633dd10fe984": [
+      {
+        "path": "patches/ge-ds5-haptic/disabled/0074-mmdevapi-resignal-matching-dualsense-mono-endpoint.patch",
+        "series_line": 33
+      }
+    ],
+    "5524894d7c238af87f2fec10d3c8a10615ea0f44": [
+      {
+        "path": "patches/ge-ds5-haptic/disabled/0205-mmdevapi-refresh-death-stranding-default-speaker-on-hotplug.patch",
+        "series_line": 33
+      }
+    ],
+    "5681f7a333b710e843b884968ae7cd5a78006010": [
+      {
+        "path": "patches/ge-ds5-haptic/disabled/0192-winebus-expose-vitapad-as-dualshock4.patch",
+        "series_line": 33
+      }
+    ],
+    "56ab358f410370554cc5d201393e30b7bb69b512": [
+      {
+        "path": "patches/ge-ds5-haptic/disabled/0071-winepulse-track-dualsense-speaker-streams-by-sink.patch",
+        "series_line": 33
+      }
+    ],
+    "57e6a41dd457a809d951aeb328b5739de5ddd979": [
+      {
+        "path": "patches/ge-staging-winedevice-default-drivers/0003-dxgmms1.sys-Add-stub-driver.patch",
+        "series_line": 103
+      }
+    ],
+    "5b024a92a6f3cd4294fbae2ae4eddf17097441d2": [
+      {
+        "path": "patches/ge-ds5-haptic/disabled/0124-ds5-isolate-alternate-audio-path-from-default-hotplug.patch",
+        "series_line": 33
+      }
+    ],
+    "5b6bf75744a97df8de75dae15268435b710c0421": [
+      {
+        "path": "patches/ge-em-fixups/disabled/0070-winewayland-detect-hdr-without-windows-image-descriptions.patch",
+        "series_line": 32
+      }
+    ],
+    "5ba0f4a4eafc266e906293837a2b6cfdc2d96304": [
+      {
+        "path": "patches/ge-ds5-haptic/0002-setupapi-Set-DeviceContainers-registry-values-when-c.patch",
+        "series_line": 33
+      }
+    ],
+    "5bb6ceebe68eb0e2911ba5c06b3f354cd4445135": [
+      {
+        "path": "patches/ge-game-ace-ntoskrnl-service-key-name/0001-ace-ntoskrnl-service-key-name.patch",
+        "series_line": 49
+      }
+    ],
+    "5bd11cedaba28a9a906bceaa99155bc4972c46b7": [
+      {
+        "path": "patches/ge-ds5-haptic/disabled/0065-winepulse-keep-raw-dualsense-speaker-endpoint-ids-model-specific.patch",
+        "series_line": 33
+      }
+    ],
+    "5ca08460af60d0e11c9e1d78dfe50b2be3043a22": [
+      {
+        "path": "patches/ge-ds5-haptic/disabled/0078-winepulse-use-stable-dualsense-edge-mono-endpoint-id.patch",
+        "series_line": 33
+      }
+    ],
+    "5e03a6524f6494337b393f5c78879ec77fa9d5ac": [
+      {
+        "path": "patches/ge-em-fixups/disabled/0051-winewayland-set-client-surface-opaque-region-from-swapchain-alpha.patch",
+        "series_line": 32
+      }
+    ],
+    "5f18d2d0618fc64b1d60db2a72034d1c46e828af": [
+      {
+        "path": "patches/ge-ds5-haptic/disabled/0046-mmdevapi-hide-dualsense-mono-after-activation.patch",
+        "series_line": 33
+      }
+    ],
+    "5f3074e92ead319273602e472f19efa45517a70a": [
+      {
+        "path": "patches/ge-em-fixups/0063-explorer-forward-tray-click-foreground-permission.patch",
+        "series_line": 32
+      }
+    ],
+    "60bf7600538767c5594439881c4e17457858576d": [
+      {
+        "path": "patches/ge-ds5-haptic/0143-xaudio2-trace-controller-source-buffer-peaks.patch",
+        "series_line": 33
+      }
+    ],
+    "61ef1e17effc4185f5f3fc492a60e7601d8d109a": [
+      {
+        "path": "patches/ge-ds5-haptic/disabled/0206-mmdevapi-restore-mhwilds-sony-usb-audio-discovery.patch",
+        "series_line": 33
+      }
+    ],
+    "65df35060acd174b181475aca5e8ac85806b1959": [
+      {
+        "path": "patches/ge-pending-winex11-handle-unsupported-minimization-on-satellite/0001-winex11-handle-unsupported-minimization-on-satellite.patch",
+        "series_line": null
+      }
+    ],
+    "66bf36599e56a406307b6f29a85bd2ee0a91d1f6": [
+      {
+        "path": "patches/ge-em-fixups/disabled/0008-kernelbase-recognize-EOS-EAC-launcher-filenames.patch",
+        "series_line": 32
+      }
+    ],
+    "699a07997b98425e8f20b8f334ed5c05cd4e7955": [
+      {
+        "path": "patches/ge-ds5-haptic/disabled/0191-route-sony-effects-by-active-hid-controller.patch",
+        "series_line": 33
+      }
+    ],
+    "6c32cf7eea05f56f6265ada2ee2034be94cbb7ef": [
+      {
+        "path": "patches/ge-em-fixups/disabled/0066-winewayland-respect-output-hdr-state.patch",
+        "series_line": 32
+      }
+    ],
+    "6d54fa6f1e2a4c93cedacb4e8dff358b0085bbd9": [
+      {
+        "path": "patches/ge-game-max-payne-cpu-detection/0001-max-payne-cpu-detection.patch",
+        "series_line": 44
+      }
+    ],
+    "6e1ef17237d1e9268c6504bc86e7daf93265f1da": [
+      {
+        "path": "patches/ge-ds5-haptic/disabled/0189-winepulse-align-canonical-sony-endpoint-with-hid-order.patch",
+        "series_line": 33
+      }
+    ],
+    "6f20571950dc83e5255ec7b367f80cccd5320e66": [
+      {
+        "path": "patches/ge-bluetooth-le-0002-windows.devices.radios-Return-Bluetooth-radios-from-/0002-windows.devices.radios-Return-Bluetooth-radios-from-.patch",
+        "series_line": null
+      }
+    ],
+    "70cc1c19a807f7a8a07dced3e9c3adeea138e429": [
+      {
+        "path": "patches/ge-em-fixups/0005-explorer-honor-WINE_GRAPHICS_DRIVER.patch",
+        "series_line": 32
+      }
+    ],
+    "71437017ad0eeacd0eb0eddbce75e17bc87cc013": [
+      {
+        "path": "patches/ge-ds5-haptic/0136-xaudio2-trace-controller-audio-routing.patch",
+        "series_line": 33
+      }
+    ],
+    "72c36d65a8c95265469ee5cb435f456585a5a635": [
+      {
+        "path": "patches/ge-em-fixups/disabled/0055-winewayland-reject-owner-hints-from-owned-dialogs.patch",
+        "series_line": 32
+      }
+    ],
+    "7314702f3aa79747c5157b267fa63e59fc358e23": [
+      {
+        "path": "patches/ge-ds5-haptic/disabled/0153-kernelbase-trace-death-stranding-environment-rtpc.patch",
+        "series_line": 33
+      }
+    ],
+    "748713584688a3bdff47ca97af8d4ff73607e85f": [
+      {
+        "path": "patches/ge-pending-HACK-kernel32-Spoof-GetProcAddress-of-KiUserApcDispa/0009-HACK-kernel32-Spoof-GetProcAddress-of-KiUserApcDispa.patch",
+        "series_line": 86
+      }
+    ],
+    "7808136c420de714c337bf709343576802930f1d": [
+      {
+        "path": "patches/ge-ds5-haptic/disabled/0044-mmdevapi-drop-stale-dualsense-mono-endpoints-on-hotplug.patch",
+        "series_line": 33
+      }
+    ],
+    "78e667fac537ecedb564454617ccbadc87dab637": [
+      {
+        "path": "patches/ge-em-fixups/disabled/0069-wine-detect-gamescope-hdr-and-honor-opt-outs.patch",
+        "series_line": 32
+      }
+    ],
+    "78fbb49ef026c2c7b92b8c52930b37ed9c5fe840": [
+      {
+        "path": "patches/ge-game-pso2_hack/0001-pso2_hack.patch",
+        "series_line": 35
+      }
+    ],
+    "7925c1150eab42115d03f243fdeeb1353acd90a6": [
+      {
+        "path": "patches/ge-ds5-haptic/disabled/0062-mmdevapi-keep-dualsense-mono-logical-endpoint-on-disconnect.patch",
+        "series_line": 33
+      }
+    ],
+    "79c01c763b121c4e6f7c489bee980daf139f45ee": [
+      {
+        "path": "patches/ge-ds5-haptic/disabled/0135-mmdevapi-use-native-sony-controller-audio-name.patch",
+        "series_line": 33
+      }
+    ],
+    "7b10be947ec79f471987430999999c81833cf918": [
+      {
+        "path": "patches/ge-em-fixups/disabled/0075-winewayland-add-explicit-force-hdr-override.patch",
+        "series_line": 32
+      }
+    ],
+    "7c60100a69f8e64f58f1ec441b49ee991c8d715d": [
+      {
+        "path": "patches/ge-game-black-desert-keep-fullscreen-on-focus-loss/0001-black-desert-keep-fullscreen-on-focus-loss.patch",
+        "series_line": 41
+      }
+    ],
+    "7cdf5e304788505c22447c98c9f360cf1c157d6c": [
+      {
+        "path": "patches/ge-ds5-haptic/disabled/0200-xinput-do-not-treat-steam-discovery-hints-as-ownership.patch",
+        "series_line": 33
+      }
+    ],
+    "802207d824328c6840b7d8de6e4776911de6b5dc": [
+      {
+        "path": "patches/ge-em-fixups/disabled/0019-winewayland-preserve-fullscreen-clients-across-transient-hide.patch",
+        "series_line": 32
+      }
+    ],
+    "81d76023ef3fab0d98444b3b433462019d56fcbf": [
+      {
+        "path": "patches/ge-ds5-haptic/disabled/0185-winepulse-bind-sony-effects-to-physical-controller.patch",
+        "series_line": 33
+      }
+    ],
+    "859e04ea5d822e64ed42b332aae4cb4574a45b64": [
+      {
+        "path": "patches/ge-pending-winebus-diablo-iv-dualsense-edge-identity/0001-winebus-diablo-iv-dualsense-edge-identity.patch",
+        "series_line": null
+      }
+    ],
+    "882b3f3a8eaa2e7b864b70d9ff0209554720d422": [
+      {
+        "path": "patches/ge-ds5-haptic/disabled/0164-ds5-make-death-stranding-audio-profile-independent.patch",
+        "series_line": 33
+      }
+    ],
+    "8916c51a0a40bf90d948d699f90248839dbb7d53": [
+      {
+        "path": "patches/ge-ds5-haptic/disabled/0104-mmdevapi-keep-live-sony-speaker-collection-count-consistent.patch",
+        "series_line": 33
+      }
+    ],
+    "8f41c1754ae81157e1402ea1a81d478a96461018": [
+      {
+        "path": "patches/ge-ds5-haptic/disabled/0105-mmdevapi-keep-projected-sony-speaker-stable-during-enumeration.patch",
+        "series_line": 33
+      }
+    ],
+    "9048d31ca648f2657f220cbdb8ee27be84c611fb": [
+      {
+        "path": "patches/ge-proton-winealsa-override-channel-count/0001-winealsa-override-channel-count.patch",
+        "series_line": 91
+      }
+    ],
+    "924223a96fc47ef2aad385b83f55cac580478d19": [
+      {
+        "path": "patches/ge-pending-wined3d-preserve-runtime-opengl-gpu-description/0001-wined3d-preserve-runtime-opengl-gpu-description.patch",
+        "series_line": 67
+      }
+    ],
+    "92bb10a068c3c0b9d20174c111a0a4ed6464a7fd": [
+      {
+        "path": "patches/ge-ds5-haptic/0193-winepulse-prefer-public-quad-sinks-for-sony-split-audio.patch",
+        "series_line": 33
+      }
+    ],
+    "931dbe5a59e966cdd868ccd1bcba68e8382c9bc7": [
+      {
+        "path": "patches/ge-ds5-haptic/disabled/0048-winepulse-retarget-dualsense-mono-on-write.patch",
+        "series_line": 33
+      }
+    ],
+    "93e8d08554fad35ce9ffba2e9d18a9e740e42185": [
+      {
+        "path": "patches/ge-ds5-haptic/disabled/0114-winepulse-prefer-dualsense-non-event-haptic-stream.patch",
+        "series_line": 33
+      }
+    ],
+    "943b243ce25603d2e5a794459b57e060ef25c584": [
+      {
+        "path": "patches/ge-ds5-haptic/disabled/0201-xinput-allow-automatic-sony-discovery-for-persistent-slots.patch",
+        "series_line": 33
+      }
+    ],
+    "9456c2a2947b9cb41dc53d5c0041cc64ba8abff9": [
+      {
+        "path": "patches/ge-game-return-to-krondor-text-bitmap-readback/0001-return-to-krondor-text-bitmap-readback.patch",
+        "series_line": 45
+      }
+    ],
+    "9551a338cc28dd84d1bd2285001f8d4a99c658a4": [
+      {
+        "path": "patches/ge-em-fixups/0037-server-terminate-system-threads-with-last-user-thread.patch",
+        "series_line": 32
+      }
+    ],
+    "97bd87cf2abf625d0bd2108acc9cd89348112ffc": [
+      {
+        "path": "patches/ge-pending-winewayland-advertise-openvr-openxr-device-extensions/0001-winewayland-advertise-openvr-openxr-device-extensions.patch",
+        "series_line": null
+      }
+    ],
+    "991b7be803bfe4098da2eeab00137390853ec677": [
+      {
+        "path": "patches/ge-pending-ntdll-srwlock-skip-needless-shared-release-wake/0001-ntdll-srwlock-skip-needless-shared-release-wake.patch",
+        "series_line": 112
+      }
+    ],
+    "99afe0889cc48fc9823649c812a53801ba85cc2d": [
+      {
+        "path": "patches/ge-em-fixups/disabled/0012-winewayland-handle-window-state-unlock-callback.patch",
+        "series_line": 32
+      }
+    ],
+    "9c235ff068fff18d408946dd4b0792a136b71537": [
+      {
+        "path": "patches/ge-ds5-haptic/disabled/0139-mmdevapi-use-stable-dualsense-ids-for-split-audio.patch",
+        "series_line": 33
+      }
+    ],
+    "9d6947e28afd41013c1f80f8ae3ef6b23d163be4": [
+      {
+        "path": "patches/ge-ds5-haptic/0054-winepulse-process-dualsense-render-before-capture.patch",
+        "series_line": 33
+      }
+    ],
+    "9ef88d4c267ba8eaac1c49ac71cb0c9ed60784ef": [
+      {
+        "path": "patches/ge-bluetooth-le-0005-windows.devices.bluetooth-Connect-when-GattSession.M/0005-windows.devices.bluetooth-Connect-when-GattSession.M.patch",
+        "series_line": null
+      }
+    ],
+    "a0c7ce7d54c8021e56f4547c2d7a6bb09c9e28b8": [
+      {
+        "path": "patches/ge-ds5-haptic/disabled/0148-winepulse-queue-split-dualsense-speaker-audio.patch",
+        "series_line": 33
+      }
+    ],
+    "a362f595c0bf3bdd1470053315c489da608e7815": [
+      {
+        "path": "patches/ge-ds5-haptic/disabled/0100-mmdevapi-notify-sony-speaker-after-local-hid-dispatch.patch",
+        "series_line": 33
+      }
+    ],
+    "a52df1d6ea0f74b901a0f3127c2d9b31963a9c1b": [
+      {
+        "path": "patches/ge-game-ace-ntoskrnl-psgetcontextthread-thunk/0001-ace-ntoskrnl-psgetcontextthread-thunk.patch",
+        "series_line": 51
+      }
+    ],
+    "a6d0a8ff83d742827559435ee457596473944e2c": [
+      {
+        "path": "patches/ge-ds5-haptic/disabled/0155-kernelbase-enable-death-stranding-environment-rtpc.patch",
+        "series_line": 33
+      }
+    ],
+    "a7dc46125b053a92c8828bc71b1df56be939a2a6": [
+      {
+        "path": "patches/ge-pending-kernel32-refresh-power-status-asynchronously/0001-kernel32-refresh-power-status-asynchronously.patch",
+        "series_line": 65
+      }
+    ],
+    "a9c5ddab28aafc54ab21b177e9be4c9c0cd59a3c": [
+      {
+        "path": "patches/ge-ds5-haptic/disabled/0110-mmdevapi-optionally-keep-sony-speaker-endpoint-visible.patch",
+        "series_line": 33
+      }
+    ],
+    "aa3a23f863d5aff620740aa410eb527662f0047b": [
+      {
+        "path": "patches/ge-ds5-haptic/disabled/0072-winepulse-prefer-new-dualsense-speaker-on-retarget.patch",
+        "series_line": 33
+      }
+    ],
+    "ad578a7786845f814f6db0682d1f0cf7f3ad0d55": [
+      {
+        "path": "patches/ge-ds5-haptic/disabled/0088-mmdevapi-resignal-fresh-sony-mono-endpoints-after-hotplug-settles.patch",
+        "series_line": 33
+      }
+    ],
+    "ad8854bb6505003e7f016707fc6bccbf693f9427": [
+      {
+        "path": "patches/ge-bluetooth-le-0004-wintypes-Add-DataReader-and-implement-the-DataWriter/0004-wintypes-Add-DataReader-and-implement-the-DataWriter.patch",
+        "series_line": null
+      }
+    ],
+    "ae8654cc551d1e5133c5aef742d37cc5f3f1a0db": [
+      {
+        "path": "patches/ge-ds5-haptic/disabled/0085-mmdevapi-register-fresh-dualsense-mono-audioendpoint.patch",
+        "series_line": 33
+      }
+    ],
+    "af459063c532d51a3d4f154a320e3da65afa8f29": [
+      {
+        "path": "patches/ge-game-win32u-Avoid-zero-WM_ACTIVATEAPP-lparam-on-first-for/0001-win32u-Avoid-zero-WM_ACTIVATEAPP-lparam-on-first-for.patch",
+        "series_line": 40
+      }
+    ],
+    "af9cb5c6984cb14493934c6ed5a979cfc1d68f63": [
+      {
+        "path": "patches/ge-ds5-haptic/disabled/0156-kernelbase-trace-death-stranding-environment-events.patch",
+        "series_line": 33
+      }
+    ],
+    "afa1366af0116490b33578cb1a689b256ec49dad": [
+      {
+        "path": "patches/ge-ds5-haptic/disabled/0081-mmdevapi-keep-dualsense-mono-audioendpoint-skipped.patch",
+        "series_line": 33
+      }
+    ],
+    "afdc10453e68564fb0fbb92854a05b8522bf34d1": [
+      {
+        "path": "patches/ge-em-fixups/0002-winewayland-route-tray-balloons-through-desktop-notifications.patch",
+        "series_line": 32
+      }
+    ],
+    "b1adc2491e615193f1d47da3729f414e29e42ef7": [
+      {
+        "path": "patches/ge-ds5-haptic/disabled/0173-ds5-select-windows-audio-mode-on-native-stream.patch",
+        "series_line": 33
+      }
+    ],
+    "b212aed3d5da843e1577e7cc11c192fb5014aa6f": [
+      {
+        "path": "patches/ge-ds5-haptic/0163-winepulse-route-direct-profile-through-pipewire.patch",
+        "series_line": 33
+      }
+    ],
+    "b41236065ee18c73c53677854ff8cae89a8fa68f": [
+      {
+        "path": "patches/ge-em-fixups/disabled/0038-win32u-release-user-lock-before-updating-surface-regions.patch",
+        "series_line": 32
+      }
+    ],
+    "b47df94b45a143ef760b237a0069a73fe28a908b": [
+      {
+        "path": "patches/ge-em-fixups/disabled/0045-winewayland-convert-pointer-warps-to-surface-local-coordinates.patch",
+        "series_line": 32
+      }
+    ],
+    "b55b4159e81c9dfcccb119cd49aed73601d53a8f": [
+      {
+        "path": "patches/ge-ds5-haptic/disabled/0170-mmdevapi-update-sony-profile-endpoints-in-place.patch",
+        "series_line": 33
+      }
+    ],
+    "b7f6601c4901ed82668d86da8c9cae444918d92b": [
+      {
+        "path": "patches/ge-qcap-dshow/0002-qcap-fix-wow64-media-type-marshaling-in-v4l-backend.patch",
+        "series_line": 53
+      }
+    ],
+    "b82a4930b108c86e113a94b30ddecb575a91f086": [
+      {
+        "path": "patches/ge-pending-urlmon-pump-thread-user-messages-during-synchronous-bind/0001-urlmon-pump-thread-user-messages-during-synchronous-bind.patch",
+        "series_line": 54
+      }
+    ],
+    "b9d9df0d2b78dfe1427f1908498e780c4f1af741": [
+      {
+        "path": "patches/ge-ds5-haptic/disabled/0090-mmdevapi-prefer-visible-sony-mono-endpoints-before-default.patch",
+        "series_line": 33
+      }
+    ],
+    "bb16d773a23ca0da5abcb438a519c46247121313": [
+      {
+        "path": "patches/ge-ds5-haptic/disabled/0137-winepulse-keep-connected-haptics-on-endpoint-churn.patch",
+        "series_line": 33
+      }
+    ],
+    "bd30a33944f29fe7bf3ce93f984cbca4e3ae3cb2": [
+      {
+        "path": "patches/ge-ds5-haptic/disabled/0152-mmdevapi-enable-death-stranding-environment-safely.patch",
+        "series_line": 33
+      }
+    ],
+    "be0e149cb24ceefcec46aabf4eedf57359c95f66": [
+      {
+        "path": "patches/ge-qcap-dshow/0001-qcap-fix-Smart-Tee-preview-allocator-and-RGB32-negot.patch",
+        "series_line": 53
+      }
+    ],
+    "bfe4f1ee7f78e3c16e649a100261d37b9cb2eaae": [
+      {
+        "path": "patches/ge-pending-version-GetFileVersionInfoByHandle-stub/0001-version-GetFileVersionInfoByHandle-stub.patch",
+        "series_line": 63
+      }
+    ],
+    "c0ba7776cf3f736a91b7b05f618f12b8d452db51": [
+      {
+        "path": "patches/ge-ds5-haptic/0055-winepulse-defer-dualsense-capture-until-render.patch",
+        "series_line": 33
+      }
+    ],
+    "c20d214e69c629b09ea0aaa608e4758511518c50": [
+      {
+        "path": "patches/ge-em-fixups/disabled/0010-winewayland-avoid-deadlocks-with-update-client-surfaces.patch",
+        "series_line": 32
+      }
+    ],
+    "c2ca7d26798223408b2e1fe4e83547e820204504": [
+      {
+        "path": "patches/ge-em-fixups/0061-winewayland-place-tray-menus-above-shell-panels.patch",
+        "series_line": 32
+      }
+    ],
+    "c386f8090a9c4f0e7c0c482ee6f658ad6514d1d6": [
+      {
+        "path": "patches/ge-em-fixups/disabled/0042-winewayland-account-for-hidden-frames-in-size-limits.patch",
+        "series_line": 32
+      }
+    ],
+    "c48935c0d26ccaf773b1e3ef9dcbae50da1dfffa": [
+      {
+        "path": "patches/ge-em-fixups/disabled/0011-winewayland-fill-frameless-fullscreen-client-surfaces.patch",
+        "series_line": 32
+      }
+    ],
+    "c568c0237a57ff79eeb7eab7164a450e9f677faf": [
+      {
+        "path": "patches/ge-em-fixups/disabled/0049-winewayland-hide-thin-frames-around-fullscreen-clients.patch",
+        "series_line": 32
+      }
+    ],
+    "c5acfbb6c6ea1ecd7a9b3e046fdd7f7bb4e29ddd": [
+      {
+        "path": "patches/ge-ds5-haptic/0149-winebus-send-separate-dualsense-speaker-route.patch",
+        "series_line": 33
+      }
+    ],
+    "c784c53388048709bf475130217d23483f3a1625": [
+      {
+        "path": "patches/ge-game-maplestory-spi-stickykeys-filterkeys/0001-maplestory-spi-stickykeys-filterkeys.patch",
+        "series_line": 42
+      }
+    ],
+    "c7da13cbb5cf2bcc8602a802bbf511e17549a2cf": [
+      {
+        "path": "patches/ge-ds5-haptic/disabled/0028-winepulse-refresh-dualsense-mono-only-after-hotplug.patch",
+        "series_line": 33
+      }
+    ],
+    "c7ebe3848c87fc127f02cd5582a5ac9282700318": [
+      {
+        "path": "patches/ge-ds5-haptic/disabled/0144-mmdevapi-enable-death-stranding-bb-speaker.patch",
+        "series_line": 33
+      }
+    ],
+    "c89adb3c85b560539ebfb2e8d8797b6ff682d8fa": [
+      {
+        "path": "patches/ge-ds5-haptic/disabled/0084-winepulse-use-hifi-id-for-standard-sony-mono-endpoint.patch",
+        "series_line": 33
+      }
+    ],
+    "ccbc7afd110514cb8c5b5d16ce7542e917dd1344": [
+      {
+        "path": "patches/ge-pending-win32u-release-images-presented-to-hidden-windows/0001-win32u-release-images-presented-to-hidden-windows.patch",
+        "series_line": null
+      }
+    ],
+    "ccf465b6467f651b15c465e1c987855e33012173": [
+      {
+        "path": "patches/ge-em-fixups/disabled/0072-winewayland-destroy-owned-popups-before-their-parent-role.patch",
+        "series_line": 32
+      }
+    ],
+    "cd5ef8a2220950c7cbb23d12831b3517954fed56": [
+      {
+        "path": "patches/ge-em-fixups/disabled/0017-winewayland-fix-output-removal-locking-and-lifetime.patch",
+        "series_line": 32
+      }
+    ],
+    "cf8a040dd03cb36679cc50b1e179021f6e03129e": [
+      {
+        "path": "patches/ge-bluetooth-le-0009-winebth.sys-Define-WIN32_NO_STATUS-after-including-n/0009-winebth.sys-Define-WIN32_NO_STATUS-after-including-n.patch",
+        "series_line": null
+      }
+    ],
+    "cfc9064c06c09646708f0acdbe5b06bc64ff4690": [
+      {
+        "path": "patches/ge-ds5-haptic/disabled/0202-dinput-exclude-generic-reads-from-sony-native-takeover.patch",
+        "series_line": 33
+      }
+    ],
+    "d02cc22ce9705a016b8a7ae74af5761e9f971bcf": [
+      {
+        "path": "patches/ge-em-fixups/0074-win32u-advertise-sni-menu-sentinel-on-gnome.patch",
+        "series_line": 32
+      }
+    ],
+    "d0c852cbf9f90a94273f8d5d4bcb03c997e47596": [
+      {
+        "path": "patches/ge-ds5-haptic/disabled/0101-mmdevapi-release-sony-hid-after-complete-audio-hotplug.patch",
+        "series_line": 33
+      }
+    ],
+    "d13d465c0cf30e8f102da4e35c9e6cb0d5f3713b": [
+      {
+        "path": "patches/ge-ds5-haptic/disabled/0194-winepulse-preserve-dualshock4-speaker-mix-format.patch",
+        "series_line": 33
+      }
+    ],
+    "d1fe7238ba629193e853851e0da5681a144065c6": [
+      {
+        "path": "patches/ge-ds5-haptic/disabled/0123-mmdevapi-keep-default-sony-endpoint-cleanup.patch",
+        "series_line": 33
+      }
+    ],
+    "d3f11a34377752997920da0cbf1e6dd8d997d1bb": [
+      {
+        "path": "patches/ge-ds5-haptic/disabled/0115-winepulse-request-aux-channels-for-pipewire-dualsense.patch",
+        "series_line": 33
+      }
+    ],
+    "d4ea45a62ed9be12aad3fb0d4a38c21ef10a90af": [
+      {
+        "path": "patches/ge-em-fixups/disabled/0041-ntdll-terminate-on-contended-srw-locks-during-process-exit.patch",
+        "series_line": 32
+      }
+    ],
+    "d5d65108dc9cff258cf4095640a7f3f0cdae1ddf": [
+      {
+        "path": "patches/ge-ds5-haptic/disabled/0138-winepulse-split-dualsense-speaker-and-haptic-channels.patch",
+        "series_line": 33
+      }
+    ],
+    "d78b60951b3ba6a25aa8def61a21a9c99b705137": [
+      {
+        "path": "patches/ge-ds5-haptic/disabled/0064-winepulse-skip-unchanged-dualsense-mono-retargets.patch",
+        "series_line": 33
+      }
+    ],
+    "d79cf86375e44f076c0092c81f67628b36b5a737": [
+      {
+        "path": "patches/ge-ds5-haptic/0177-winebus-prefer-hidraw-for-dualshock4.patch",
+        "series_line": 33
+      }
+    ],
+    "d884e72f33ac9c06fa7f927e500238ab63e5332d": [
+      {
+        "path": "patches/ge-pending-winex11-keep-forza-background-windows-unmapped-on-wlroots/0001-winex11-keep-forza-background-windows-unmapped-on-wlroots.patch",
+        "series_line": null
+      }
+    ],
+    "d8a8ca4e34c7e14fa8c06c6c1304fc6de8f09734": [
+      {
+        "path": "patches/ge-ds5-haptic/disabled/0053-mmdevapi-detach-activated-dualsense-mono-endpoints.patch",
+        "series_line": 33
+      }
+    ],
+    "d91e7d3868ed995b8721eafea86939aa39ac9fe7": [
+      {
+        "path": "patches/ge-ds5-haptic/disabled/0091-mmdevapi-give-dualshock-mono-hotplug-a-second-settle-pass.patch",
+        "series_line": 33
+      }
+    ],
+    "da17bdf329bd05d71f89d5bc67905dbc9a1fc924": [
+      {
+        "path": "patches/ge-ds5-haptic/disabled/0117-winepulse-retarget-all-sony-effect-streams-on-hotplug.patch",
+        "series_line": 33
+      }
+    ],
+    "db0fc7082b78495292578d1bf58d04b4f36c90f3": [
+      {
+        "path": "patches/ge-ds5-haptic/disabled/0041-mmdevapi-prioritize-active-dualsense-mono-endpoints.patch",
+        "series_line": 33
+      }
+    ],
+    "dd8f1ba885b169f3f08afb975a8d8b06305b791b": [
+      {
+        "path": "patches/ge-game-ace-ntoskrnl-keep-mdl-section-views-mapped/0001-ace-ntoskrnl-keep-mdl-section-views-mapped.patch",
+        "series_line": 50
+      }
+    ],
+    "ddd4d9db996cff16ce13d96a016e3552e143b41c": [
+      {
+        "path": "patches/ge-ds5-haptic/disabled/0068-mmdevapi-resignal-dualsense-mono-before-ending-render-hotplug.patch",
+        "series_line": 33
+      }
+    ],
+    "df0877b4763cc648aeb42f518a189c5909e2d75e": [
+      {
+        "path": "patches/ge-ds5-haptic/disabled/0157-kernelbase-trace-death-stranding-environment-routing.patch",
+        "series_line": 33
+      }
+    ],
+    "e213eef9b0bd6823416829c98ec5ccfa20197578": [
+      {
+        "path": "patches/ge-ds5-haptic/disabled/0158-kernelbase-trace-death-stranding-output-routing.patch",
+        "series_line": 33
+      }
+    ],
+    "e3881c4774a73a31b596b344a7ab810b2a01f967": [
+      {
+        "path": "patches/ge-pending-ntdll-take-in-flight-alert-when-wait-on-address-times-out/0001-ntdll-take-in-flight-alert-when-wait-on-address-times-out.patch",
+        "series_line": 113
+      }
+    ],
+    "e50dc479d9a217ec1ced63e2b340d99c877c06c2": [
+      {
+        "path": "patches/ge-pending-crypt32-reject-ncrypt-only-private-keys/0001-crypt32-reject-ncrypt-only-private-keys.patch",
+        "series_line": 57
+      }
+    ],
+    "e557899a2b23f2ea8cb658c0ed65e3a9777262d1": [
+      {
+        "path": "patches/ge-ds5-haptic/disabled/0165-winepulse-retarget-sony-effects-on-profile-change.patch",
+        "series_line": 33
+      }
+    ],
+    "ea00338d3ec0a6e0b146be0017125cff7c6e4961": [
+      {
+        "path": "patches/ge-ds5-haptic/disabled/0159-kernelbase-route-death-stranding-footsteps-to-controller.patch",
+        "series_line": 33
+      }
+    ],
+    "ea0635e7f543c602c526fe45801c96ec2d3da141": [
+      {
+        "path": "patches/ge-ds5-haptic/disabled/0188-mmdevapi-propagate-sony-mode-to-mix-format.patch",
+        "series_line": 33
+      }
+    ],
+    "ea382204fa53486b2bb68676d657c0d6387d9c05": [
+      {
+        "path": "patches/ge-ds5-haptic/disabled/0042-mmdevapi-use-generic-dualsense-mono-speaker-name.patch",
+        "series_line": 33
+      }
+    ],
+    "eaf1a938e6b1d02a539392cc8b72e7bfd97d3eac": [
+      {
+        "path": "patches/ge-proton-ntdll-Only-read-the-kernel-clocksource-for-QPC-at-start-up/0002-ntdll-Only-read-the-kernel-clocksource-for-QPC-at-start-up.patch",
+        "series_line": 101
+      }
+    ],
+    "ec9dc1f40216bb9f10d89aa6d4b945818cee9a83": [
+      {
+        "path": "patches/ge-ds5-haptic/disabled/0095-mmdevapi-mimic-sony-speaker-replug-after-hotplug-settles.patch",
+        "series_line": 33
+      }
+    ],
+    "ed0b0af1ab5b6d54d4b5a378eeb80a0ce0a40907": [
+      {
+        "path": "patches/ge-ds5-haptic/disabled/0096-mmdevapi-publish-sony-speaker-interface-before-hotplug-notify.patch",
+        "series_line": 33
+      }
+    ],
+    "ed159ce59eaadbca6753db7107b8d863437cf0a4": [
+      {
+        "path": "patches/ge-em-fixups/0054-winewayland-commit-pointer-constraint-updates.patch",
+        "series_line": 32
+      }
+    ],
+    "ed6978ca7b0e7e9bfc11c3e433266397b2f950ac": [
+      {
+        "path": "patches/ge-pending-d2d1-isolate-target-clip-stacks/0001-d2d1-isolate-target-clip-stacks.patch",
+        "series_line": 62
+      }
+    ],
+    "f0296e6a23cfe423863e9a81b583ea052e673b11": [
+      {
+        "path": "patches/ge-ds5-haptic/disabled/0098-mmdevapi-replay-sony-hid-after-speaker-publication.patch",
+        "series_line": 33
+      }
+    ],
+    "f2f1a3d435510d1fb0b30e0b76f5991d9214d856": [
+      {
+        "path": "patches/ge-ds5-haptic/0021-mmdevapi-keep-audio-hotplug-worker-on-current-flow.patch",
+        "series_line": 33
+      }
+    ],
+    "f33d9fd15b234d315787f6408a1846cbdda43bfb": [
+      {
+        "path": "patches/ge-ds5-haptic/disabled/0051-mmdevapi-remove-dualsense-pnp-audioendpoint-after-activation.patch",
+        "series_line": 33
+      }
+    ],
+    "f5afa68c48c5843d1493b1a1ef640bfdd79ff004": [
+      {
+        "path": "patches/ge-ds5-haptic/0141-mmdevapi-gate-death-stranding-controller-effects.patch",
+        "series_line": 33
+      }
+    ],
+    "f659165ba0c5453c27d0dc93c44f1bd6481ec73c": [
+      {
+        "path": "patches/ge-ds5-haptic/0140-mmdevapi-enable-death-stranding-controller-effects.patch",
+        "series_line": 33
+      }
+    ],
+    "f883952155d41ff27cde5893b2a1002af983a710": [
+      {
+        "path": "patches/ge-ds5-haptic/disabled/0154-kernelbase-enable-death-stranding-environment-state.patch",
+        "series_line": 33
+      }
+    ],
+    "f8b7c52f97c9390db8a5d21bec58890e082709da": [
+      {
+        "path": "patches/ge-pending-server-clip-off-desktop-minimized-window-paint/0001-server-clip-off-desktop-minimized-window-paint.patch",
+        "series_line": 71
+      }
+    ],
+    "fa286228c90f62636452cc7d3f66bf3516e168ca": [
+      {
+        "path": "patches/ge-ds5-haptic/disabled/0029-mmdevapi-keep-dualsense-mono-speaker-name-distinct.patch",
+        "series_line": 33
+      }
+    ],
+    "fbbe1ce7285aa831887394f670a35212e9023355": [
+      {
+        "path": "patches/ge-ds5-haptic/0019-mmdevapi-do-not-preload-persisted-dualsense-audio-endpoints.patch",
+        "series_line": 33
+      }
+    ],
+    "fceb823f341d36dbe6ab6e86e72201192024a7a6": [
+      {
+        "path": "patches/ge-ds5-haptic/0198-dinput-identify-forced-sony-xinput-companion-as-xbox.patch",
+        "series_line": 33
+      }
+    ],
+    "fd2368344f7fb1b31c6cbe8a68a3700d71fbd89e": [
+      {
+        "path": "patches/ge-em-fixups/0065-win32u-keep-game-windows-out-of-tray-menu-layers.patch",
+        "series_line": 32
+      }
+    ],
+    "fdb8b853ca86a8efa2ed558c9bcbcd5656e2c015": [
+      {
+        "path": "patches/ge-pending-cmd-make-choice-timeout-work-on-console-input/0001-cmd-make-choice-timeout-work-on-console-input.patch",
+        "series_line": 115
+      }
+    ],
+    "fe8873774b5fc71e0010c7f09bb99f2c1b748609": [
+      {
+        "path": "patches/ge-ds5-haptic/disabled/0190-winepulse-pair-speaker-effects-with-active-controller.patch",
+        "series_line": 33
+      }
+    ]
+  },
+  "series_blob": "ef23c1d7996cc2fe9cbbc2e966bab671c475cf77",
+  "wine_commit": "970db1881e1d5924d58f68cccac453587b149c75"
+}

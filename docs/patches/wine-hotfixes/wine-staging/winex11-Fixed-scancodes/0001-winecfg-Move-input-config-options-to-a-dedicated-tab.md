@@ -1,0 +1,38 @@
+<!-- generate_catalog.py: generated -->
+# 0001-winecfg-Move-input-config-options-to-a-dedicated-tab.patch
+
+[ディレクトリの説明](README.md) · [パッチ台帳](../../../README.md)
+
+## 出典と意図
+
+- ファイル: [`patches/wine-hotfixes/wine-staging/winex11-Fixed-scancodes/0001-winecfg-Move-input-config-options-to-a-dedicated-tab.patch`](../../../../../patches/wine-hotfixes/wine-staging/winex11-Fixed-scancodes/0001-winecfg-Move-input-config-options-to-a-dedicated-tab.patch) ([基準版](https://github.com/CaskPort/proton-ge-custom/blob/5fb10f6e657045ca5b59b74c395860d6f1b9098f/patches/wine-hotfixes/wine-staging/winex11-Fixed-scancodes/0001-winecfg-Move-input-config-options-to-a-dedicated-tab.patch))
+- カテゴリ（所属）: `patches/wine-hotfixes/wine-staging/winex11-Fixed-scancodes`
+- タグ（所属・変更パスから分類）: `wine-staging`
+- 原文の表題: `[PATCH 1/9] winecfg: Move input config options to a dedicated tab.`
+- ヘッダー記載のコミット ID: `7fe0267bfbf327402b863a11408594a0786ec8ae`
+- ヘッダー記載の日付: `2023-01-05T21:16:38+01:00`
+- Git blob: `312affd01b64d5b937cc7fd15364afb8c6f91dd2`
+
+**パッチの意図（表題の記述）:** `winecfg: Move input config options to a dedicated tab.`
+
+## 適用経路
+
+**標準経路での指定を確認できず**（設定の静的確認）。
+- Wine ピンに同一 blob は確認できなかった。別の版や上流で同等の変更が入っているかは未確認。
+- 補助経路で参照: [`patches/em10debug.sh:197`](../../../../../patches/em10debug.sh#L197)。標準適用の証拠ではない。
+
+## 差分の範囲
+
+- 対象ファイル: 8 件。テキストの変更ブロック（hunk）: 18 件。
+  - `MAINTAINERS`
+  - `programs/winecfg/Makefile.in`
+  - `programs/winecfg/input.c`
+  - `programs/winecfg/main.c`
+  - `programs/winecfg/resource.h`
+  - `programs/winecfg/winecfg.h`
+  - `programs/winecfg/winecfg.rc`
+  - `programs/winecfg/x11drvdlg.c`
+
+## 検証範囲
+
+このページでは追跡ファイル・差分構造・適用指定だけを確認した。適用成功、ビルド成功、Steam・ゲームでの動作はこのページの根拠に含めない。
