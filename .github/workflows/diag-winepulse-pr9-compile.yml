@@ -11,12 +11,14 @@ permissions:
   contents: read
 
 env:
-  # Fill with S, the full SHA of the reviewed source repair directly atop #9.
-  PROTON_SOURCE_SHA: 18d11cb938e74318e0179bea1786f3e288286ed4
+  # S2 adjusts only the late WinePulse overlay; S1 is the original repair atop #9.
+  PROTON_SOURCE_SHA: e647959881f09f7d7e1852ba452f58a55b1db16c
+  PREVIOUS_LAUNCHER: 8bd59d523f652fadf308bc614ca0341f67a70a5f
+  ORIGINAL_REPAIR: 18d11cb938e74318e0179bea1786f3e288286ed4
   PR9_BASE_SHA: c1e5bfc901ed59b02cfdd6a39b3cd3558c6a85dd
   EXPECTED_WINE: 3b9048dec84a7ed3fe9cc9857d186fdfd4b6aba3
   EXPECTED_STAGING: 04414fee61f7d283072d40905816b928875b2d4b
-  EXPECTED_PULSE_SHA256: ed2d5432d899c3d6850eb1bbc40cdbb25dc17bfe0293494ac83f82f20b102848
+  EXPECTED_PULSE_SHA256: 5c56c2abb80eb8b0678abf71853f7cc25780d330904159405df245060be12512
   EXPECTED_STEAMRT4: registry.gitlab.steamos.cloud/proton/steamrt4/sdk/x86_64:4.0.20260714.251823-0
 
 jobs:
@@ -51,10 +53,14 @@ jobs:
         run: |
           set -euo pipefail
           [[ "$(git rev-parse HEAD)" == "$PROTON_SOURCE_SHA" ]]
-          [[ "$(git rev-parse HEAD^)" == "$PR9_BASE_SHA" ]]
+          [[ "$(git rev-parse HEAD^)" == "$PREVIOUS_LAUNCHER" ]]
+          [[ "$(git rev-parse "$ORIGINAL_REPAIR^")" == "$PR9_BASE_SHA" ]]
+          [[ "$(git diff --name-only "$ORIGINAL_REPAIR" "$PREVIOUS_LAUNCHER")" == ".github/workflows/diag-winepulse-pr9-compile.yml" ]]
+          [[ "$(git diff --name-only HEAD^ HEAD)" == "patches/proton-ds5-haptic/0210-winepulse-repair-layered-dualsense-structure.patch" ]]
+          printf '%s  %s\n' 'e026c942ab9afa7e11eb5d024841cd0214916339a34199b801c1f3b595614d1a' 'patches/proton-ds5-haptic/0210-winepulse-repair-layered-dualsense-structure.patch' | sha256sum -c -
           [[ "$(git rev-parse HEAD:wine)" == "$EXPECTED_WINE" ]]
           [[ "$(git rev-parse HEAD:wine-staging)" == "$EXPECTED_STAGING" ]]
-          changed="$(git diff --name-only HEAD^ HEAD)"
+          changed="$(git diff --name-only "$PR9_BASE_SHA" "$ORIGINAL_REPAIR")"
           expected=$'patches/proton-ds5-haptic/0210-winepulse-repair-layered-dualsense-structure.patch\npatches/protonprep-valve-staging.sh'
           [[ "$changed" == "$expected" ]]
           printf 'launcher=%s candidate=%s wine=%s staging=%s\n' \
