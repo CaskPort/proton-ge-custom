@@ -23,9 +23,9 @@
 - **Issue 起票が正**。コンフリクト状態のまま PR を作ってもマージ不可で
   CI ビルドも回せず、運用が詰まるため。
 - ただし差分が自明ファイルのみ (`VERSION`, `*.md`, `compatibility-report.md`,
-  `*.vdf.template`, `*.sample.py`) の場合は workflow 自身が upstream 側を採用して
-  解決し、`automerge-trivial` ラベル付き PR を作る (AI 自動解決の安全な部分集合)。
-- それ以外は `upstream-sync`, `conflict` ラベル付き Issue を起票し、
+  `*.vdf.template`, `user_settings.sample.py`) の場合は workflow 自身が upstream 側を採用して
+  解決し、PR を作る (ラベル候補 `upstream-sync`, `automerge-trivial`)。
+- それ以外は Issue を起票し (ラベル候補 `upstream-sync`, `conflict`)、
   手動解決 (将来は Issue コメント起点で AI 解決を起動できる形にする)。
 - Issue には必ず含める: upstream SHA / base SHA / behind 件数 /
   コンフリクトファイル一覧 / 直近の upstream ログ (10件)。
@@ -40,3 +40,13 @@
 - 実行: 毎日 JST 03:00 (cron `0 18 * * *`) + 手動 `workflow_dispatch`。
 - 冪等性: 追従不要 (behind=0) のときは何も作らず summary のみで終了する。
 - 通知の重複防止: 同一 upstream SHA に対する open な Issue/PR があれば再作成しない。
+- ラベルは既存のものだけを使用し、重複判定には使用しない。取得失敗時は停止する。
+- 同期対象は取得時点の base と upstream の完全 SHA に固定する。PR の head は
+  第1親が base、第2親が upstream の2親コミットに限る。自明ファイルでも
+  upstream 側の stage がなければ自動解決せず停止する。
+- push は一時的な pre-push フックで既存 ref への更新を拒否し、Git の出力が
+  新規作成を示す場合だけ PR 作成へ進む。push と PR 作成は別操作のため、
+  PR がないブランチが残ることがある。エラー時に書き込みの再試行や削除はしない。
+  同一対象の次回実行では、単一の正規の open 報告なら URL を表示して終了し、
+  孤立 ref・不一致・複数候補・closed PR は停止する。Summary と実際の ref、PR を照合すること。
+- オフライン試験は `python3 tests/test_upstream_sync.py` (Git、PyYAML が必要)。
