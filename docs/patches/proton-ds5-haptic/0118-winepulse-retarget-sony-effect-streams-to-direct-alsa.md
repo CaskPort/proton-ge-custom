@@ -1,0 +1,30 @@
+<!-- generate_catalog.py: generated -->
+# 0118-winepulse-retarget-sony-effect-streams-to-direct-alsa.patch
+
+[ディレクトリの説明](README.md) · [パッチ台帳](../README.md)
+
+## 出典と意図
+
+- ファイル: [`patches/proton-ds5-haptic/0118-winepulse-retarget-sony-effect-streams-to-direct-alsa.patch`](../../../patches/proton-ds5-haptic/0118-winepulse-retarget-sony-effect-streams-to-direct-alsa.patch) ([基準版](https://github.com/CaskPort/proton-ge-custom/blob/5fb10f6e657045ca5b59b74c395860d6f1b9098f/patches/proton-ds5-haptic/0118-winepulse-retarget-sony-effect-streams-to-direct-alsa.patch))
+- カテゴリ（所属）: `patches/proton-ds5-haptic`
+- タグ（所属・変更パスから分類）: `audio`, `controller`, `dualsense`
+- 原文の表題: `[PATCH] winepulse: Retarget Sony effect streams to direct ALSA`
+- ヘッダー記載のコミット ID: `ecd6142bd1cc563f83818b223de0e3ba332cde76`
+- ヘッダー記載の日付: `2026-08-06T19:42:00-06:00`
+- Git blob: `f2bb1aea781ff941730dad2a7bffd0a8e1e4b79d`
+
+**パッチの意図（表題の記述）:** `winepulse: Retarget Sony effect streams to direct ALSA`
+
+## 適用経路
+
+**Proton 準備スクリプトで指定**（設定の静的確認）。
+- Proton 側の指定: [`patches/protonprep-valve-staging.sh:715`](https://github.com/CaskPort/proton-ge-custom/blob/5fb10f6e657045ca5b59b74c395860d6f1b9098f/patches/protonprep-valve-staging.sh#L715)。
+
+## 差分の範囲
+
+- 対象ファイル: 1 件。テキストの変更ブロック（hunk）: 7 件。
+  - `dlls/winepulse.drv/pulse.c`
+
+## 検証範囲
+
+このページでは追跡ファイル・差分構造・適用指定だけを確認した。適用成功、ビルド成功、Steam・ゲームでの動作はこのページの根拠に含めない。

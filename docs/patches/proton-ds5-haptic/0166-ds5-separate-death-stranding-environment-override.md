@@ -1,0 +1,32 @@
+<!-- generate_catalog.py: generated -->
+# 0166-ds5-separate-death-stranding-environment-override.patch
+
+[ディレクトリの説明](README.md) · [パッチ台帳](../README.md)
+
+## 出典と意図
+
+- ファイル: [`patches/proton-ds5-haptic/0166-ds5-separate-death-stranding-environment-override.patch`](../../../patches/proton-ds5-haptic/0166-ds5-separate-death-stranding-environment-override.patch) ([基準版](https://github.com/CaskPort/proton-ge-custom/blob/5fb10f6e657045ca5b59b74c395860d6f1b9098f/patches/proton-ds5-haptic/0166-ds5-separate-death-stranding-environment-override.patch))
+- カテゴリ（所属）: `patches/proton-ds5-haptic`
+- タグ（所属・変更パスから分類）: `audio`, `controller`, `dualsense`
+- 原文の表題: `[PATCH] ds5: Separate Death Stranding environment override`
+- ヘッダー記載のコミット ID: 不明（記載なし、またはゼロのプレースホルダー）
+- ヘッダー記載の日付: `2026-08-15T06:00:00-06:00`
+- Git blob: `1089eb297d802ac853de9e20824bac6a5667566f`
+
+**パッチの意図（表題の記述）:** `ds5: Separate Death Stranding environment override`
+
+## 適用経路
+
+**Proton 準備スクリプトで指定**（設定の静的確認）。
+- Proton 側の指定: [`patches/protonprep-valve-staging.sh:715`](https://github.com/CaskPort/proton-ge-custom/blob/5fb10f6e657045ca5b59b74c395860d6f1b9098f/patches/protonprep-valve-staging.sh#L715)。
+- Wine ピンに同一 blob: [`patches/ge-ds5-haptic/disabled/0166-ds5-separate-death-stranding-environment-override.patch`](https://github.com/FurDra64/wine/blob/970db1881e1d5924d58f68cccac453587b149c75/patches/ge-ds5-haptic/disabled/0166-ds5-separate-death-stranding-environment-override.patch)（適用対象の直下 glob には含まれない）。
+
+## 差分の範囲
+
+- 対象ファイル: 2 件。テキストの変更ブロック（hunk）: 7 件。
+  - `dlls/kernelbase/main.c`
+  - `dlls/mmdevapi/main.c`
+
+## 検証範囲
+
+このページでは追跡ファイル・差分構造・適用指定だけを確認した。適用成功、ビルド成功、Steam・ゲームでの動作はこのページの根拠に含めない。

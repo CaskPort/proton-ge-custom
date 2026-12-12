@@ -1,0 +1,35 @@
+<!-- generate_catalog.py: generated -->
+# 0069-wine-detect-gamescope-hdr-and-honor-opt-outs.patch
+
+[ディレクトリの説明](README.md) · [パッチ台帳](../../README.md)
+
+## 出典と意図
+
+- ファイル: [`patches/wine-hotfixes/em-fixups/0069-wine-detect-gamescope-hdr-and-honor-opt-outs.patch`](../../../../patches/wine-hotfixes/em-fixups/0069-wine-detect-gamescope-hdr-and-honor-opt-outs.patch) ([基準版](https://github.com/CaskPort/proton-ge-custom/blob/5fb10f6e657045ca5b59b74c395860d6f1b9098f/patches/wine-hotfixes/em-fixups/0069-wine-detect-gamescope-hdr-and-honor-opt-outs.patch))
+- カテゴリ（所属）: `patches/wine-hotfixes/em-fixups`
+- タグ（所属・変更パスから分類）: `wayland`, `x11`
+- 原文の表題: `[PATCH] wine: Detect Gamescope HDR and honor HDR opt-outs.`
+- ヘッダー記載のコミット ID: 不明（記載なし、またはゼロのプレースホルダー）
+- ヘッダー記載の日付: 不明
+- Git blob: `78e667fac537ecedb564454617ccbadc87dab637`
+
+**パッチの意図（表題の記述）:** `wine: Detect Gamescope HDR and honor HDR opt-outs.`
+
+## 適用経路
+
+**Proton 準備スクリプトで指定**（設定の静的確認）。
+- Proton 側の指定: [`patches/protonprep-valve-staging.sh:272`](https://github.com/CaskPort/proton-ge-custom/blob/5fb10f6e657045ca5b59b74c395860d6f1b9098f/patches/protonprep-valve-staging.sh#L272)。
+- Wine ピンに同一 blob: [`patches/ge-em-fixups/disabled/0069-wine-detect-gamescope-hdr-and-honor-opt-outs.patch`](https://github.com/FurDra64/wine/blob/970db1881e1d5924d58f68cccac453587b149c75/patches/ge-em-fixups/disabled/0069-wine-detect-gamescope-hdr-and-honor-opt-outs.patch)（適用対象の直下 glob には含まれない）。
+
+## 差分の範囲
+
+- 対象ファイル: 5 件。テキストの変更ブロック（hunk）: 6 件。
+  - `dlls/winex11.drv/display.c`
+  - `dlls/winex11.drv/event.c`
+  - `dlls/winex11.drv/x11drv.h`
+  - `dlls/winex11.drv/x11drv_main.c`
+  - `dlls/winewayland.drv/display.c`
+
+## 検証範囲
+
+このページでは追跡ファイル・差分構造・適用指定だけを確認した。適用成功、ビルド成功、Steam・ゲームでの動作はこのページの根拠に含めない。
