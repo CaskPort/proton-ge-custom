@@ -34,3 +34,9 @@ Put Wine-owned patches in the Wine series when that is the owning layer;
 put Proton-specific overlays in this repository's patch series. Explicitly
 reviewed submodule pin updates and fork-owned CI/docs/build orchestration
 are permitted. They cannot be used to smuggle untracked source changes.
+
+- Existing submodule pins are an explicit exception: `develop` and `master`
+  may receive a reviewed gitlink-only update to a new exact commit from the
+  configured upstream. Record old and new SHAs and run the affected build and
+  regression gates. This does not permit changing the submodule source URL,
+  adding or removing a submodule, or directly editing or vendoring its source.
