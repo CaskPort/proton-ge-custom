@@ -133,11 +133,17 @@ jobs:
             done
           done
 
-          # The checked-in Wine configure target normally builds the speech stack first.
-          # Skip only those prerequisites for this one diagnostic invocation.
-          make -j"$(nproc)" module=winepulse.drv \
-            'WINE_DEPENDS=ffmpeg libxml2 libxkbcommon libpcap' \
-            'WINE_x86_64_DEPENDS=vkd3d openxr' module
+          # The i386 configure step builds the x86_64 WIDL host tools. Finish it
+          # before module64 can start a second make in the same object tree.
+          pulse_make() {
+            make -j"$(nproc)" module=winepulse.drv \
+              'WINE_DEPENDS=ffmpeg libxml2 libxkbcommon libpcap' \
+              'WINE_x86_64_DEPENDS=vkd3d openxr' "$1"
+          }
+          pulse_make wine-configure
+          test -f .wine-x86_64-tools
+          test -x obj-wine-x86_64/tools/widl/widl
+          pulse_make module
           cmp ../wine/dlls/winepulse.drv/pulse.c src-wine/dlls/winepulse.drv/pulse.c
 
           check_elf() {
