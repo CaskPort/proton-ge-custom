@@ -127,7 +127,11 @@ jobs:
             done
           done
 
-          make -j"$(nproc)" module=winepulse.drv module
+          # The checked-in Wine configure target normally builds the speech stack first.
+          # Skip only those prerequisites for this one diagnostic invocation.
+          make -j"$(nproc)" module=winepulse.drv \
+            'WINE_DEPENDS=ffmpeg libxml2 libxkbcommon libpcap' \
+            'WINE_x86_64_DEPENDS=vkd3d openxr' module
           cmp ../wine/dlls/winepulse.drv/pulse.c src-wine/dlls/winepulse.drv/pulse.c
 
           check_elf() {
@@ -147,3 +151,22 @@ jobs:
           check_elf obj-wine-i386/dlls/winepulse.drv/winepulse.so ELF32 DYN 'Intel 80386'
           check_elf obj-wine-x86_64/dlls/winepulse.drv/pulse.o ELF64 REL 'Advanced Micro Devices X86-64'
           check_elf obj-wine-x86_64/dlls/winepulse.drv/winepulse.so ELF64 DYN 'Advanced Micro Devices X86-64'
+
+          for arch in i386 x86_64; do
+            config="obj-wine-$arch/include/config.h"
+            for macro in HAVE_LIBUDEV_H HAVE_UDEV; do
+              if ! grep -Eq "^#define[[:space:]]+$macro[[:space:]]+1[[:space:]]*$" "$config"; then
+                echo "::error::$arch did not configure $macro"
+                exit 1
+              fi
+            done
+            elf="obj-wine-$arch/dlls/winepulse.drv/winepulse.so"
+            dynamic=$(readelf -d "$elf")
+            for lib in libpulse libasound libudev; do
+              if ! grep -Eq "\(NEEDED\).*\[$lib\.so(\.[0-9]+)*\]" <<< "$dynamic"; then
+                echo "::error::$elf did not link $lib"
+                exit 1
+              fi
+            done
+            printf '%s: Pulse/ALSA/UDEV link and udev configuration verified\n' "$arch"
+          done
