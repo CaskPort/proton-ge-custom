@@ -10,6 +10,7 @@ declare -A strict_wine_patches=(
     [../patches/proton-ds5-haptic/0197-xinput-automatic-sony-fallback-with-native-takeover.patch]=pending
     [../patches/proton-ds5-haptic/0201-xinput-allow-automatic-sony-discovery-for-persistent-slots.patch]=pending
     [../patches/proton-ds5-haptic/0208-xinput-throttle-sony-hid-rescans-from-public-calls.patch]=pending
+    [../patches/proton-ds5-haptic/0210-winepulse-repair-layered-dualsense-structure.patch]=pending
 )
 
 strict_wine_patch_failure() {

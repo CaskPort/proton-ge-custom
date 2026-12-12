@@ -1,0 +1,419 @@
+diff --git a/dlls/winepulse.drv/pulse.c b/dlls/winepulse.drv/pulse.c
+--- a/dlls/winepulse.drv/pulse.c
++++ b/dlls/winepulse.drv/pulse.c
+@@ -346,14 +346,12 @@
+ }
+
+ static BOOL is_dualsense_audio_device(const PhysDevice *dev);
++static BOOL is_dualsense_speaker_sink(const PhysDevice *dev);
+ static BOOL pulse_stream_wait_until_not(pa_mainloop *ml, pa_stream *stream, pa_stream_state_t wait_state, const char *what);
+ static BOOL pulse_stream_valid(struct pulse_stream *stream);
+ static BOOL pulse_stream_dualsense_mono(const struct pulse_stream *stream);
+ static BOOL pulse_stream_dualsense_pulse_haptic(const struct pulse_stream *stream);
+ static HRESULT pulse_dualsense_mono_reconnect(struct pulse_stream *stream);
+-static HRESULT pulse_dualsense_pulse_haptic_reconnect(struct pulse_stream *stream);
+-static void pulse_reconnect_dualsense_mono_streams(struct pulse_period *current_period);
+-static void pulse_reconnect_dualsense_pulse_haptic_streams(struct pulse_period *current_period);
+ static void convert_channel_map(const pa_channel_map *pa_map, WAVEFORMATEXTENSIBLE *fmt);
+
+ static const char *pulse_endpoint_id(const PhysDevice *dev)
+@@ -375,7 +373,7 @@
+     return pa_stream_get_state(stream->stream) == PA_STREAM_READY;
+ }
+
+-static char *get_dualsense_speaker_sink(const char *preferred)
++static char *get_dualsense_reconnect_sink(const char *preferred)
+ {
+     static struct list *const lists[] = { &g_phys_speakers_added, &g_phys_speakers, NULL };
+     struct list *const *list;
+@@ -421,6 +419,7 @@
+     return direct_fallback;
+ }
+
++static HRESULT pulse_retarget_dualsense_mono_stream(struct pulse_stream *stream, const char *preferred);
+ static char *pulse_find_shared_sony_speaker_survivor(const PhysDevice *removed,
+         struct list *active, struct list *added)
+ {
+@@ -447,117 +446,6 @@
+     }
+
+     return NULL;
+-}
+-
+-static BOOL pulse_stream_dualsense_mono(const struct pulse_stream *stream)
+-{
+-    return pulse_stream_dualsense_mono_format(stream) && string_contains_dualsense_name(stream->device);
+-}
+-
+-static void pulse_stream_disconnect(struct pulse_stream *stream)
+-{
+-    if (!stream->stream)
+-        return;
+-
+-    if (PA_STREAM_IS_GOOD(pa_stream_get_state(stream->stream)))
+-        pa_stream_disconnect(stream->stream);
+-    pa_stream_unref(stream->stream);
+-    stream->stream = NULL;
+-    stream->update_timing_info_pending = FALSE;
+-}
+-
+-static HRESULT pulse_retarget_dualsense_mono_stream(struct pulse_stream *stream, const char *preferred)
+-{
+-    GUID target_container_id;
+-    char *dualsense_speaker;
+-    BOOL target_container_valid;
+-    int success;
+-    HRESULT hr;
+-
+-    if (!stream->dualsense_mono_stream && !stream->dualsense_mono_registered
+-            && !pulse_stream_dualsense_mono(stream))
+-        return S_FALSE;
+-
+-    if (!(dualsense_speaker = get_dualsense_speaker_sink(preferred, TRUE)))
+-        if (!(dualsense_speaker = get_dualsense_speaker_sink(NULL, TRUE)))
+-            return E_FAIL;
+-
+-    target_container_valid = pulse_get_device_container_id(dualsense_speaker,
+-            &target_container_id);
+-
+-    if (target_container_valid && stream->sony_controller_container_valid &&
+-            !IsEqualGUID(&stream->sony_controller_container_id, &target_container_id) &&
+-            pulse_container_is_present(&stream->sony_controller_container_id))
+-    {
+-        TRACE("Keeping Sony controller mono stream %p on live container %s instead of %s.\n",
+-                stream, debugstr_guid(&stream->sony_controller_container_id),
+-                debugstr_guid(&target_container_id));
+-        stream->dualsense_mono_hotplug_generation = g_dualsense_mono_speaker_add_generation;
+-        stream->haptic_hotplug_generation = g_haptic_hotplug_generation;
+-        free(dualsense_speaker);
+-        return S_FALSE;
+-    }
+-
+-    if (!strcmp(stream->device, dualsense_speaker))
+-    {
+-        if (pulse_stream_ready(stream))
+-        {
+-            TRACE("Skipping unchanged DualSense mono stream %p on %s.\n",
+-                    stream, debugstr_a(dualsense_speaker));
+-            if (target_container_valid)
+-            {
+-                stream->sony_controller_container_id = target_container_id;
+-                stream->sony_controller_container_valid = TRUE;
+-            }
+-            stream->haptic_hotplug_generation = g_haptic_hotplug_generation;
+-            stream->dualsense_mono_hotplug_generation = g_dualsense_mono_speaker_add_generation;
+-            free(dualsense_speaker);
+-            return S_OK;
+-        }
+-
+-        free(dualsense_speaker);
+-        return E_FAIL;
+-    }
+-
+-    TRACE("Retargeting DualSense mono stream %p from %s to %s.\n",
+-            stream, debugstr_a(stream->device), debugstr_a(dualsense_speaker));
+-
+-    remove_stream_from_period(stream);
+-    stream->period = NULL;
+-    pulse_stream_disconnect(stream);
+-    free(stream->device);
+-    stream->device = dualsense_speaker;
+-    stream->timeline_start_period_time = 0;
+-    stream->timeline_start_stream_time = 0;
+-    stream->pa_started = FALSE;
+-    stream->update_timing_info_pending = FALSE;
+-
+-    hr = pulse_stream_connect_dualsense_speaker(stream, stream->device, stream->period_bytes);
+-    if (SUCCEEDED(hr))
+-    {
+-        if (target_container_valid)
+-        {
+-            stream->sony_controller_container_id = target_container_id;
+-            stream->sony_controller_container_valid = TRUE;
+-        }
+-        stream->haptic_hotplug_generation = g_haptic_hotplug_generation;
+-        stream->dualsense_mono_hotplug_generation = g_dualsense_mono_speaker_add_generation;
+-        if (!stream->period)
+-            pulse_add_stream_to_period(stream);
+-        if (stream->started && pulse_stream_ready(stream) && pa_stream_is_corked(stream->stream))
+-        {
+-            success = 0;
+-            if (!wait_pa_operation_complete(pa_stream_cork(stream->stream, 0, pulse_op_cb, &success)))
+-                success = 0;
+-            if (!success)
+-                hr = E_FAIL;
+-        }
+-    }
+-    else
+-        WARN("Failed to retarget DualSense mono stream %p to %s: %#x.\n",
+-                stream, debugstr_a(stream->device), (unsigned int)hr);
+-
+-    return hr;
+ }
+
+ static void pulse_set_dualsense_mono_preferred_sink(const char *preferred)
+@@ -1071,7 +959,6 @@
+ static void pulse_retarget_dualsense_haptic_streams(const char *target);
+ static void pulse_retarget_dualsense_haptic_streams_to_alsa(const char *path);
+ static char *find_dualsense_haptic_alsa_path(void);
+-static BOOL is_dualsense_speaker_sink(const PhysDevice *dev);
+ static char *pulse_find_shared_sony_speaker_survivor(const PhysDevice *removed,
+         struct list *active, struct list *added);
+
+@@ -3416,6 +3303,100 @@
+     return direct_fallback;
+ }
+
++static HRESULT pulse_retarget_dualsense_mono_stream(struct pulse_stream *stream, const char *preferred)
++{
++    GUID target_container_id;
++    char *dualsense_speaker;
++    BOOL target_container_valid;
++    int success;
++    HRESULT hr;
++
++    if (!stream->dualsense_mono_stream && !stream->dualsense_mono_registered
++            && !pulse_stream_dualsense_mono(stream))
++        return S_FALSE;
++
++    if (!(dualsense_speaker = get_dualsense_speaker_sink(preferred, TRUE)))
++        if (!(dualsense_speaker = get_dualsense_speaker_sink(NULL, TRUE)))
++            return E_FAIL;
++
++    target_container_valid = pulse_get_device_container_id(dualsense_speaker,
++            &target_container_id);
++
++    if (target_container_valid && stream->sony_controller_container_valid &&
++            !IsEqualGUID(&stream->sony_controller_container_id, &target_container_id) &&
++            pulse_container_is_present(&stream->sony_controller_container_id))
++    {
++        TRACE("Keeping Sony controller mono stream %p on live container %s instead of %s.\n",
++                stream, debugstr_guid(&stream->sony_controller_container_id),
++                debugstr_guid(&target_container_id));
++        stream->dualsense_mono_hotplug_generation = g_dualsense_mono_speaker_add_generation;
++        stream->haptic_hotplug_generation = g_haptic_hotplug_generation;
++        free(dualsense_speaker);
++        return S_FALSE;
++    }
++
++    if (!strcmp(stream->device, dualsense_speaker))
++    {
++        if (pulse_stream_ready(stream))
++        {
++            TRACE("Skipping unchanged DualSense mono stream %p on %s.\n",
++                    stream, debugstr_a(dualsense_speaker));
++            if (target_container_valid)
++            {
++                stream->sony_controller_container_id = target_container_id;
++                stream->sony_controller_container_valid = TRUE;
++            }
++            stream->haptic_hotplug_generation = g_haptic_hotplug_generation;
++            stream->dualsense_mono_hotplug_generation = g_dualsense_mono_speaker_add_generation;
++            free(dualsense_speaker);
++            return S_OK;
++        }
++
++        free(dualsense_speaker);
++        return E_FAIL;
++    }
++
++    TRACE("Retargeting DualSense mono stream %p from %s to %s.\n",
++            stream, debugstr_a(stream->device), debugstr_a(dualsense_speaker));
++
++    remove_stream_from_period(stream);
++    stream->period = NULL;
++    pulse_stream_disconnect(stream);
++    free(stream->device);
++    stream->device = dualsense_speaker;
++    stream->timeline_start_period_time = 0;
++    stream->timeline_start_stream_time = 0;
++    stream->pa_started = FALSE;
++    stream->update_timing_info_pending = FALSE;
++
++    hr = pulse_stream_connect_dualsense_speaker(stream, stream->device, stream->period_bytes);
++    if (SUCCEEDED(hr))
++    {
++        if (target_container_valid)
++        {
++            stream->sony_controller_container_id = target_container_id;
++            stream->sony_controller_container_valid = TRUE;
++        }
++        stream->haptic_hotplug_generation = g_haptic_hotplug_generation;
++        stream->dualsense_mono_hotplug_generation = g_dualsense_mono_speaker_add_generation;
++        if (!stream->period)
++            pulse_add_stream_to_period(stream);
++        if (stream->started && pulse_stream_ready(stream) && pa_stream_is_corked(stream->stream))
++        {
++            success = 0;
++            if (!wait_pa_operation_complete(pa_stream_cork(stream->stream, 0, pulse_op_cb, &success)))
++                success = 0;
++            if (!success)
++                hr = E_FAIL;
++        }
++    }
++    else
++        WARN("Failed to retarget DualSense mono stream %p to %s: %#x.\n",
++                stream, debugstr_a(stream->device), (unsigned int)hr);
++
++    return hr;
++}
++
+ static HRESULT pulse_dualsense_mono_reconnect_internal(struct pulse_stream *stream, BOOL force)
+ {
+     const char *current_device = NULL;
+@@ -3454,7 +3435,7 @@
+         return AUDCLNT_E_DEVICE_INVALIDATED;
+     }
+
+-    device = get_dualsense_speaker_sink(stream->device);
++    device = get_dualsense_reconnect_sink(stream->device);
+     if (!device)
+     {
+         TRACE("DualSense speaker/effects sink is not currently available, generation %u -> %u.\n",
+@@ -3546,29 +3527,9 @@
+     return hr;
+ }
+
+-static void pulse_reconnect_dualsense_mono_streams(struct pulse_period *current_period)
+-{
+-    struct pulse_stream *stream, *next;
+-    unsigned int generation;
+-
+-    if (list_empty(&dualsense_mono_streams))
+-        return;
+-
+-    g_phys_lock();
+-    generation = g_dualsense_mono_hotplug_generation;
+-    g_phys_unlock();
+-
+-    LIST_FOR_EACH_ENTRY_SAFE(stream, next, &dualsense_mono_streams, struct pulse_stream, dualsense_mono_entry)
+-    {
+-        if (!stream->started)
+-            continue;
+-        if (stream->period == current_period && stream->dualsense_mono_hotplug_generation == generation
+-                && pulse_stream_ready(stream))
+-            continue;
+-
+-        if (stream->dualsense_mono_hotplug_generation != generation || !pulse_stream_ready(stream))
+-            pulse_dualsense_mono_reconnect(stream);
+-    }
++static HRESULT pulse_dualsense_pulse_haptic_reconnect(struct pulse_stream *stream)
++{
++    return pulse_dualsense_mono_reconnect_internal(stream, FALSE);
+ }
+
+ static char *find_dualsense_haptic_alsa_path(void)
+@@ -4916,7 +4877,7 @@
+                 WARN("Could not create split speaker stream for %s; retaining raw channel routing.\n",
+                         debugstr_a(split_speaker));
+         }
+-        if (dualsense_haptic_candidate)
++        if (SUCCEEDED(hr) && dualsense_haptic_candidate)
+         {
+             g_phys_lock();
+             stream->haptic_hotplug_generation = g_haptic_hotplug_generation;
+@@ -4924,7 +4885,7 @@
+             list_add_tail(&dualsense_haptic_streams, &stream->dualsense_haptic_entry);
+             stream->dualsense_haptic_registered = TRUE;
+         }
+-        if (dualsense_mono_candidate)
++        if (SUCCEEDED(hr) && dualsense_mono_candidate)
+         {
+             if (pulse_get_device_container_id(connect_device,
+                     &stream->sony_controller_container_id))
+@@ -4945,7 +4906,7 @@
+             list_add_tail(&dualsense_mono_streams, &stream->dualsense_mono_entry);
+             stream->dualsense_mono_registered = TRUE;
+         }
+-        if (SUCCEEDED(hr) && haptic_candidate &&
++        if (SUCCEEDED(hr) && haptic_candidate && !stream->dualsense_haptic_registered &&
+                 use_pipewire_dualsense_haptic_target())
+         {
+             list_add_tail(&dualsense_haptic_streams, &stream->dualsense_haptic_entry);
+@@ -4988,11 +4949,6 @@
+     BYTE *end;
+
+     if (!bytes) return 0;
+-    if (stream->dualsense_mono_registered)
+-    {
+-        list_remove(&stream->dualsense_mono_entry);
+-        stream->dualsense_mono_registered = FALSE;
+-    }
+
+     /* Adjust the buffer based on the volume for each channel */
+     channels = stream->ss.channels;
+@@ -5706,6 +5662,8 @@
+     {
+         if (pulse_stream_dualsense_mono(stream))
+             pulse_dualsense_mono_reconnect(stream);
++        else if (pulse_stream_dualsense_pulse_haptic(stream))
++            pulse_dualsense_pulse_haptic_reconnect(stream);
+
+         if (pulse_stream_ready(stream))
+         {
+@@ -5961,11 +5919,6 @@
+ }
+
+ static void pulse_wrap_buffer(struct pulse_stream *stream, BYTE *buffer, UINT32 written_bytes)
+-static HRESULT pulse_dualsense_pulse_haptic_reconnect(struct pulse_stream *stream)
+-{
+-    return pulse_dualsense_mono_reconnect_internal(stream, FALSE);
+-}
+-
+ {
+     UINT32 wri_offs_bytes = (stream->lcl_offs_bytes + stream->held_bytes) % stream->real_bufsize_bytes;
+     UINT32 chunk_bytes = stream->real_bufsize_bytes - wri_offs_bytes;
+@@ -5991,32 +5944,6 @@
+     pulse_lock();
+     if (!stream->locked || !params->written_frames)
+     {
+-static void pulse_reconnect_dualsense_pulse_haptic_streams(struct pulse_period *current_period)
+-{
+-    struct pulse_stream *stream, *next;
+-    unsigned int generation;
+-
+-    if (list_empty(&dualsense_haptic_streams))
+-        return;
+-
+-    g_phys_lock();
+-    generation = g_haptic_hotplug_generation;
+-    g_phys_unlock();
+-
+-    LIST_FOR_EACH_ENTRY_SAFE(stream, next, &dualsense_haptic_streams, struct pulse_stream,
+-            dualsense_haptic_entry)
+-    {
+-        if (!stream->started)
+-            continue;
+-        if (stream->period == current_period && stream->haptic_hotplug_generation == generation
+-                && pulse_stream_ready(stream))
+-            continue;
+-
+-        if (stream->haptic_hotplug_generation != generation || !pulse_stream_ready(stream))
+-            pulse_dualsense_pulse_haptic_reconnect(stream);
+-    }
+-}
+-
+         stream->locked = 0;
+         pulse_unlock();
+         params->result = params->written_frames ? AUDCLNT_E_OUT_OF_ORDER : S_OK;
+@@ -6035,11 +5962,6 @@
+         buffer = stream->local_buffer + (stream->lcl_offs_bytes + stream->held_bytes) % stream->real_bufsize_bytes;
+     else
+         buffer = stream->tmp_buffer;
+-    if (stream->dualsense_haptic_registered)
+-    {
+-        list_remove(&stream->dualsense_haptic_entry);
+-        stream->dualsense_haptic_registered = FALSE;
+-    }
+
+     written_bytes = params->written_frames * pa_frame_size(&stream->ss);
+     if (params->flags & AUDCLNT_BUFFERFLAGS_SILENT)
+@@ -6127,8 +6049,6 @@
+     {
+         *params->frames = stream->period_bytes / pa_frame_size(&stream->ss);
+         *params->flags = 0;
+-        else if (pulse_stream_dualsense_pulse_haptic(stream))
+-            pulse_dualsense_pulse_haptic_reconnect(stream);
+         if (packet->discont)
+             *params->flags |= AUDCLNT_BUFFERFLAGS_DATA_DISCONTINUITY;
+         if (params->devpos)
