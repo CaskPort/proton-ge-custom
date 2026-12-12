@@ -1,0 +1,149 @@
+name: Diagnostic WinePulse PR 9 compile only
+
+on:
+  push:
+    branches:
+      - diag/winepulse-pr9-compile
+    paths:
+      - .github/workflows/diag-winepulse-pr9-compile.yml
+
+permissions:
+  contents: read
+
+env:
+  # Fill with S, the full SHA of the reviewed source repair directly atop #9.
+  PROTON_SOURCE_SHA: 18d11cb938e74318e0179bea1786f3e288286ed4
+  PR9_BASE_SHA: c1e5bfc901ed59b02cfdd6a39b3cd3558c6a85dd
+  EXPECTED_WINE: 3b9048dec84a7ed3fe9cc9857d186fdfd4b6aba3
+  EXPECTED_STAGING: 04414fee61f7d283072d40905816b928875b2d4b
+  EXPECTED_PULSE_SHA256: ed2d5432d899c3d6850eb1bbc40cdbb25dc17bfe0293494ac83f82f20b102848
+  EXPECTED_STEAMRT4: registry.gitlab.steamos.cloud/proton/steamrt4/sdk/x86_64:4.0.20260714.251823-0
+
+jobs:
+  winepulse:
+    if: github.repository == 'CaskPort/proton-ge-custom' && !github.event.deleted
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Require an explicit reviewed source SHA
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ ! "$PROTON_SOURCE_SHA" =~ ^[0-9a-f]{40}$ ||
+                "$PROTON_SOURCE_SHA" == "$PR9_BASE_SHA" ||
+                "$PROTON_SOURCE_SHA" == "$GITHUB_SHA" ]]; then
+            echo "::error::Set the full reviewed source-candidate SHA, not the old PR head or launcher."
+            exit 1
+          fi
+
+      - name: Check out only the reviewed source candidate
+        uses: actions/checkout@v6
+        with:
+          repository: CaskPort/proton-ge-custom
+          ref: ${{ env.PROTON_SOURCE_SHA }}
+          fetch-depth: 0
+          fetch-tags: true
+          submodules: false
+          persist-credentials: false
+
+      - name: Verify source and submodule pins before preparation
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$(git rev-parse HEAD)" == "$PROTON_SOURCE_SHA" ]]
+          [[ "$(git rev-parse HEAD^)" == "$PR9_BASE_SHA" ]]
+          [[ "$(git rev-parse HEAD:wine)" == "$EXPECTED_WINE" ]]
+          [[ "$(git rev-parse HEAD:wine-staging)" == "$EXPECTED_STAGING" ]]
+          changed="$(git diff --name-only HEAD^ HEAD)"
+          expected=$'patches/proton-ds5-haptic/0210-winepulse-repair-layered-dualsense-structure.patch\npatches/protonprep-valve-staging.sh'
+          [[ "$changed" == "$expected" ]]
+          printf 'launcher=%s candidate=%s wine=%s staging=%s\n' \
+            "$GITHUB_SHA" "$PROTON_SOURCE_SHA" "$EXPECTED_WINE" "$EXPECTED_STAGING"
+
+      - name: Cleanup disk space
+        uses: endersonmenezes/free-disk-space@v3
+        with:
+          remove_android: true
+          remove_dotnet: true
+          remove_haskell: true
+          remove_tool_cache: true
+          remove_codeql: true
+          remove_docker_images: true
+          remove_swap: true
+          remove_packages: |
+            azure-cli google-cloud-cli google-chrome-stable firefox microsoft-edge-stable
+            postgresql* mysql* php* temurin-* *llvm* clang* mono-devel powershell dotnet-sdk-*
+          remove_folders: |
+            /usr/share/swift /usr/share/miniconda /usr/local/lib/node_modules
+            /usr/local/share/chromium /usr/local/share/powershell /usr/local/julia*
+            /usr/local/aws-cli /usr/local/aws-sam-cli /usr/share/gradle /usr/share/az*
+            /usr/local/.ghcup
+
+      - name: Prepare host
+        run: sudo apt update && sudo apt-get install -y ccache fontforge-nox
+
+      - name: Patch
+        shell: bash
+        run: |
+          git submodule update --init --filter=tree:0 --recursive
+          # Legacy fallback stays inside protonprep; mandatory failures stop before Make.
+          ./patches/protonprep-valve-staging.sh
+          # strip binaries at compile time to save space in the runner
+          patch -Np1 -i ./.github/patches/0001-build-strip-binaries-early.patch
+          mkdir ./build
+
+      - name: Verify prepared WinePulse source and SDK
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$(git -C wine rev-parse HEAD)" == "$EXPECTED_WINE" ]]
+          [[ "$(git -C wine-staging rev-parse HEAD)" == "$EXPECTED_STAGING" ]]
+          printf '%s  %s\n' "$EXPECTED_PULSE_SHA256" wine/dlls/winepulse.drv/pulse.c | sha256sum -c -
+          sdk="$(make --silent SRCDIR=. --file Makefile.in TARGET_ARCH=x86_64 get-steamrt-image)"
+          [[ "$sdk" == "$EXPECTED_STEAMRT4" ]]
+          printf 'SteamRT4 SDK tag: %s\n' "$sdk"
+      - name: Configure
+        shell: bash
+        working-directory: ./build
+        run: ../configure.sh --build-name=winepulse-pr9-compile --container-engine=docker
+
+      - name: Build and verify i386 and x86_64 WinePulse modules
+        shell: bash
+        working-directory: ./build
+        run: |
+          set -euo pipefail
+          export LC_ALL=C
+          [[ "$(git -C ../wine rev-parse HEAD)" == "$(git rev-parse HEAD:wine)" ]]
+          printf 'Patched WinePulse source (sha256): '
+          sha256sum ../wine/dlls/winepulse.drv/pulse.c
+
+          for arch in i386 x86_64; do
+            for output in pulse.o winepulse.so; do
+              path="obj-wine-$arch/dlls/winepulse.drv/$output"
+              if [[ -e "$path" || -L "$path" ]]; then
+                echo "::error::Refusing stale WinePulse output: $path"
+                exit 1
+              fi
+            done
+          done
+
+          make -j"$(nproc)" module=winepulse.drv module
+          cmp ../wine/dlls/winepulse.drv/pulse.c src-wine/dlls/winepulse.drv/pulse.c
+
+          check_elf() {
+            local path=$1 class=$2 type=$3 machine=$4
+            local header
+            if [[ ! -s "$path" || -L "$path" ]] ||
+               ! header=$(readelf -h "$path") ||
+               ! grep -Eq "Class:[[:space:]]+${class}[[:space:]]*$" <<< "$header" ||
+               ! grep -Eq "Type:[[:space:]]+${type}[[:space:]]" <<< "$header" ||
+               ! grep -Eq "Machine:[[:space:]]+${machine}[[:space:]]*$" <<< "$header"; then
+              echo "::error::Expected $class $type $machine at $path"
+              return 1
+            fi
+            sha256sum "$path"
+          }
+          check_elf obj-wine-i386/dlls/winepulse.drv/pulse.o ELF32 REL 'Intel 80386'
+          check_elf obj-wine-i386/dlls/winepulse.drv/winepulse.so ELF32 DYN 'Intel 80386'
+          check_elf obj-wine-x86_64/dlls/winepulse.drv/pulse.o ELF64 REL 'Advanced Micro Devices X86-64'
+          check_elf obj-wine-x86_64/dlls/winepulse.drv/winepulse.so ELF64 DYN 'Advanced Micro Devices X86-64'
