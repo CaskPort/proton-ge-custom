@@ -19,7 +19,7 @@
 
 **Proton 側は直接適用せず、Wine ピンの同一 blob を指定**（設定の静的確認）。
 - Wine ピンに同一 blob: [`patches/ge-staging-winex11-fixed-scancodes/0004-winecfg-Add-a-keyboard-layout-selection-config-optio.patch`](https://github.com/FurDra64/wine/blob/970db1881e1d5924d58f68cccac453587b149c75/patches/ge-staging-winex11-fixed-scancodes/0004-winecfg-Add-a-keyboard-layout-selection-config-optio.patch)（[series.conf:109](https://github.com/FurDra64/wine/blob/970db1881e1d5924d58f68cccac453587b149c75/patches/series.conf#L109) で指定）。
-- 補助経路で参照: [`patches/em10debug.sh:197`](../../../../../patches/em10debug.sh#L197)。標準適用の証拠ではない。
+- 補助経路で参照: [`patches/em10debug.sh:197`](https://github.com/CaskPort/proton-ge-custom/blob/5fb10f6e657045ca5b59b74c395860d6f1b9098f/patches/em10debug.sh#L197)。標準適用の証拠ではない。
 
 ## 差分の範囲
 

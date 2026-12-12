@@ -18,7 +18,7 @@
 ## 適用経路
 
 **Makefile の対象ビルドで指定**（設定の静的確認）。
-- Proton 側の指定: [`Makefile.in:308`](../../../Makefile.in#L308)。
+- Proton 側の指定: [`Makefile.in:308`](https://github.com/CaskPort/proton-ge-custom/blob/5fb10f6e657045ca5b59b74c395860d6f1b9098f/Makefile.in#L308)。
 
 ## 差分の範囲
 

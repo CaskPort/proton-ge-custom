@@ -18,9 +18,9 @@
 ## 適用経路
 
 **Proton 側は直接適用せず、Wine ピンの同一 blob を指定**（設定の静的確認）。
-- Proton 側の明示除外: [`patches/protonprep-valve-staging.sh:286`](../../../../patches/protonprep-valve-staging.sh#L286)。
+- Proton 側の明示除外: [`patches/protonprep-valve-staging.sh:286`](https://github.com/CaskPort/proton-ge-custom/blob/5fb10f6e657045ca5b59b74c395860d6f1b9098f/patches/protonprep-valve-staging.sh#L286)。
 - Wine ピンに同一 blob: [`patches/ge-em-fixups/0059-winewayland-release-tray-menu-keyboard-focus.patch`](https://github.com/FurDra64/wine/blob/970db1881e1d5924d58f68cccac453587b149c75/patches/ge-em-fixups/0059-winewayland-release-tray-menu-keyboard-focus.patch)（[series.conf:32](https://github.com/FurDra64/wine/blob/970db1881e1d5924d58f68cccac453587b149c75/patches/series.conf#L32) で指定）。
-- 補助経路で参照: [`patches/em10debug.sh:90`](../../../../patches/em10debug.sh#L90)。標準適用の証拠ではない。
+- 補助経路で参照: [`patches/em10debug.sh:90`](https://github.com/CaskPort/proton-ge-custom/blob/5fb10f6e657045ca5b59b74c395860d6f1b9098f/patches/em10debug.sh#L90)。標準適用の証拠ではない。
 
 ## 差分の範囲
 

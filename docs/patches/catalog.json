@@ -2379,7 +2379,7 @@
       "wine_blob_matches": [
         {
           "path": "patches/ge-ds5-haptic/disabled/0027-winepulse-skip-unchanged-dualsense-mono-reconnect.patch",
-          "series_line": 33
+          "series_line": null
         }
       ],
       "touched_paths": [
@@ -2409,7 +2409,7 @@
       "wine_blob_matches": [
         {
           "path": "patches/ge-ds5-haptic/disabled/0028-winepulse-refresh-dualsense-mono-only-after-hotplug.patch",
-          "series_line": 33
+          "series_line": null
         }
       ],
       "touched_paths": [
@@ -2439,7 +2439,7 @@
       "wine_blob_matches": [
         {
           "path": "patches/ge-ds5-haptic/disabled/0029-mmdevapi-keep-dualsense-mono-speaker-name-distinct.patch",
-          "series_line": 33
+          "series_line": null
         }
       ],
       "touched_paths": [
@@ -2648,7 +2648,7 @@
       "wine_blob_matches": [
         {
           "path": "patches/ge-ds5-haptic/disabled/0041-mmdevapi-prioritize-active-dualsense-mono-endpoints.patch",
-          "series_line": 33
+          "series_line": null
         }
       ],
       "touched_paths": [
@@ -2678,7 +2678,7 @@
       "wine_blob_matches": [
         {
           "path": "patches/ge-ds5-haptic/disabled/0042-mmdevapi-use-generic-dualsense-mono-speaker-name.patch",
-          "series_line": 33
+          "series_line": null
         }
       ],
       "touched_paths": [
@@ -2733,7 +2733,7 @@
       "wine_blob_matches": [
         {
           "path": "patches/ge-ds5-haptic/disabled/0044-mmdevapi-drop-stale-dualsense-mono-endpoints-on-hotplug.patch",
-          "series_line": 33
+          "series_line": null
         }
       ],
       "touched_paths": [
@@ -2764,7 +2764,7 @@
       "wine_blob_matches": [
         {
           "path": "patches/ge-ds5-haptic/disabled/0046-mmdevapi-hide-dualsense-mono-after-activation.patch",
-          "series_line": 33
+          "series_line": null
         }
       ],
       "touched_paths": [
@@ -2820,7 +2820,7 @@
       "wine_blob_matches": [
         {
           "path": "patches/ge-ds5-haptic/disabled/0048-winepulse-retarget-dualsense-mono-on-write.patch",
-          "series_line": 33
+          "series_line": null
         }
       ],
       "touched_paths": [
@@ -2875,7 +2875,7 @@
       "wine_blob_matches": [
         {
           "path": "patches/ge-ds5-haptic/disabled/0050-mmdevapi-filter-hidden-dualsense-mono-in-existing-collections.patch",
-          "series_line": 33
+          "series_line": null
         }
       ],
       "touched_paths": [
@@ -2905,7 +2905,7 @@
       "wine_blob_matches": [
         {
           "path": "patches/ge-ds5-haptic/disabled/0051-mmdevapi-remove-dualsense-pnp-audioendpoint-after-activation.patch",
-          "series_line": 33
+          "series_line": null
         }
       ],
       "touched_paths": [
@@ -2960,7 +2960,7 @@
       "wine_blob_matches": [
         {
           "path": "patches/ge-ds5-haptic/disabled/0053-mmdevapi-detach-activated-dualsense-mono-endpoints.patch",
-          "series_line": 33
+          "series_line": null
         }
       ],
       "touched_paths": [
@@ -3135,7 +3135,7 @@
       "wine_blob_matches": [
         {
           "path": "patches/ge-ds5-haptic/disabled/0059-mmdevapi-resignal-dualsense-mono-after-hotplug-batch.patch",
-          "series_line": 33
+          "series_line": null
         }
       ],
       "touched_paths": [
@@ -3215,7 +3215,7 @@
       "wine_blob_matches": [
         {
           "path": "patches/ge-ds5-haptic/disabled/0062-mmdevapi-keep-dualsense-mono-logical-endpoint-on-disconnect.patch",
-          "series_line": 33
+          "series_line": null
         }
       ],
       "touched_paths": [
@@ -3270,7 +3270,7 @@
       "wine_blob_matches": [
         {
           "path": "patches/ge-ds5-haptic/disabled/0064-winepulse-skip-unchanged-dualsense-mono-retargets.patch",
-          "series_line": 33
+          "series_line": null
         }
       ],
       "touched_paths": [
@@ -3300,7 +3300,7 @@
       "wine_blob_matches": [
         {
           "path": "patches/ge-ds5-haptic/disabled/0065-winepulse-keep-raw-dualsense-speaker-endpoint-ids-model-specific.patch",
-          "series_line": 33
+          "series_line": null
         }
       ],
       "touched_paths": [
@@ -3355,7 +3355,7 @@
       "wine_blob_matches": [
         {
           "path": "patches/ge-ds5-haptic/disabled/0067-mmdevapi-reactivate-hidden-dualsense-mono-endpoint-on-hotplug.patch",
-          "series_line": 33
+          "series_line": null
         }
       ],
       "touched_paths": [
@@ -3385,7 +3385,7 @@
       "wine_blob_matches": [
         {
           "path": "patches/ge-ds5-haptic/disabled/0068-mmdevapi-resignal-dualsense-mono-before-ending-render-hotplug.patch",
-          "series_line": 33
+          "series_line": null
         }
       ],
       "touched_paths": [
@@ -3415,7 +3415,7 @@
       "wine_blob_matches": [
         {
           "path": "patches/ge-ds5-haptic/disabled/0069-winepulse-retarget-dualsense-mono-after-committing-hotplug.patch",
-          "series_line": 33
+          "series_line": null
         }
       ],
       "touched_paths": [
@@ -3470,7 +3470,7 @@
       "wine_blob_matches": [
         {
           "path": "patches/ge-ds5-haptic/disabled/0071-winepulse-track-dualsense-speaker-streams-by-sink.patch",
-          "series_line": 33
+          "series_line": null
         }
       ],
       "touched_paths": [
@@ -3500,7 +3500,7 @@
       "wine_blob_matches": [
         {
           "path": "patches/ge-ds5-haptic/disabled/0072-winepulse-prefer-new-dualsense-speaker-on-retarget.patch",
-          "series_line": 33
+          "series_line": null
         }
       ],
       "touched_paths": [
@@ -3530,7 +3530,7 @@
       "wine_blob_matches": [
         {
           "path": "patches/ge-ds5-haptic/disabled/0073-winepulse-force-preferred-dualsense-mono-retarget.patch",
-          "series_line": 33
+          "series_line": null
         }
       ],
       "touched_paths": [
@@ -3560,7 +3560,7 @@
       "wine_blob_matches": [
         {
           "path": "patches/ge-ds5-haptic/disabled/0074-mmdevapi-resignal-matching-dualsense-mono-endpoint.patch",
-          "series_line": 33
+          "series_line": null
         }
       ],
       "touched_paths": [
@@ -3616,7 +3616,7 @@
       "wine_blob_matches": [
         {
           "path": "patches/ge-ds5-haptic/disabled/0076-mmdevapi-retire-old-hidden-dualsense-mono-endpoints.patch",
-          "series_line": 33
+          "series_line": null
         }
       ],
       "touched_paths": [
@@ -3646,7 +3646,7 @@
       "wine_blob_matches": [
         {
           "path": "patches/ge-ds5-haptic/disabled/0078-winepulse-use-stable-dualsense-edge-mono-endpoint-id.patch",
-          "series_line": 33
+          "series_line": null
         }
       ],
       "touched_paths": [
@@ -3702,7 +3702,7 @@
       "wine_blob_matches": [
         {
           "path": "patches/ge-ds5-haptic/disabled/0080-mmdevapi-keep-dualsense-mono-endpoint-active-on-unplug.patch",
-          "series_line": 33
+          "series_line": null
         }
       ],
       "touched_paths": [
@@ -3732,7 +3732,7 @@
       "wine_blob_matches": [
         {
           "path": "patches/ge-ds5-haptic/disabled/0081-mmdevapi-keep-dualsense-mono-audioendpoint-skipped.patch",
-          "series_line": 33
+          "series_line": null
         }
       ],
       "touched_paths": [
@@ -3787,7 +3787,7 @@
       "wine_blob_matches": [
         {
           "path": "patches/ge-ds5-haptic/disabled/0083-winepulse-keep-standard-sony-mono-endpoint-id-stable.patch",
-          "series_line": 33
+          "series_line": null
         }
       ],
       "touched_paths": [
@@ -3817,7 +3817,7 @@
       "wine_blob_matches": [
         {
           "path": "patches/ge-ds5-haptic/disabled/0084-winepulse-use-hifi-id-for-standard-sony-mono-endpoint.patch",
-          "series_line": 33
+          "series_line": null
         }
       ],
       "touched_paths": [
@@ -3847,7 +3847,7 @@
       "wine_blob_matches": [
         {
           "path": "patches/ge-ds5-haptic/disabled/0085-mmdevapi-register-fresh-dualsense-mono-audioendpoint.patch",
-          "series_line": 33
+          "series_line": null
         }
       ],
       "touched_paths": [
@@ -3902,7 +3902,7 @@
       "wine_blob_matches": [
         {
           "path": "patches/ge-ds5-haptic/disabled/0088-mmdevapi-resignal-fresh-sony-mono-endpoints-after-hotplug-settles.patch",
-          "series_line": 33
+          "series_line": null
         }
       ],
       "touched_paths": [
@@ -3932,7 +3932,7 @@
       "wine_blob_matches": [
         {
           "path": "patches/ge-ds5-haptic/disabled/0089-mmdevapi-resignal-current-default-after-sony-mono-hotplug.patch",
-          "series_line": 33
+          "series_line": null
         }
       ],
       "touched_paths": [
@@ -3962,7 +3962,7 @@
       "wine_blob_matches": [
         {
           "path": "patches/ge-ds5-haptic/disabled/0090-mmdevapi-prefer-visible-sony-mono-endpoints-before-default.patch",
-          "series_line": 33
+          "series_line": null
         }
       ],
       "touched_paths": [
@@ -3992,7 +3992,7 @@
       "wine_blob_matches": [
         {
           "path": "patches/ge-ds5-haptic/disabled/0091-mmdevapi-give-dualshock-mono-hotplug-a-second-settle-pass.patch",
-          "series_line": 33
+          "series_line": null
         }
       ],
       "touched_paths": [
@@ -4072,7 +4072,7 @@
       "wine_blob_matches": [
         {
           "path": "patches/ge-ds5-haptic/disabled/0094-mmdevapi-refresh-stale-collections-with-current-sony-speaker.patch",
-          "series_line": 33
+          "series_line": null
         }
       ],
       "touched_paths": [
@@ -4102,7 +4102,7 @@
       "wine_blob_matches": [
         {
           "path": "patches/ge-ds5-haptic/disabled/0095-mmdevapi-mimic-sony-speaker-replug-after-hotplug-settles.patch",
-          "series_line": 33
+          "series_line": null
         }
       ],
       "touched_paths": [
@@ -4132,7 +4132,7 @@
       "wine_blob_matches": [
         {
           "path": "patches/ge-ds5-haptic/disabled/0096-mmdevapi-publish-sony-speaker-interface-before-hotplug-notify.patch",
-          "series_line": 33
+          "series_line": null
         }
       ],
       "touched_paths": [
@@ -4187,7 +4187,7 @@
       "wine_blob_matches": [
         {
           "path": "patches/ge-ds5-haptic/disabled/0098-mmdevapi-replay-sony-hid-after-speaker-publication.patch",
-          "series_line": 33
+          "series_line": null
         }
       ],
       "touched_paths": [
@@ -4221,7 +4221,7 @@
       "wine_blob_matches": [
         {
           "path": "patches/ge-ds5-haptic/disabled/0099-sechost-release-sony-hid-after-speaker-in-all-processes.patch",
-          "series_line": 33
+          "series_line": null
         }
       ],
       "touched_paths": [
@@ -4251,7 +4251,7 @@
       "wine_blob_matches": [
         {
           "path": "patches/ge-ds5-haptic/disabled/0100-mmdevapi-notify-sony-speaker-after-local-hid-dispatch.patch",
-          "series_line": 33
+          "series_line": null
         }
       ],
       "touched_paths": [
@@ -4282,7 +4282,7 @@
       "wine_blob_matches": [
         {
           "path": "patches/ge-ds5-haptic/disabled/0101-mmdevapi-release-sony-hid-after-complete-audio-hotplug.patch",
-          "series_line": 33
+          "series_line": null
         }
       ],
       "touched_paths": [
@@ -4311,7 +4311,7 @@
       "wine_blob_matches": [
         {
           "path": "patches/ge-ds5-haptic/disabled/0102-setupapi-fail-SetupDiGetDeviceInterfaceAlias-instead-of-aborting.patch",
-          "series_line": 33
+          "series_line": null
         }
       ],
       "touched_paths": [
@@ -4368,7 +4368,7 @@
       "wine_blob_matches": [
         {
           "path": "patches/ge-ds5-haptic/disabled/0104-mmdevapi-keep-live-sony-speaker-collection-count-consistent.patch",
-          "series_line": 33
+          "series_line": null
         }
       ],
       "touched_paths": [
@@ -4398,7 +4398,7 @@
       "wine_blob_matches": [
         {
           "path": "patches/ge-ds5-haptic/disabled/0105-mmdevapi-keep-projected-sony-speaker-stable-during-enumeration.patch",
-          "series_line": 33
+          "series_line": null
         }
       ],
       "touched_paths": [
@@ -4528,7 +4528,7 @@
       "wine_blob_matches": [
         {
           "path": "patches/ge-ds5-haptic/disabled/0110-mmdevapi-optionally-keep-sony-speaker-endpoint-visible.patch",
-          "series_line": 33
+          "series_line": null
         }
       ],
       "touched_paths": [
@@ -4583,7 +4583,7 @@
       "wine_blob_matches": [
         {
           "path": "patches/ge-ds5-haptic/disabled/0112-sechost-resolve-sony-hid-container-through-usb-parent.patch",
-          "series_line": 33
+          "series_line": null
         }
       ],
       "touched_paths": [
@@ -4638,7 +4638,7 @@
       "wine_blob_matches": [
         {
           "path": "patches/ge-ds5-haptic/disabled/0114-winepulse-prefer-dualsense-non-event-haptic-stream.patch",
-          "series_line": 33
+          "series_line": null
         }
       ],
       "touched_paths": [
@@ -4668,7 +4668,7 @@
       "wine_blob_matches": [
         {
           "path": "patches/ge-ds5-haptic/disabled/0115-winepulse-request-aux-channels-for-pipewire-dualsense.patch",
-          "series_line": 33
+          "series_line": null
         }
       ],
       "touched_paths": [
@@ -4723,7 +4723,7 @@
       "wine_blob_matches": [
         {
           "path": "patches/ge-ds5-haptic/disabled/0117-winepulse-retarget-all-sony-effect-streams-on-hotplug.patch",
-          "series_line": 33
+          "series_line": null
         }
       ],
       "touched_paths": [
@@ -4802,7 +4802,7 @@
       "wine_blob_matches": [
         {
           "path": "patches/ge-ds5-haptic/disabled/0121-sechost-limit-sony-parent-fallback-to-opt-in-audio-path.patch",
-          "series_line": 33
+          "series_line": null
         }
       ],
       "touched_paths": [
@@ -4857,7 +4857,7 @@
       "wine_blob_matches": [
         {
           "path": "patches/ge-ds5-haptic/disabled/0123-mmdevapi-keep-default-sony-endpoint-cleanup.patch",
-          "series_line": 33
+          "series_line": null
         }
       ],
       "touched_paths": [
@@ -4887,7 +4887,7 @@
       "wine_blob_matches": [
         {
           "path": "patches/ge-ds5-haptic/disabled/0124-ds5-isolate-alternate-audio-path-from-default-hotplug.patch",
-          "series_line": 33
+          "series_line": null
         }
       ],
       "touched_paths": [
@@ -4996,7 +4996,7 @@
       "wine_blob_matches": [
         {
           "path": "patches/ge-ds5-haptic/disabled/0128-xinput-translate-sony-fallback-rumble.patch",
-          "series_line": 33
+          "series_line": null
         }
       ],
       "touched_paths": [
@@ -5182,7 +5182,7 @@
       "wine_blob_matches": [
         {
           "path": "patches/ge-ds5-haptic/disabled/0135-mmdevapi-use-native-sony-controller-audio-name.patch",
-          "series_line": 33
+          "series_line": null
         }
       ],
       "touched_paths": [
@@ -5241,7 +5241,7 @@
       "wine_blob_matches": [
         {
           "path": "patches/ge-ds5-haptic/disabled/0137-winepulse-keep-connected-haptics-on-endpoint-churn.patch",
-          "series_line": 33
+          "series_line": null
         }
       ],
       "touched_paths": [
@@ -5271,7 +5271,7 @@
       "wine_blob_matches": [
         {
           "path": "patches/ge-ds5-haptic/disabled/0138-winepulse-split-dualsense-speaker-and-haptic-channels.patch",
-          "series_line": 33
+          "series_line": null
         }
       ],
       "touched_paths": [
@@ -5301,7 +5301,7 @@
       "wine_blob_matches": [
         {
           "path": "patches/ge-ds5-haptic/disabled/0139-mmdevapi-use-stable-dualsense-ids-for-split-audio.patch",
-          "series_line": 33
+          "series_line": null
         }
       ],
       "touched_paths": [
@@ -5447,7 +5447,7 @@
       "wine_blob_matches": [
         {
           "path": "patches/ge-ds5-haptic/disabled/0144-mmdevapi-enable-death-stranding-bb-speaker.patch",
-          "series_line": 33
+          "series_line": null
         }
       ],
       "touched_paths": [
@@ -5502,7 +5502,7 @@
       "wine_blob_matches": [
         {
           "path": "patches/ge-ds5-haptic/disabled/0146-mmdevapi-preapply-death-stranding-output-selection.patch",
-          "series_line": 33
+          "series_line": null
         }
       ],
       "touched_paths": [
@@ -5532,7 +5532,7 @@
       "wine_blob_matches": [
         {
           "path": "patches/ge-ds5-haptic/disabled/0147-winepulse-pace-split-dualsense-stream-logically.patch",
-          "series_line": 33
+          "series_line": null
         }
       ],
       "touched_paths": [
@@ -5562,7 +5562,7 @@
       "wine_blob_matches": [
         {
           "path": "patches/ge-ds5-haptic/disabled/0148-winepulse-queue-split-dualsense-speaker-audio.patch",
-          "series_line": 33
+          "series_line": null
         }
       ],
       "touched_paths": [
@@ -5646,7 +5646,7 @@
       "wine_blob_matches": [
         {
           "path": "patches/ge-ds5-haptic/disabled/0151-winepulse-route-death-stranding-speaker-through-raw-pcm.patch",
-          "series_line": 33
+          "series_line": null
         }
       ],
       "touched_paths": [
@@ -5676,7 +5676,7 @@
       "wine_blob_matches": [
         {
           "path": "patches/ge-ds5-haptic/disabled/0152-mmdevapi-enable-death-stranding-environment-safely.patch",
-          "series_line": 33
+          "series_line": null
         }
       ],
       "touched_paths": [
@@ -5707,7 +5707,7 @@
       "wine_blob_matches": [
         {
           "path": "patches/ge-ds5-haptic/disabled/0153-kernelbase-trace-death-stranding-environment-rtpc.patch",
-          "series_line": 33
+          "series_line": null
         }
       ],
       "touched_paths": [
@@ -5737,7 +5737,7 @@
       "wine_blob_matches": [
         {
           "path": "patches/ge-ds5-haptic/disabled/0154-kernelbase-enable-death-stranding-environment-state.patch",
-          "series_line": 33
+          "series_line": null
         }
       ],
       "touched_paths": [
@@ -5766,7 +5766,7 @@
       "wine_blob_matches": [
         {
           "path": "patches/ge-ds5-haptic/disabled/0155-kernelbase-enable-death-stranding-environment-rtpc.patch",
-          "series_line": 33
+          "series_line": null
         }
       ],
       "touched_paths": [
@@ -5795,7 +5795,7 @@
       "wine_blob_matches": [
         {
           "path": "patches/ge-ds5-haptic/disabled/0156-kernelbase-trace-death-stranding-environment-events.patch",
-          "series_line": 33
+          "series_line": null
         }
       ],
       "touched_paths": [
@@ -5824,7 +5824,7 @@
       "wine_blob_matches": [
         {
           "path": "patches/ge-ds5-haptic/disabled/0157-kernelbase-trace-death-stranding-environment-routing.patch",
-          "series_line": 33
+          "series_line": null
         }
       ],
       "touched_paths": [
@@ -5853,7 +5853,7 @@
       "wine_blob_matches": [
         {
           "path": "patches/ge-ds5-haptic/disabled/0158-kernelbase-trace-death-stranding-output-routing.patch",
-          "series_line": 33
+          "series_line": null
         }
       ],
       "touched_paths": [
@@ -5882,7 +5882,7 @@
       "wine_blob_matches": [
         {
           "path": "patches/ge-ds5-haptic/disabled/0159-kernelbase-route-death-stranding-footsteps-to-controller.patch",
-          "series_line": 33
+          "series_line": null
         }
       ],
       "touched_paths": [
@@ -5962,7 +5962,7 @@
       "wine_blob_matches": [
         {
           "path": "patches/ge-ds5-haptic/disabled/0162-mmdevapi-detect-direct-profile-sony-audio-mode.patch",
-          "series_line": 33
+          "series_line": null
         }
       ],
       "touched_paths": [
@@ -6022,7 +6022,7 @@
       "wine_blob_matches": [
         {
           "path": "patches/ge-ds5-haptic/disabled/0164-ds5-make-death-stranding-audio-profile-independent.patch",
-          "series_line": 33
+          "series_line": null
         }
       ],
       "touched_paths": [
@@ -6057,7 +6057,7 @@
       "wine_blob_matches": [
         {
           "path": "patches/ge-ds5-haptic/disabled/0165-winepulse-retarget-sony-effects-on-profile-change.patch",
-          "series_line": 33
+          "series_line": null
         }
       ],
       "touched_paths": [
@@ -6087,7 +6087,7 @@
       "wine_blob_matches": [
         {
           "path": "patches/ge-ds5-haptic/disabled/0166-ds5-separate-death-stranding-environment-override.patch",
-          "series_line": 33
+          "series_line": null
         }
       ],
       "touched_paths": [
@@ -6118,7 +6118,7 @@
       "wine_blob_matches": [
         {
           "path": "patches/ge-ds5-haptic/disabled/0167-winepulse-retarget-sony-effects-during-device-refresh.patch",
-          "series_line": 33
+          "series_line": null
         }
       ],
       "touched_paths": [
@@ -6173,7 +6173,7 @@
       "wine_blob_matches": [
         {
           "path": "patches/ge-ds5-haptic/disabled/0169-mmdevapi-keep-sony-streams-alive-across-profile-replacement.patch",
-          "series_line": 33
+          "series_line": null
         }
       ],
       "touched_paths": [
@@ -6203,7 +6203,7 @@
       "wine_blob_matches": [
         {
           "path": "patches/ge-ds5-haptic/disabled/0170-mmdevapi-update-sony-profile-endpoints-in-place.patch",
-          "series_line": 33
+          "series_line": null
         }
       ],
       "touched_paths": [
@@ -6233,7 +6233,7 @@
       "wine_blob_matches": [
         {
           "path": "patches/ge-ds5-haptic/disabled/0171-mmdevapi-drop-stale-sony-profile-backend-names.patch",
-          "series_line": 33
+          "series_line": null
         }
       ],
       "touched_paths": [
@@ -6289,7 +6289,7 @@
       "wine_blob_matches": [
         {
           "path": "patches/ge-ds5-haptic/disabled/0173-ds5-select-windows-audio-mode-on-native-stream.patch",
-          "series_line": 33
+          "series_line": null
         }
       ],
       "touched_paths": [
@@ -6323,7 +6323,7 @@
       "wine_blob_matches": [
         {
           "path": "patches/ge-ds5-haptic/disabled/0174-mmdevapi-keep-sony-speaker-identity-in-direct-profile.patch",
-          "series_line": 33
+          "series_line": null
         }
       ],
       "touched_paths": [
@@ -6483,7 +6483,7 @@
       "wine_blob_matches": [
         {
           "path": "patches/ge-ds5-haptic/disabled/0185-winepulse-bind-sony-effects-to-physical-controller.patch",
-          "series_line": 33
+          "series_line": null
         }
       ],
       "touched_paths": [
@@ -6565,7 +6565,7 @@
       "wine_blob_matches": [
         {
           "path": "patches/ge-ds5-haptic/disabled/0188-mmdevapi-propagate-sony-mode-to-mix-format.patch",
-          "series_line": 33
+          "series_line": null
         }
       ],
       "touched_paths": [
@@ -6599,7 +6599,7 @@
       "wine_blob_matches": [
         {
           "path": "patches/ge-ds5-haptic/disabled/0189-winepulse-align-canonical-sony-endpoint-with-hid-order.patch",
-          "series_line": 33
+          "series_line": null
         }
       ],
       "touched_paths": [
@@ -6629,7 +6629,7 @@
       "wine_blob_matches": [
         {
           "path": "patches/ge-ds5-haptic/disabled/0190-winepulse-pair-speaker-effects-with-active-controller.patch",
-          "series_line": 33
+          "series_line": null
         }
       ],
       "touched_paths": [
@@ -6659,7 +6659,7 @@
       "wine_blob_matches": [
         {
           "path": "patches/ge-ds5-haptic/disabled/0191-route-sony-effects-by-active-hid-controller.patch",
-          "series_line": 33
+          "series_line": null
         }
       ],
       "touched_paths": [
@@ -6691,7 +6691,7 @@
       "wine_blob_matches": [
         {
           "path": "patches/ge-ds5-haptic/disabled/0192-winebus-expose-vitapad-as-dualshock4.patch",
-          "series_line": 33
+          "series_line": null
         }
       ],
       "touched_paths": [
@@ -6753,7 +6753,7 @@
       "wine_blob_matches": [
         {
           "path": "patches/ge-ds5-haptic/disabled/0194-winepulse-preserve-dualshock4-speaker-mix-format.patch",
-          "series_line": 33
+          "series_line": null
         }
       ],
       "touched_paths": [
@@ -6918,7 +6918,7 @@
       "wine_blob_matches": [
         {
           "path": "patches/ge-ds5-haptic/disabled/0200-xinput-do-not-treat-steam-discovery-hints-as-ownership.patch",
-          "series_line": 33
+          "series_line": null
         }
       ],
       "touched_paths": [
@@ -6947,7 +6947,7 @@
       "wine_blob_matches": [
         {
           "path": "patches/ge-ds5-haptic/disabled/0201-xinput-allow-automatic-sony-discovery-for-persistent-slots.patch",
-          "series_line": 33
+          "series_line": null
         }
       ],
       "touched_paths": [
@@ -6977,7 +6977,7 @@
       "wine_blob_matches": [
         {
           "path": "patches/ge-ds5-haptic/disabled/0202-dinput-exclude-generic-reads-from-sony-native-takeover.patch",
-          "series_line": 33
+          "series_line": null
         }
       ],
       "touched_paths": [
@@ -7064,7 +7064,7 @@
       "wine_blob_matches": [
         {
           "path": "patches/ge-ds5-haptic/disabled/0205-mmdevapi-refresh-death-stranding-default-speaker-on-hotplug.patch",
-          "series_line": 33
+          "series_line": null
         }
       ],
       "touched_paths": [
@@ -7094,7 +7094,7 @@
       "wine_blob_matches": [
         {
           "path": "patches/ge-ds5-haptic/disabled/0206-mmdevapi-restore-mhwilds-sony-usb-audio-discovery.patch",
-          "series_line": 33
+          "series_line": null
         }
       ],
       "touched_paths": [
@@ -7724,7 +7724,7 @@
       "wine_blob_matches": [
         {
           "path": "patches/ge-em-fixups/disabled/0008-kernelbase-recognize-EOS-EAC-launcher-filenames.patch",
-          "series_line": 32
+          "series_line": null
         }
       ],
       "touched_paths": [
@@ -7752,7 +7752,7 @@
       "wine_blob_matches": [
         {
           "path": "patches/ge-em-fixups/disabled/0010-winewayland-avoid-deadlocks-with-update-client-surfaces.patch",
-          "series_line": 32
+          "series_line": null
         }
       ],
       "touched_paths": [
@@ -7780,7 +7780,7 @@
       "wine_blob_matches": [
         {
           "path": "patches/ge-em-fixups/disabled/0011-winewayland-fill-frameless-fullscreen-client-surfaces.patch",
-          "series_line": 32
+          "series_line": null
         }
       ],
       "touched_paths": [
@@ -7808,7 +7808,7 @@
       "wine_blob_matches": [
         {
           "path": "patches/ge-em-fixups/disabled/0012-winewayland-handle-window-state-unlock-callback.patch",
-          "series_line": 32
+          "series_line": null
         }
       ],
       "touched_paths": [
@@ -7836,7 +7836,7 @@
       "wine_blob_matches": [
         {
           "path": "patches/ge-em-fixups/disabled/0017-winewayland-fix-output-removal-locking-and-lifetime.patch",
-          "series_line": 32
+          "series_line": null
         }
       ],
       "touched_paths": [
@@ -7866,7 +7866,7 @@
       "wine_blob_matches": [
         {
           "path": "patches/ge-em-fixups/disabled/0019-winewayland-preserve-fullscreen-clients-across-transient-hide.patch",
-          "series_line": 32
+          "series_line": null
         }
       ],
       "touched_paths": [
@@ -7894,7 +7894,7 @@
       "wine_blob_matches": [
         {
           "path": "patches/ge-em-fixups/disabled/0022-winewayland-host-fullscreen-backing-windows-below-render-owner.patch",
-          "series_line": 32
+          "series_line": null
         }
       ],
       "touched_paths": [
@@ -7973,7 +7973,7 @@
       "wine_blob_matches": [
         {
           "path": "patches/ge-em-fixups/disabled/0038-win32u-release-user-lock-before-updating-surface-regions.patch",
-          "series_line": 32
+          "series_line": null
         }
       ],
       "touched_paths": [
@@ -8034,7 +8034,7 @@
       "wine_blob_matches": [
         {
           "path": "patches/ge-em-fixups/disabled/0041-ntdll-terminate-on-contended-srw-locks-during-process-exit.patch",
-          "series_line": 32
+          "series_line": null
         }
       ],
       "touched_paths": [
@@ -8065,7 +8065,7 @@
       "wine_blob_matches": [
         {
           "path": "patches/ge-em-fixups/disabled/0042-winewayland-account-for-hidden-frames-in-size-limits.patch",
-          "series_line": 32
+          "series_line": null
         }
       ],
       "touched_paths": [
@@ -8117,7 +8117,7 @@
       "wine_blob_matches": [
         {
           "path": "patches/ge-em-fixups/disabled/0045-winewayland-convert-pointer-warps-to-surface-local-coordinates.patch",
-          "series_line": 32
+          "series_line": null
         }
       ],
       "touched_paths": [
@@ -8168,7 +8168,7 @@
       "wine_blob_matches": [
         {
           "path": "patches/ge-em-fixups/disabled/0048-winewayland-preserve-em11-output-and-token-lifetimes.patch",
-          "series_line": 32
+          "series_line": null
         }
       ],
       "touched_paths": [
@@ -8197,7 +8197,7 @@
       "wine_blob_matches": [
         {
           "path": "patches/ge-em-fixups/disabled/0049-winewayland-hide-thin-frames-around-fullscreen-clients.patch",
-          "series_line": 32
+          "series_line": null
         }
       ],
       "touched_paths": [
@@ -8247,7 +8247,7 @@
       "wine_blob_matches": [
         {
           "path": "patches/ge-em-fixups/disabled/0051-winewayland-set-client-surface-opaque-region-from-swapchain-alpha.patch",
-          "series_line": 32
+          "series_line": null
         }
       ],
       "touched_paths": [
@@ -8275,7 +8275,7 @@
       "wine_blob_matches": [
         {
           "path": "patches/ge-em-fixups/disabled/0052-winewayland-dispatch-clipboard-work-on-windows-thread.patch",
-          "series_line": 32
+          "series_line": null
         }
       ],
       "touched_paths": [
@@ -8358,7 +8358,7 @@
       "wine_blob_matches": [
         {
           "path": "patches/ge-em-fixups/disabled/0055-winewayland-reject-owner-hints-from-owned-dialogs.patch",
-          "series_line": 32
+          "series_line": null
         }
       ],
       "touched_paths": [
@@ -8486,7 +8486,7 @@
       "wine_blob_matches": [
         {
           "path": "patches/ge-em-fixups/disabled/0060-winewayland-preserve-cursor-across-surface-recreation.patch",
-          "series_line": 32
+          "series_line": null
         }
       ],
       "touched_paths": [
@@ -8602,7 +8602,7 @@
       "wine_blob_matches": [
         {
           "path": "patches/ge-em-fixups/disabled/0064-winewayland-preserve-fixed-size-configure-geometry.patch",
-          "series_line": 32
+          "series_line": null
         }
       ],
       "touched_paths": [
@@ -8658,7 +8658,7 @@
       "wine_blob_matches": [
         {
           "path": "patches/ge-em-fixups/disabled/0066-winewayland-respect-output-hdr-state.patch",
-          "series_line": 32
+          "series_line": null
         }
       ],
       "touched_paths": [
@@ -8687,7 +8687,7 @@
       "wine_blob_matches": [
         {
           "path": "patches/ge-em-fixups/disabled/0069-wine-detect-gamescope-hdr-and-honor-opt-outs.patch",
-          "series_line": 32
+          "series_line": null
         }
       ],
       "touched_paths": [
@@ -8719,7 +8719,7 @@
       "wine_blob_matches": [
         {
           "path": "patches/ge-em-fixups/disabled/0070-winewayland-detect-hdr-without-windows-image-descriptions.patch",
-          "series_line": 32
+          "series_line": null
         }
       ],
       "touched_paths": [
@@ -8748,7 +8748,7 @@
       "wine_blob_matches": [
         {
           "path": "patches/ge-em-fixups/disabled/0072-winewayland-destroy-owned-popups-before-their-parent-role.patch",
-          "series_line": 32
+          "series_line": null
         }
       ],
       "touched_paths": [
@@ -8804,7 +8804,7 @@
       "wine_blob_matches": [
         {
           "path": "patches/ge-em-fixups/disabled/0075-winewayland-add-explicit-force-hdr-override.patch",
-          "series_line": 32
+          "series_line": null
         }
       ],
       "touched_paths": [

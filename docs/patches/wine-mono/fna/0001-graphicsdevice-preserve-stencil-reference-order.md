@@ -18,7 +18,7 @@
 ## 適用経路
 
 **Wine-Mono 準備で指定**（設定の静的確認）。
-- Proton 側の指定: [`patches/wine-mono/prepare.sh:44`](../../../../patches/wine-mono/prepare.sh#L44)。
+- Proton 側の指定: [`patches/wine-mono/prepare.sh:44`](https://github.com/CaskPort/proton-ge-custom/blob/5fb10f6e657045ca5b59b74c395860d6f1b9098f/patches/wine-mono/prepare.sh#L44)。
 
 ## 差分の範囲
 

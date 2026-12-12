@@ -18,7 +18,7 @@
 ## 適用経路
 
 **Proton 準備スクリプトで指定**（設定の静的確認）。
-- Proton 側の指定: [`patches/protonprep-valve-staging.sh:715`](../../../patches/protonprep-valve-staging.sh#L715)。
+- Proton 側の指定: [`patches/protonprep-valve-staging.sh:715`](https://github.com/CaskPort/proton-ge-custom/blob/5fb10f6e657045ca5b59b74c395860d6f1b9098f/patches/protonprep-valve-staging.sh#L715)。
 
 ## 差分の範囲
 

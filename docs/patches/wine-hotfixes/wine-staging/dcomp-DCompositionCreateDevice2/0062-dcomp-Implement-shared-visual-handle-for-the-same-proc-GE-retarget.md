@@ -18,7 +18,7 @@
 ## 適用経路
 
 **Proton 準備スクリプトで指定**（設定の静的確認）。
-- Proton 側の指定: [`patches/protonprep-valve-staging.sh:510`](../../../../../patches/protonprep-valve-staging.sh#L510)。
+- Proton 側の指定: [`patches/protonprep-valve-staging.sh:510`](https://github.com/CaskPort/proton-ge-custom/blob/5fb10f6e657045ca5b59b74c395860d6f1b9098f/patches/protonprep-valve-staging.sh#L510)。
 - 注記: 前処理の説明では、Wine 側の子ウィンドウ描画との protocol.def の競合を避ける版。通常の Staging 一括処理ではなく手動の 0061 の後に入り、0065 は後段（前処理 375–382、509–515 行）。
 
 ## 差分の範囲

@@ -18,9 +18,9 @@
 ## 適用経路
 
 **Proton 側は直接適用せず、Wine ピンの同一 blob を指定**（設定の静的確認）。
-- Proton 側の明示除外: [`patches/protonprep-valve-staging.sh:738`](../../../patches/protonprep-valve-staging.sh#L738)。
+- Proton 側の明示除外: [`patches/protonprep-valve-staging.sh:738`](https://github.com/CaskPort/proton-ge-custom/blob/5fb10f6e657045ca5b59b74c395860d6f1b9098f/patches/protonprep-valve-staging.sh#L738)。
 - Wine ピンに同一 blob: [`patches/ge-ds5-haptic/0024-winepulse-keep-audio-hotplug-worker-alive-before-mainloop.patch`](https://github.com/FurDra64/wine/blob/970db1881e1d5924d58f68cccac453587b149c75/patches/ge-ds5-haptic/0024-winepulse-keep-audio-hotplug-worker-alive-before-mainloop.patch)（[series.conf:33](https://github.com/FurDra64/wine/blob/970db1881e1d5924d58f68cccac453587b149c75/patches/series.conf#L33) で指定）。
-- 補助経路で参照: [`patches/em10debug.sh:227`](../../../patches/em10debug.sh#L227)。標準適用の証拠ではない。
+- 補助経路で参照: [`patches/em10debug.sh:227`](https://github.com/CaskPort/proton-ge-custom/blob/5fb10f6e657045ca5b59b74c395860d6f1b9098f/patches/em10debug.sh#L227)。標準適用の証拠ではない。
 
 ## 差分の範囲
 

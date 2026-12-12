@@ -18,9 +18,9 @@
 ## 適用経路
 
 **Proton 側で明示除外**（設定の静的確認）。
-- Proton 側の明示除外: [`patches/protonprep-valve-staging.sh:729`](../../../patches/protonprep-valve-staging.sh#L729)。
-- Wine ピンに同一 blob は確認できなかった。別の版や上流で同等の変更が入っているかは未確認。
-- 補助経路で参照: [`patches/em10debug.sh:227`](../../../patches/em10debug.sh#L227)。標準適用の証拠ではない。
+- Proton 側の明示除外: [`patches/protonprep-valve-staging.sh:729`](https://github.com/CaskPort/proton-ge-custom/blob/5fb10f6e657045ca5b59b74c395860d6f1b9098f/patches/protonprep-valve-staging.sh#L729)。
+- 固定 Wine コミットの patches/ 配下に同一 blob はない。別の版や上流で同等の変更が入っているかは未確認。
+- 補助経路で参照: [`patches/em10debug.sh:227`](https://github.com/CaskPort/proton-ge-custom/blob/5fb10f6e657045ca5b59b74c395860d6f1b9098f/patches/em10debug.sh#L227)。標準適用の証拠ではない。
 
 ## 差分の範囲
 

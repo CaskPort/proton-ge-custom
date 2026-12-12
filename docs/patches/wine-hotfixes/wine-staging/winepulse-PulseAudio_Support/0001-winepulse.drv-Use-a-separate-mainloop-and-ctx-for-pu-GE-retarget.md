@@ -18,7 +18,7 @@
 ## 適用経路
 
 **Proton 準備スクリプトで指定**（設定の静的確認）。
-- Proton 側の指定: [`patches/protonprep-valve-staging.sh:534`](../../../../../patches/protonprep-valve-staging.sh#L534)。
+- Proton 側の指定: [`patches/protonprep-valve-staging.sh:534`](https://github.com/CaskPort/proton-ge-custom/blob/5fb10f6e657045ca5b59b74c395860d6f1b9098f/patches/protonprep-valve-staging.sh#L534)。
 - 注記: 前処理の説明では先行する DualSense 系列 0022 の待機処理を維持するため PulseAudio プローブをリターゲット（前処理 527–534 行）。実機でのオーディオ動作は未確認。
 
 ## 差分の範囲

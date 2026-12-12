@@ -18,8 +18,8 @@
 ## 適用経路
 
 **Proton 側で明示除外**（設定の静的確認）。
-- Proton 側の明示除外: [`patches/protonprep-valve-staging.sh:142`](../../../../patches/protonprep-valve-staging.sh#L142)。
-- Wine ピンに同一 blob は確認できなかった。別の版や上流で同等の変更が入っているかは未確認。
+- Proton 側の明示除外: [`patches/protonprep-valve-staging.sh:142`](https://github.com/CaskPort/proton-ge-custom/blob/5fb10f6e657045ca5b59b74c395860d6f1b9098f/patches/protonprep-valve-staging.sh#L142)。
+- 固定 Wine コミットの patches/ 配下に同一 blob はない。別の版や上流で同等の変更が入っているかは未確認。
 - 注記: 準備スクリプトが DXVK 3c40ca1b への取り込みを記載。基準 DXVK での同等性はこの台帳では再検証していない。
 
 ## 差分の範囲

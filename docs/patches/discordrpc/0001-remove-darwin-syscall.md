@@ -18,7 +18,7 @@
 ## 適用経路
 
 **Makefile の対象ビルドで指定**（設定の静的確認）。
-- Proton 側の指定: [`Makefile.in:731`](../../../Makefile.in#L731)。
+- Proton 側の指定: [`Makefile.in:731`](https://github.com/CaskPort/proton-ge-custom/blob/5fb10f6e657045ca5b59b74c395860d6f1b9098f/Makefile.in#L731)。
 - 注記: 表題は元のブリッジ追加を指すが、このファイルで確認できる差分は src/bridge-sc.c の Darwin 向け処理の整理に限られる。
 
 ## 差分の範囲

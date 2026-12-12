@@ -18,7 +18,7 @@
 ## 適用経路
 
 **Proton 準備スクリプトで指定**（設定の静的確認）。
-- Proton 側の指定: [`patches/protonprep-valve-staging.sh:139`](../../../patches/protonprep-valve-staging.sh#L139)。
+- Proton 側の指定: [`patches/protonprep-valve-staging.sh:139`](https://github.com/CaskPort/proton-ge-custom/blob/5fb10f6e657045ca5b59b74c395860d6f1b9098f/patches/protonprep-valve-staging.sh#L139)。
 - 注記: 前処理は Wine 側の対応するウィンドウ活性化パッチと対になると説明する（138–139 行）。DXVK 単体の設定でゲーム起動を保証しない。
 
 ## 差分の範囲

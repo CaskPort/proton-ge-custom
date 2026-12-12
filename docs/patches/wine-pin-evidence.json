@@ -1,10 +1,76 @@
 {
   "apply_blob": "f298d5a596e349fed98d64d24c4324b9db3819be",
-  "matches": {
+  "patch_inventory": {
+    "00ae2a28a9ddca37c323fa5ec0db1c8d1aaba8b7": [
+      {
+        "path": "patches/websocket-frames/0004-chunked-indicate.patch",
+        "series_line": 18
+      }
+    ],
+    "00ee83fd28b1dbb2fa3715b2bd410012aa3a916a": [
+      {
+        "path": "patches/ge-ds5-haptic/0026-mmdevapi-avoid-dualsense-mono-endpoint-readd-churn.patch",
+        "series_line": 33
+      }
+    ],
+    "00fab88d888568071b58fb532cbb18cc04574fed": [
+      {
+        "path": "patches/ge-ds5-haptic/disabled/0061-winepulse-use-stable-dualsense-mono-endpoint-id.patch",
+        "series_line": null
+      }
+    ],
+    "011338108b3e0f4c9fbb877b2ab58eba76a8bb88": [
+      {
+        "path": "patches/ge-video-rework/0091-winedmo-flush-downstream-before-locking-the-pins-when-seeking.patch",
+        "series_line": 152
+      }
+    ],
+    "01245d291b65ccb31bbce60de284a7620840e3e6": [
+      {
+        "path": "patches/ge-wineland-child-rendering/0080-win32u-Ignore-empty-Vulkan-presentation-geometry.patch",
+        "series_line": 154
+      }
+    ],
+    "01ca0ef19206137d7d0c07941df9d5cc0057ac3b": [
+      {
+        "path": "patches/ge-ds5-haptic/0107-winebus-optionally-map-sony-hidraw-devices-to-xinput.patch",
+        "series_line": 33
+      }
+    ],
+    "01dac70289f7aa712fa11fb0552136ca2a0139ae": [
+      {
+        "path": "patches/valve-d3dx10/0005-save-dxt10-dds-to-memory.patch",
+        "series_line": 148
+      }
+    ],
     "01fb7000a1b152f008a61506879f26f9379b67bf": [
       {
         "path": "patches/ge-bluetooth-le-0006-windows.devices.bluetooth-Wait-for-GATT-service-devi/0006-windows.devices.bluetooth-Wait-for-GATT-service-devi.patch",
         "series_line": null
+      }
+    ],
+    "0230506057c17cb558f5ba22582da91ae9dd1bd0": [
+      {
+        "path": "patches/ge-wine-wayland/0118-winewayland-Implement-monitor-ranking-to-determine-p.patch",
+        "series_line": 153
+      }
+    ],
+    "02324f450e6c0afcb166be952e00185e647804be": [
+      {
+        "path": "patches/ge-video-rework/0084-winedmo-probe-http-hls-segments-without-extension-checks.patch",
+        "series_line": 152
+      }
+    ],
+    "02659fad9ba4e224633719f28122b548bb4a54d8": [
+      {
+        "path": "patches/ge-em-fixups/disabled/0027-win32u-winewayland-retire-background-Vulkan-presenters-locally.patch",
+        "series_line": null
+      }
+    ],
+    "02ca4bb25235be97e0e2a1eb9083fe120343c4a3": [
+      {
+        "path": "patches/ge-wine-wayland/0160-wdfldr.sys-Populate-function-table-for-WdfDriverMini.patch",
+        "series_line": 153
       }
     ],
     "038f71aab960399bc6eb6f384989358e5adac672": [
@@ -13,16 +79,94 @@
         "series_line": 33
       }
     ],
+    "03beed31fd5125eab12dd30a12389b2997748407": [
+      {
+        "path": "patches/valve-d3dx10/0001-create-async-shader-resource-view-processor.patch",
+        "series_line": 148
+      }
+    ],
+    "0456c8042ddcb9b8c3022bc798f6dfef3d1d09b6": [
+      {
+        "path": "patches/ge-game-eac_60101_timeout/0001-eac_60101_timeout.patch",
+        "series_line": 38
+      }
+    ],
+    "0464bcfe24b8ec9ac860e43559700c985e2c0c8d": [
+      {
+        "path": "patches/ge-video-rework/0016-mf-resolve-embedded-bytestream-media-from-current-position.patch",
+        "series_line": 152
+      }
+    ],
+    "05c79c6f95ae29c84b4135c9bbe53b228a14f4a2": [
+      {
+        "path": "patches/ge-wine-wayland/0114-win32u-Implement-dead-key-support-for-MAPVK_VK_TO_CH.patch",
+        "series_line": 153
+      }
+    ],
+    "0604c6727220943521f92bf825e13464fae5d30f": [
+      {
+        "path": "patches/ge-ds5-haptic/disabled/0209-sony-fix-bluetooth-dualshock4-xinput-rumble.patch",
+        "series_line": null
+      }
+    ],
+    "062edd4ce5c27b4abb125440462ee5fe9aedcaa0": [
+      {
+        "path": "patches/ge-wine-wayland/0143-win32u-Add-WINE_ENABLE_HARDWARE_SCHEDULING-option.patch",
+        "series_line": 153
+      }
+    ],
     "065f99bfd94f7db978b73efd88afda20713f8175": [
       {
         "path": "patches/ge-staging-winex11-fixed-scancodes/0002-winex11-Always-create-the-HKCU-configuration-registr.patch",
         "series_line": 109
       }
     ],
+    "06cc6db39fa2638eb51b4f872000ad0a9cc9679a": [
+      {
+        "path": "patches/ge-wine-wayland/0050-winewayland-respect-size-hint-when-restoring-from-ti.patch",
+        "series_line": 153
+      }
+    ],
+    "06f2efe7609e6c1e9384ca39cd09e6e64bcee9e6": [
+      {
+        "path": "patches/ge-wine-wayland/0133-amdxc-Don-t-print-fixme-for-IAmdExtD3DDevice1.patch",
+        "series_line": 153
+      }
+    ],
+    "073c646fc39f1ff7faa7200311a0f15c35d0373a": [
+      {
+        "path": "patches/ge-wineland-child-rendering/0076-winewayland-Defer-roleless-OpenGL-client-presents.patch",
+        "series_line": 154
+      }
+    ],
     "0751f2caf1dade3bc01d1cac1ef150e4a8c52b39": [
       {
         "path": "patches/ge-ds5-haptic/disabled/0102-setupapi-fail-SetupDiGetDeviceInterfaceAlias-instead-of-aborting.patch",
-        "series_line": 33
+        "series_line": null
+      }
+    ],
+    "08458aa9d210ac8e689b37eeb9b06769dceeb22b": [
+      {
+        "path": "patches/ge-wineland-child-rendering/0075-winewayland-Retire-frame-callbacks-across-client-r.patch",
+        "series_line": 154
+      }
+    ],
+    "08a33bb027fed632afc0acd67790f5f94a669a13": [
+      {
+        "path": "patches/ge-video-rework/0061-qasf-deliver-compressed-asf-streams.patch",
+        "series_line": 152
+      }
+    ],
+    "091291fafaf79acd95c0e846d594aaff6ae3cca3": [
+      {
+        "path": "patches/ge-video-rework/0069-winedmo-negotiate-coded-h264-yuy2-output.patch",
+        "series_line": 152
+      }
+    ],
+    "0929008770d3ae438c195177ff029d16ad5066ff": [
+      {
+        "path": "patches/ge-em-fixups/0056-win32u-preserve-xembed-tray-on-mutter.patch",
+        "series_line": 32
       }
     ],
     "096465182d1d965ee46200d4e212c01cf2d74e4a": [
@@ -31,22 +175,88 @@
         "series_line": 32
       }
     ],
+    "0998f613f6d8b87faff9ea890392576a738fe0b2": [
+      {
+        "path": "patches/ge-wine-wayland/0203-winewayland-Detach-color-management-surface-when-nee.patch",
+        "series_line": 153
+      }
+    ],
+    "09a960d40982342c25f3be63726043f48d0316b1": [
+      {
+        "path": "patches/ge-em-fixups/disabled/winewayland-ignore-steam-desktop-virtual-controller.patch",
+        "series_line": null
+      }
+    ],
+    "0a0edad54ecb0ed11ca773a56f24f234ea185aa4": [
+      {
+        "path": "patches/ge-em-fixups/disabled/0028-win32u-winewayland-preserve-GDI-over-native-window-content.patch",
+        "series_line": null
+      }
+    ],
+    "0ae507732005188e2893b8e07fcb197420c75c1b": [
+      {
+        "path": "patches/ge-wine-wayland/0184-winewayland-Set-an-event-queue-name-for-the-buffer-q.patch",
+        "series_line": 153
+      }
+    ],
+    "0b520b8af125f32094ce89ba4be784dfc67f0c83": [
+      {
+        "path": "patches/ge-ds5-haptic/0106-winmm-compact-successfully-enumerated-mmdevices.patch",
+        "series_line": 33
+      }
+    ],
     "0b7cff48ac022c2bea77be567330d9283d0d7d25": [
       {
         "path": "patches/ge-ds5-haptic/0207-mmdevapi-preserve-shared-sony-endpoint-properties-on-startup.patch",
         "series_line": 33
       }
     ],
+    "0bb1d50cc48e0b175044bb6468be117d3119576c": [
+      {
+        "path": "patches/valve-hack-winegstreamer/0307-set-gst-gl-window.patch",
+        "series_line": 144
+      }
+    ],
+    "0bce48d13999d70927b035040034d018fe098f0a": [
+      {
+        "path": "patches/ge-video-rework/0058-mf-preserve-natural-presentation-completion.patch",
+        "series_line": 152
+      }
+    ],
+    "0bcf7e2ab57be9973d97e08f1e57d3c3d993c56c": [
+      {
+        "path": "patches/ge-video-rework/0039-mfmediaengine-bridge-live-video-frames.patch",
+        "series_line": 152
+      }
+    ],
+    "0bd641b4fee6a47c6f7a27ab4ef0853134029a2a": [
+      {
+        "path": "patches/ge-wine-wayland/0150-amdxc-Check-for-compatible-hardware-for-auto-upgrade.patch",
+        "series_line": 153
+      }
+    ],
+    "0be2423f6dd531ef807c69623a1b3d954f736116": [
+      {
+        "path": "patches/valve-audio/0004-winepulse-create-container-id-from-udev.patch",
+        "series_line": 27
+      }
+    ],
+    "0c4679d24fa061656b84b4a1e4f1cd7812614d05": [
+      {
+        "path": "patches/ge-wine-wayland/0157-ntoskrnl-Implement-PsGetProcessExitStatus.patch",
+        "series_line": 153
+      }
+    ],
     "0c9f266962b2e1b1783b11dae38300d79b644fed": [
       {
         "path": "patches/ge-ds5-haptic/disabled/0089-mmdevapi-resignal-current-default-after-sony-mono-hotplug.patch",
-        "series_line": 33
+        "series_line": null
       }
     ],
     "0cea6b8ad9c82efa97573e75325490b48e5e0cec": [
       {
         "path": "patches/ge-em-fixups/disabled/0064-winewayland-preserve-fixed-size-configure-geometry.patch",
-        "series_line": 32
+        "series_line": null
       }
     ],
     "0d9ea310e5dd55032677bbb6bb37de26d21cd2d6": [
@@ -55,28 +265,82 @@
         "series_line": 36
       }
     ],
+    "0fe2738952392626dbde884a6ec7c7247fe0b1b9": [
+      {
+        "path": "patches/ge-wineland-child-rendering/0059-win32u-Handle-maximized-collapsed-caption-windows.patch",
+        "series_line": 154
+      }
+    ],
     "101125960e44723ffa2a427d1b73fcb5d0fce434": [
       {
         "path": "patches/ge-game-silence-starcitizen-unsupported-os/0001-silence-starcitizen-unsupported-os.patch",
         "series_line": 37
       }
     ],
+    "1019a8edd1f929ffbaa00d78080070edbf3be4b4": [
+      {
+        "path": "patches/ge-video-rework/0100-winedmo-seek-the-directshow-parser-demuxer-to-the-start-position-on-every-start.patch",
+        "series_line": 152
+      }
+    ],
     "1089eb297d802ac853de9e20824bac6a5667566f": [
       {
         "path": "patches/ge-ds5-haptic/disabled/0166-ds5-separate-death-stranding-environment-override.patch",
-        "series_line": 33
+        "series_line": null
+      }
+    ],
+    "114340ded98b730d2a5777acfd7fb9f27cd4406c": [
+      {
+        "path": "patches/ge-video-rework/0046-mfmediaengine-implement-stream-selection-query.patch",
+        "series_line": 152
       }
     ],
     "117a0069f6831324e20d5821ef40acc61c860b3f": [
       {
         "path": "patches/ge-ds5-haptic/disabled/0099-sechost-release-sony-hid-after-speaker-in-all-processes.patch",
-        "series_line": 33
+        "series_line": null
+      }
+    ],
+    "125e0ad876c820c623538495feaf77aa11be712d": [
+      {
+        "path": "patches/ge-wineland-child-rendering/0019-win32u-Prefer-the-best-dmabuf-feedback-tranche.patch",
+        "series_line": 154
+      }
+    ],
+    "127a0ee20ee3b5978d1e8168cef8e474a79cb0b4": [
+      {
+        "path": "patches/ge-video-rework/0087-winedmo-map-finite-hls-seeks-to-the-container-timeline.patch",
+        "series_line": 152
+      }
+    ],
+    "129cea6ab8984c148f63dbc3e4aa50627af20fb1": [
+      {
+        "path": "patches/ge-video-rework/0085-mf-reallocate-output-samples-after-dropping-seek-preroll.patch",
+        "series_line": 152
+      }
+    ],
+    "12a9197a69e9661ee39459e545f16d1bf6630def": [
+      {
+        "path": "patches/valve-revert/0002-winegstreamer-revert-decodebin-merit.patch",
+        "series_line": 29
+      }
+    ],
+    "13067396c3084787ad11d71fbc3fbec2b97b3024": [
+      {
+        "path": "patches/ge-video-rework/0014-winedmo-limit-directshow-video-transform-drain.patch",
+        "series_line": 152
       }
     ],
     "135858640c2b329dd7fdbcc4a12e7c8a95202290": [
       {
         "path": "patches/ge-pending-crypt32-wc3-preserve-exclusive-root-and-test-layouts/0001-crypt32-wc3-preserve-exclusive-root-and-test-layouts.patch",
         "series_line": 58
+      }
+    ],
+    "13cd16c9c23fdc347fac49a42ec3b008d933f5e1": [
+      {
+        "path": "patches/ge-video-rework/0064-mf-restore-sink-requests-after-seeking.patch",
+        "series_line": 152
       }
     ],
     "143491fdad590bcdb7ae12dca7188e32ef6bec38": [
@@ -88,7 +352,25 @@
     "1450e6a66e9880a7cbf0c24c679e9329b4484bc2": [
       {
         "path": "patches/ge-ds5-haptic/disabled/0112-sechost-resolve-sony-hid-container-through-usb-parent.patch",
-        "series_line": 33
+        "series_line": null
+      }
+    ],
+    "14830f4fdc514124dacb5f98a5fc8fcfedba47ea": [
+      {
+        "path": "patches/ge-wine-wayland/0124-HACK-ntdll-Make-load_steam_overlay-work-with-wineway.patch",
+        "series_line": 153
+      }
+    ],
+    "14a43055d717fba50d661682bac2f029dcce7d3b": [
+      {
+        "path": "patches/ge-wineland-child-rendering/0045-winewayland-Keep-toplevels-mapped-during-transient-visi.patch",
+        "series_line": 154
+      }
+    ],
+    "15f1f99681ce6f801e13cb23bcf72c3bd3a74827": [
+      {
+        "path": "patches/ge-video-rework/0029-winedmo-do-not-seek-live-hls-sources.patch",
+        "series_line": 152
       }
     ],
     "1628f4e905d381fed62c15afdb754a634b34b02d": [
@@ -97,28 +379,82 @@
         "series_line": 33
       }
     ],
+    "165f6e1bcab1ea03da2dc68e53fbebbb27c6d538": [
+      {
+        "path": "patches/ge-video-rework/0079-winedmo-finalize-asf-timestamp-base-on-first-sample.patch",
+        "series_line": 152
+      }
+    ],
     "16b81fcbe6268ada88307b195461319acb44abbf": [
       {
         "path": "patches/ge-bluetooth-le-0003-windows.devices.bluetooth-Add-BluetoothUuidHelper/0003-windows.devices.bluetooth-Add-BluetoothUuidHelper.patch",
         "series_line": null
       }
     ],
+    "16e52ee01e09a6805bb2ef64afbd4f20b732d47f": [
+      {
+        "path": "patches/ge-video-rework/0010-add-video-playback-fix-for-trails-in-the-sky-1-2-3.patch",
+        "series_line": 152
+      }
+    ],
+    "1716c6573b479c2568f13d638e58c5f42a03e732": [
+      {
+        "path": "patches/ge-wineland-child-rendering/0065-win32u-Complete-managed-Vulkan-latency-extension-h.patch",
+        "series_line": 154
+      }
+    ],
+    "17b2379580c05d6ea9778e48c83b72a20f9cae3d": [
+      {
+        "path": "patches/ge-wineland-child-rendering/0043-win32u-Avoid-resyncing-current-OpenGL-drawables.patch",
+        "series_line": 154
+      }
+    ],
     "17d5c713c632b56125eef7da090b63ea747ef730": [
       {
         "path": "patches/ge-em-fixups/disabled/0048-winewayland-preserve-em11-output-and-token-lifetimes.patch",
-        "series_line": 32
+        "series_line": null
       }
     ],
     "18a92d167f8baa5f4f49d88d7c9ae9a026878f12": [
       {
         "path": "patches/ge-em-fixups/disabled/0052-winewayland-dispatch-clipboard-work-on-windows-thread.patch",
-        "series_line": 32
+        "series_line": null
       }
     ],
     "18e81d511580b0b289107d824c4247b81e9702f6": [
       {
         "path": "patches/ge-ds5-haptic/disabled/0080-mmdevapi-keep-dualsense-mono-endpoint-active-on-unplug.patch",
-        "series_line": 33
+        "series_line": null
+      }
+    ],
+    "18e9128fe4b87766e793c7498470892117c6f633": [
+      {
+        "path": "patches/ge-wine-wayland/0215-atiadlxx-Set-Catalyst-driver-version.patch",
+        "series_line": 153
+      }
+    ],
+    "196bc19a547db15eefdbcb936ddd29837e483867": [
+      {
+        "path": "patches/ge-video-rework/0035-winedmo-fill-alpha-for-video-processor-rgb32-output.patch",
+        "series_line": 152
+      }
+    ],
+    "196fb65bfc62c52f2dd15df32bfc88047f5c062c": [
+      {
+        "path": "patches/ge-video-rework/0062-winedmo-open-progressive-http-mp4-streams.patch",
+        "series_line": 152
+      }
+    ],
+    "19b120123be87785d98d3f4f5370284b899166c1": [
+      {
+        "path": "patches/ge-wine-wayland/0148-amdxc-Implement-automatic-FSR4-upgrades.patch",
+        "series_line": 153
+      }
+    ],
+    "19e8a7b4b43d1f51188fa51d9abda68e90f0e66f": [
+      {
+        "path": "patches/websocket-handshake/0001-websocket-handshake.patch",
+        "series_line": 16
       }
     ],
     "19eca99df36dc43a921ff9715169b24632f20f70": [
@@ -133,10 +469,16 @@
         "series_line": 85
       }
     ],
+    "1ae3f865ba7fbc85bf572c519bcefcab02191b6c": [
+      {
+        "path": "patches/ge-pending-win32u-share-selected-cursors-across-processes/0001-win32u-share-selected-cursors-across-processes.patch",
+        "series_line": 72
+      }
+    ],
     "1b26011d800190fb701b6e7853ec869e092d2c92": [
       {
         "path": "patches/ge-ds5-haptic/disabled/0146-mmdevapi-preapply-death-stranding-output-selection.patch",
-        "series_line": 33
+        "series_line": null
       }
     ],
     "1b3443750cdd126531c7c2a691530d6b884fa9d3": [
@@ -148,7 +490,19 @@
     "1b4d3a9a346b14572fc1478c79847a51ffbf69e5": [
       {
         "path": "patches/ge-ds5-haptic/disabled/0147-winepulse-pace-split-dualsense-stream-logically.patch",
-        "series_line": 33
+        "series_line": null
+      }
+    ],
+    "1b8180a3d85292c54cd2b682cebd4f2bcb9b1bde": [
+      {
+        "path": "patches/ge-video-rework/0081-winedmo-preserve-progressive-mp4-track-duration.patch",
+        "series_line": 152
+      }
+    ],
+    "1c48b89667238bb4157d3f5609e5ce0eb02f5e3c": [
+      {
+        "path": "patches/ge-proton-win32u-Implement-NtGdiDdDDIQueryAdapterInfo-cases/0001-win32u-Implement-NtGdiDdDDIQueryAdapterInfo-cases.patch",
+        "series_line": 93
       }
     ],
     "1c5f9717e7811400bb2e3568466fd6eeff952fcd": [
@@ -157,52 +511,226 @@
         "series_line": 32
       }
     ],
+    "1ca8258471507f4bdf888bc581d0040c1ee6fe17": [
+      {
+        "path": "patches/ge-wine-wayland/0128-winewayland-Improve-some-traces.patch",
+        "series_line": 153
+      }
+    ],
+    "1cb48e2c4bf7989e87620082d145b4bd38189fba": [
+      {
+        "path": "patches/valve-windows-media-speech/0005-move-unix-recognizer-creation.patch",
+        "series_line": 146
+      }
+    ],
+    "1cbd664258a29b9c12c5a1d9a791ce40fb8e51c1": [
+      {
+        "path": "patches/ge-video-rework/0027-qasf-decommit-allocators-before-stopping-reader.patch",
+        "series_line": 152
+      }
+    ],
     "1e76025bf79b532d86fffae18eb4128efef0b9e6": [
       {
         "path": "patches/ge-ds5-haptic/disabled/0162-mmdevapi-detect-direct-profile-sony-audio-mode.patch",
-        "series_line": 33
+        "series_line": null
+      }
+    ],
+    "1e8bd16299bf628427ab065f193ac5bedddb12ba": [
+      {
+        "path": "patches/ge-video-rework/0021-winepulse-recover-wrapped-long-run-timing-gaps.patch",
+        "series_line": 152
+      }
+    ],
+    "1f662399dbe864947b15a2fdef9aabe468f300db": [
+      {
+        "path": "patches/ge-wine-wayland/0046-winewayland-Introduce-WAYLAND_HasWindowManager.patch",
+        "series_line": 153
+      }
+    ],
+    "1f8c3c9eaa2c50c8913af287467e1a6f6c3d9650": [
+      {
+        "path": "patches/ge-video-rework/0026-qasf-honor-allocator-video-row-orientation.patch",
+        "series_line": 152
+      }
+    ],
+    "201477a71236b693ddab06e5a8092b9caa855e8d": [
+      {
+        "path": "patches/ge-wine-wayland/0228-atiadlxx-Mark-that-adapters-exist-and-are-present.patch",
+        "series_line": 153
+      }
+    ],
+    "206af3b64e61bc0f68fe6dde97c32b6d6c24e028": [
+      {
+        "path": "patches/ge-wineland-child-rendering/0037-winewayland-Keep-minimized-toplevels-mapped.patch",
+        "series_line": 154
       }
     ],
     "208644fd638c5c3724ad78e55f38a33eab48b9ae": [
       {
         "path": "patches/ge-ds5-haptic/disabled/0027-winepulse-skip-unchanged-dualsense-mono-reconnect.patch",
-        "series_line": 33
+        "series_line": null
+      }
+    ],
+    "20f6722768d3eab9f4c62308e07af3744cedec61": [
+      {
+        "path": "patches/ge-wine-wayland/0242-winewayland-Remove-output_info-structure.patch",
+        "series_line": 153
+      }
+    ],
+    "211cebbeb11b1a591d420c4bf16a9bcef5078606": [
+      {
+        "path": "patches/ge-wine-wayland/0078-winewayland-Add-support-for-xdg-toplevel-tag-v1.patch",
+        "series_line": 153
+      }
+    ],
+    "213ac9ec1445b9e982d112d56ce7c6cd14689b79": [
+      {
+        "path": "patches/ge-video-rework/0072-quartz-look-up-exact-filter-name-first.patch",
+        "series_line": 152
+      }
+    ],
+    "21837aa65b88fb7427acd20a3dd3af6614b69e7f": [
+      {
+        "path": "patches/ge-wine-wayland/0043-Import-atidxx-implementation.patch",
+        "series_line": 153
+      }
+    ],
+    "219d760cf7625c0d56053b4246b0fb35c129a7dc": [
+      {
+        "path": "patches/ge-wine-wayland/0055-ntoskrnl-Fixup-control-register-emulation-on-amd64.patch",
+        "series_line": 153
+      }
+    ],
+    "21b2855d76aabefc92bf712be315b1fdbce97a01": [
+      {
+        "path": "patches/ge-video-rework/0025-winedmo-assemble-fragmented-h264-input.patch",
+        "series_line": 152
+      }
+    ],
+    "21e31ea2a40c8ab22ebec1bde40fddf2357fa854": [
+      {
+        "path": "patches/ge-video-rework/0073-quartz-vmr7-render-rgb24-input-through-an-rgb32-surface.patch",
+        "series_line": 152
+      }
+    ],
+    "22fc91f3eaa8cf650497fcf334615d624a20b0d4": [
+      {
+        "path": "patches/ge-wine-wayland/0092-winebus-Implement-PROTON_NO_STEAMINPUT-support.patch",
+        "series_line": 153
+      }
+    ],
+    "23097a4866ef2e3353ff39a00352f336b50937d7": [
+      {
+        "path": "patches/ge-wineland-child-rendering/0025-winewayland.drv-Only-grab-owned-menu-popups.patch",
+        "series_line": 154
+      }
+    ],
+    "2340c4ec03238f8a907f757b00774cacdcbdc0d5": [
+      {
+        "path": "patches/ge-wineland-child-rendering/0055-winewayland-Invalidate-cached-toplevel-size-limits.patch",
+        "series_line": 154
+      }
+    ],
+    "234d4e061d8adea4494a1a8857747884a1973b6a": [
+      {
+        "path": "patches/ge-wineland-child-rendering/0038-winewayland-Defer-minimized-restore-until-foreground-ha.patch",
+        "series_line": 154
       }
     ],
     "23720d1c9d7ec003bd1d66a01d03be3afbe882ef": [
       {
         "path": "patches/ge-ds5-haptic/disabled/0121-sechost-limit-sony-parent-fallback-to-opt-in-audio-path.patch",
-        "series_line": 33
+        "series_line": null
       }
     ],
     "238ac34caee281e8afddea051e0953bb87ce8d23": [
       {
         "path": "patches/ge-ds5-haptic/disabled/0069-winepulse-retarget-dualsense-mono-after-committing-hotplug.patch",
-        "series_line": 33
+        "series_line": null
+      }
+    ],
+    "23ab7fbc3481659ece8da39db3d731dd92866361": [
+      {
+        "path": "patches/valve-misc-22/0001-wow64-bt-suspend-routine.patch",
+        "series_line": 150
       }
     ],
     "23febedfb12f4876dd77500bab387f862d8fec69": [
       {
         "path": "patches/ge-ds5-haptic/disabled/0094-mmdevapi-refresh-stale-collections-with-current-sony-speaker.patch",
-        "series_line": 33
+        "series_line": null
+      }
+    ],
+    "242019876767d4264f97c216ab51c22020914d30": [
+      {
+        "path": "patches/ge-wine-wayland/0192-winewayland-Introduce-reference-counting-for-wayland.patch",
+        "series_line": 153
+      }
+    ],
+    "246d9dad81858bbb0b20bcc1cd8802649bcc7ce0": [
+      {
+        "path": "patches/ge-wine-wayland/0065-ntoskrnl-Implement-PsGetCurrentThreadProcessId.patch",
+        "series_line": 153
       }
     ],
     "24a710a4eee7182e19b8a80fbc1be311749c29b4": [
       {
         "path": "patches/ge-ds5-haptic/disabled/0050-mmdevapi-filter-hidden-dualsense-mono-in-existing-collections.patch",
-        "series_line": 33
+        "series_line": null
+      }
+    ],
+    "24b5efa7013d70b14993006e7245bcb63cd9c47f": [
+      {
+        "path": "patches/ge-video-rework/0048-mfmediaengine-diagnose-live-dxgi-transfer.patch",
+        "series_line": 152
       }
     ],
     "24cc4b76b87aed194154a42850e2b1085390692c": [
       {
         "path": "patches/ge-em-fixups/disabled/0060-winewayland-preserve-cursor-across-surface-recreation.patch",
-        "series_line": 32
+        "series_line": null
+      }
+    ],
+    "250ea5ebd60348321c638d25d4c3677f7eb3ccb1": [
+      {
+        "path": "patches/ge-wineland-child-rendering/0031-winewayland-Refine-punch-through-activation.patch",
+        "series_line": 154
+      }
+    ],
+    "2534101031c162b040ca6a9a67dc8ee813a90d99": [
+      {
+        "path": "patches/ge-ds5-haptic/disabled/0003-mmdevapi-setupapi-HACK-additionally-set-usb-audio-en.patch",
+        "series_line": null
+      }
+    ],
+    "260e143e05053b39a2e141004ef89ae0f870e1c4": [
+      {
+        "path": "patches/ge-staging-winex11-fixed-scancodes/0008-winex11-Support-fixed-X11-keycode-to-scancode-conver.patch",
+        "series_line": 109
+      }
+    ],
+    "260e6c9bf85e84deef0d1484d4e4cb964996e291": [
+      {
+        "path": "patches/ge-wine-wayland/0213-winewayland-Change-vulkan-debug-channel-to-waylanddr.patch",
+        "series_line": 153
+      }
+    ],
+    "2668a42de9df687bd7102ae0bb9ffe17f500e95d": [
+      {
+        "path": "patches/ge-video-rework/0094-mf-session-serve-sink-requests-received-before-the-sources-have-started.patch",
+        "series_line": 152
       }
     ],
     "2668ebfcef5eefeaa47435ecdfde9e2856fa9bf1": [
       {
         "path": "patches/ge-ds5-haptic/disabled/0169-mmdevapi-keep-sony-streams-alive-across-profile-replacement.patch",
-        "series_line": 33
+        "series_line": null
+      }
+    ],
+    "272556c6894deae12cbf87ed855e30bc4b628e91": [
+      {
+        "path": "patches/ge-wine-wayland/0205-winewayland-Introduce-wayland.xml.patch",
+        "series_line": 153
       }
     ],
     "272d04b83e7e6fb42110cb642daa092fe924ac2c": [
@@ -211,22 +739,124 @@
         "series_line": null
       }
     ],
+    "272f9aa784a91e689ebf805c439b2c482fee4f6b": [
+      {
+        "path": "patches/dpi-hosting-behavior/0001-thread-dpi-hosting-behavior.patch",
+        "series_line": 14
+      }
+    ],
+    "27e86bf9660e8145bf4b33d400adb00014872aca": [
+      {
+        "path": "patches/ge-wine-wayland/0266-winewayland-Move-pointer-warp-implementation-to-pSet.patch",
+        "series_line": 153
+      }
+    ],
     "286eb15adb9c5be0deea1c959093da95b61c8826": [
       {
         "path": "patches/ge-ds5-haptic/disabled/0174-mmdevapi-keep-sony-speaker-identity-in-direct-profile.patch",
-        "series_line": 33
+        "series_line": null
+      }
+    ],
+    "29100379073dd08093faba9b568434ddc1cd4656": [
+      {
+        "path": "patches/ge-wine-wayland/0168-ntoskrnl-Implement-PsGetProcessWow64Process.patch",
+        "series_line": 153
+      }
+    ],
+    "291713d59ab718851e90193b9188b54ebd8b34b6": [
+      {
+        "path": "patches/ge-ds5-haptic/disabled/0020-winepulse-reconnect-dualsense-mono-speaker-streams.patch",
+        "series_line": null
+      }
+    ],
+    "291a32120baaa20e6e401131ae9974fdf465485a": [
+      {
+        "path": "patches/ge-wineland-child-rendering/0062-winewayland-Restore-maximized-windows-on-zero-size-conf.patch",
+        "series_line": 154
+      }
+    ],
+    "294d1c5055d17175863b53a2a3660702d49dee35": [
+      {
+        "path": "patches/ge-video-rework/0043-mfmediaengine-diagnose-live-video-readiness.patch",
+        "series_line": 152
+      }
+    ],
+    "294fc13e8a5e89818cab61d5504b6529f50ca197": [
+      {
+        "path": "patches/ge-wine-wayland/0250-winewayland-Fix-formatting-of-WAYLAND_SetWindowIcons.patch",
+        "series_line": 153
+      }
+    ],
+    "2995b3d14799078f3041756b31f96e765bd763de": [
+      {
+        "path": "patches/ge-wine-wayland/0195-fshack-win32u-Remove-redundant-vkGetPhysicalDeviceSu.patch",
+        "series_line": 153
+      }
+    ],
+    "29f6ea20950098dca504d1a8edf650e819980411": [
+      {
+        "path": "patches/ge-wine-wayland/0255-HACK-winewayland-Add-env-to-enable-IME.patch",
+        "series_line": 153
+      }
+    ],
+    "2a1357d5be1e5249c5179115c8acce19dc4d1119": [
+      {
+        "path": "patches/ge-llvm-libc-0002-loader-Do-not-warn-when-the-interpreter-has-no-_r_de/0002-loader-Do-not-warn-when-the-interpreter-has-no-_r_de.patch",
+        "series_line": 84
+      }
+    ],
+    "2a404e39ae21bddf0162eca2eb073e40786bb504": [
+      {
+        "path": "patches/ge-video-rework/0065-winedmo-use-complete-mpeg-audio-formats.patch",
+        "series_line": 152
+      }
+    ],
+    "2a446dfdf1006f7046fb42ac438e85bf1c09b46f": [
+      {
+        "path": "patches/valve-hack-winegstreamer/0402-wm-reader-fake-compressed-638160.patch",
+        "series_line": 144
+      }
+    ],
+    "2ba32991685c81fa38f4fa1f5204ef0239f18d90": [
+      {
+        "path": "patches/ge-video-rework/0097-winedmo-scale-video-into-a-padded-frame-before-copying-it.patch",
+        "series_line": 152
+      }
+    ],
+    "2bccc7f9b7d5de8510ad8bbba4c0e932792bb675": [
+      {
+        "path": "patches/ge-ds5-haptic/disabled/0118-winepulse-retarget-sony-effect-streams-to-direct-alsa.patch",
+        "series_line": null
       }
     ],
     "2bf0ae425878c735ded76312cfcf53e35f9a23ab": [
       {
         "path": "patches/ge-ds5-haptic/disabled/0076-mmdevapi-retire-old-hidden-dualsense-mono-endpoints.patch",
-        "series_line": 33
+        "series_line": null
+      }
+    ],
+    "2c35c58037add82e63ed7865d390c11f09199c2b": [
+      {
+        "path": "patches/ge-video-rework/0098-winedmo-complete-audio-drain-with-need-more-input.patch",
+        "series_line": 152
       }
     ],
     "2c54b33af76f1420b507d74230246bdd7b4ce866": [
       {
         "path": "patches/ge-ds5-haptic/disabled/0167-winepulse-retarget-sony-effects-during-device-refresh.patch",
-        "series_line": 33
+        "series_line": null
+      }
+    ],
+    "2c76ae9bffe37e729819f5d44d4391ad2c86f52b": [
+      {
+        "path": "patches/ge-wine-wayland/0240-winewayland-Skip-no-op-axis_value120-axis_discrete-e.patch",
+        "series_line": 153
+      }
+    ],
+    "2ccf9cd352ae67a1045bd894917d70d946ffdc5e": [
+      {
+        "path": "patches/ge-wine-wayland/0111-winewayland-Generate-KBDTABLES-dead-key-tables.patch",
+        "series_line": 153
       }
     ],
     "2d32cb43d51acb4d4fd2dbdfbe81b99107ca37cc": [
@@ -235,10 +865,46 @@
         "series_line": 32
       }
     ],
+    "2e2ab4380f251b444a40a2319baace2353f7c148": [
+      {
+        "path": "patches/ge-wineland-child-rendering/0048-win32u-Fix-managed-Vulkan-present-handling.patch",
+        "series_line": 154
+      }
+    ],
     "2e7877c42e96dc5ac8586d058f72d0662958bd49": [
       {
         "path": "patches/ge-llvm-libc-0001-ntdll-Ask-the-kernel-for-the-thread-ID-on-Linux/0001-ntdll-Ask-the-kernel-for-the-thread-ID-on-Linux.patch",
         "series_line": 83
+      }
+    ],
+    "2f038e9172cb06234e13f23baa6b3b3e9f6d2962": [
+      {
+        "path": "patches/ge-wine-wayland/0084-win32u-Track-swapchain-opengl-reference-of-client-su.patch",
+        "series_line": 153
+      }
+    ],
+    "2f57f5e8eb37b1ee45e1c474a9c9543c03c75ab5": [
+      {
+        "path": "patches/ge-video-rework/0102-winedmo-expose-mp42-video-decoding.patch",
+        "series_line": 152
+      }
+    ],
+    "2f86e1053efe87951ee9753480b47204f329ff80": [
+      {
+        "path": "patches/ge-ds5-haptic/disabled/0186-winepulse-keep-shared-sony-speaker-on-one-physical-controller.patch",
+        "series_line": null
+      }
+    ],
+    "2ff4a215d14568fa7ad33fe2ed743a12c2506e46": [
+      {
+        "path": "patches/ge-wineland-child-rendering/0004-winewayland-Process-pending-toplevel-configures-befo.patch",
+        "series_line": 154
+      }
+    ],
+    "300995543f23ff0e27095faf7220ba9cbcfbd88e": [
+      {
+        "path": "patches/ge-proton-ntdll-Read-QueryPerformanceCounter-from-the-TSC-in-us/0001-ntdll-Read-QueryPerformanceCounter-from-the-TSC-in-us.patch",
+        "series_line": 100
       }
     ],
     "3020f1a9fcf8d3c108c1ecd37a56e66ee63d50a2": [
@@ -247,15 +913,231 @@
         "series_line": 34
       }
     ],
+    "305e49c911298a845efad81f46831064c8309db2": [
+      {
+        "path": "patches/valve-hack-winegstreamer/0301-uri-media-source-uridecodebin.patch",
+        "series_line": 144
+      }
+    ],
+    "30ad8dd9a9f82aecdfb12b69a83ebf69dff1f200": [
+      {
+        "path": "patches/ge-wine-wayland/0098-win32u-Pass-appropriate-thread-id-for-KEYEVENTF_SCAN.patch",
+        "series_line": 153
+      }
+    ],
+    "30b792fa7154372b08e221ab01658a655e908197": [
+      {
+        "path": "patches/ge-em-fixups/disabled/0073-ntdll-skip-fs-restore-for-system-threads-on-x86_64.patch",
+        "series_line": null
+      }
+    ],
+    "30c32810a5eaa1e3286c37bd6fb41572c2d725da": [
+      {
+        "path": "patches/ge-wine-wayland/0080-winewayland-Put-fullscreen-windows-on-associated-out.patch",
+        "series_line": 153
+      }
+    ],
+    "3177d8de4566963ea534b5bb25894ee5cf485b34": [
+      {
+        "path": "patches/ge-wine-wayland/0116-loader-Add-Keyboard-Layouts-registry-enteries.patch",
+        "series_line": 153
+      }
+    ],
+    "319f61b88cba712121af39db12e7f1a75842f072": [
+      {
+        "path": "patches/ge-video-rework/0015-winedmo-open-remote-hls-playlists-by-url.patch",
+        "series_line": 152
+      }
+    ],
     "321d8c408a5812ea8d8e66060cfb91f806a459a3": [
       {
         "path": "patches/ge-em-fixups/0058-win32u-omit-unimplemented-sni-menu-property.patch",
         "series_line": 32
       }
     ],
+    "32f2d08aca41d087c740dcb34126df89dcf1b37d": [
+      {
+        "path": "patches/valve-hack-winegstreamer/0304-quartz-parser-raw-conversions.patch",
+        "series_line": 144
+      }
+    ],
+    "32f811ebde554bbd3c1c801c8d359f2cdbc2d83c": [
+      {
+        "path": "patches/ge-wineland-child-rendering/0027-win32u-Forward-foreign-GDI-window-surfaces-on-Waylan.patch",
+        "series_line": 154
+      }
+    ],
+    "33dc98d3a7c2feb527b89066b3bcb6a29c7cb7e3": [
+      {
+        "path": "patches/ge-wine-wayland/0181-amdxc-Print-FSR4-FP16-fixme-only-once.patch",
+        "series_line": 153
+      }
+    ],
+    "34984b6a8f4bcdde226b9155806f3c21911643fb": [
+      {
+        "path": "patches/ge-em-fixups/disabled/0031-ntdll-support-system-thread-signals-on-i386.patch",
+        "series_line": null
+      }
+    ],
+    "34bba1f54565927129cf4b1245d13af64344a19b": [
+      {
+        "path": "patches/ge-em-fixups/disabled/0067-winewayland-preserve-renderer-subsurfaces-when-minimized.patch",
+        "series_line": null
+      }
+    ],
+    "34f7f35bb7cd454c02a7025472e49004b1539b90": [
+      {
+        "path": "patches/ge-pending-winex11-use-x11-drawables-for-steam-opengl-overlay/0001-winex11-use-x11-drawables-for-steam-opengl-overlay.patch",
+        "series_line": 68
+      }
+    ],
+    "3533c74a10037778c6f6c281a060de07c6bebdff": [
+      {
+        "path": "patches/ge-wine-wayland/0173-winewayland-Use-present-rect-to-check-for-exclusive-.patch",
+        "series_line": 153
+      }
+    ],
+    "355a10aa6c266656aeee4fc3d5ab1505b6eb1e17": [
+      {
+        "path": "patches/ge-wineland-child-rendering/0013-winewayland-Classify-constrained-child-surfaces.patch",
+        "series_line": 154
+      }
+    ],
+    "3568d04b3b66d0ffab7644602aa36af41dd3323a": [
+      {
+        "path": "patches/ge-pending-server-dont-touch-freed-handle-table-in-close-handle/0001-server-dont-touch-freed-handle-table-in-close-handle.patch",
+        "series_line": 80
+      }
+    ],
+    "358a556d7cabceefb9e070f6a6c58ea100ed3d1b": [
+      {
+        "path": "patches/valve-d3dx10/0002-create-shader-resource-view-from-file-memory-resource.patch",
+        "series_line": 148
+      }
+    ],
+    "358cea1f44f680c1ec80b8e6cbc907f02b7e882b": [
+      {
+        "path": "patches/valve-kernel/0001-valve-kernel.patch",
+        "series_line": 23
+      }
+    ],
     "35ca93a2aa375b066c1707693e834a03da0b5c99": [
       {
         "path": "patches/ge-ds5-haptic/disabled/0073-winepulse-force-preferred-dualsense-mono-retarget.patch",
+        "series_line": null
+      }
+    ],
+    "35ce4f3ba4bfdd91fddcf7ac0e82d3d15f49480f": [
+      {
+        "path": "patches/ge-wine-wayland/0218-atidxx-Fix-some-issues.patch",
+        "series_line": 153
+      }
+    ],
+    "36077c53e080038b301ee30dd573898d66493d90": [
+      {
+        "path": "patches/ge-video-rework/0009-fix-for-arcania-games-video-playback.patch",
+        "series_line": 152
+      }
+    ],
+    "362f9b616143c1f43abb0b7ebfa837c31fab151c": [
+      {
+        "path": "patches/ge-ds5-haptic/disabled/0113-winepulse-keep-open-dualsense-haptic-pcm-across-pulse-churn.patch",
+        "series_line": null
+      }
+    ],
+    "3642934a2481b81780bd05ada4af1af9d27d3861": [
+      {
+        "path": "patches/ge-wineland-child-rendering/0079-winewayland-Bind-a-fallback-context-for-contextless.patch",
+        "series_line": 154
+      }
+    ],
+    "36add748914dfb3faf4e1244d39b09d3f3aef4c3": [
+      {
+        "path": "patches/ge-wine-wayland/0163-ntdll-Implement-NtDelayExecution-relative-wait-using.patch",
+        "series_line": 153
+      }
+    ],
+    "36d38d28a085bd8a005b6262502c75bc98fc6452": [
+      {
+        "path": "patches/ge-staging-ntdll-hide-wine-exports/0001-ntdll-Add-support-for-hiding-wine-version-informatio.patch",
+        "series_line": 104
+      }
+    ],
+    "374ca7e1079f40500582e7461dd42182d04c3b55": [
+      {
+        "path": "patches/ge-wine-wayland/0286-winewayland-Add-some-comments.patch",
+        "series_line": 153
+      }
+    ],
+    "37aaf3541d54722dbc0af791498c657651917cda": [
+      {
+        "path": "patches/ge-wineland-child-rendering/0030-winewayland-Mask-shaped-dmabuf-producers-with-slices.patch",
+        "series_line": 154
+      }
+    ],
+    "3857029502feab0d4a5b804511e3548b3ee8fb85": [
+      {
+        "path": "patches/ge-em-fixups/disabled/0044-win32u-notify-applications-of-native-interactive-resizing.patch",
+        "series_line": null
+      }
+    ],
+    "387749c3fcd10f49ae75c9f55ec86b5dacdc20eb": [
+      {
+        "path": "patches/valve-audio/0002-winepulse-move-release-stream-below.patch",
+        "series_line": 27
+      }
+    ],
+    "388f861d6d700f4e7b431208a6cfd2d91682e047": [
+      {
+        "path": "patches/valve-d3dx10/0004-save-dds-to-memory.patch",
+        "series_line": 148
+      }
+    ],
+    "38bf0222baa6603af1e083776229974652ba09a7": [
+      {
+        "path": "patches/ge-wine-wayland/0149-win32u-check-for-RDNA2-before-exposing-RDNA3.patch",
+        "series_line": 153
+      }
+    ],
+    "392b85cd6f7c9eb2676c109d1afcc3fd26fffa5c": [
+      {
+        "path": "patches/valve-windows-media-speech/0002-hack-async-handler-forza.patch",
+        "series_line": 146
+      }
+    ],
+    "392ebc2badce9b25091c6f7bbe7072443881a7be": [
+      {
+        "path": "patches/ge-em-fixups/disabled/0018-winewayland-use-single-pixel-opaque-carrier.patch",
+        "series_line": null
+      }
+    ],
+    "3935ba1a3fee2b41f3fe7d29dc155a397933f0b1": [
+      {
+        "path": "patches/ge-ds5-haptic/disabled/0043-mmdevapi-refresh-dualsense-mono-audioendpoint-mapping.patch",
+        "series_line": null
+      }
+    ],
+    "3992fa4fe6c2027d9ddc4cef06c3b5d9b9ecaca7": [
+      {
+        "path": "patches/ge-wineland-child-rendering/0001-winewayland-win32u-Add-cross-process-dmabuf-composit.patch",
+        "series_line": 154
+      }
+    ],
+    "399cc5178094b77fdabfdf438f24cc0458a09684": [
+      {
+        "path": "patches/ge-em-fixups/disabled/0043-winex11-poll-resize-completion-with-a-busy-message-queue.patch",
+        "series_line": null
+      }
+    ],
+    "39bb08ef716f5edfebb16da6c8eb2122b8e78af4": [
+      {
+        "path": "patches/ge-wine-wayland/0188-winewayland-Implement-setting-xdg_toplevel-parent-to.patch",
+        "series_line": 153
+      }
+    ],
+    "39bccba4e81adea5dd694f0052dc87ffd9ab9b65": [
+      {
+        "path": "patches/ge-ds5-haptic/0016-winepulse-refresh-ds5-hotplug-only-on-audio-events.patch",
         "series_line": 33
       }
     ],
@@ -263,6 +1145,18 @@
       {
         "path": "patches/ge-staging-winex11-fixed-scancodes/0004-winecfg-Add-a-keyboard-layout-selection-config-optio.patch",
         "series_line": 109
+      }
+    ],
+    "3a9026e322497ef83f3bff3a25c3175f841dd348": [
+      {
+        "path": "patches/ge-em-fixups/0004-win32u-initialize-vulkan-for-wayland-overlay-layer.patch",
+        "series_line": 32
+      }
+    ],
+    "3a9ef8f170d58b33ae45199b1f003d74793c4f7d": [
+      {
+        "path": "patches/ge-video-rework/0066-winedmo-expose-mp43-video-decoding.patch",
+        "series_line": 152
       }
     ],
     "3ad1407c7798572fd719f5f6821eedfa56ba9ba2": [
@@ -277,16 +1171,124 @@
         "series_line": 103
       }
     ],
+    "3af45c61a24aac0c361802b4a13f70831612218e": [
+      {
+        "path": "patches/ge-wine-wayland/0239-winebus-Support-PROTON_SPOOF_STEAMINPUT_VIDPID-for-S.patch",
+        "series_line": 153
+      }
+    ],
+    "3b0bd450923e51ad3de75eb8712ebd60807ebd2a": [
+      {
+        "path": "patches/ge-wine-wayland/0176-win32u-Fix-is_window_visible-drawable-when-topmost-w.patch",
+        "series_line": 153
+      }
+    ],
+    "3b8f8837ecf7558ed9b105f0d7d805f7c537237b": [
+      {
+        "path": "patches/ge-ds5-haptic/0013-winepulse-route-dualsense-usb-haptics-to-raw-node.patch",
+        "series_line": 33
+      }
+    ],
+    "3c7bf573de2b066dabc3089ba482df997f311fab": [
+      {
+        "path": "patches/ge-em-fixups/disabled/0015-winewayland-dont-confuse-backing-SHM-clips-with-client-occlusion.patch",
+        "series_line": null
+      }
+    ],
+    "3ca45d69e92badab436d4ca82361fcda664aa808": [
+      {
+        "path": "patches/ge-ds5-haptic/disabled/0197-xinput-automatic-sony-fallback-with-native-takeover.patch",
+        "series_line": null
+      }
+    ],
+    "3cd0a6626cd593f9667e199d1a372ed9a43d7baf": [
+      {
+        "path": "patches/ge-wine-wayland/0216-atiadlxx-Add-semi-stub-for-ADL2_Graphics_VersionsX3_.patch",
+        "series_line": 153
+      }
+    ],
+    "3ce3ac9329ed7622b5d117b352d873867a929f9b": [
+      {
+        "path": "patches/ge-wine-wayland/0224-winewayland-Skip-invalid-keycode-mappings.patch",
+        "series_line": 153
+      }
+    ],
+    "3cf7a5948f307339f9a50236343e0437bfadd582": [
+      {
+        "path": "patches/ge-ds5-haptic/disabled/0079-add-dualshock-to-sony-controller-speaker-path.patch",
+        "series_line": null
+      }
+    ],
+    "3d20ba31c07eafa9753a451b6855b4696c4121d0": [
+      {
+        "path": "patches/ge-wine-wayland/0222-winewayland-Fix-misconfigured-portuguese-sublanguage.patch",
+        "series_line": 153
+      }
+    ],
+    "3d257a27d0c1513b008e19388ecb369d0e609436": [
+      {
+        "path": "patches/ge-em-fixups/0007-win32u-suppress-game-input-while-Steam-overlay-is-active.patch",
+        "series_line": 32
+      }
+    ],
+    "3d39de5deb3a6e843f976f1767b63720008e4956": [
+      {
+        "path": "patches/ge-pending-server-Dynamically-relocate-.exes-by-default-too/0001-server-Dynamically-relocate-.exes-by-default-too.patch",
+        "series_line": 89
+      }
+    ],
+    "3d7003c2d597885492e1990f63f6b6857e99da91": [
+      {
+        "path": "patches/valve-windows-media-speech/0001-unixlib-stub.patch",
+        "series_line": 146
+      }
+    ],
     "3e168663d3ad56db38e47882aba7c4b5874e64a4": [
       {
         "path": "patches/ge-em-fixups/disabled/0022-winewayland-host-fullscreen-backing-windows-below-render-owner.patch",
-        "series_line": 32
+        "series_line": null
+      }
+    ],
+    "3eaba82bf333adda61b3c9847b02159b41449aae": [
+      {
+        "path": "patches/ge-wine-wayland/0151-win32u-Fixup-LUID-conflicts-before-writing-GPU-to-re.patch",
+        "series_line": 153
+      }
+    ],
+    "3ef84066d863e6701928322c4e799367fd3b85e1": [
+      {
+        "path": "patches/ge-video-rework/0007-winedmo-dsound-dmsynth-dmime-fix-audio-and-video-pla.patch",
+        "series_line": 152
       }
     ],
     "3f11d742d332237c62943ed90f8e38943b65a4b5": [
       {
         "path": "patches/ge-ds5-haptic/disabled/0067-mmdevapi-reactivate-hidden-dualsense-mono-endpoint-on-hotplug.patch",
-        "series_line": 33
+        "series_line": null
+      }
+    ],
+    "3f1ab03181ba24451695ce4e39e5a46afb881e90": [
+      {
+        "path": "patches/ge-wine-wayland/0056-ntoskrnl-Add-stub-for-VslGetSecurePciEnabled.patch",
+        "series_line": 153
+      }
+    ],
+    "3f1d76ab8adb746bde7d3bbf412bcc0a6b9fa6ec": [
+      {
+        "path": "patches/ge-pending-ntdll-keep-builtin-amd-ags-ahead-of-version-heuristic/0001-ntdll-keep-builtin-amd-ags-ahead-of-version-heuristic.patch",
+        "series_line": 81
+      }
+    ],
+    "3ffb1984ae047a99d0ca22fbeeca1abac7bea6b4": [
+      {
+        "path": "patches/ge-em-fixups/disabled/0013-winewayland-stack-opaque-toplevel-clients-above-carrier.patch",
+        "series_line": null
+      }
+    ],
+    "4030b0eb550e370bfb4d206ce42e3c7809eef6d3": [
+      {
+        "path": "patches/valve-audio/0005-winepulse-catch-up-write-index-from-timing.patch",
+        "series_line": 27
       }
     ],
     "403e83bb84cf2d5a19ad12355f14299fcd0c19b6": [
@@ -301,16 +1303,244 @@
         "series_line": 33
       }
     ],
+    "407a2825016eb3e22618bb4e18a8ff96987280a7": [
+      {
+        "path": "patches/http-listener-prefix/0001-http-listener-multi-prefix.patch",
+        "series_line": 15
+      }
+    ],
+    "41015bb8aee81736a7c2dbc2b8da67b14a799895": [
+      {
+        "path": "patches/ge-wine-wayland/0041-amdxc-Introduce-user-control-for-MLFG-upgrades.patch",
+        "series_line": 153
+      }
+    ],
+    "413c27ed3460ba82984b954bbd19d4688b2469a4": [
+      {
+        "path": "patches/valve-misc-6/0005-wmvdecod-theora-video.patch",
+        "series_line": 151
+      }
+    ],
+    "41ac8b9c1f013707320c4f54471a83f44f801c61": [
+      {
+        "path": "patches/ge-video-rework/0044-mfmediaengine-trace-live-client-frame-delivery.patch",
+        "series_line": 152
+      }
+    ],
+    "41b7dcb0131591cc25bea117be15533b3c99790e": [
+      {
+        "path": "patches/ge-video-rework/0042-mfmediaengine-trace-live-playback-state.patch",
+        "series_line": 152
+      }
+    ],
+    "41d2a17d7c790937925cb24a2bb5c9f6b08c157b": [
+      {
+        "path": "patches/ge-video-rework/0004-quartz-adapt-legacy-video-paths-for-winedmo.patch",
+        "series_line": 152
+      }
+    ],
+    "42220330d4282ef8d0e587f4b861194649c55765": [
+      {
+        "path": "patches/ge-wine-wayland/0121-win32u-Implement-user-driver-colorspace-overrides.patch",
+        "series_line": 153
+      }
+    ],
     "422d7dcab7577385bc81ae71b879e516fe5b71c3": [
       {
         "path": "patches/ge-ds5-haptic/disabled/0083-winepulse-keep-standard-sony-mono-endpoint-id-stable.patch",
+        "series_line": null
+      }
+    ],
+    "426333aa3c4a08efd40044854aaf82d38140d2f8": [
+      {
+        "path": "patches/ge-video-rework/0034-winedmo-fill-alpha-for-mf-rgb32-output.patch",
+        "series_line": 152
+      }
+    ],
+    "4275060d5ad77ecceb3bc1459cba69dab7a23d5a": [
+      {
+        "path": "patches/ge-game-ai-limit-dx12-compute-shader-fallback/0001-ai-limit-dx12-compute-shader-fallback.patch",
+        "series_line": 43
+      }
+    ],
+    "42910e40c6b5330a41894d5ad6ecdcab6a7cb54d": [
+      {
+        "path": "patches/valve-winegstreamer/0001-winegstreamer-media-converter-Integrate-media-conver.patch",
+        "series_line": 30
+      }
+    ],
+    "42cd2f91cf1410eb86215b1fb563ef0ef3cd9369": [
+      {
+        "path": "patches/ge-ds5-haptic/disabled/0199-dinput-identify-active-automatic-sony-xinput-fallback.patch",
+        "series_line": null
+      }
+    ],
+    "431b07665193d221501e860f6106218c7c8cc8e9": [
+      {
+        "path": "patches/valve-ddraw/0005-ignore-hwnd-clipper-in-exclusive-fullscreen.patch",
+        "series_line": 28
+      }
+    ],
+    "44964a41e215d904af2b65004f3aa2d96da0879d": [
+      {
+        "path": "patches/ge-wine-wayland/0214-atiadlxx-Implement-ADL_Adapter_AdapterInfoX2_Get.patch",
+        "series_line": 153
+      }
+    ],
+    "44bcbc2b4cbd02b42319cafbd8ef42e7344dae64": [
+      {
+        "path": "patches/ge-ds5-haptic/disabled/0195-xinput-keep-player-one-connected-across-hotplug.patch",
+        "series_line": null
+      }
+    ],
+    "45150302d8ef4bb49723df002caa9eb6a6e3b683": [
+      {
+        "path": "patches/ge-wineland-child-rendering/0053-win32u-Avoid-modifying-Vulkan-present-input-data.patch",
+        "series_line": 154
+      }
+    ],
+    "452652be05d15675c54d82061cc44a73e1ebac74": [
+      {
+        "path": "patches/ge-game-ace-ntoskrnl-mmcopymemory-stub/0001-ace-ntoskrnl-mmcopymemory-stub.patch",
+        "series_line": 48
+      }
+    ],
+    "455d27ed30f6415d83716fad3d48b4cfa0d1572f": [
+      {
+        "path": "patches/ge-wine-wayland/0263-winewayland-Use-WM_WINE_UPDATEWINDOWSTATE-to-update-.patch",
+        "series_line": 153
+      }
+    ],
+    "45617c166df5286a12408810f909fd1dbe6fdba0": [
+      {
+        "path": "patches/ge-video-rework/0075-ddraw-emulate-one-visible-overlay.patch",
+        "series_line": 152
+      }
+    ],
+    "459469798b9b495d593e0b780ba7c542f065de27": [
+      {
+        "path": "patches/ge-video-rework/0038-mfmediaengine-bridge-cross-device-video-frames.patch",
+        "series_line": 152
+      }
+    ],
+    "45a50c99853823d5590c2ada318a0562cec66fa6": [
+      {
+        "path": "patches/ge-ds5-haptic/0130-mmdevapi-preserve-fake-exclusive-event-timing.patch",
         "series_line": 33
       }
     ],
     "45aa12b74b60e42a1a4d81d554704138b255f4fe": [
       {
         "path": "patches/ge-ds5-haptic/disabled/0171-mmdevapi-drop-stale-sony-profile-backend-names.patch",
+        "series_line": null
+      }
+    ],
+    "45cefd5f002fc473d66cc9171fc2fe050793f142": [
+      {
+        "path": "patches/ge-ds5-haptic/0196-user32-refresh-diablo-iv-startup-dualsense.patch",
         "series_line": 33
+      }
+    ],
+    "45d1cdedef8c0bada353eab54673211da33f25e1": [
+      {
+        "path": "patches/valve-misc-6/0004-wm-reader-fix-stream-order.patch",
+        "series_line": 151
+      }
+    ],
+    "46db8ed130d3f9941a3fd7a4b8ae62d899ee9932": [
+      {
+        "path": "patches/valve-windows-media-speech/0006-implement-recognition-unixlib.patch",
+        "series_line": 146
+      }
+    ],
+    "470c5c02c9ff571f8f59663d46a06f18f3e8f750": [
+      {
+        "path": "patches/ge-wineland-child-rendering/0068-win32u-winewayland-Avoid-blocking-managed-dma-buf-pr.patch",
+        "series_line": 154
+      }
+    ],
+    "475cc2fa8b8d03851cd7de7368da6be71d3e9940": [
+      {
+        "path": "patches/ge-em-fixups/disabled/0039-winewayland-match-swapchain-candidates-to-activation.patch",
+        "series_line": null
+      }
+    ],
+    "4875cad149248fed27978bc7238c0b4637ec99e3": [
+      {
+        "path": "patches/ge-wine-wayland/0138-winewayland-Require-wl_seat-version-3.patch",
+        "series_line": 153
+      }
+    ],
+    "4888b72fa865a48616ac6abda0bf95466533e4a5": [
+      {
+        "path": "patches/ge-wine-wayland/0087-winewayland-Implement-client-surface-caching.patch",
+        "series_line": 153
+      }
+    ],
+    "489f189a6fcd274ba891cee19f64c9c464620150": [
+      {
+        "path": "patches/ge-pending-d2d1-render-bitmap-sprites-tint-and-layers/0001-d2d1-render-bitmap-sprites-tint-and-layers.patch",
+        "series_line": 61
+      }
+    ],
+    "494c2b3122649e803dc4d87621369b8856ec7d32": [
+      {
+        "path": "patches/ge-wine-wayland/0146-win32u-Implement-NtGdiDdDDIQueryAdapterInfo-KMTQAITY.patch",
+        "series_line": 153
+      }
+    ],
+    "497512e8a68a6b8d8c393224e4560f94ad057d9b": [
+      {
+        "path": "patches/ge-em-fixups/disabled/0033-server-hide-system-threads-from-enumeration.patch",
+        "series_line": null
+      }
+    ],
+    "4a5f61aba19d0ab06fbcb2d60ed97dd734c526f7": [
+      {
+        "path": "patches/ge-wineland-child-rendering/0073-win32u-Remove-the-optional-window-move-hack.patch",
+        "series_line": 154
+      }
+    ],
+    "4add130b6c67674b1e8fcd7ef6393c1f4f75dfa9": [
+      {
+        "path": "patches/ge-wine-wayland/0280-winewayland-Set-names-for-winewayland-threads.patch",
+        "series_line": 153
+      }
+    ],
+    "4ae14a451ec026bd9548e6926ab55aa0fafb963c": [
+      {
+        "path": "patches/ge-wine-wayland/0227-atidxx64-Primitive-Topology-fixes.patch",
+        "series_line": 153
+      }
+    ],
+    "4b4a5d7ab667c1e13551af086a17ee48a313af08": [
+      {
+        "path": "patches/ge-ds5-haptic/disabled/0168-mmdevapi-keep-sony-endpoint-id-across-profile-changes.patch",
+        "series_line": null
+      }
+    ],
+    "4b726ace2e38bc3e1700057fd6df05d0ea6c0edb": [
+      {
+        "path": "patches/ge-proton-HACK-kernelbase-allow-overriding-dlls-for-DLSS-XeSS-/0001-HACK-kernelbase-allow-overriding-dlls-for-DLSS-XeSS-.patch",
+        "series_line": 98
+      }
+    ],
+    "4bc2161c9ee65be3a22e84b9117fb86ff2894e91": [
+      {
+        "path": "patches/ge-em-fixups/disabled/0026-win32u-winewayland-coordinate-native-presenters-per-window.patch",
+        "series_line": null
+      }
+    ],
+    "4c2495c5c138f62f25524c7ae7ec74a7e318e287": [
+      {
+        "path": "patches/ge-wine-wayland/0123-HACK-winewayland-Use-version-5-of-wl_seat.patch",
+        "series_line": 153
+      }
+    ],
+    "4c33f708533f9f197894454a734e55dcfd264462": [
+      {
+        "path": "patches/ge-wine-wayland/0253-win32u-Introduce-pEnableIMEContext-driver-call.patch",
+        "series_line": 153
       }
     ],
     "4cb7c1f39dfec77ed9dc698e0ed0488e0aa2f447": [
@@ -325,28 +1555,100 @@
         "series_line": 33
       }
     ],
+    "4dbb81b23952a5b37c82f52f878e34a407e27183": [
+      {
+        "path": "patches/ge-pending-win32u-use-three-image-present-modes-for-path-of-exile/0001-win32u-use-three-image-present-modes-for-path-of-exile.patch",
+        "series_line": 75
+      }
+    ],
+    "4df8e4c390950c7ce52e0eac09279cec9db6be1d": [
+      {
+        "path": "patches/valve-ddraw/0002-blit-to-fullscreen-window.patch",
+        "series_line": 28
+      }
+    ],
+    "4dfe3f95c9e8f1605e0b874d38bc1707452ec9b1": [
+      {
+        "path": "patches/valve-misc-6/0001-wmvcore-spawn-stream-read-threads.patch",
+        "series_line": 151
+      }
+    ],
+    "4e375d38cb4fc6d834b37824b3ab09b2d5540442": [
+      {
+        "path": "patches/ge-video-rework/0056-rtworkq-release-completed-serial-work-items.patch",
+        "series_line": 152
+      }
+    ],
+    "4e70aec63d6c836e06c171a63ec080150719fb86": [
+      {
+        "path": "patches/ge-ds5-haptic/disabled/0082-mmdevapi-keep-real-dualsense-mono-speaker-name.patch",
+        "series_line": null
+      }
+    ],
+    "4f01b2450419fa330cade07e79fee378c1e34ef2": [
+      {
+        "path": "patches/ge-wine-wayland/0185-winewayland-Log-protocol-errors-when-they-occur.patch",
+        "series_line": 153
+      }
+    ],
     "4f593935f8555ea8b07ee882ae68d93f6822280e": [
       {
         "path": "patches/ge-ds5-haptic/0056-winepulse-dont-starve-current-hotplug-flow.patch",
         "series_line": 33
       }
     ],
+    "4f794933cabe52046f80793e41a0d627f9ddd2f9": [
+      {
+        "path": "patches/ge-wine-wayland/0221-winewayland-Removed-redundant-scan2vk_brazil-layout.patch",
+        "series_line": 153
+      }
+    ],
+    "4f815093d74863934c18e14bc802b682577249ab": [
+      {
+        "path": "patches/ge-wine-wayland/0204-winewayland-Use-wl_output-release-to-clean-up-wl_out.patch",
+        "series_line": 153
+      }
+    ],
+    "4fa3a4bfb4a55c1fd7a738a2cb572be79c3614da": [
+      {
+        "path": "patches/ge-wine-wayland/0175-server-Use-MOUSEEVENTF_MOVE-if-the-cursor-win-change.patch",
+        "series_line": 153
+      }
+    ],
+    "5007ed7fdda4b1029363543e403cf51a3f34cc5f": [
+      {
+        "path": "patches/ge-wine-wayland/0194-winewayland-Don-t-minimize-the-window-if-it-is-alrea.patch",
+        "series_line": 153
+      }
+    ],
+    "50f4bd038568f677b4251ccb2990a1f03020b64e": [
+      {
+        "path": "patches/ge-wine-wayland/0278-winewayland-Add-missing-traces.patch",
+        "series_line": 153
+      }
+    ],
     "511dc66e6718968bd163edf32dffe98d83b05272": [
       {
         "path": "patches/ge-ds5-haptic/disabled/0128-xinput-translate-sony-fallback-rumble.patch",
-        "series_line": 33
+        "series_line": null
+      }
+    ],
+    "512bd117a8f198d505043b9bf3071d8f3610ad55": [
+      {
+        "path": "patches/valve-device-input/0001-valve-device-input.patch",
+        "series_line": 24
       }
     ],
     "5145ca1b51a847301c2c0d8e4fae66c74d3b77af": [
       {
         "path": "patches/ge-ds5-haptic/disabled/0151-winepulse-route-death-stranding-speaker-through-raw-pcm.patch",
-        "series_line": 33
+        "series_line": null
       }
     ],
     "5146f34ae4c1357011042135489d1954b4c2c400": [
       {
         "path": "patches/ge-ds5-haptic/disabled/0059-mmdevapi-resignal-dualsense-mono-after-hotplug-batch.patch",
-        "series_line": 33
+        "series_line": null
       }
     ],
     "5156fbb224d711ce7399ccc31eaae1cc5267e306": [
@@ -355,34 +1657,130 @@
         "series_line": null
       }
     ],
+    "51e7b3245193454489714ccbe0f603cc105cbc63": [
+      {
+        "path": "patches/ge-wine-wayland/0233-atiadlxx-Fixup-gpu-display-allocation.patch",
+        "series_line": 153
+      }
+    ],
+    "51ef5f06f361a369709a3822d7cb934159664e9f": [
+      {
+        "path": "patches/ge-wine-wayland/0100-win32u-Implement-cross-thread-keyboard-layout-query.patch",
+        "series_line": 153
+      }
+    ],
+    "52331c55ad3f72296bba78266cdc1f37f1b424b1": [
+      {
+        "path": "patches/ge-wine-wayland/0117-user32-Do-not-enumerate-the-registry-in-GetKeyboardL.patch",
+        "series_line": 153
+      }
+    ],
+    "530f07764008d0089c9dc5d142ababdabb49d4d8": [
+      {
+        "path": "patches/ge-ds5-haptic/disabled/0145-winepulse-split-dualsense-speaker-output.patch",
+        "series_line": null
+      }
+    ],
+    "5364e5fe0b2fac0001bd537c83be34c11c78a3a6": [
+      {
+        "path": "patches/ge-wineland-child-rendering/0006-winewayland-Prefer-direct-dmabuf-for-simple-window-s.patch",
+        "series_line": 154
+      }
+    ],
     "538fbb872b5107a5d46e6ae9ae8392dfbc3d44ea": [
       {
         "path": "patches/ge-staging-winex11-fixed-scancodes/0006-winecfg-Add-a-keyboard-scancode-detection-toggle-opt.patch",
         "series_line": 109
       }
     ],
+    "53b19df9e856b3a799998b97b82b79d75c1aa99e": [
+      {
+        "path": "patches/ge-ds5-haptic/disabled/0075-winepulse-retarget-dualsense-mono-writes-to-last-speaker.patch",
+        "series_line": null
+      }
+    ],
+    "540627c584fd7d20fbc12b7004a6c34a73726bb5": [
+      {
+        "path": "patches/ge-wine-wayland/0119-HACK-winewayland-Implement-WAYLANDDRV_PRIMARY_MONITO.patch",
+        "series_line": 153
+      }
+    ],
+    "544abfc30622cf883e9fc9ac989e3d09b8b388c0": [
+      {
+        "path": "patches/ge-wineland-child-rendering/0070-win32u-winewayland-Preserve-fullscreen-swapchain-image.patch",
+        "series_line": 154
+      }
+    ],
+    "544e9dcc9d9c6f24ac1926f3666c40504a301624": [
+      {
+        "path": "patches/ge-video-rework/0089-winedmo-preserve-aac-timestamps-after-seeking.patch",
+        "series_line": 152
+      }
+    ],
     "5468d12def00ac23860a348d1062633dd10fe984": [
       {
         "path": "patches/ge-ds5-haptic/disabled/0074-mmdevapi-resignal-matching-dualsense-mono-endpoint.patch",
+        "series_line": null
+      }
+    ],
+    "54ce487c9684c290acad8e70acd76ee47d5caae9": [
+      {
+        "path": "patches/ge-video-rework/0012-fix-video-playback-in-tex-murphy-overseer.patch",
+        "series_line": 152
+      }
+    ],
+    "54d718560f0c796141a9f18282ebc6be2d55cd1e": [
+      {
+        "path": "patches/ge-video-rework/0028-winedmo-open-googlevideo-progressive-streams-by-url.patch",
+        "series_line": 152
+      }
+    ],
+    "54e734481a4aab4e47c6f9810b71dcee4a4eb6a6": [
+      {
+        "path": "patches/ge-video-rework/0037-mfmediaengine-report-live-ranges-correctly.patch",
+        "series_line": 152
+      }
+    ],
+    "551f4d7e4d6f195c2ee1d7cb390e11ed5d16ae08": [
+      {
+        "path": "patches/ge-ds5-haptic/0012-winepulse-mmdevapi-avoid-blocking-delta-hotplug-path.patch",
         "series_line": 33
       }
     ],
     "5524894d7c238af87f2fec10d3c8a10615ea0f44": [
       {
         "path": "patches/ge-ds5-haptic/disabled/0205-mmdevapi-refresh-death-stranding-default-speaker-on-hotplug.patch",
-        "series_line": 33
+        "series_line": null
+      }
+    ],
+    "56529b372221e3f4ef1edfb13565d44c2c0498aa": [
+      {
+        "path": "patches/ge-ds5-haptic/disabled/0032-mmdevapi-apply-dualsense-mono-pnp-skip-at-callsite.patch",
+        "series_line": null
+      }
+    ],
+    "5664593cd78b0c2072cfbe8cef9befead0715905": [
+      {
+        "path": "patches/ge-staging-winex11-ime-check-thread-data/0001-winex11.drv-handle-missing-thread-data-in-X11DRV_get_ic.patch",
+        "series_line": null
       }
     ],
     "5681f7a333b710e843b884968ae7cd5a78006010": [
       {
         "path": "patches/ge-ds5-haptic/disabled/0192-winebus-expose-vitapad-as-dualshock4.patch",
-        "series_line": 33
+        "series_line": null
       }
     ],
     "56ab358f410370554cc5d201393e30b7bb69b512": [
       {
         "path": "patches/ge-ds5-haptic/disabled/0071-winepulse-track-dualsense-speaker-streams-by-sink.patch",
-        "series_line": 33
+        "series_line": null
+      }
+    ],
+    "57755ea1de6c42abc9c2dec274cc4570bfd03a94": [
+      {
+        "path": "patches/ge-staging-winex11-fixed-scancodes/0001-winecfg-Move-input-config-options-to-a-dedicated-tab.patch",
+        "series_line": 109
       }
     ],
     "57e6a41dd457a809d951aeb328b5739de5ddd979": [
@@ -391,16 +1789,76 @@
         "series_line": 103
       }
     ],
+    "587b3fe3aa5d6bff631d360580d050224c9583d2": [
+      {
+        "path": "patches/ge-wine-wayland/0178-amdxc-Enable-MLFG-by-default.patch",
+        "series_line": 153
+      }
+    ],
+    "5894cadf534a0ea7dec824e847eb4584f77acf66": [
+      {
+        "path": "patches/ge-pending-ntdll-retry-native-view-allocation-with-effective-range/0001-ntdll-retry-native-view-allocation-with-effective-range.patch",
+        "series_line": 76
+      }
+    ],
+    "592c823163e826bfe88d35e6efda0efad88ec16f": [
+      {
+        "path": "patches/ge-ds5-haptic/disabled/0066-winepulse-detect-dualsense-speaker-hotplug-by-pulse-name.patch",
+        "series_line": null
+      }
+    ],
+    "59b1e7caee8d5f0c84619b398102017f7c5884b9": [
+      {
+        "path": "patches/ge-wine-wayland/0225-win32u-Improve-implementation-of-AMD-KMTQAITYPE_UMDR.patch",
+        "series_line": 153
+      }
+    ],
+    "59d08c3d63d11ae6531c5c7867c98f6b26625a9a": [
+      {
+        "path": "patches/ge-wineland-child-rendering/0002-winewayland-defer-overlay-exposes-to-the-window-thre.patch",
+        "series_line": 154
+      }
+    ],
+    "5a93fcaf5e157a6c02c770f8329d3e4eefe934cf": [
+      {
+        "path": "patches/ge-wine-wayland/0093-winebus-Implement-PROTON_EMULATE_STEAMINPUT.patch",
+        "series_line": 153
+      }
+    ],
+    "5ab05369466ee9edc47c65542c0752cd4910bc5d": [
+      {
+        "path": "patches/ge-ds5-haptic/disabled/0039-winepulse-give-dualsense-hotplug-endpoints-fresh-ids.patch",
+        "series_line": null
+      }
+    ],
     "5b024a92a6f3cd4294fbae2ae4eddf17097441d2": [
       {
         "path": "patches/ge-ds5-haptic/disabled/0124-ds5-isolate-alternate-audio-path-from-default-hotplug.patch",
-        "series_line": 33
+        "series_line": null
+      }
+    ],
+    "5b0a4ef58b4a268000611fbbd8c8349fa650f232": [
+      {
+        "path": "patches/ge-ds5-haptic/disabled/0184-winepulse-align-death-stranding-speaker-with-active-haptics.patch",
+        "series_line": null
+      }
+    ],
+    "5b4973e5d16c6923d55aa7706d43eb47a6190211": [
+      {
+        "path": "patches/ge-wine-wayland/0212-winewayland-Pass-wayland_client_surface-into-wayland.patch",
+        "series_line": 153
       }
     ],
     "5b6bf75744a97df8de75dae15268435b710c0421": [
       {
         "path": "patches/ge-em-fixups/disabled/0070-winewayland-detect-hdr-without-windows-image-descriptions.patch",
-        "series_line": 32
+        "series_line": null
+      }
+    ],
+    "5b764d1b6cd5c8b77a4a152c7ab2c8ecbb0eb15c": [
+      {
+        "path": "patches/ge-wine-wayland/0086-winewayland-Implement-support-for-server-side-decora.patch",
+        "series_line": 153
       }
     ],
     "5ba0f4a4eafc266e906293837a2b6cfdc2d96304": [
@@ -418,25 +1876,61 @@
     "5bd11cedaba28a9a906bceaa99155bc4972c46b7": [
       {
         "path": "patches/ge-ds5-haptic/disabled/0065-winepulse-keep-raw-dualsense-speaker-endpoint-ids-model-specific.patch",
-        "series_line": 33
+        "series_line": null
+      }
+    ],
+    "5c3a008f6379818210d91e673d682cfa3d82b37d": [
+      {
+        "path": "patches/ge-pending-win32u-limit-extra-swapchain-image-to-doom/0001-win32u-limit-extra-swapchain-image-to-doom.patch",
+        "series_line": null
       }
     ],
     "5ca08460af60d0e11c9e1d78dfe50b2be3043a22": [
       {
         "path": "patches/ge-ds5-haptic/disabled/0078-winepulse-use-stable-dualsense-edge-mono-endpoint-id.patch",
-        "series_line": 33
+        "series_line": null
+      }
+    ],
+    "5cfcdf6b678489b07bcbd265a8595eaa8bf2d0d9": [
+      {
+        "path": "patches/ge-wine-wayland/0142-winewayland-Add-a-third-roundtrip-during-init.patch",
+        "series_line": 153
+      }
+    ],
+    "5d3c517cece614536f2a627b28edf05c5231290b": [
+      {
+        "path": "patches/ge-wine-wayland/0140-win32u-Remove-duplicate-definition.patch",
+        "series_line": 153
       }
     ],
     "5e03a6524f6494337b393f5c78879ec77fa9d5ac": [
       {
         "path": "patches/ge-em-fixups/disabled/0051-winewayland-set-client-surface-opaque-region-from-swapchain-alpha.patch",
-        "series_line": 32
+        "series_line": null
+      }
+    ],
+    "5e66f28ab5f699d236dd0e9aeffcc7e656f3b8a7": [
+      {
+        "path": "patches/ge-wineland-child-rendering/0058-win32u-winewayland-Handle-collapsed-caption-windows.patch",
+        "series_line": 154
+      }
+    ],
+    "5edfa1a078ee6208ee3520cb0c121d2dac52dd3b": [
+      {
+        "path": "patches/ge-ds5-haptic/0022-winepulse-bound-format-probes-during-ds5-hotplug.patch",
+        "series_line": 33
+      }
+    ],
+    "5f0443d3cbff1ea1e33bd9e58d7fbc505ef14ff9": [
+      {
+        "path": "patches/ge-wineland-child-rendering/0072-win32u-Refresh-display-topology-after-monitor-changes.patch",
+        "series_line": 154
       }
     ],
     "5f18d2d0618fc64b1d60db2a72034d1c46e828af": [
       {
         "path": "patches/ge-ds5-haptic/disabled/0046-mmdevapi-hide-dualsense-mono-after-activation.patch",
-        "series_line": 33
+        "series_line": null
       }
     ],
     "5f3074e92ead319273602e472f19efa45517a70a": [
@@ -445,16 +1939,118 @@
         "series_line": 32
       }
     ],
+    "604e27e64782eac08c46519742446cb38786b671": [
+      {
+        "path": "patches/ge-em-fixups/disabled/0024-win32u-winewayland-recover-client-presentation-after-surface-transitions.patch",
+        "series_line": null
+      }
+    ],
+    "6069e719431a02a1b185aa951b9f926f967e21ff": [
+      {
+        "path": "patches/ge-wineland-child-rendering/0081-winewayland-Derive-toplevel-resizeability-from-window-s.patch",
+        "series_line": 154
+      }
+    ],
     "60bf7600538767c5594439881c4e17457858576d": [
       {
         "path": "patches/ge-ds5-haptic/0143-xaudio2-trace-controller-source-buffer-peaks.patch",
         "series_line": 33
       }
     ],
+    "6114c9f2a900621da5da21156c97cfc3f74677fa": [
+      {
+        "path": "patches/ge-wine-wayland/0272-HACK-winewayland-Reintroduce-WAYLANDDRV_RAWINPUT.patch",
+        "series_line": 153
+      }
+    ],
+    "6151bef463a9508bf53cccc5db6a3a4fe395e1c8": [
+      {
+        "path": "patches/ge-wineland-child-rendering/0023-winewayland.drv-Avoid-mapping-ownerless-menu-popups-.patch",
+        "series_line": 154
+      }
+    ],
+    "618fc0dad8c237129e1d9942c72d80d29017dd10": [
+      {
+        "path": "patches/ge-staging-winex11-window-style/0001-winex11-Fix-handling-of-window-attributes-for-WS_EX_.patch",
+        "series_line": 107
+      }
+    ],
     "61ef1e17effc4185f5f3fc492a60e7601d8d109a": [
       {
         "path": "patches/ge-ds5-haptic/disabled/0206-mmdevapi-restore-mhwilds-sony-usb-audio-discovery.patch",
-        "series_line": 33
+        "series_line": null
+      }
+    ],
+    "620289562ba904186c0758642ec3fda542823e72": [
+      {
+        "path": "patches/ge-wine-wayland/0088-winewayland-Implement-minimize-restore-of-windows.patch",
+        "series_line": 153
+      }
+    ],
+    "6219bdf07618b8c4e5a9b473a34c446abafdf808": [
+      {
+        "path": "patches/ge-wine-wayland/0292-winewayland-Reset-size-hint-iff-the-committed-and-wi.patch",
+        "series_line": 153
+      }
+    ],
+    "62213c28227c9a3a69e61f51202fed59bc660d66": [
+      {
+        "path": "patches/ge-video-rework/0023-winedmo-complete-video-drain-with-need-more-input.patch",
+        "series_line": 152
+      }
+    ],
+    "6221facd78ab19041d114ebbcadcb70da6467aff": [
+      {
+        "path": "patches/ge-wine-wayland/0008-gitignore-Add-compile_commands.json.patch",
+        "series_line": 153
+      }
+    ],
+    "627a2bc5d93c4b3edef18823eb4e59f7f2abdf62": [
+      {
+        "path": "patches/websocket-frames/0001-websocket-frames-base.patch",
+        "series_line": 18
+      }
+    ],
+    "6351f0fa44eadeb6f7ddc4d007d8d2300e04a9fc": [
+      {
+        "path": "patches/ge-video-rework/0006-proton-update-runtime-support-for-media-rework.patch",
+        "series_line": 152
+      }
+    ],
+    "63e1d53ca8fb4058676414472033785afedcb30a": [
+      {
+        "path": "patches/ge-wine-wayland/0001-Revert-amdxc64-Auto-enable-upgrade-on-compatible-HW.patch",
+        "series_line": 153
+      }
+    ],
+    "63f8e18e5ac7082ddce82240b87c48553f25d0e5": [
+      {
+        "path": "patches/ge-wine-wayland/0058-ntoskrnl-Implement-ProbeForWrite.patch",
+        "series_line": 153
+      }
+    ],
+    "6442d43d90f247fe62f4ca9dba10c72e950fc6bc": [
+      {
+        "path": "patches/valve-misc-6/0003-wmvcore-start-stop-read-delivery-threads.patch",
+        "series_line": 151
+      }
+    ],
+    "64f6aa9285ee3282835a600681cfc6be37adda82": [
+      {
+        "path": "patches/ge-wine-wayland/0120-winewayland-Implement-modifier-key-support.patch",
+        "series_line": 153
+      }
+    ],
+    "6533e8d165dfc0b8c4faef770ee6affc02ffbffd": [
+      {
+        "path": "patches/ge-wine-wayland/0085-win32u-Avoid-re-inserting-the-same-client-surface-tw.patch",
+        "series_line": 153
+      }
+    ],
+    "654279f3130cd6ccc298dd67f154a7a9823f3879": [
+      {
+        "path": "patches/valve-audio/0001-winepulse-set-pulseaudio-application-name.patch",
+        "series_line": 27
       }
     ],
     "65df35060acd174b181475aca5e8ac85806b1959": [
@@ -463,22 +2059,106 @@
         "series_line": null
       }
     ],
+    "65eb53bbf8a27e41eb0e8e1d0fa111deb9d873ea": [
+      {
+        "path": "patches/ge-video-rework/0099-quartz-dont-stop-a-graph-run-since-stopwhenready.patch",
+        "series_line": 152
+      }
+    ],
+    "6661ae898c2c63a77f4e63ea47a4ab9d5292763c": [
+      {
+        "path": "patches/ge-wineland-child-rendering/0033-win32u-Avoid-full-hit-test-list-for-mouse-tracking.patch",
+        "series_line": 154
+      }
+    ],
+    "6686124d7d51d582fe8ebdbd074f288978d51ce5": [
+      {
+        "path": "patches/valve-misc-6/0002-wmvcore-dedicated-delivery-thread.patch",
+        "series_line": 151
+      }
+    ],
     "66bf36599e56a406307b6f29a85bd2ee0a91d1f6": [
       {
         "path": "patches/ge-em-fixups/disabled/0008-kernelbase-recognize-EOS-EAC-launcher-filenames.patch",
-        "series_line": 32
+        "series_line": null
+      }
+    ],
+    "68418994e5cd43ff39130eeb9c1c8433bb698617": [
+      {
+        "path": "patches/ge-wineland-child-rendering/0061-winewayland-Avoid-double-counting-server-decorations.patch",
+        "series_line": 154
+      }
+    ],
+    "685ca6fca98a3ce6ae7b1d6a94dc5e35ac167bd1": [
+      {
+        "path": "patches/ge-ds5-haptic/0127-xinput-identify-sony-fallback-as-xbox-controller.patch",
+        "series_line": 33
+      }
+    ],
+    "6986f8164d8328dca8df7bb256bc0b6cd2522c3e": [
+      {
+        "path": "patches/ge-wineland-child-rendering/0014-winewayland-Avoid-state-loops-for-maximized-toplevel.patch",
+        "series_line": 154
+      }
+    ],
+    "698d0d0f058349299ba9d871cc4e04820a1c0381": [
+      {
+        "path": "patches/websocket-frames/0002-buffer-contract.patch",
+        "series_line": 18
       }
     ],
     "699a07997b98425e8f20b8f334ed5c05cd4e7955": [
       {
         "path": "patches/ge-ds5-haptic/disabled/0191-route-sony-effects-by-active-hid-controller.patch",
-        "series_line": 33
+        "series_line": null
+      }
+    ],
+    "6a98a185a23175b7c7cbae3c387d5fdd1be75fb6": [
+      {
+        "path": "patches/ge-pending-win32u-defer-nvidia-wayland-host-instance-destroy/0001-win32u-defer-nvidia-wayland-host-instance-destroy.patch",
+        "series_line": 119
+      }
+    ],
+    "6aba8730a63d857892694d5573ec53bf3736495a": [
+      {
+        "path": "patches/ge-video-rework/0052-mfmediaengine-diagnose-live-notifications.patch",
+        "series_line": 152
+      }
+    ],
+    "6ac8b134d20eb7457e3af6cb80cfaad77616c9b3": [
+      {
+        "path": "patches/ge-em-fixups/0000-win32u-add-pHasWindowManager-driver-func.patch",
+        "series_line": 32
+      }
+    ],
+    "6b2c910534fca6cc25afa09a38b2cf96e009b515": [
+      {
+        "path": "patches/valve-d3dx10/0006-save-to-iffs-tests.patch",
+        "series_line": 148
+      }
+    ],
+    "6b4950dbb7afd64d4fb910c8954592d493f1a946": [
+      {
+        "path": "patches/valve-misc-6/0006-wmvdecod-av1.patch",
+        "series_line": 151
+      }
+    ],
+    "6bfbf7ddbe3c6678511a297612337ea63feb928c": [
+      {
+        "path": "patches/ge-video-rework/0005-audio-smooth-decoded-media-playback.patch",
+        "series_line": 152
       }
     ],
     "6c32cf7eea05f56f6265ada2ee2034be94cbb7ef": [
       {
         "path": "patches/ge-em-fixups/disabled/0066-winewayland-respect-output-hdr-state.patch",
-        "series_line": 32
+        "series_line": null
+      }
+    ],
+    "6d48dbe8abf44bd90cdf197a086c2ae6bf351e1b": [
+      {
+        "path": "patches/valve-hack-winegstreamer/0302-expose-av1-decoding.patch",
+        "series_line": 144
       }
     ],
     "6d54fa6f1e2a4c93cedacb4e8dff358b0085bbd9": [
@@ -487,10 +2167,40 @@
         "series_line": 44
       }
     ],
+    "6dc219d2de59db96b0a96a6e2e9ed17f1c199c43": [
+      {
+        "path": "patches/ge-wine-wayland/0186-winewayland-Dump-exstyle-in-wayland_win_data_get_con.patch",
+        "series_line": 153
+      }
+    ],
     "6e1ef17237d1e9268c6504bc86e7daf93265f1da": [
       {
         "path": "patches/ge-ds5-haptic/disabled/0189-winepulse-align-canonical-sony-endpoint-with-hid-order.patch",
+        "series_line": null
+      }
+    ],
+    "6eb7929eb26d5353ba4fc77f897d8b64e6fe1cd6": [
+      {
+        "path": "patches/ge-wine-wayland/0249-imm-Fix-NotifyIME-trace.patch",
+        "series_line": 153
+      }
+    ],
+    "6eb9b57fa7299bf35550b3829311f6c554fb22b4": [
+      {
+        "path": "patches/ge-video-rework/0019-winedmo-fill-codec-aligned-video-padding.patch",
+        "series_line": 152
+      }
+    ],
+    "6ebbfc6a231c3bfd8ced9aa3099272d9cc16b8e6": [
+      {
+        "path": "patches/ge-ds5-haptic/0006-mmdevapi-Add-PROTON_MMDEV_FAKE_EXCLUSIVE-envvar-for-.patch",
         "series_line": 33
+      }
+    ],
+    "6f10efe9f0bca49ff1b9322baf8bbefb2731993b": [
+      {
+        "path": "patches/ge-wineland-child-rendering/0011-winewayland-Sync-shaped-window-input-regions.patch",
+        "series_line": 154
       }
     ],
     "6f20571950dc83e5255ec7b367f80cccd5320e66": [
@@ -499,10 +2209,28 @@
         "series_line": null
       }
     ],
+    "6fd40d485cfb2c074d5c0f0409746528d4e3abb0": [
+      {
+        "path": "patches/ge-wine-wayland/0135-winewayland-Implement-brazil-ABNT-keyboard-layout.patch",
+        "series_line": 153
+      }
+    ],
     "70cc1c19a807f7a8a07dced3e9c3adeea138e429": [
       {
         "path": "patches/ge-em-fixups/0005-explorer-honor-WINE_GRAPHICS_DRIVER.patch",
         "series_line": 32
+      }
+    ],
+    "70de29ab13ada99e7f7f98bc94e8e1c867d21ac3": [
+      {
+        "path": "patches/ge-wine-wayland/0271-HACK-ntdll-Forward-syscalls-to-linux-when-EAC-EOS-bo.patch",
+        "series_line": 153
+      }
+    ],
+    "714344514222430bb39f01d52e1a114c55d73978": [
+      {
+        "path": "patches/ge-em-fixups/disabled/0036-winewayland-run-event-dispatcher-as-system-thread.patch",
+        "series_line": null
       }
     ],
     "71437017ad0eeacd0eb0eddbce75e17bc87cc013": [
@@ -511,16 +2239,46 @@
         "series_line": 33
       }
     ],
+    "7145218715ba5525d0360c2c175a5a9973374b3b": [
+      {
+        "path": "patches/ge-ds5-haptic/0036-winebus-ignore-duplicate-udev-devnodes.patch",
+        "series_line": 33
+      }
+    ],
     "72c36d65a8c95265469ee5cb435f456585a5a635": [
       {
         "path": "patches/ge-em-fixups/disabled/0055-winewayland-reject-owner-hints-from-owned-dialogs.patch",
-        "series_line": 32
+        "series_line": null
       }
     ],
     "7314702f3aa79747c5157b267fa63e59fc358e23": [
       {
         "path": "patches/ge-ds5-haptic/disabled/0153-kernelbase-trace-death-stranding-environment-rtpc.patch",
-        "series_line": 33
+        "series_line": null
+      }
+    ],
+    "7341b5e07d7d5f65548f157f8fcd28ff97970d5d": [
+      {
+        "path": "patches/valve-ddraw/0001-force-x87-arithmetic.patch",
+        "series_line": 28
+      }
+    ],
+    "735c434ad330a6a414414e4f4ce2ca5458925edf": [
+      {
+        "path": "patches/ge-wine-wayland/0110-winewayland-Implement-support-for-DXVK_NO_HDR.patch",
+        "series_line": 153
+      }
+    ],
+    "738f0c0a2cef1b925d2a2f8251c0a405c4953a0b": [
+      {
+        "path": "patches/ge-wineland-child-rendering/0064-win32u-winewayland-Optimize-CPU-backed-surface-updat.patch",
+        "series_line": 154
+      }
+    ],
+    "7478ae9d03ffcf99d86108fc101576f9618ca412": [
+      {
+        "path": "patches/ge-video-rework/0104-mfmediaengine-keep-live-sources-in-the-loading-network-state.patch",
+        "series_line": 152
       }
     ],
     "748713584688a3bdff47ca97af8d4ff73607e85f": [
@@ -529,16 +2287,76 @@
         "series_line": 86
       }
     ],
+    "749ea3f44ae4021416cb439f1ddc9d8a38594344": [
+      {
+        "path": "patches/ge-wineland-child-rendering/0012-winewayland-Handle-clipped-window-surface-compositio.patch",
+        "series_line": 154
+      }
+    ],
+    "7539a7191cb92e88a108d2f6441e1375e47cb026": [
+      {
+        "path": "patches/ge-wine-wayland/0082-ntdll-Do-not-rely-on-CLOCK_REALTIME_COURSE-for-NtQue.patch",
+        "series_line": 153
+      }
+    ],
+    "754df235463ce8da24f2e142439e550a31896eb6": [
+      {
+        "path": "patches/valve-hack-winegstreamer/0403-wm-reader-opengl-pipeline.patch",
+        "series_line": 144
+      }
+    ],
+    "755b73005f4e2e8334eeeddcd4e73e19e8671788": [
+      {
+        "path": "patches/ge-wine-wayland/0048-winewayland-Implement-ext-data-control-v1.patch",
+        "series_line": 153
+      }
+    ],
+    "755c08c1c07b70a4d5ca4e13d74350ac8986df28": [
+      {
+        "path": "patches/ge-wineland-child-rendering/0020-winewayland-Guard-subsurfaces-against-stale-parents.patch",
+        "series_line": 154
+      }
+    ],
+    "758fcc5e11e20d4d9a4ba297f13746d9507087b5": [
+      {
+        "path": "patches/ge-wine-wayland/0095-winewayland-Implement-support-for-wl_output-geometry.patch",
+        "series_line": 153
+      }
+    ],
+    "75bd6b278634b0bc96657f88f2916871baa9fb06": [
+      {
+        "path": "patches/ge-ds5-haptic/0040-winepulse-require-real-dualsense-speaker-streams.patch",
+        "series_line": 33
+      }
+    ],
+    "75f0d4f71e6a400fbc4dc97bfa71e7a832aee71d": [
+      {
+        "path": "patches/ge-video-rework/0086-winedmo-preserve-pcm-converter-presentation-timestamps.patch",
+        "series_line": 152
+      }
+    ],
+    "763a6bb606ea749e2976d391cf270e5c9631ba10": [
+      {
+        "path": "patches/ge-wineland-child-rendering/0047-winewayland-Reduce-HWND-dmabuf-slice-regions.patch",
+        "series_line": 154
+      }
+    ],
+    "77022f0d6d4dad1891e77eb465e68792fb200f30": [
+      {
+        "path": "patches/valve-windows-media-speech/0008-send-event-recognition-success.patch",
+        "series_line": 146
+      }
+    ],
     "7808136c420de714c337bf709343576802930f1d": [
       {
         "path": "patches/ge-ds5-haptic/disabled/0044-mmdevapi-drop-stale-dualsense-mono-endpoints-on-hotplug.patch",
-        "series_line": 33
+        "series_line": null
       }
     ],
     "78e667fac537ecedb564454617ccbadc87dab637": [
       {
         "path": "patches/ge-em-fixups/disabled/0069-wine-detect-gamescope-hdr-and-honor-opt-outs.patch",
-        "series_line": 32
+        "series_line": null
       }
     ],
     "78fbb49ef026c2c7b92b8c52930b37ed9c5fe840": [
@@ -550,19 +2368,43 @@
     "7925c1150eab42115d03f243fdeeb1353acd90a6": [
       {
         "path": "patches/ge-ds5-haptic/disabled/0062-mmdevapi-keep-dualsense-mono-logical-endpoint-on-disconnect.patch",
-        "series_line": 33
+        "series_line": null
+      }
+    ],
+    "7999d4b7dc503cbd615fa6acaba935d79e400243": [
+      {
+        "path": "patches/ge-pending-crypt32-pfx-use-the-container-key-spec/0001-crypt32-pfx-use-the-container-key-spec.patch",
+        "series_line": 56
       }
     ],
     "79c01c763b121c4e6f7c489bee980daf139f45ee": [
       {
         "path": "patches/ge-ds5-haptic/disabled/0135-mmdevapi-use-native-sony-controller-audio-name.patch",
+        "series_line": null
+      }
+    ],
+    "7af23f31f746a7cf4fa4bb559c0daa5ad249a5b7": [
+      {
+        "path": "patches/ge-ds5-haptic/0132-winebus-initialize-dualsense-speaker-for-raw-haptics.patch",
         "series_line": 33
+      }
+    ],
+    "7b0d3bc1782c1419aca39189bfc65a570b8bf8cd": [
+      {
+        "path": "patches/ge-wine-wayland/0202-winewayland-Only-ensure-contents-for-toplevel-client.patch",
+        "series_line": 153
       }
     ],
     "7b10be947ec79f471987430999999c81833cf918": [
       {
         "path": "patches/ge-em-fixups/disabled/0075-winewayland-add-explicit-force-hdr-override.patch",
-        "series_line": 32
+        "series_line": null
+      }
+    ],
+    "7b84973b9894a812daa5f523b152148b1d0f002e": [
+      {
+        "path": "patches/ge-wineland-child-rendering/0028-winewayland-Preserve-GDI-pixels-above-self-presentin.patch",
+        "series_line": 154
       }
     ],
     "7c60100a69f8e64f58f1ec441b49ee991c8d715d": [
@@ -571,22 +2413,160 @@
         "series_line": 41
       }
     ],
+    "7cd35cebd0ac283fbf5370500cb6f3c53eb88ba8": [
+      {
+        "path": "patches/ge-ds5-haptic/disabled/0031-mmdevapi-skip-dualsense-mono-pnp-audioendpoint.patch",
+        "series_line": null
+      }
+    ],
     "7cdf5e304788505c22447c98c9f360cf1c157d6c": [
       {
         "path": "patches/ge-ds5-haptic/disabled/0200-xinput-do-not-treat-steam-discovery-hints-as-ownership.patch",
-        "series_line": 33
+        "series_line": null
+      }
+    ],
+    "7d17ab4b44bf72471bf26769b1b8131d170bde22": [
+      {
+        "path": "patches/valve-hack-winegstreamer/0404-theora-video-decoder.patch",
+        "series_line": 144
+      }
+    ],
+    "7db3a859409c89c4696b10a15ca2f08188c95813": [
+      {
+        "path": "patches/valve-winegstreamer/0009-winegstreamer-media-converter-Use-a-rb_tree-rather-than-a-GList.patch",
+        "series_line": 30
+      }
+    ],
+    "7dfbe5128a4ae5bcd156dc5b95c874bc8ada3d36": [
+      {
+        "path": "patches/ge-wine-wayland/0054-ntoskrnl-Implement-some-instructions-used-for-VM-det.patch",
+        "series_line": 153
+      }
+    ],
+    "7ee3a5c67415c814c427a7c48ab601915297b811": [
+      {
+        "path": "patches/ge-video-rework/0092-mfmediaengine-defer-loop-restart-until-session-ended.patch",
+        "series_line": 152
+      }
+    ],
+    "7ee47bb429e90c1ad10a06186e236d7c8157e228": [
+      {
+        "path": "patches/ge-video-rework/0063-mfreadwrite-release-delivered-audio-samples.patch",
+        "series_line": 152
+      }
+    ],
+    "7f1258cc1bec425338f5ffabdb459b8f49abd8ad": [
+      {
+        "path": "patches/ge-wineland-child-rendering/0087-winevulkan-Skip-time-domain-queries-for-managed-swapchains.patch",
+        "series_line": 154
+      }
+    ],
+    "7f76420f26a7cca3c35913123a8bffcde87514b2": [
+      {
+        "path": "patches/ge-wine-wayland/0132-HACK-wine.inf-Add-workaround-for-WRC9.patch",
+        "series_line": 153
+      }
+    ],
+    "801532c036386ab3b09f29e475279abab93ce024": [
+      {
+        "path": "patches/ge-wine-wayland/0297-winewayland-Move-flush-from-wayland_client_surface_a.patch",
+        "series_line": 153
       }
     ],
     "802207d824328c6840b7d8de6e4776911de6b5dc": [
       {
         "path": "patches/ge-em-fixups/disabled/0019-winewayland-preserve-fullscreen-clients-across-transient-hide.patch",
-        "series_line": 32
+        "series_line": null
+      }
+    ],
+    "805504135b0d3b73016c56c5eb8322fe5439ec99": [
+      {
+        "path": "patches/ge-wine-wayland/0300-win32u-Check-the-owner-hint-window-above-and-to-the-.patch",
+        "series_line": 153
+      }
+    ],
+    "80b6c94e5526ee68194396ffb09d0f3bb20a02b2": [
+      {
+        "path": "patches/ge-ds5-haptic/0023-winepulse-keep-ds5-mono-hotplug-deltas-pending.patch",
+        "series_line": 33
+      }
+    ],
+    "816527e039d7b57f65d963ba12d0755dd2bc02c8": [
+      {
+        "path": "patches/ge-wine-wayland/0126-winewayland-Use-passthrough-for-some-colorspaces.patch",
+        "series_line": 153
+      }
+    ],
+    "817a6d56bc3d4bf4c52543445dcd5f35b4fd46fe": [
+      {
+        "path": "patches/ge-wine-wayland/0047-win32u-Create-window-surface-for-client-surface-on-w.patch",
+        "series_line": 153
+      }
+    ],
+    "81c66830ec285658fe9a75e3c2a3fd81cd701e4e": [
+      {
+        "path": "patches/valve-hack-winegstreamer/0303-expose-opus-decoding.patch",
+        "series_line": 144
       }
     ],
     "81d76023ef3fab0d98444b3b433462019d56fcbf": [
       {
         "path": "patches/ge-ds5-haptic/disabled/0185-winepulse-bind-sony-effects-to-physical-controller.patch",
+        "series_line": null
+      }
+    ],
+    "81e2ee3fdf8b9484f681d21541c592cffe5dd99c": [
+      {
+        "path": "patches/ge-ds5-haptic/0012a-winepulse-add-pulse_cond_timedwait_ms-helper.patch",
         "series_line": 33
+      }
+    ],
+    "81ea744b2e39e501e87d3a7d2d20412fcf65d6da": [
+      {
+        "path": "patches/ge-em-fixups/disabled/0046-winewayland-use-compositor-keyboard-layout-mappings.patch",
+        "series_line": null
+      }
+    ],
+    "8245b876e33f3d9d52fb146068f65ce5ba395e8e": [
+      {
+        "path": "patches/ge-video-rework/0031-mfmediaengine-honor-autoplay-on-load.patch",
+        "series_line": 152
+      }
+    ],
+    "8273d0a7613d84d8c87f25ddfc9517ed80525dbc": [
+      {
+        "path": "patches/ge-wine-wayland/0083-HACK-wine.inf-Allow-builtin-for-vulkan-1-in-RDR2.patch",
+        "series_line": 153
+      }
+    ],
+    "830a7abfc9f14ffc156232c7bb922862a5363d9a": [
+      {
+        "path": "patches/valve-hack-winegstreamer/0406-vorbis-audio-decoder.patch",
+        "series_line": 144
+      }
+    ],
+    "835342e1910ee5955f3aeb8f479757b384375106": [
+      {
+        "path": "patches/ge-wine-wayland/0125-amdxc-Check-for-wmma-support-using-vkd3d-proton.patch",
+        "series_line": 153
+      }
+    ],
+    "8394281031f94a44e080c8b6e07458d296f239df": [
+      {
+        "path": "patches/ge-pending-win32u-use-three-image-present-modes-for-hades-wayland/0001-win32u-use-three-image-present-modes-for-hades-wayland.patch",
+        "series_line": 74
+      }
+    ],
+    "8417b53fe39685d782e0d6094776ffe986f64a32": [
+      {
+        "path": "patches/ge-wine-wayland/0200-winewayland-Resolve-some-fractional-scaling-race-con.patch",
+        "series_line": 153
+      }
+    ],
+    "8597b51510874d49e95e2d72404efeb7ac1c5013": [
+      {
+        "path": "patches/ge-bluetooth-le-0008-ntoskrnl.exe-Drop-pending-relation-updates-for-remov/0008-ntoskrnl.exe-Drop-pending-relation-updates-for-remov.patch",
+        "series_line": 128
       }
     ],
     "859e04ea5d822e64ed42b332aae4cb4574a45b64": [
@@ -595,22 +2575,196 @@
         "series_line": null
       }
     ],
+    "85a0d216d614fc1c21eed08ffe4ef937498023ad": [
+      {
+        "path": "patches/ge-video-rework/0062-winedmo-negotiate-coded-h264-nv12-output.patch",
+        "series_line": 152
+      }
+    ],
+    "86292ffc1ca75838653f26ca37ce32d291471a70": [
+      {
+        "path": "patches/ge-ds5-haptic/disabled/0063-winepulse-classify-dualsense-speaker-sinks-before-haptic-targets.patch",
+        "series_line": null
+      }
+    ],
+    "864ea5dff2f64b477ba97ae147a34fe3d3c9cfcf": [
+      {
+        "path": "patches/ge-video-rework/0093-mf-sar-dont-request-samples-after-the-clock-is-stopped.patch",
+        "series_line": 152
+      }
+    ],
+    "8668d54d4b370cbfecf6d10089762d12a49b5b83": [
+      {
+        "path": "patches/ge-wineland-child-rendering/0007-winewayland-Size-toplevel-client-surfaces-from-confi.patch",
+        "series_line": 154
+      }
+    ],
+    "869359a3e811c28dfb5661fe7674d9ae5aeb92ba": [
+      {
+        "path": "patches/ge-video-rework/0047-mfmediaengine-trace-live-readiness-queries.patch",
+        "series_line": 152
+      }
+    ],
+    "8698ae420903036643228136c2b4f5684347c270": [
+      {
+        "path": "patches/ge-ds5-haptic/disabled/0058-winepulse-retarget-dualsense-mono-on-any-render-hotplug.patch",
+        "series_line": null
+      }
+    ],
+    "874a65d02e9f7a0959f67fe16fbde8a6c6a48c3e": [
+      {
+        "path": "patches/ge-wine-wayland/0264-winewayland-Don-t-activate-when-restoring-window.patch",
+        "series_line": 153
+      }
+    ],
+    "87babc097657a027fdcbb94c1869a9a1e4d04e66": [
+      {
+        "path": "patches/ge-ds5-haptic/disabled/0109-hid-mmdevapi-optionally-use-windows-sony-controller-names.patch",
+        "series_line": null
+      }
+    ],
+    "87c325799d097de05cc3ac9846632e051bbca85e": [
+      {
+        "path": "patches/ge-ds5-haptic/disabled/0049-winepulse-retarget-dualsense-mono-only-after-speaker-add.patch",
+        "series_line": null
+      }
+    ],
+    "87c3e379695c4754052fcd3c0d6858b6b19919e5": [
+      {
+        "path": "patches/ge-wine-wayland/0038-amdxc-Properly-check-for-WMMA-support.patch",
+        "series_line": 153
+      }
+    ],
+    "87d0cdf95848945d8d4ae184e81ef0babd6a05ce": [
+      {
+        "path": "patches/valve-common-interfaces/0001-valve-common-interfaces.patch",
+        "series_line": 21
+      }
+    ],
     "882b3f3a8eaa2e7b864b70d9ff0209554720d422": [
       {
         "path": "patches/ge-ds5-haptic/disabled/0164-ds5-make-death-stranding-audio-profile-independent.patch",
-        "series_line": 33
+        "series_line": null
+      }
+    ],
+    "8853536598289ee1cbc1fa8ebecc6d7689db8d72": [
+      {
+        "path": "patches/ge-wineland-child-rendering/0052-winewayland-Avoid-stale-max-track-bounds-for-borderl.patch",
+        "series_line": 154
+      }
+    ],
+    "88ff984f6381c07c327b250b5879b3c7e1bb8919": [
+      {
+        "path": "patches/ge-video-rework/0011-rsx-Add-built-in-RSX3D-compatibility-shim.patch",
+        "series_line": 152
       }
     ],
     "8916c51a0a40bf90d948d699f90248839dbb7d53": [
       {
         "path": "patches/ge-ds5-haptic/disabled/0104-mmdevapi-keep-live-sony-speaker-collection-count-consistent.patch",
+        "series_line": null
+      }
+    ],
+    "898aaf2df9947b1ae1428aa3cc0ca212f7ac6734": [
+      {
+        "path": "patches/ge-wine-wayland/0273-winewayland-Do-not-lock-wayland-pointer-when-accessi.patch",
+        "series_line": 153
+      }
+    ],
+    "8af1ab31d6b35d9b0a3895e64910091de522d3a0": [
+      {
+        "path": "patches/valve-d3dx10/0007-save-to-non-dds-formats.patch",
+        "series_line": 148
+      }
+    ],
+    "8b7c93181c9c63c0f9e85388baca7dc656225b75": [
+      {
+        "path": "patches/ge-wine-wayland/0141-winewayland-Don-t-rely-on-win32u-keystate-for-releas.patch",
+        "series_line": 153
+      }
+    ],
+    "8bafd691c775777c61a076b008b651e88d679dd5": [
+      {
+        "path": "patches/ge-wine-wayland/0045-winewayland-Add-error-message-for-failure-to-allocat.patch",
+        "series_line": 153
+      }
+    ],
+    "8c0da91e83ea9777957fa3ba643349cc99b55dda": [
+      {
+        "path": "patches/ge-wine-wayland/0244-atiadlxx-Add-stub-for-ADL2_Adapter_Primary_Get.patch",
+        "series_line": 153
+      }
+    ],
+    "8c2effb2c7a6854efdfca76ca830f8d46db91c74": [
+      {
+        "path": "patches/ge-wine-wayland/0189-winewayland-Reset-size-hint-when-updating-toplevel-s.patch",
+        "series_line": 153
+      }
+    ],
+    "8c839590914d307a44e7f0295bb08fa4e4d50ea6": [
+      {
+        "path": "patches/ge-ds5-haptic/disabled/0116-winepulse-retarget-pipewire-dualsense-streams-on-hotplug.patch",
+        "series_line": null
+      }
+    ],
+    "8ccf80ea13f48fac65ad6fe2dba48f16063f7008": [
+      {
+        "path": "patches/ge-ds5-haptic/0014-winebus-prefer-hidraw-for-dualsense-hotplug.patch",
         "series_line": 33
+      }
+    ],
+    "8cf03f3e030553022d08baca6228539da0b857e1": [
+      {
+        "path": "patches/ge-video-rework/0082-winedmo-log-safely-from-ffmpeg-worker-threads.patch",
+        "series_line": 152
+      }
+    ],
+    "8d33cd94ddfe98d3185dd0bdf30bd82e428c8ac0": [
+      {
+        "path": "patches/ge-wineland-child-rendering/0060-win32u-winewayland-Fix-maximized-frameless-window-geome.patch",
+        "series_line": 154
+      }
+    ],
+    "8d3fe07ae833ee5b35110163d328dfe9e6c1670a": [
+      {
+        "path": "patches/ge-video-rework/0050-mfmediaengine-use-system-memory-for-live-video.patch",
+        "series_line": 152
+      }
+    ],
+    "8da71090aada2ba6674285073664926bcca9fb68": [
+      {
+        "path": "patches/ge-wine-wayland/0127-win32u-Silence-DISPLAYCONFIG_DEVICE_INFO_GET_ADVANCE.patch",
+        "series_line": 153
+      }
+    ],
+    "8de6781f63f69c1400156b6efec444831dd25128": [
+      {
+        "path": "patches/ge-wine-wayland/0064-ntoskrnl-Implement-PsGetCurrentThreadProcess.patch",
+        "series_line": 153
+      }
+    ],
+    "8e9dbffd78d46a417c0947923c178530d3c19977": [
+      {
+        "path": "patches/ge-wine-wayland/0193-winewayland-Move-output-info-array-to-process_waylan.patch",
+        "series_line": 153
+      }
+    ],
+    "8f3aa5abd61aded99eb00ff3307dc57cad4a1812": [
+      {
+        "path": "patches/valve-hack-winegstreamer/0407-vorbis-wg-transform.patch",
+        "series_line": 144
       }
     ],
     "8f41c1754ae81157e1402ea1a81d478a96461018": [
       {
         "path": "patches/ge-ds5-haptic/disabled/0105-mmdevapi-keep-projected-sony-speaker-stable-during-enumeration.patch",
-        "series_line": 33
+        "series_line": null
+      }
+    ],
+    "8f664f74e1d7bc2b48ef866a1916cd432751e8bb": [
+      {
+        "path": "patches/ge-em-fixups/disabled/0040-win32u-clean-up-windows-of-terminated-threads.patch",
+        "series_line": null
       }
     ],
     "9048d31ca648f2657f220cbdb8ee27be84c611fb": [
@@ -619,10 +2773,64 @@
         "series_line": 91
       }
     ],
+    "9076b00db890c510a131965a3afd1cdd13021434": [
+      {
+        "path": "patches/ge-ds5-haptic/disabled/0172-ds5-refresh-delayed-render-profile-after-capture.patch",
+        "series_line": null
+      }
+    ],
+    "90e6b0cfef947408fccc801f9f2954f836321490": [
+      {
+        "path": "patches/ge-wine-wayland/0172-win32u-Remove-FSR3_UPGRADE-support.patch",
+        "series_line": 153
+      }
+    ],
+    "90ee48b8f159d6658188eabb6c87bc8bfa41d6f8": [
+      {
+        "path": "patches/ge-wineland-child-rendering/0082-win32u-Fall-back-to-linear-dma-buf-images.patch",
+        "series_line": 154
+      }
+    ],
+    "9200f196d2d1ab77267ae89b0b9710cca9bb87a3": [
+      {
+        "path": "patches/ge-pending-secur32-fallback-without-no-shuffle-extensions/0001-secur32-fallback-without-no-shuffle-extensions.patch",
+        "series_line": 66
+      }
+    ],
+    "9203d208550cbc54e83f4ca410d9d3a334155485": [
+      {
+        "path": "patches/ge-wineland-child-rendering/0051-winewayland-Avoid-deferring-ownerless-tool-popups.patch",
+        "series_line": 154
+      }
+    ],
+    "92170977d30afbe93f19ddeb74ad9b41797d17e6": [
+      {
+        "path": "patches/ge-ds5-haptic/disabled/0060-winepulse-register-selected-dualsense-mono-sinks.patch",
+        "series_line": null
+      }
+    ],
+    "921ee0c6b1c9f80bd49c51e3f827c6a98a7845c3": [
+      {
+        "path": "patches/ge-wine-wayland/0291-winewayland-Do-not-store-image-description-info.patch",
+        "series_line": 153
+      }
+    ],
     "924223a96fc47ef2aad385b83f55cac580478d19": [
       {
         "path": "patches/ge-pending-wined3d-preserve-runtime-opengl-gpu-description/0001-wined3d-preserve-runtime-opengl-gpu-description.patch",
         "series_line": 67
+      }
+    ],
+    "92841b0caeac21c2444a944a126a9e823f937bd0": [
+      {
+        "path": "patches/ge-pending-ntdll-run-purple-agent-in-new-wow64-mode/0001-ntdll-run-purple-agent-in-new-wow64-mode.patch",
+        "series_line": 114
+      }
+    ],
+    "92aadb0c2454a124cbc6ebdcebe18bad832cae32": [
+      {
+        "path": "patches/valve-misc-6/0008-msauddecmft-opus.patch",
+        "series_line": 151
       }
     ],
     "92bb10a068c3c0b9d20174c111a0a4ed6464a7fd": [
@@ -631,22 +2839,46 @@
         "series_line": 33
       }
     ],
+    "92f7ad4fbbde1aafa5fdfefce7edd062f5294836": [
+      {
+        "path": "patches/ge-bluetooth-le-0001-winebth.sys-bluetoothapis-windows.devices.bluetooth-/0001-winebth.sys-bluetoothapis-windows.devices.bluetooth-.patch",
+        "series_line": null
+      }
+    ],
+    "930529bbd12f328f7d8a77440b67a2f6cf36b39c": [
+      {
+        "path": "patches/valve-windows-media-speech-2/0005-force-recognized-locale.patch",
+        "series_line": 147
+      }
+    ],
     "931dbe5a59e966cdd868ccd1bcba68e8382c9bc7": [
       {
         "path": "patches/ge-ds5-haptic/disabled/0048-winepulse-retarget-dualsense-mono-on-write.patch",
-        "series_line": 33
+        "series_line": null
+      }
+    ],
+    "93a5e32e836c3d2fa4a24622ad639d544d44e24c": [
+      {
+        "path": "patches/ge-video-rework/0071-winedmo-quartz-parser-read-ahead-for-starving-streams.patch",
+        "series_line": 152
+      }
+    ],
+    "93bf81d7ecaa09f312e315ffb9519f7e11c9684f": [
+      {
+        "path": "patches/ge-proton-HACK-ntdll-add-optiscaler-inection-hack/0002-HACK-ntdll-add-optiscaler-inection-hack.patch",
+        "series_line": 99
       }
     ],
     "93e8d08554fad35ce9ffba2e9d18a9e740e42185": [
       {
         "path": "patches/ge-ds5-haptic/disabled/0114-winepulse-prefer-dualsense-non-event-haptic-stream.patch",
-        "series_line": 33
+        "series_line": null
       }
     ],
     "943b243ce25603d2e5a794459b57e060ef25c584": [
       {
         "path": "patches/ge-ds5-haptic/disabled/0201-xinput-allow-automatic-sony-discovery-for-persistent-slots.patch",
-        "series_line": 33
+        "series_line": null
       }
     ],
     "9456c2a2947b9cb41dc53d5c0041cc64ba8abff9": [
@@ -655,10 +2887,58 @@
         "series_line": 45
       }
     ],
+    "94767627d7538ff070d415cf3c931a4f8673b372": [
+      {
+        "path": "patches/valve-native-overrides/0001-valve-native-overrides.patch",
+        "series_line": 25
+      }
+    ],
+    "95483fb0e16cbd0ac954c8c32bd691703acf3ea8": [
+      {
+        "path": "patches/ge-proton-fshack-Implement-AMD-FSR-upscaler-for-fullscreen-hac/0001-fshack-Implement-AMD-FSR-upscaler-for-fullscreen-hac.patch",
+        "series_line": 92
+      }
+    ],
     "9551a338cc28dd84d1bd2285001f8d4a99c658a4": [
       {
         "path": "patches/ge-em-fixups/0037-server-terminate-system-threads-with-last-user-thread.patch",
         "series_line": 32
+      }
+    ],
+    "9623f6e3cbdd53ca6b553bc274a17459c8e00a49": [
+      {
+        "path": "patches/valve-build/0001-valve-build.patch",
+        "series_line": 20
+      }
+    ],
+    "962f0468a61672f54f1a5746b8e2edd94e7ed66f": [
+      {
+        "path": "patches/ge-wine-wayland/0037-amdxc-Add-support-for-MLSR-WATERMARK-env.patch",
+        "series_line": 153
+      }
+    ],
+    "96aa1bf23595aa417d2789ef4c6c541ebda96d7e": [
+      {
+        "path": "patches/ge-wine-wayland/0115-user32-Implement-dead-key-support-for-MapVirtualKeyE.patch",
+        "series_line": 153
+      }
+    ],
+    "96c15e39459a0a490d52f0ca81871c714b256b00": [
+      {
+        "path": "patches/ge-wineland-child-rendering/0003-winewayland-Clean-up-client-surfaces-when-unmapping-.patch",
+        "series_line": 154
+      }
+    ],
+    "96decaab3e220c11f048947e1e02cb96f69cb39c": [
+      {
+        "path": "patches/ge-ds5-haptic/disabled/0208-xinput-throttle-sony-hid-rescans-from-public-calls.patch",
+        "series_line": null
+      }
+    ],
+    "97b3710dde783a003b241a0a05d1252310b4fb6f": [
+      {
+        "path": "patches/ge-em-fixups/disabled/0057-winewayland-keep-surface-feedback-across-swapchains.patch",
+        "series_line": null
       }
     ],
     "97bd87cf2abf625d0bd2108acc9cd89348112ffc": [
@@ -667,22 +2947,142 @@
         "series_line": null
       }
     ],
+    "97ecc004db92c5ff10e9d8fcc2ff19b675fc0f8d": [
+      {
+        "path": "patches/ge-wine-wayland/0113-win32u-Implement-wide-vk2char-conversion.patch",
+        "series_line": 153
+      }
+    ],
+    "986ad5ff6f56de9879e25d6e9a5f4aaa6fcd7154": [
+      {
+        "path": "patches/ge-ds5-haptic/disabled/0047-winepulse-retarget-live-dualsense-mono-streams.patch",
+        "series_line": null
+      }
+    ],
+    "98a0091f3dd70017a6053c8f1b90253e0b1b9764": [
+      {
+        "path": "patches/ge-video-rework/0049-mfmediaengine-diagnose-live-texture-pixels.patch",
+        "series_line": 152
+      }
+    ],
+    "98ba8d1a788dd70b3d3ede4a6d1890020e1afb44": [
+      {
+        "path": "patches/valve-winegstreamer/0007-winegstreamer-media-converter-Rename-payload_hash-to-fozdb_hash.patch",
+        "series_line": 30
+      }
+    ],
+    "98f59d8bca541b06d77eda3a252498c6617fe270": [
+      {
+        "path": "patches/ge-wine-wayland/0165-win32u-Allow-using-FSR4-I8-on-unsupported-GPUs-using.patch",
+        "series_line": 153
+      }
+    ],
     "991b7be803bfe4098da2eeab00137390853ec677": [
       {
         "path": "patches/ge-pending-ntdll-srwlock-skip-needless-shared-release-wake/0001-ntdll-srwlock-skip-needless-shared-release-wake.patch",
         "series_line": 112
       }
     ],
+    "991cef4443cf034332711e5eaf9a668249197cf3": [
+      {
+        "path": "patches/ge-wine-wayland/0223-winewayland-Add-KEY_KPCOMMA-to-scancode-translation.patch",
+        "series_line": 153
+      }
+    ],
+    "99663d2efe719500b14e56176a807651c8beb218": [
+      {
+        "path": "patches/ge-wineland-child-rendering/0049-wined3d-Cache-exported-dmabuf-ring-slots.patch",
+        "series_line": 154
+      }
+    ],
     "99afe0889cc48fc9823649c812a53801ba85cc2d": [
       {
         "path": "patches/ge-em-fixups/disabled/0012-winewayland-handle-window-state-unlock-callback.patch",
-        "series_line": 32
+        "series_line": null
+      }
+    ],
+    "99b78a7d66dac3a07a3fb033edef1aa544c3bafd": [
+      {
+        "path": "patches/ge-wine-wayland/0091-winewayland-Always-use-relative-motion.patch",
+        "series_line": 153
+      }
+    ],
+    "99dd7af33a672d50935a5a532e3f1b3724be88af": [
+      {
+        "path": "patches/ge-video-rework/0054-mfmediaengine-trace-live-buffered-range-length.patch",
+        "series_line": 152
+      }
+    ],
+    "9a75ea9622abb5787429fd4a484765c33c3c52e0": [
+      {
+        "path": "patches/ge-wine-wayland/0130-winewayland-Do-not-unmap-SLWA-windows-with-no-attrib.patch",
+        "series_line": 153
+      }
+    ],
+    "9a78f3fbc8f6ba1091f1e8baf755ff6da7db09cd": [
+      {
+        "path": "patches/ge-wineland-child-rendering/0036-winewayland-Avoid-win-data-lookup-in-set-clip.patch",
+        "series_line": 154
+      }
+    ],
+    "9a8f22362eb5250b7820ab6a20867f3174db3739": [
+      {
+        "path": "patches/ge-video-rework/0073-winedmo-preserve-finite-mpeg-audio-duration.patch",
+        "series_line": 152
+      }
+    ],
+    "9b098743432e1f93dbd3445f1880a670c85fb2d1": [
+      {
+        "path": "patches/ge-wineland-child-rendering/0086-winewayland-Keep-maximized-while-fullscreen.patch",
+        "series_line": 154
+      }
+    ],
+    "9ba74f19ee08981436a6305e32cc2175e5fa5dc5": [
+      {
+        "path": "patches/valve-misc-6/0007-msauddecmft-vorbis-decoder.patch",
+        "series_line": 151
       }
     ],
     "9c235ff068fff18d408946dd4b0792a136b71537": [
       {
         "path": "patches/ge-ds5-haptic/disabled/0139-mmdevapi-use-stable-dualsense-ids-for-split-audio.patch",
+        "series_line": null
+      }
+    ],
+    "9c90c3ea6aa5dbda21f534a4d1ac06f43336330f": [
+      {
+        "path": "patches/ge-pending-crypt32-pfx-record-machine-keyset-in-prov-info/0001-crypt32-pfx-record-machine-keyset-in-prov-info.patch",
+        "series_line": 55
+      }
+    ],
+    "9c9a056b8035f05427521e31a64481b217adca5e": [
+      {
+        "path": "patches/ge-wine-wayland/0246-atiadlxx-Implement-ADL2_Display_Modes_Get.patch",
+        "series_line": 153
+      }
+    ],
+    "9ca06493bb5962f4e62d1dc11f70632325903124": [
+      {
+        "path": "patches/ge-staging-winex11-fixed-scancodes/0009-winex11-Disable-keyboard-scancode-auto-detection-by-.patch",
+        "series_line": 109
+      }
+    ],
+    "9ca361fb9766491e890b25c2778df1c8fecfdd19": [
+      {
+        "path": "patches/ge-ds5-haptic/0108-xinput-map-native-sony-hid-reports-correctly.patch",
         "series_line": 33
+      }
+    ],
+    "9cf05be015194a67480417934ef34c43c10253fa": [
+      {
+        "path": "patches/ge-video-rework/0101-winedmo-drop-an-mpeg-elementary-stream-picture-the-decoder-rejects.patch",
+        "series_line": 152
+      }
+    ],
+    "9d2a3de7c8b9dbe61a123657822b6d82a17b159d": [
+      {
+        "path": "patches/ge-video-rework/0024-mf-call-sample-grabber-callback-outside-sink-lock.patch",
+        "series_line": 152
       }
     ],
     "9d6947e28afd41013c1f80f8ae3ef6b23d163be4": [
@@ -691,22 +3091,148 @@
         "series_line": 33
       }
     ],
+    "9d8306762ecd275372987f861161bb6b85127be4": [
+      {
+        "path": "patches/ge-video-rework/0036-mfmediaengine-avoid-duplicate-pause-after-scrub.patch",
+        "series_line": 152
+      }
+    ],
+    "9e45cde8685a7d524885415fdb2baca5a300e2d6": [
+      {
+        "path": "patches/ge-wine-wayland/0029-winewayland-Implement-exclusive-fullscreen-ensure-co.patch",
+        "series_line": 153
+      }
+    ],
+    "9e9c61cb2085cd35f06a980a1cd0657849545a8c": [
+      {
+        "path": "patches/ge-video-rework/0013-winedmo-respect-asf-stream-selection.patch",
+        "series_line": 152
+      }
+    ],
     "9ef88d4c267ba8eaac1c49ac71cb0c9ed60784ef": [
       {
         "path": "patches/ge-bluetooth-le-0005-windows.devices.bluetooth-Connect-when-GattSession.M/0005-windows.devices.bluetooth-Connect-when-GattSession.M.patch",
         "series_line": null
       }
     ],
+    "9f3396c5e46c2986dc5a10a42170311e8786c12d": [
+      {
+        "path": "patches/ge-video-rework/0075-winedmo-preserve-current-type-during-format-changes.patch",
+        "series_line": 152
+      }
+    ],
+    "9f3fee3af21689078b18f586f417e7508a86d82d": [
+      {
+        "path": "patches/ge-wine-wayland/0107-windowscodecs-Add-support-for-converting-from-32bpp-.patch",
+        "series_line": 153
+      }
+    ],
+    "a044fad456cfdfa33cc73eac3de8f7ddf4cac189": [
+      {
+        "path": "patches/ge-em-fixups/disabled/0050-winewayland-preserve-doom-eternal-idle-client-surface.patch",
+        "series_line": null
+      }
+    ],
+    "a0814687b5fb08f5d9a8120ec46ff0b13c8257e6": [
+      {
+        "path": "patches/ge-wine-wayland/0268-win32u-Implement-common-EDID-emulation-code.patch",
+        "series_line": 153
+      }
+    ],
+    "a09072a58f2f65fb55a34e9025061af7a86de1f6": [
+      {
+        "path": "patches/ge-staging-winex11-fixed-scancodes/0007-winex11-Use-scancode-high-bit-to-set-KEYEVENTF_EXTEN.patch",
+        "series_line": 109
+      }
+    ],
     "a0c7ce7d54c8021e56f4547c2d7a6bb09c9e28b8": [
       {
         "path": "patches/ge-ds5-haptic/disabled/0148-winepulse-queue-split-dualsense-speaker-audio.patch",
+        "series_line": null
+      }
+    ],
+    "a18c3ecb7ae5e0709d1da415597e29b3e9fb6af7": [
+      {
+        "path": "patches/ge-wine-wayland/0136-win32u-Reduce-log-spam-of-NtUserActivateKeyboardLayo.patch",
+        "series_line": 153
+      }
+    ],
+    "a1d7587705281a11a1b0be0fd98ccc1ee59654cf": [
+      {
+        "path": "patches/ge-video-rework/0080-winedmo-preserve-directshow-streams-on-pause.patch",
+        "series_line": 152
+      }
+    ],
+    "a1e963a3761a72dfd48555970de0e9a392d2212f": [
+      {
+        "path": "patches/ge-video-rework/0057-mfreadwrite-drain-source-reader-transforms-on-demand.patch",
+        "series_line": 152
+      }
+    ],
+    "a2ba6025c375a358189a1373ee5cd084acd93799": [
+      {
+        "path": "patches/valve-winegstreamer/0003-winegstreamer-Support-WMA-with-5.1-and-7.1-audio.patch",
+        "series_line": 30
+      }
+    ],
+    "a2ceed527e4ae473e329ed003fd5d04995f22928": [
+      {
+        "path": "patches/ge-ds5-haptic/0017-mmdevapi-notify-device-added-when-hotplugged-endpoint.patch",
         "series_line": 33
+      }
+    ],
+    "a31546ed153ef74f6cc8471384439195353b1200": [
+      {
+        "path": "patches/ge-video-rework/0022-winepulse-rebase-starved-playback-streams.patch",
+        "series_line": 152
+      }
+    ],
+    "a323209f3098ccb56d1d8d523050484178df0d75": [
+      {
+        "path": "patches/ge-wine-wayland/0031-winewayland-Implement-xdg-popup-for-unmanaged-window.patch",
+        "series_line": 153
+      }
+    ],
+    "a34910b9da4b11d941338b9f382ba26c708a715d": [
+      {
+        "path": "patches/ge-wine-wayland/0044-atiadlxx-Add-stub-for-ADL-2-_Display_SLSMapIndex_Get.patch",
+        "series_line": 153
       }
     ],
     "a362f595c0bf3bdd1470053315c489da608e7815": [
       {
         "path": "patches/ge-ds5-haptic/disabled/0100-mmdevapi-notify-sony-speaker-after-local-hid-dispatch.patch",
-        "series_line": 33
+        "series_line": null
+      }
+    ],
+    "a371afa02e6dd8b45c881169818f39c09c144787": [
+      {
+        "path": "patches/ge-em-fixups/disabled/0021-winewayland-classify-opaque-clients-by-presentation-geometry.patch",
+        "series_line": null
+      }
+    ],
+    "a376b19b3fad204bee1b6e6db349a11889848193": [
+      {
+        "path": "patches/ge-video-rework/0045-mfmediaengine-read-media-type-stream-attributes.patch",
+        "series_line": 152
+      }
+    ],
+    "a3fa0e4d7fadcf57aa7161984474ea71c8c306f6": [
+      {
+        "path": "patches/ge-wineland-child-rendering/0018-winewayland-Harden-dmabuf-feedback-updates.patch",
+        "series_line": 154
+      }
+    ],
+    "a407094f11070c30540ed0ce4e284674c77af571": [
+      {
+        "path": "patches/ge-game-layered-overlay-wine/0001-layered-overlay-wine.patch",
+        "series_line": 39
+      }
+    ],
+    "a509cee02b1cedf7350d0046170551b823826a20": [
+      {
+        "path": "patches/valve-misc-22/0003-hack-x86-mono-aarch64.patch",
+        "series_line": 150
       }
     ],
     "a52df1d6ea0f74b901a0f3127c2d9b31963a9c1b": [
@@ -715,10 +3241,40 @@
         "series_line": 51
       }
     ],
+    "a564f9ec047ae40ef2a2bf4b83575f3dd09cd691": [
+      {
+        "path": "patches/ge-wine-wayland/0081-HACK-win32u-Implement-window-move-hack.patch",
+        "series_line": 153
+      }
+    ],
+    "a601d9e47acee68b6d5794e04ba0c1da154c9777": [
+      {
+        "path": "patches/ge-ds5-haptic/disabled/0092-winepulse-retarget-live-sony-controller-speaker-streams.patch",
+        "series_line": null
+      }
+    ],
+    "a603a366d2e2109e9e6ea9dc3d94a614d9db89e8": [
+      {
+        "path": "patches/valve-hack-winegstreamer/0401-h264-codec-data-avc.patch",
+        "series_line": 144
+      }
+    ],
+    "a68419f49f5dd53dd1d96bc959c58ec4e9a33761": [
+      {
+        "path": "patches/ge-proton-wine_host_block_envvar/0001-wine_host_block_envvar.patch",
+        "series_line": 97
+      }
+    ],
     "a6d0a8ff83d742827559435ee457596473944e2c": [
       {
         "path": "patches/ge-ds5-haptic/disabled/0155-kernelbase-enable-death-stranding-environment-rtpc.patch",
-        "series_line": 33
+        "series_line": null
+      }
+    ],
+    "a7bfbcb9eab94f67ea7da4788d513acdb25ee0fe": [
+      {
+        "path": "patches/ge-wine-wayland/0089-winewayland-Move-pointer-input-processing-to-frame-e.patch",
+        "series_line": 153
       }
     ],
     "a7dc46125b053a92c8828bc71b1df56be939a2a6": [
@@ -727,22 +3283,124 @@
         "series_line": 65
       }
     ],
+    "a85188a477b365af3b58f274b5ad5af5759e98e9": [
+      {
+        "path": "patches/ge-video-rework/0009-fix-atelier-marie-remake-hang-after-intro-cutscene.patch",
+        "series_line": 152
+      }
+    ],
+    "a8645635243d8e8c4208aac8463dcbaec31c5a5a": [
+      {
+        "path": "patches/ge-video-rework/0103-winedmo-let-the-wm-reader-seek-read-the-file-while-flushing.patch",
+        "series_line": 152
+      }
+    ],
+    "a8d6061801e66f29176f191829a8c68363c29d91": [
+      {
+        "path": "patches/ge-wine-wayland/0158-wdfldr.sys-Add-stub-dll.patch",
+        "series_line": 153
+      }
+    ],
+    "a966686eab0962c919340089f00d0d8b508b0bef": [
+      {
+        "path": "patches/ge-ds5-haptic/0011-mmdevapi-Call-registered-IMMNotificationClients-when.patch",
+        "series_line": 33
+      }
+    ],
+    "a981440cf54fca5aa6e81dc287598fd7c2df0a43": [
+      {
+        "path": "patches/ge-wineland-child-rendering/0017-winewayland-Use-linux-dmabuf-feedback-for-dmabuf-cap.patch",
+        "series_line": 154
+      }
+    ],
     "a9c5ddab28aafc54ab21b177e9be4c9c0cd59a3c": [
       {
         "path": "patches/ge-ds5-haptic/disabled/0110-mmdevapi-optionally-keep-sony-speaker-endpoint-visible.patch",
-        "series_line": 33
+        "series_line": null
+      }
+    ],
+    "a9cd236cc1bd597e8a99cadc7341901c6240099c": [
+      {
+        "path": "patches/ge-ds5-haptic/disabled/0175-winebus-optionally-spoof-dualshock4-v2-as-v1.patch",
+        "series_line": null
       }
     ],
     "aa3a23f863d5aff620740aa410eb527662f0047b": [
       {
         "path": "patches/ge-ds5-haptic/disabled/0072-winepulse-prefer-new-dualsense-speaker-on-retarget.patch",
-        "series_line": 33
+        "series_line": null
+      }
+    ],
+    "aa444b5bc02c7df1dd6a7254c75d1cd422510bef": [
+      {
+        "path": "patches/ge-pending-ntdll-remove-redundant-packed-split-lock/0001-ntdll-remove-redundant-packed-split-lock.patch",
+        "series_line": 78
+      }
+    ],
+    "aaaa887ada1550a16156678b19b8195392a4f6cd": [
+      {
+        "path": "patches/ge-wine-wayland/0039-amdxc-Implement-FSR4-MLFG-override.patch",
+        "series_line": 153
+      }
+    ],
+    "aaac3e6de8bea627897c1f50b3486bda0db49e62": [
+      {
+        "path": "patches/ge-wine-wayland/0030-winewayland-Fix-formatting-issues.patch",
+        "series_line": 153
+      }
+    ],
+    "ab802cd7bf1ed3028169a16c01d06895dc28a9ea": [
+      {
+        "path": "patches/ge-wine-wayland/0090-winewayland-Implement-touchpad-scrolling.patch",
+        "series_line": 153
+      }
+    ],
+    "abb04a334923ebdbc78f1211b8646bf18f07983d": [
+      {
+        "path": "patches/ge-wine-wayland/0254-winewayland-Implement-support-for-pEnableIMEContext.patch",
+        "series_line": 153
+      }
+    ],
+    "abc2fefd485f33bf787085eeee87adf77a457460": [
+      {
+        "path": "patches/ge-ds5-haptic/disabled/0087-winepulse-drop-unused-dualsense-mono-stream-disconnect-helper.patch",
+        "series_line": null
+      }
+    ],
+    "abc374e56f8b9e0cd045e01b5cca0672b3506fd9": [
+      {
+        "path": "patches/ge-ds5-haptic/disabled/0034-mmdevapi-hide-dualsense-mono-from-endpoint-collections.patch",
+        "series_line": null
+      }
+    ],
+    "ac7c4cee5165d63476ac390bb80267f1bd9d9c7d": [
+      {
+        "path": "patches/ge-wineland-child-rendering/0057-winewayland-Avoid-scaling-configure-sizes-twice.patch",
+        "series_line": 154
+      }
+    ],
+    "acb1630732fdf1e1ba9f81aed68139955e82bbc9": [
+      {
+        "path": "patches/valve-windows-media-speech/0007-compare-words-constraints.patch",
+        "series_line": 146
+      }
+    ],
+    "ad2bead9d93e5567a097f3a3ef8b1d5e60a938fe": [
+      {
+        "path": "patches/ge-pending-decouple-wineopenxr-from-steamvr-and-integrate-it-in/0001-decouple-wineopenxr-from-steamvr-and-integrate-it-in.patch",
+        "series_line": 88
       }
     ],
     "ad578a7786845f814f6db0682d1f0cf7f3ad0d55": [
       {
         "path": "patches/ge-ds5-haptic/disabled/0088-mmdevapi-resignal-fresh-sony-mono-endpoints-after-hotplug-settles.patch",
-        "series_line": 33
+        "series_line": null
+      }
+    ],
+    "ad5a55c5a99934b6e718d34c756a48a585452014": [
+      {
+        "path": "patches/ge-ds5-haptic/disabled/0030-mmdevapi-dont-register-dualsense-mono-pnp-audioendpoint.patch",
+        "series_line": null
       }
     ],
     "ad8854bb6505003e7f016707fc6bccbf693f9427": [
@@ -751,10 +3409,64 @@
         "series_line": null
       }
     ],
+    "adc31a69651a191e615220844c440983fe74c3db": [
+      {
+        "path": "patches/ge-wineland-child-rendering/0078-winewayland-Recreate-EGL-surfaces-across-client-ro.patch",
+        "series_line": 154
+      }
+    ],
+    "adde58bb49ed04f4627c52d08cac54832075570f": [
+      {
+        "path": "patches/ge-wineland-child-rendering/0066-winevulkan-Skip-present-waits-when-the-window-is-not.patch",
+        "series_line": 154
+      }
+    ],
+    "ae0836057e3ea622d7f978998dcf58c7f672ccd8": [
+      {
+        "path": "patches/ge-ds5-haptic/disabled/0125-setupapi-wait-for-sony-speaker-before-enumerating-hid.patch",
+        "series_line": null
+      }
+    ],
+    "ae0f39016fc1281c71efacc27341317fd7132ed3": [
+      {
+        "path": "patches/ge-video-rework/0033-winedmo-clamp-negative-video-source-pts.patch",
+        "series_line": 152
+      }
+    ],
+    "ae4a037bf2b5fe120124c57c1b0833abcb99f96a": [
+      {
+        "path": "patches/ge-em-fixups/disabled/0020-winewayland-avoid-user-lock-from-window-surface-flush.patch",
+        "series_line": null
+      }
+    ],
+    "ae796b43bdcc4309954bd1728107b7b0b3982103": [
+      {
+        "path": "patches/ge-staging-winex11-fixed-scancodes/0003-winex11-Write-supported-keyboard-layout-list-in-regi.patch",
+        "series_line": 109
+      }
+    ],
     "ae8654cc551d1e5133c5aef742d37cc5f3f1a0db": [
       {
         "path": "patches/ge-ds5-haptic/disabled/0085-mmdevapi-register-fresh-dualsense-mono-audioendpoint.patch",
+        "series_line": null
+      }
+    ],
+    "aec1655b9046969808c284356103c851cc4b5c93": [
+      {
+        "path": "patches/ge-em-fixups/disabled/0034-server-deny-context-access-to-system-threads.patch",
+        "series_line": null
+      }
+    ],
+    "aec721ae8dc48f4e361c358a848fbf11a3939ba5": [
+      {
+        "path": "patches/ge-ds5-haptic/0005-setupapi-SetupDiGetDeviceRegistryProperty-now-return.patch",
         "series_line": 33
+      }
+    ],
+    "aecd41a913bc1303522ca58c4179c222c2f9c560": [
+      {
+        "path": "patches/ge-wine-wayland/0197-winewayland-Implement-ActivateWindow.patch",
+        "series_line": 153
       }
     ],
     "af459063c532d51a3d4f154a320e3da65afa8f29": [
@@ -763,16 +3475,28 @@
         "series_line": 40
       }
     ],
+    "af664e05964afa3bd1584619a98399642cb7f48d": [
+      {
+        "path": "patches/ge-wineland-child-rendering/0050-winewayland-Allow-constraining-xdg-popups.patch",
+        "series_line": 154
+      }
+    ],
     "af9cb5c6984cb14493934c6ed5a979cfc1d68f63": [
       {
         "path": "patches/ge-ds5-haptic/disabled/0156-kernelbase-trace-death-stranding-environment-events.patch",
-        "series_line": 33
+        "series_line": null
       }
     ],
     "afa1366af0116490b33578cb1a689b256ec49dad": [
       {
         "path": "patches/ge-ds5-haptic/disabled/0081-mmdevapi-keep-dualsense-mono-audioendpoint-skipped.patch",
-        "series_line": 33
+        "series_line": null
+      }
+    ],
+    "afd31477f17626b3b56c3a7e6848b381933f4320": [
+      {
+        "path": "patches/ge-wine-wayland/0094-winewayland-Implement-edid-emulation.patch",
+        "series_line": 153
       }
     ],
     "afdc10453e68564fb0fbb92854a05b8522bf34d1": [
@@ -781,10 +3505,40 @@
         "series_line": 32
       }
     ],
+    "afe4014f95f41e34ac11c87146baa8152a74dfa2": [
+      {
+        "path": "patches/ge-wine-wayland/0166-HACK-winegstreamer-Add-semi-stub-for-GetAttributeInd.patch",
+        "series_line": 153
+      }
+    ],
+    "b011dc914c69b6bd442d5530ce1368a130731fb3": [
+      {
+        "path": "patches/ge-video-rework/0053-mfmediaengine-compare-client-video-textures.patch",
+        "series_line": 152
+      }
+    ],
+    "b0cccabc882ab2ec43819f7c33d8aca5edca7fdf": [
+      {
+        "path": "patches/ge-wine-wayland/0220-atidxx-Implement-deferred-contexts.patch",
+        "series_line": 153
+      }
+    ],
+    "b0fafe382d73b745c23b99bd12ff81e0709140d6": [
+      {
+        "path": "patches/ge-ds5-haptic/disabled/0093-mmdevapi-give-dualshock-speaker-a-stable-controller-name.patch",
+        "series_line": null
+      }
+    ],
+    "b0fbb5976c0af6f662e017603981f88af05c0eec": [
+      {
+        "path": "patches/ge-wine-wayland/0283-winewayland-Remove-support-for-wlr_data_control_unst.patch",
+        "series_line": 153
+      }
+    ],
     "b1adc2491e615193f1d47da3729f414e29e42ef7": [
       {
         "path": "patches/ge-ds5-haptic/disabled/0173-ds5-select-windows-audio-mode-on-native-stream.patch",
-        "series_line": 33
+        "series_line": null
       }
     ],
     "b212aed3d5da843e1577e7cc11c192fb5014aa6f": [
@@ -793,21 +3547,141 @@
         "series_line": 33
       }
     ],
+    "b21fa7bb24996a832e5dffd42b861bf6542c2f3d": [
+      {
+        "path": "patches/ge-wine-wayland/0040-amdxc-Some-minor-code-cleanups.patch",
+        "series_line": 153
+      }
+    ],
+    "b23d7df12d8e6db1e16acf1f84ccd72059f21596": [
+      {
+        "path": "patches/ge-video-rework/0078-winedmo-open-http-and-rtsp-media-asynchronously.patch",
+        "series_line": 152
+      }
+    ],
+    "b257cb5065a309104b7a812412066e1beaed0e2b": [
+      {
+        "path": "patches/ge-video-rework/0030-winedmo-normalize-live-hls-timestamps.patch",
+        "series_line": 152
+      }
+    ],
+    "b27365143e2f9af2cdacd457dea41649aa5ef5db": [
+      {
+        "path": "patches/ge-wine-wayland/0241-winewayland-Remove-pointer-relative-mode.patch",
+        "series_line": 153
+      }
+    ],
+    "b27fe003f2a1ea201aa8ab6b94bf4060fd8508d3": [
+      {
+        "path": "patches/ge-wineland-child-rendering/0056-winewayland-Finalize-processed-configures-without-GDI-c.patch",
+        "series_line": 154
+      }
+    ],
+    "b2a85d47cdba5ae496d48b8a1d78fef22202b8a3": [
+      {
+        "path": "patches/ge-wine-wayland/0147-amdxc-Implement-FSR-4.1.1-support.patch",
+        "series_line": 153
+      }
+    ],
+    "b34927fee6738bc06f229936ff13365806b17b33": [
+      {
+        "path": "patches/ge-ds5-haptic/disabled/0203-xinput-avoid-speaker-waits-during-sony-hotplug.patch",
+        "series_line": null
+      }
+    ],
+    "b37fecf5912c244e46b3dcab64bb06fd88d1f9b5": [
+      {
+        "path": "patches/ge-ds5-haptic/disabled/0150-winepulse-select-dualsense-speaker-after-raw-pcm-open.patch",
+        "series_line": null
+      }
+    ],
     "b41236065ee18c73c53677854ff8cae89a8fa68f": [
       {
         "path": "patches/ge-em-fixups/disabled/0038-win32u-release-user-lock-before-updating-surface-regions.patch",
-        "series_line": 32
+        "series_line": null
+      }
+    ],
+    "b4587912d2abfad58cdd702a3d52b3c6ba43b4b4": [
+      {
+        "path": "patches/ge-pending-ntdll-keep-nvidia-dlss-address-range-free/0001-ntdll-keep-nvidia-dlss-address-range-free.patch",
+        "series_line": 77
       }
     ],
     "b47df94b45a143ef760b237a0069a73fe28a908b": [
       {
         "path": "patches/ge-em-fixups/disabled/0045-winewayland-convert-pointer-warps-to-surface-local-coordinates.patch",
-        "series_line": 32
+        "series_line": null
+      }
+    ],
+    "b4ac3ed92ae67156195ef72e32cff02940baf834": [
+      {
+        "path": "patches/ge-wineland-child-rendering/0054-vulkan-Preserve-Wayland-swapchain-alpha-configuratio.patch",
+        "series_line": 154
+      }
+    ],
+    "b4bc219e5f356c4c90ca719203594ed44a54e102": [
+      {
+        "path": "patches/_example/0001-example-marker.patch",
+        "series_line": null
+      }
+    ],
+    "b4becc9fd631132ebec5b9be107ee96c2dc74117": [
+      {
+        "path": "patches/valve-graphics-wsi/0001-valve-graphics-wsi.patch",
+        "series_line": 26
+      }
+    ],
+    "b52f24974ee6fa20f3584ddab670d91792b2cac8": [
+      {
+        "path": "patches/ge-wine-wayland/0097-winewayland-Implement-support-for-FlashWindow.patch",
+        "series_line": 153
       }
     ],
     "b55b4159e81c9dfcccb119cd49aed73601d53a8f": [
       {
         "path": "patches/ge-ds5-haptic/disabled/0170-mmdevapi-update-sony-profile-endpoints-in-place.patch",
+        "series_line": null
+      }
+    ],
+    "b58398816efefc6ff3b948875861a0e1c0828222": [
+      {
+        "path": "patches/ge-wineland-child-rendering/0021-winewayland-Ack-fullscreen-configures-from-requested.patch",
+        "series_line": 154
+      }
+    ],
+    "b5cde2c83243555f150ea874385d93fc329a03af": [
+      {
+        "path": "patches/ge-wineland-child-rendering/0024-winewayland-Use-punch-through-compositing-for-child-.patch",
+        "series_line": 154
+      }
+    ],
+    "b619d2a5f95628a244878a428d241c440b422c4f": [
+      {
+        "path": "patches/ge-pending-ws2_32-validate-connect-address/0001-ws2_32-validate-connect-address.patch",
+        "series_line": 64
+      }
+    ],
+    "b6223b4c8fd139fb10da03f0c2a0602a252670c7": [
+      {
+        "path": "patches/ge-wine-wayland/0096-winewayland-Implement-support-for-color-management-p.patch",
+        "series_line": 153
+      }
+    ],
+    "b62c42f4516d8c71f8218de2c0b6ba083b44bc62": [
+      {
+        "path": "patches/ge-wineland-child-rendering/0071-winewaylanddrv-Avoid-frame-changes-for-fullscreen-confi.patch",
+        "series_line": 154
+      }
+    ],
+    "b63e33509a3ed3310c2d39d702b9584d2ea170f5": [
+      {
+        "path": "patches/ge-wine-wayland/0131-HACK-wine.inf-Add-override-for-diabotical.patch",
+        "series_line": 153
+      }
+    ],
+    "b6857fddeda70e1470fec18f89e92c0401cd51c3": [
+      {
+        "path": "patches/ge-ds5-haptic/0133-winebus-preserve-dualsense-speaker-route.patch",
         "series_line": 33
       }
     ],
@@ -823,21 +3697,135 @@
         "series_line": 54
       }
     ],
+    "b83b1eb9ea95f49d857e01218b2f01c8e76de29a": [
+      {
+        "path": "patches/ge-em-fixups/0006-win32u-bridge-Steam-overlay-through-native-EGL.patch",
+        "series_line": 32
+      }
+    ],
+    "b859b7663bf7bc2b75025a888af634c89028c9b8": [
+      {
+        "path": "patches/ge-wine-wayland/0177-winewayland-Treat-0x0-windows-as-roleless.patch",
+        "series_line": 153
+      }
+    ],
+    "b88fe2b3830c40d93ae9c38bb6cb7ceec20edc56": [
+      {
+        "path": "patches/ge-wine-wayland/0262-kernel32-Add-stub-for-IsNativeVhdBoot.patch",
+        "series_line": 153
+      }
+    ],
+    "b962cf43041d51ac37ad4c36fe8326bcec1770b8": [
+      {
+        "path": "patches/ge-game-ace-driverentry-kernel-return-address/0001-ace-driverentry-kernel-return-address.patch",
+        "series_line": 47
+      }
+    ],
+    "b97213d7497ff105ff0a170064787df680605e9e": [
+      {
+        "path": "patches/ge-wine-wayland/0299-winewayland-Introduce-new-window-activation-architec.patch",
+        "series_line": 153
+      }
+    ],
+    "b9bf5720275fee5d4ffcdecec9e9939e81b08178": [
+      {
+        "path": "patches/ge-wine-wayland/0235-d3dkmt-Implement-KMTQAITYPE_UMDRIVERNAME.patch",
+        "series_line": 153
+      }
+    ],
+    "b9d02264a3a90933281b8875f79f15688bd49e69": [
+      {
+        "path": "patches/ge-wine-wayland/0122-HACK-winewayland-Implement-shortcut-inhibitor.patch",
+        "series_line": 153
+      }
+    ],
     "b9d9df0d2b78dfe1427f1908498e780c4f1af741": [
       {
         "path": "patches/ge-ds5-haptic/disabled/0090-mmdevapi-prefer-visible-sony-mono-endpoints-before-default.patch",
-        "series_line": 33
+        "series_line": null
+      }
+    ],
+    "b9f031baec0897d2c3450c160a5f1834786f468a": [
+      {
+        "path": "patches/ge-video-rework/0003-mf-stabilize-media-session-and-media-engine-playback.patch",
+        "series_line": 152
+      }
+    ],
+    "baaf18a0191cfad7df22a195ea7248b65c10d5f7": [
+      {
+        "path": "patches/ge-wine-wayland/0245-atiadlxx-Add-stub-for-ADL2_ApplicationProfiles_HitLi.patch",
+        "series_line": 153
       }
     ],
     "bb16d773a23ca0da5abcb438a519c46247121313": [
       {
         "path": "patches/ge-ds5-haptic/disabled/0137-winepulse-keep-connected-haptics-on-endpoint-churn.patch",
-        "series_line": 33
+        "series_line": null
+      }
+    ],
+    "bb265bbbb7e81a5a53edcc8781fe39734eb31ce0": [
+      {
+        "path": "patches/ge-video-rework/0041-winedmo-drop-discard-marked-demuxer-packets.patch",
+        "series_line": 152
+      }
+    ],
+    "bb502a2cad9507c77883ae8d20c2729d7f93576d": [
+      {
+        "path": "patches/ge-wineland-child-rendering/0046-winewayland-Cache-HWND-dmabuf-slice-layouts.patch",
+        "series_line": 154
+      }
+    ],
+    "bb60f58ba24a3ec0d75c37ecc20f8e8a431fc179": [
+      {
+        "path": "patches/ge-ds5-haptic/disabled/0161-xinput-expose-live-controller-vid-pid.patch",
+        "series_line": null
+      }
+    ],
+    "bb742ce96138fbc1d96c950dd21aae9b6d527efc": [
+      {
+        "path": "patches/ge-video-rework/0001-winedmo-remove-winegstreamer-media-backend.patch",
+        "series_line": 152
+      }
+    ],
+    "bc7006867aea312bd25aa05a5d25dea80be32c02": [
+      {
+        "path": "patches/ge-pending-winebus-switch-pro-xinput-identity/0001-winebus-switch-pro-xinput-identity.patch",
+        "series_line": null
+      }
+    ],
+    "bd1efec037861b4f46a16238ed7305008ca384e4": [
+      {
+        "path": "patches/ge-wine-wayland/0144-amdxc-Make-IAmdExtD3DFactory-a-singleton.patch",
+        "series_line": 153
       }
     ],
     "bd30a33944f29fe7bf3ce93f984cbca4e3ae3cb2": [
       {
         "path": "patches/ge-ds5-haptic/disabled/0152-mmdevapi-enable-death-stranding-environment-safely.patch",
+        "series_line": null
+      }
+    ],
+    "bd45f81ea3bf7840757e87968a68be087b64a39c": [
+      {
+        "path": "patches/ge-wine-wayland/0180-fixup-winewayland-Do-not-recursively-lock-with-NtUse.patch",
+        "series_line": 153
+      }
+    ],
+    "bd77338435cc4ce95160cabb17a9a28ef6a2759a": [
+      {
+        "path": "patches/ge-wine-wayland/0079-winewayland-Implement-wp_content_type_v1.patch",
+        "series_line": 153
+      }
+    ],
+    "bd992691d3f61c0ba652b40cb2234a5408ff323b": [
+      {
+        "path": "patches/ge-wine-wayland/0191-winewayland-Implement-touch-input.patch",
+        "series_line": 153
+      }
+    ],
+    "bdb1b19ead41aacafff95481ea5bfbbc2e9087b1": [
+      {
+        "path": "patches/ge-ds5-haptic/0001-mmdevapi-setupapi-HACK-Set-MMDevices-properties-in-s.patch",
         "series_line": 33
       }
     ],
@@ -847,10 +3835,58 @@
         "series_line": 53
       }
     ],
+    "be5aecc18a3c257d214683883509bc977f2cd1e6": [
+      {
+        "path": "patches/valve-ddraw/0003-remove-topmost-from-previous-window.patch",
+        "series_line": 28
+      }
+    ],
+    "be8312d8fc455cde20da29d66aa081d04295eb68": [
+      {
+        "path": "patches/ge-pending-ntdll-allow-disabling-executable-ASLR/0002-ntdll-allow-disabling-executable-ASLR.patch",
+        "series_line": 90
+      }
+    ],
+    "be9273f330e3ccd71abb246f9d7cbbbb6679176d": [
+      {
+        "path": "patches/ge-ds5-haptic/disabled/0103-mmdevapi-setupapi-scope-fake-ks-audio-interfaces-to-mhwilds.patch",
+        "series_line": null
+      }
+    ],
+    "be9a045e98fdfdd1c66af410abeaa15c0dd1acc5": [
+      {
+        "path": "patches/ge-video-rework/0032-mfmediaengine-clear-pending-pause-after-scrub-play.patch",
+        "series_line": 152
+      }
+    ],
+    "bf2fb1cf91c6ffc29d4c8143a0ac61cbdd871339": [
+      {
+        "path": "patches/ge-wineland-child-rendering/0034-server-Avoid-unchanged-key-state-serial-bumps.patch",
+        "series_line": 154
+      }
+    ],
+    "bf46c9c648c4e506c36e561446787b07f035d72d": [
+      {
+        "path": "patches/ge-wine-wayland/0139-winewayland-Add-missing-traces-for-client-surfaces.patch",
+        "series_line": 153
+      }
+    ],
     "bfe4f1ee7f78e3c16e649a100261d37b9cb2eaae": [
       {
         "path": "patches/ge-pending-version-GetFileVersionInfoByHandle-stub/0001-version-GetFileVersionInfoByHandle-stub.patch",
         "series_line": 63
+      }
+    ],
+    "bfe5a13d1b89d370cbe0817216d5fb6e8a4891f1": [
+      {
+        "path": "patches/ge-wine-wayland/0129-HACK-winewayland-Add-env-to-disable-focus-loss.patch",
+        "series_line": 153
+      }
+    ],
+    "bffaa171640d73d7a9bca532b6117a89c19b3247": [
+      {
+        "path": "patches/ge-ds5-haptic/disabled/0120-winepulse-isolate-opt-in-sony-haptic-retargeting.patch",
+        "series_line": null
       }
     ],
     "c0ba7776cf3f736a91b7b05f618f12b8d452db51": [
@@ -859,10 +3895,46 @@
         "series_line": 33
       }
     ],
+    "c0d538034dcaae14324b130bc1bc28fd16acf355": [
+      {
+        "path": "patches/ge-wine-wayland/0199-HACK-winewayland-Implement-OpenGL-throttling.patch",
+        "series_line": 153
+      }
+    ],
+    "c0e17d7a266bc6b6afe38c65c8aa20909da38a9d": [
+      {
+        "path": "patches/valve-d3dx10/0003-save-texture-to-memory-file-stubs.patch",
+        "series_line": 148
+      }
+    ],
+    "c1fbd03e918a81e3041b1223c203554654d9e0cf": [
+      {
+        "path": "patches/ge-wine-wayland/0112-win32u-Implement-KBDTABLES-dead-key-ToUnicodeEx-and-.patch",
+        "series_line": 153
+      }
+    ],
     "c20d214e69c629b09ea0aaa608e4758511518c50": [
       {
         "path": "patches/ge-em-fixups/disabled/0010-winewayland-avoid-deadlocks-with-update-client-surfaces.patch",
-        "series_line": 32
+        "series_line": null
+      }
+    ],
+    "c22c5b93492934c0e7631fafaa64512439c1bc07": [
+      {
+        "path": "patches/ge-wineland-child-rendering/0008-winewayland-Keep-input-state-across-role-rebuilds.patch",
+        "series_line": 154
+      }
+    ],
+    "c2641511e9a17746caaa582458bb06967635fba0": [
+      {
+        "path": "patches/ge-wineland-child-rendering/0022-win32u-Clip-foreign-direct-draw-children-out-of-pare.patch",
+        "series_line": 154
+      }
+    ],
+    "c2aa0568b4b91b7137e28d3f60f13eacbd7ae93c": [
+      {
+        "path": "patches/ge-wine-wayland/0022-winewayland-Make-window-lock-mutex-recursive.patch",
+        "series_line": 153
       }
     ],
     "c2ca7d26798223408b2e1fe4e83547e820204504": [
@@ -871,22 +3943,76 @@
         "series_line": 32
       }
     ],
+    "c33a1970b554614fe0d1371271b1b3369559bd9d": [
+      {
+        "path": "patches/ge-ds5-haptic/disabled/0052-winepulse-bind-dualsense-mono-only-to-speaker-sink.patch",
+        "series_line": null
+      }
+    ],
+    "c350b7b896d9dd3d383888a0341e10fdc89815c6": [
+      {
+        "path": "patches/ge-em-fixups/disabled/0047-winewayland-preserve-presentation-owner-between-swapchains.patch",
+        "series_line": null
+      }
+    ],
     "c386f8090a9c4f0e7c0c482ee6f658ad6514d1d6": [
       {
         "path": "patches/ge-em-fixups/disabled/0042-winewayland-account-for-hidden-frames-in-size-limits.patch",
-        "series_line": 32
+        "series_line": null
+      }
+    ],
+    "c3bd191402a37397ef423418f459c889b7e0dc32": [
+      {
+        "path": "patches/ge-pending-ntdll-block-apcs-until-process-exit-state-is-set/0001-ntdll-block-apcs-until-process-exit-state-is-set.patch",
+        "series_line": 79
+      }
+    ],
+    "c3cbfdd7f3d29e7844363a2b66df096e42e21012": [
+      {
+        "path": "patches/ge-wine-wayland/0219-amdxc-Implement-AmdExtD3DShaderIntrinsics_CheckSuppo.patch",
+        "series_line": 153
+      }
+    ],
+    "c417a95780c5165df477db6a26c14a7acc8d7be5": [
+      {
+        "path": "patches/ge-wine-wayland/0059-ntoskrnl-Implement-ProbeForRead.patch",
+        "series_line": 153
+      }
+    ],
+    "c43171c72057071327d7bd0fcf0b353feced147d": [
+      {
+        "path": "patches/ge-video-rework/0018-winedmo-ignore-no-op-video-decoder-format-changes.patch",
+        "series_line": 152
+      }
+    ],
+    "c437a67b3f636bd06bfbb096e7a2783cd9f1fa2c": [
+      {
+        "path": "patches/ge-wine-wayland/0243-atiadlxx-Implement-ADL_Overdrive_Caps.patch",
+        "series_line": 153
       }
     ],
     "c48935c0d26ccaf773b1e3ef9dcbae50da1dfffa": [
       {
         "path": "patches/ge-em-fixups/disabled/0011-winewayland-fill-frameless-fullscreen-client-surfaces.patch",
-        "series_line": 32
+        "series_line": null
+      }
+    ],
+    "c4c56a37d3f5b1db71103b97744f7f0fcc3d6cb4": [
+      {
+        "path": "patches/ge-ds5-haptic/disabled/0182-winebus-match-dualsense-hotplug-by-physical-identity.patch",
+        "series_line": null
       }
     ],
     "c568c0237a57ff79eeb7eab7164a450e9f677faf": [
       {
         "path": "patches/ge-em-fixups/disabled/0049-winewayland-hide-thin-frames-around-fullscreen-clients.patch",
-        "series_line": 32
+        "series_line": null
+      }
+    ],
+    "c5946375b99442ae223f38cd625f3c4e30af2fce": [
+      {
+        "path": "patches/ge-video-rework/0090-quartz-handle-renderer-removal-events-internally.patch",
+        "series_line": 152
       }
     ],
     "c5acfbb6c6ea1ecd7a9b3e046fdd7f7bb4e29ddd": [
@@ -895,27 +4021,129 @@
         "series_line": 33
       }
     ],
+    "c5c21c57ba8326b1e8a5645511cd61e298992df9": [
+      {
+        "path": "patches/valve-misc-22/0004-msv1-0-ntlm-auth-warn.patch",
+        "series_line": 150
+      }
+    ],
+    "c60b56888eccf2b12cb4b1e951dbd3289a2c43f7": [
+      {
+        "path": "patches/ge-em-fixups/disabled/0035-server-suppress-debug-events-for-system-threads.patch",
+        "series_line": null
+      }
+    ],
+    "c645a5670457db9be50165fe6f90393f181ff48d": [
+      {
+        "path": "patches/ge-em-fixups/disabled/0016-winewayland-honor-xdg-shell-suspended-state.patch",
+        "series_line": null
+      }
+    ],
+    "c676423a955d015d4b7cbe2d1991e68082a9cebd": [
+      {
+        "path": "patches/ge-wineland-child-rendering/0063-winewayland-Fix-OpenGL-frame-throttling.patch",
+        "series_line": 154
+      }
+    ],
+    "c69ab6208b9d52815f6d9cda6d07694c4d4064c4": [
+      {
+        "path": "patches/ge-video-rework/0088-winedmo-read-ahead-across-network-segment-boundaries.patch",
+        "series_line": 152
+      }
+    ],
     "c784c53388048709bf475130217d23483f3a1625": [
       {
         "path": "patches/ge-game-maplestory-spi-stickykeys-filterkeys/0001-maplestory-spi-stickykeys-filterkeys.patch",
         "series_line": 42
       }
     ],
+    "c7a68d597865668364f54669d31b12b9723c2528": [
+      {
+        "path": "patches/ge-wine-wayland/0063-ntoskrnl-Implement-PsGetCurrentThreadTeb.patch",
+        "series_line": 153
+      }
+    ],
     "c7da13cbb5cf2bcc8602a802bbf511e17549a2cf": [
       {
         "path": "patches/ge-ds5-haptic/disabled/0028-winepulse-refresh-dualsense-mono-only-after-hotplug.patch",
-        "series_line": 33
+        "series_line": null
       }
     ],
     "c7ebe3848c87fc127f02cd5582a5ac9282700318": [
       {
         "path": "patches/ge-ds5-haptic/disabled/0144-mmdevapi-enable-death-stranding-bb-speaker.patch",
-        "series_line": 33
+        "series_line": null
+      }
+    ],
+    "c81279673e339851f7fdcfb9d19b77621a959590": [
+      {
+        "path": "patches/valve-windows-media-speech/0004-vosk-create-release-unixlib.patch",
+        "series_line": 146
+      }
+    ],
+    "c839428c863d5791934255cea855437b2a8f3a8e": [
+      {
+        "path": "patches/ge-wineland-child-rendering/0085-winewayland-Recompute-client-rect-when-acking-fullscreen-configures.patch",
+        "series_line": 154
+      }
+    ],
+    "c84701aeb4f3715c1aad4d18dff40254a2468844": [
+      {
+        "path": "patches/ge-wineland-child-rendering/0084-winewaylanddrv-Attach-replacement-surfaces-before-fi.patch",
+        "series_line": 154
       }
     ],
     "c89adb3c85b560539ebfb2e8d8797b6ff682d8fa": [
       {
         "path": "patches/ge-ds5-haptic/disabled/0084-winepulse-use-hifi-id-for-standard-sony-mono-endpoint.patch",
+        "series_line": null
+      }
+    ],
+    "ca23ca057ac6ac3844eb6aa8a21071f95cebf22f": [
+      {
+        "path": "patches/ge-wineland-child-rendering/0005-winewayland-Avoid-fallback-contents-before-client-pr.patch",
+        "series_line": 154
+      }
+    ],
+    "ca4343984a3392a8a3168c15de31603169156ad2": [
+      {
+        "path": "patches/ge-ds5-haptic/0012c-winepulse-add-get_dualsense_speaker_sink.patch",
+        "series_line": 33
+      }
+    ],
+    "cad7ae9ec38a2ff75f741737f9eeca31871ef76e": [
+      {
+        "path": "patches/ge-wine-wayland/0251-winewayland-Fix-TRACE-in-WAYLAND_GetWindowStateUpdat.patch",
+        "series_line": 153
+      }
+    ],
+    "cae6c994ca131445c23dcb21869266e8c89092cd": [
+      {
+        "path": "patches/ge-ds5-haptic/0010-winepulse-mmdevapi-Add-support-for-hotplugged-audio-.patch",
+        "series_line": 33
+      }
+    ],
+    "cb4cf10dc088c6033638be47caae2119eb41b565": [
+      {
+        "path": "patches/ge-wine-wayland/0230-atiadlxx-Add-stub-for-ADL2_Adapter_MemoryInfo2_Get.patch",
+        "series_line": 153
+      }
+    ],
+    "cb66b52e413bc9ea4b866fd6e8757f508c239916": [
+      {
+        "path": "patches/ge-game-nascar25-protector/0001-nascar25-protector.patch",
+        "series_line": 46
+      }
+    ],
+    "cc0a02c8b229ef62a44a44a09f62293e56646997": [
+      {
+        "path": "patches/ge-ds5-haptic/disabled/0122-winepulse-keep-default-sony-endpoint-discovery-fresh.patch",
+        "series_line": null
+      }
+    ],
+    "cc67638e5fede7742631ed06e11ea6847a7046f7": [
+      {
+        "path": "patches/ge-ds5-haptic/0015-winepulse-refresh-audio-endpoint-deltas-for-ds5-hotplug.patch",
         "series_line": 33
       }
     ],
@@ -928,13 +4156,25 @@
     "ccf465b6467f651b15c465e1c987855e33012173": [
       {
         "path": "patches/ge-em-fixups/disabled/0072-winewayland-destroy-owned-popups-before-their-parent-role.patch",
-        "series_line": 32
+        "series_line": null
+      }
+    ],
+    "cd30ebb85180e4044e80a44ecaf99e88f60f41bd": [
+      {
+        "path": "patches/ge-video-rework/0074-winedmo-avoid-packed-nv12-output-buffer-copies.patch",
+        "series_line": 152
       }
     ],
     "cd5ef8a2220950c7cbb23d12831b3517954fed56": [
       {
         "path": "patches/ge-em-fixups/disabled/0017-winewayland-fix-output-removal-locking-and-lifetime.patch",
-        "series_line": 32
+        "series_line": null
+      }
+    ],
+    "ce8f6813c3a8ebb491f5709773eef91e8b71ac7f": [
+      {
+        "path": "patches/ge-ds5-haptic/0009-mmdevapi-faudio-xaudio2-Reorganize-create-thread-for.patch",
+        "series_line": 33
       }
     ],
     "cf8a040dd03cb36679cc50b1e179021f6e03129e": [
@@ -943,10 +4183,22 @@
         "series_line": null
       }
     ],
+    "cf9e8daf8587b1fbc33aea36225e8e50f6909fa1": [
+      {
+        "path": "patches/ge-ds5-haptic/disabled/0035-winepulse-reconnect-dualsense-pulse-effect-streams.patch",
+        "series_line": null
+      }
+    ],
     "cfc9064c06c09646708f0acdbe5b06bc64ff4690": [
       {
         "path": "patches/ge-ds5-haptic/disabled/0202-dinput-exclude-generic-reads-from-sony-native-takeover.patch",
-        "series_line": 33
+        "series_line": null
+      }
+    ],
+    "cfe45ff768eb0b9fe2e833b76466af1fc8d91f8a": [
+      {
+        "path": "patches/ge-wineland-child-rendering/0029-win32u-Improve-owner-hints-for-exact-aligned-popups.patch",
+        "series_line": 154
       }
     ],
     "d02cc22ce9705a016b8a7ae74af5761e9f971bcf": [
@@ -955,52 +4207,196 @@
         "series_line": 32
       }
     ],
+    "d050abfdc1d86852e6e491fc8f363fb43feccaae": [
+      {
+        "path": "patches/valve-misc-22/0002-wow64-getcontext-suspend.patch",
+        "series_line": 150
+      }
+    ],
+    "d0c76fbea489605880c701fe2d4bbacd1d1053c1": [
+      {
+        "path": "patches/ge-wine-wayland/0293-winewayland-Use-wl_output-version-4.patch",
+        "series_line": 153
+      }
+    ],
     "d0c852cbf9f90a94273f8d5d4bcb03c997e47596": [
       {
         "path": "patches/ge-ds5-haptic/disabled/0101-mmdevapi-release-sony-hid-after-complete-audio-hotplug.patch",
-        "series_line": 33
+        "series_line": null
+      }
+    ],
+    "d0fd36489ed91d17fa62943ab7aa10560722fed3": [
+      {
+        "path": "patches/ge-video-rework/0067-quartz-vmr7-allocate-surfaces-for-late-clipping-window.patch",
+        "series_line": 152
       }
     ],
     "d13d465c0cf30e8f102da4e35c9e6cb0d5f3713b": [
       {
         "path": "patches/ge-ds5-haptic/disabled/0194-winepulse-preserve-dualshock4-speaker-mix-format.patch",
-        "series_line": 33
+        "series_line": null
+      }
+    ],
+    "d140b25182e9a472065fdd2bf8a86b03ed7ebbf0": [
+      {
+        "path": "patches/ge-em-fixups/disabled/0068-winewayland-keep-windows-recoverable-without-minimize-support.patch",
+        "series_line": null
+      }
+    ],
+    "d16062723762ba24c6e8c19a9b48f3da86c4daab": [
+      {
+        "path": "patches/valve-audio/0003-winepulse-process-timer-updates-from-pa-main-loop.patch",
+        "series_line": 27
       }
     ],
     "d1fe7238ba629193e853851e0da5681a144065c6": [
       {
         "path": "patches/ge-ds5-haptic/disabled/0123-mmdevapi-keep-default-sony-endpoint-cleanup.patch",
-        "series_line": 33
+        "series_line": null
+      }
+    ],
+    "d27808a28611329f33c555b739d3cd3356ca5b78": [
+      {
+        "path": "patches/ge-video-rework/0077-winedmo-preserve-directshow-mpeg-sequence-headers.patch",
+        "series_line": 152
+      }
+    ],
+    "d286a8e4383687a18bbeda350f7bb5eb35b78cd6": [
+      {
+        "path": "patches/ge-video-rework/0008-fix-video-playback-in-tokyo-necro.patch",
+        "series_line": 152
+      }
+    ],
+    "d31c3d89fcb123cf0dbe9436c2f0f3f785c3d718": [
+      {
+        "path": "patches/ge-wine-wayland/0201-winewayland-Unset-XDG_ACTIVATION_TOKEN-after-reading.patch",
+        "series_line": 153
+      }
+    ],
+    "d34db70363e416bd3c601707f0facec6137fb1c6": [
+      {
+        "path": "patches/ge-wine-wayland/0170-ntoskrnl-Implement-PsGetProcessDebugPort.patch",
+        "series_line": 153
+      }
+    ],
+    "d3819f333fb6d0ba9fd6107ce51e85ba05605e33": [
+      {
+        "path": "patches/ge-game-ace-wineboot-start-samss-service/0001-ace-wineboot-start-samss-service.patch",
+        "series_line": 52
+      }
+    ],
+    "d393a3aa70cfbe140ca216ff365b21e0309b456d": [
+      {
+        "path": "patches/http-opaque-body/0001-http-opaque-body.patch",
+        "series_line": 17
+      }
+    ],
+    "d3ba883b44c186e5c02c268c7af3ccac91e667e1": [
+      {
+        "path": "patches/ge-ds5-haptic/disabled/0038-winepulse-refresh-dualsense-mono-on-speaker-hotplug.patch",
+        "series_line": null
       }
     ],
     "d3f11a34377752997920da0cbf1e6dd8d997d1bb": [
       {
         "path": "patches/ge-ds5-haptic/disabled/0115-winepulse-request-aux-channels-for-pipewire-dualsense.patch",
-        "series_line": 33
+        "series_line": null
       }
     ],
     "d4ea45a62ed9be12aad3fb0d4a38c21ef10a90af": [
       {
         "path": "patches/ge-em-fixups/disabled/0041-ntdll-terminate-on-contended-srw-locks-during-process-exit.patch",
-        "series_line": 32
+        "series_line": null
+      }
+    ],
+    "d528c204404777b2e84f0aedbe55815a5659ac58": [
+      {
+        "path": "patches/ge-em-fixups/disabled/0032-server-add-support-for-system-threads.patch",
+        "series_line": null
+      }
+    ],
+    "d5c2fed306edf8382a603eac44bd07af993ed335": [
+      {
+        "path": "patches/valve-winegstreamer/0008-winegstreamer-media-converter-Rename-entry_name-to-fozdb_key.patch",
+        "series_line": 30
       }
     ],
     "d5d65108dc9cff258cf4095640a7f3f0cdae1ddf": [
       {
         "path": "patches/ge-ds5-haptic/disabled/0138-winepulse-split-dualsense-speaker-and-haptic-channels.patch",
-        "series_line": 33
+        "series_line": null
+      }
+    ],
+    "d5e949cedb03e3668bc7195aac25d6f2768e1da6": [
+      {
+        "path": "patches/valve-windows-media-speech-2/0001-grammar.patch",
+        "series_line": 147
+      }
+    ],
+    "d62457382136912a36ce6fff00b7b267e19a4ddd": [
+      {
+        "path": "patches/valve-extra-modules/0001-valve-extra-modules-sources.patch",
+        "series_line": 19
+      }
+    ],
+    "d62a9ae5994b418542a9df3768cb929f868c536c": [
+      {
+        "path": "patches/valve-winegstreamer/0002-winegstreamer-Rename-aac_decoder-to-audio_decoder.patch",
+        "series_line": 30
+      }
+    ],
+    "d69f164086c85b971405a7558b1ea49ab46daa4a": [
+      {
+        "path": "patches/ge-video-rework/0022-winedmo-propagate-real-video-decoder-format-changes.patch",
+        "series_line": 152
+      }
+    ],
+    "d735e7474e4534695e4252d1320fd3b1885e32c3": [
+      {
+        "path": "patches/ge-wine-wayland/0232-atiadlxx-Add-some-overdrive6-stubs.patch",
+        "series_line": 153
+      }
+    ],
+    "d75d105e37c0122af4fa5158de15c2291d30fe00": [
+      {
+        "path": "patches/valve-hack-winegstreamer/0405-biomutant-duration-597820.patch",
+        "series_line": 144
+      }
+    ],
+    "d7631b853b5199b4614542e606e759c44990e219": [
+      {
+        "path": "patches/ge-ds5-haptic/disabled/0134-winepulse-trace-dualsense-raw-pcm-channels.patch",
+        "series_line": null
+      }
+    ],
+    "d78a3b13aba5fb35d6acf69a67688e533d56a06c": [
+      {
+        "path": "patches/ge-wine-wayland/0182-winewayland-Fix-race-condition-with-processing-and-r.patch",
+        "series_line": 153
       }
     ],
     "d78b60951b3ba6a25aa8def61a21a9c99b705137": [
       {
         "path": "patches/ge-ds5-haptic/disabled/0064-winepulse-skip-unchanged-dualsense-mono-retargets.patch",
-        "series_line": 33
+        "series_line": null
       }
     ],
     "d79cf86375e44f076c0092c81f67628b36b5a737": [
       {
         "path": "patches/ge-ds5-haptic/0177-winebus-prefer-hidraw-for-dualshock4.patch",
         "series_line": 33
+      }
+    ],
+    "d7c3c27ad56fb1797e4360e3199b80a246ea5bdc": [
+      {
+        "path": "patches/ge-wine-wayland/0159-wdfldr.sys-Semi-implement-WdfVersionBind.patch",
+        "series_line": 153
+      }
+    ],
+    "d815976d3a8133856ef8a9dbba2915e1e8857b4a": [
+      {
+        "path": "patches/ge-wineland-child-rendering/0083-win32u-Request-an-extra-Vulkan-swapchain-image.patch",
+        "series_line": 154
       }
     ],
     "d884e72f33ac9c06fa7f927e500238ab63e5332d": [
@@ -1012,25 +4408,103 @@
     "d8a8ca4e34c7e14fa8c06c6c1304fc6de8f09734": [
       {
         "path": "patches/ge-ds5-haptic/disabled/0053-mmdevapi-detach-activated-dualsense-mono-endpoints.patch",
-        "series_line": 33
+        "series_line": null
       }
     ],
     "d91e7d3868ed995b8721eafea86939aa39ac9fe7": [
       {
         "path": "patches/ge-ds5-haptic/disabled/0091-mmdevapi-give-dualshock-mono-hotplug-a-second-settle-pass.patch",
-        "series_line": 33
+        "series_line": null
+      }
+    ],
+    "d940403b4f8f875be7d3ec5f1a48e3e8544acc34": [
+      {
+        "path": "patches/ge-wine-wayland/0161-wdfldr.sys-Move-structure-definitions-to-private-hea.patch",
+        "series_line": 153
+      }
+    ],
+    "d9a533f9d39c3096d8fc4b47ca6364de86e8bebc": [
+      {
+        "path": "patches/ge-video-rework/0068-winedmo-retry-wm-reader-samples-after-flushing.patch",
+        "series_line": 152
+      }
+    ],
+    "d9c750a6aa67bd92cc156c1e21c575b1af0bb50f": [
+      {
+        "path": "patches/ge-wine-wayland/0042-amdxc-Add-env-to-enable-MLFG-watermark.patch",
+        "series_line": 153
       }
     ],
     "da17bdf329bd05d71f89d5bc67905dbc9a1fc924": [
       {
         "path": "patches/ge-ds5-haptic/disabled/0117-winepulse-retarget-all-sony-effect-streams-on-hotplug.patch",
-        "series_line": 33
+        "series_line": null
+      }
+    ],
+    "db0b6018f857da180dd3371c4d2950c62b950e35": [
+      {
+        "path": "patches/ge-video-rework/0095-winedmo-take-quartz-transform-locks-in-streaming-order-on-cleanup.patch",
+        "series_line": 152
       }
     ],
     "db0fc7082b78495292578d1bf58d04b4f36c90f3": [
       {
         "path": "patches/ge-ds5-haptic/disabled/0041-mmdevapi-prioritize-active-dualsense-mono-endpoints.patch",
-        "series_line": 33
+        "series_line": null
+      }
+    ],
+    "db1f6b75b61befbb0a3f91ea2b5dba1f3c49e63d": [
+      {
+        "path": "patches/ge-wine-wayland/0196-winewayland-Implement-focus-changes-through-pGetWind.patch",
+        "series_line": 153
+      }
+    ],
+    "dbac72b8857a9bd353eeb565b169ba58aac09c13": [
+      {
+        "path": "patches/ge-wineland-child-rendering/0016-wined3d-opengl32-win32u-Add-GL-HWND-dmabuf-bridge.patch",
+        "series_line": 154
+      }
+    ],
+    "dbb6d130c0020f57aa9a80835b2adcb5d16d24d5": [
+      {
+        "path": "patches/ge-em-fixups/disabled/0023-winewaylanddrv-Clear-carrier-state-when-replacing-conte.patch",
+        "series_line": null
+      }
+    ],
+    "dbdbe3e03c582865f34dc0125e0870e793c634df": [
+      {
+        "path": "patches/ge-wineland-child-rendering/0069-winewayland-Unmap-hidden-toplevels.patch",
+        "series_line": 154
+      }
+    ],
+    "dc0ca15079146e0c2b8b20e5181786d663cfeb8b": [
+      {
+        "path": "patches/valve-d3dx10/0008-save-texture-to-file.patch",
+        "series_line": 148
+      }
+    ],
+    "dc988d48d039189206d5a6106a3d235de69dd830": [
+      {
+        "path": "patches/ge-wine-wayland/0049-winewayland-Switch-mode-width-and-height-on-rotated-.patch",
+        "series_line": 153
+      }
+    ],
+    "dcb2658ecf2de643a8d3e7a33087132aec726803": [
+      {
+        "path": "patches/ge-video-rework/0059-mf-serialize-replay-after-end-of-presentation.patch",
+        "series_line": 152
+      }
+    ],
+    "dd338bd8250ad06762d06c300bd621d6f205ddd2": [
+      {
+        "path": "patches/ge-wine-wayland/0231-atiadxx-More-stubs-for-native-AGS.patch",
+        "series_line": 153
+      }
+    ],
+    "dd49b36c099451fdec9d33a5bd570e41af62cd95": [
+      {
+        "path": "patches/ge-pending-win32u-report-b8g8r8a8-unorm-surface-format-first/0001-win32u-report-b8g8r8a8-unorm-surface-format-first.patch",
+        "series_line": 117
       }
     ],
     "dd8f1ba885b169f3f08afb975a8d8b06305b791b": [
@@ -1042,19 +4516,79 @@
     "ddd4d9db996cff16ce13d96a016e3552e143b41c": [
       {
         "path": "patches/ge-ds5-haptic/disabled/0068-mmdevapi-resignal-dualsense-mono-before-ending-render-hotplug.patch",
-        "series_line": 33
+        "series_line": null
+      }
+    ],
+    "de792ec0a2fc903030a28737e6518b8ef776ade1": [
+      {
+        "path": "patches/ge-ds5-haptic/disabled/0183-winebus-generalize-hatswitch-encoding.patch",
+        "series_line": null
+      }
+    ],
+    "defee3885e0d0db23929ba598a1e0146a860552a": [
+      {
+        "path": "patches/ge-video-rework/0040-winedmo-probe-h264-display-dimensions.patch",
+        "series_line": 152
       }
     ],
     "df0877b4763cc648aeb42f518a189c5909e2d75e": [
       {
         "path": "patches/ge-ds5-haptic/disabled/0157-kernelbase-trace-death-stranding-environment-routing.patch",
-        "series_line": 33
+        "series_line": null
+      }
+    ],
+    "df32bbb38e9bab7b4167a73e93fdc1e3860a0901": [
+      {
+        "path": "patches/ge-wine-wayland/0236-winewayland.drv-Avoid-ABBA-deadlocks-between-win_dat.patch",
+        "series_line": 153
+      }
+    ],
+    "dfefcb38ad1745bf5ede3f724090fff50a0b699a": [
+      {
+        "path": "patches/valve-winegstreamer/0011-winegstreamer-media-converter-Initialize-read_size-to-0-for-errors-and-EO.patch",
+        "series_line": 30
+      }
+    ],
+    "e049e3c6603e5447faa03ecb9feaeaa5f6c4e101": [
+      {
+        "path": "patches/valve-revert/0001-ntoskrnl-revert-child-enum-thread.patch",
+        "series_line": 29
+      }
+    ],
+    "e13a9f1466dbc9f56f1103751947c8c33b02abfc": [
+      {
+        "path": "patches/ge-wine-wayland/0226-atiadlxx-Set-some-fields-to-0-in-adapter_info_get.patch",
+        "series_line": 153
+      }
+    ],
+    "e158490acde44a2f137dee5b3547fd5bddfa679e": [
+      {
+        "path": "patches/ge-wineland-child-rendering/0042-winewayland.drv-Avoid-redundant-viewport-destination.patch",
+        "series_line": 154
       }
     ],
     "e213eef9b0bd6823416829c98ec5ccfa20197578": [
       {
         "path": "patches/ge-ds5-haptic/disabled/0158-kernelbase-trace-death-stranding-output-routing.patch",
-        "series_line": 33
+        "series_line": null
+      }
+    ],
+    "e2491cb98ad8bc773a2df29fa2c74ba87dcb6414": [
+      {
+        "path": "patches/ge-wine-wayland/0269-winewayland-Use-common-EDID-generation-in-win32u.patch",
+        "series_line": 153
+      }
+    ],
+    "e2f8a1d27ed77250d7e62eb3fb17dea00f311d30": [
+      {
+        "path": "patches/ge-ds5-haptic/disabled/0129-winebus-optionally-spoof-dualsense-as-dualshock4.patch",
+        "series_line": null
+      }
+    ],
+    "e345d1a476dffae2d0c81d1cb107e0930f5a8a87": [
+      {
+        "path": "patches/ge-wineland-child-rendering/0067-win32u-Track-managed-Vulkan-dmabuf-producer-lifecyc.patch",
+        "series_line": 154
       }
     ],
     "e3881c4774a73a31b596b344a7ab810b2a01f967": [
@@ -1063,34 +4597,124 @@
         "series_line": 113
       }
     ],
+    "e3a375cc2f2b7aa82206b290358e593b620f83d0": [
+      {
+        "path": "patches/ge-wineland-child-rendering/0032-win32u-Avoid-extra-server-call-in-GetWindowPlacement.patch",
+        "series_line": 154
+      }
+    ],
+    "e4eb1706ff1ed78dbce4a69f10f69aeaa0860bcd": [
+      {
+        "path": "patches/websocket-frames/0005-close-tolerance.patch",
+        "series_line": 18
+      }
+    ],
     "e50dc479d9a217ec1ced63e2b340d99c877c06c2": [
       {
         "path": "patches/ge-pending-crypt32-reject-ncrypt-only-private-keys/0001-crypt32-reject-ncrypt-only-private-keys.patch",
         "series_line": 57
       }
     ],
+    "e5322884fcd9dd2bf035de380ae9339feda6b733": [
+      {
+        "path": "patches/ge-pending-d2d1-register-tint-effect/0001-d2d1-register-tint-effect.patch",
+        "series_line": 60
+      }
+    ],
     "e557899a2b23f2ea8cb658c0ed65e3a9777262d1": [
       {
         "path": "patches/ge-ds5-haptic/disabled/0165-winepulse-retarget-sony-effects-on-profile-change.patch",
+        "series_line": null
+      }
+    ],
+    "e63ee2e298de25dcc408488b31b8ad7ee29df9d5": [
+      {
+        "path": "patches/valve-windows-media-speech/0003-tests-allow-recognizer-create-fail.patch",
+        "series_line": 146
+      }
+    ],
+    "e67f6a0b18b125ef29df26ec93588d1c64b4c6f6": [
+      {
+        "path": "patches/ge-wineland-child-rendering/0044-win32u-Skip-no-op-OpenGL-context-flushes.patch",
+        "series_line": 154
+      }
+    ],
+    "e6a42ed6e1bd5f0e83bcb1b11ae2a06740485e8e": [
+      {
+        "path": "patches/ge-ds5-haptic/0008-faudio-xaudio2-Partially-rewrite-asserts-to-error-ha.patch",
         "series_line": 33
+      }
+    ],
+    "e78054e281828860c1bdc0e8ee19f1274a17374b": [
+      {
+        "path": "patches/ge-ds5-haptic/disabled/0187-ds5-publish-simultaneous-sony-controllers-separately.patch",
+        "series_line": null
+      }
+    ],
+    "e78ec33910c8ec0ce26a81d17afe2b3e921fa8e5": [
+      {
+        "path": "patches/ge-wine-wayland/0211-winewayland-Avoid-repositioning-client-surfaces-when.patch",
+        "series_line": 153
+      }
+    ],
+    "e7c956628c7bdcc2f1d7def7ac3da70761447329": [
+      {
+        "path": "patches/ge-wine-wayland/0171-amdxc-Remove-FSR3-upgrade-support.patch",
+        "series_line": 153
+      }
+    ],
+    "e963323b82cc80d3cd3e3ffc2af8680262a90b91": [
+      {
+        "path": "patches/ge-ds5-haptic/disabled/0142-mmdevapi-select-death-stranding-controller-output-safely.patch",
+        "series_line": null
+      }
+    ],
+    "e98a1a5abce2b7dc772f354ce46f6f9a9369ccfb": [
+      {
+        "path": "patches/ge-em-fixups/0003-winewayland-position-edge-notification-windows.patch",
+        "series_line": 32
+      }
+    ],
+    "e99751768aacb6ff5033264dce5320d6f59e92df": [
+      {
+        "path": "patches/valve-windows-media-speech-2/0002-hack-vosk-models-phasmophobia.patch",
+        "series_line": 147
+      }
+    ],
+    "e9a4fbf44f27723426bf8fe9e069596abc3fb80c": [
+      {
+        "path": "patches/ge-wine-wayland/0298-winewayland-Move-flash-window-to-its-own-helper.patch",
+        "series_line": 153
       }
     ],
     "ea00338d3ec0a6e0b146be0017125cff7c6e4961": [
       {
         "path": "patches/ge-ds5-haptic/disabled/0159-kernelbase-route-death-stranding-footsteps-to-controller.patch",
-        "series_line": 33
+        "series_line": null
       }
     ],
     "ea0635e7f543c602c526fe45801c96ec2d3da141": [
       {
         "path": "patches/ge-ds5-haptic/disabled/0188-mmdevapi-propagate-sony-mode-to-mix-format.patch",
-        "series_line": 33
+        "series_line": null
       }
     ],
     "ea382204fa53486b2bb68676d657c0d6387d9c05": [
       {
         "path": "patches/ge-ds5-haptic/disabled/0042-mmdevapi-use-generic-dualsense-mono-speaker-name.patch",
-        "series_line": 33
+        "series_line": null
+      }
+    ],
+    "ea5078d10ef83809052138ec9f557384c507c255": [
+      {
+        "path": "patches/ge-video-rework/0055-mfmediaengine-preserve-gstreamer-live-hls-duration-semantics.patch",
+        "series_line": 152
+      }
+    ],
+    "ea5b4c791a1a9b0bfdbf5b858b2dc9405bc9727c": [
+      {
+        "path": "patches/ge-ds5-haptic/disabled/0070-winepulse-do-not-retarget-dualsense-mono-from-refresh-helper.patch",
+        "series_line": null
       }
     ],
     "eaf1a938e6b1d02a539392cc8b72e7bfd97d3eac": [
@@ -1099,16 +4723,58 @@
         "series_line": 101
       }
     ],
+    "eb2eed560a218f2b218b84139a24c1e7fc8b525e": [
+      {
+        "path": "patches/valve-runtime-server/0001-valve-runtime-server.patch",
+        "series_line": 22
+      }
+    ],
+    "eb50b0016559726eb4387a4ea4294e7c566fc2ac": [
+      {
+        "path": "patches/ge-video-rework/0020-winepulse-ignore-wrapped-long-run-timing-gaps.patch",
+        "series_line": 152
+      }
+    ],
+    "eb8430cf0a29bcdc0f5011edada27882aa3b10f2": [
+      {
+        "path": "patches/ge-wine-wayland/0247-win32u-Use-the-window-rect-if-the-client-rect-beyond.patch",
+        "series_line": 153
+      }
+    ],
+    "ebe9712c24825d8414b9b685787de303ea7a011f": [
+      {
+        "path": "patches/ge-em-fixups/disabled/0014-winewayland-classify-GDI-overlays-separately-from-backing-SHM.patch",
+        "series_line": null
+      }
+    ],
+    "ec416119d6df786c29004af17080a4ab56e85ea1": [
+      {
+        "path": "patches/ge-wine-wayland/0290-winewayland-Move-windows-to-appropriate-position-fro.patch",
+        "series_line": 153
+      }
+    ],
+    "ec7de390d9197edb31e8b540f5da1b5fc9fe478c": [
+      {
+        "path": "patches/ge-ds5-haptic/disabled/0160-xinput-expose-live-sony-product-to-steam-input.patch",
+        "series_line": null
+      }
+    ],
     "ec9dc1f40216bb9f10d89aa6d4b945818cee9a83": [
       {
         "path": "patches/ge-ds5-haptic/disabled/0095-mmdevapi-mimic-sony-speaker-replug-after-hotplug-settles.patch",
-        "series_line": 33
+        "series_line": null
+      }
+    ],
+    "ecb8f05b55ac3658f50104af2f004da2d5d87c60": [
+      {
+        "path": "patches/ge-proton-wineopenxr-sources/0001-ge-proton-wineopenxr-sources.patch",
+        "series_line": 87
       }
     ],
     "ed0b0af1ab5b6d54d4b5a378eeb80a0ce0a40907": [
       {
         "path": "patches/ge-ds5-haptic/disabled/0096-mmdevapi-publish-sony-speaker-interface-before-hotplug-notify.patch",
-        "series_line": 33
+        "series_line": null
       }
     ],
     "ed159ce59eaadbca6753db7107b8d863437cf0a4": [
@@ -1117,16 +4783,106 @@
         "series_line": 32
       }
     ],
+    "ed2512206cef6ae7c63f7cfc639f93eda4f085e9": [
+      {
+        "path": "patches/ge-wineland-child-rendering/0041-win32u-Handle-managed-Vulkan-swapchain-extensions.patch",
+        "series_line": 154
+      }
+    ],
     "ed6978ca7b0e7e9bfc11c3e433266397b2f950ac": [
       {
         "path": "patches/ge-pending-d2d1-isolate-target-clip-stacks/0001-d2d1-isolate-target-clip-stacks.patch",
         "series_line": 62
       }
     ],
+    "edc2324aaf73b2a76c13b8f861a2f27fd7248c63": [
+      {
+        "path": "patches/ge-wine-wayland/0036-amdxc-Add-stub-interface-for-IAmdExtD3DDevice8.patch",
+        "series_line": 153
+      }
+    ],
+    "edcc06b8c186ec92130bc78d156c8b9110be6b0e": [
+      {
+        "path": "patches/ge-staging-kernel32-debugger/0001-kernel32-Always-start-debugger-on-WinSta0.patch",
+        "series_line": 105
+      }
+    ],
+    "ee3fed888c494b023d451090fc50e349f1f23de1": [
+      {
+        "path": "patches/ge-ds5-haptic/disabled/0097-winepulse-keep-sony-speaker-routing-exact.patch",
+        "series_line": null
+      }
+    ],
+    "eef0a07789131d71ff144ab7e690ffb072fd67d1": [
+      {
+        "path": "patches/ge-wineland-child-rendering/0039-wined3d-Gate-HWND-dmabuf-capture-on-window-caps.patch",
+        "series_line": 154
+      }
+    ],
+    "eefef11f1ce07ff5be0884fed5448878b61225d2": [
+      {
+        "path": "patches/ge-wineland-child-rendering/0077-winewayland-Fall-back-to-native-EGL-frame-throttli.patch",
+        "series_line": 154
+      }
+    ],
+    "f01aeaef09bff181a3b684bacf64f9fc2ee7777c": [
+      {
+        "path": "patches/ge-wine-wayland/0101-win32u-Don-t-grab-the-layout-twice.patch",
+        "series_line": 153
+      }
+    ],
+    "f01ee4ccf6bcd3099cfcc273b3dbd1ec39092901": [
+      {
+        "path": "patches/ge-wine-wayland/0198-winewayland-win32u-Improve-colorspace-conversion.patch",
+        "series_line": 153
+      }
+    ],
     "f0296e6a23cfe423863e9a81b583ea052e673b11": [
       {
         "path": "patches/ge-ds5-haptic/disabled/0098-mmdevapi-replay-sony-hid-after-speaker-publication.patch",
-        "series_line": 33
+        "series_line": null
+      }
+    ],
+    "f09cbb560ead2394ec70d311204d4481c24e21d1": [
+      {
+        "path": "patches/ge-ds5-haptic/disabled/0126-ds5-auto-select-windows-sony-audio-mode.patch",
+        "series_line": null
+      }
+    ],
+    "f0d62e4e07d277aa82e31abfa421be754a575807": [
+      {
+        "path": "patches/ge-staging-winedevice-default-drivers/0001-win32k.sys-Add-stub-driver.patch",
+        "series_line": 103
+      }
+    ],
+    "f149e819d5ed8c7b1cf7a10d8bcd14e009d460e3": [
+      {
+        "path": "patches/ge-video-rework/0017-qasf-use-allocator-backed-video-output.patch",
+        "series_line": 152
+      }
+    ],
+    "f185bc148ec6a911d55c4b0cd4a9dc69a4d94a74": [
+      {
+        "path": "patches/ge-ds5-haptic/disabled/0204-xinput-do-not-rescan-for-private-controller-metadata.patch",
+        "series_line": null
+      }
+    ],
+    "f1a8cf413cafe169064096bc1f45ee508937bdcc": [
+      {
+        "path": "patches/ge-wine-wayland/0099-server-Store-keyboard-layout-in-thread-struct.patch",
+        "series_line": 153
+      }
+    ],
+    "f1c221b2c2f46a56a42259e5b5f6fe62e60344f4": [
+      {
+        "path": "patches/ge-video-rework/0002-mfreadwrite-make-source-reader-video-playback-resili.patch",
+        "series_line": 152
+      }
+    ],
+    "f1cd56fe7b3299e4f97e68fe4780dd39edf917c0": [
+      {
+        "path": "patches/valve-winegstreamer/0006-winegstreamer-Avoid-using-the-aperture-for-padding-w.patch",
+        "series_line": 30
       }
     ],
     "f2f1a3d435510d1fb0b30e0b76f5991d9214d856": [
@@ -1135,10 +4891,100 @@
         "series_line": 33
       }
     ],
+    "f2fae4e12ecd4d0bb4c758a269fea63bcdaf7eaf": [
+      {
+        "path": "patches/ge-proton-win32u-add-env-switch-to-disable-wm-decorations/0001-win32u-add-env-switch-to-disable-wm-decorations.patch",
+        "series_line": 96
+      }
+    ],
     "f33d9fd15b234d315787f6408a1846cbdda43bfb": [
       {
         "path": "patches/ge-ds5-haptic/disabled/0051-mmdevapi-remove-dualsense-pnp-audioendpoint-after-activation.patch",
-        "series_line": 33
+        "series_line": null
+      }
+    ],
+    "f3417a508d5ec7924af9c59f98ecfd8cfb0534a1": [
+      {
+        "path": "patches/ge-wineland-child-rendering/0035-server-Avoid-heap-allocation-for-small-hit-test-lists.patch",
+        "series_line": 154
+      }
+    ],
+    "f35d3dd4c6626b8e2688bef734f5df8cfaf8d56e": [
+      {
+        "path": "patches/ge-ds5-haptic/disabled/0111-mmdevapi-winepulse-retire-stale-sony-audio-endpoints.patch",
+        "series_line": null
+      }
+    ],
+    "f38164304aa53dad8e33a932ad07d7e6b2dd687a": [
+      {
+        "path": "patches/valve-windows-media-speech/0009-semantic-interpretation-stub.patch",
+        "series_line": 146
+      }
+    ],
+    "f384e956ebd0cbae49b7ce64f88b3123fd629e5a": [
+      {
+        "path": "patches/ge-wine-wayland/0035-amdxc-Port-to-SDK-headers.patch",
+        "series_line": 153
+      }
+    ],
+    "f3885c5cb6c630821c3668c4571c493a8fad8f66": [
+      {
+        "path": "patches/ge-wine-wayland/0020-winewayland-Store-the-pending-warp-position.patch",
+        "series_line": 153
+      }
+    ],
+    "f3ae2a0a5ce9562ed07cb678f6500f7f01abce65": [
+      {
+        "path": "patches/ge-proton-build_failure_prevention-add-nls/0001-build_failure_prevention-add-nls.patch",
+        "series_line": 95
+      }
+    ],
+    "f3d7914badf58743a60494ad7a6a6feecd073716": [
+      {
+        "path": "patches/ge-wine-wayland/0234-amdxc-Implement-IAmdExtD3DCreateDevice.patch",
+        "series_line": 153
+      }
+    ],
+    "f4522427bfd5d5fbaece1e792f157b09e5d000b9": [
+      {
+        "path": "patches/valve-winegstreamer/0005-winegstreamer-audio_decoder-Fill-output-block-align-.patch",
+        "series_line": 30
+      }
+    ],
+    "f4848e05f4b6dcbf16104c91cd07960dc0845645": [
+      {
+        "path": "patches/ge-video-rework/0051-mfmediaengine-diagnose-live-render-output.patch",
+        "series_line": 152
+      }
+    ],
+    "f4b01c57816eff14ab6aa44daf5f888b8ffe65ee": [
+      {
+        "path": "patches/ge-wineland-child-rendering/0040-win32u-Handle-stale-Vulkan-swapchains.patch",
+        "series_line": 154
+      }
+    ],
+    "f53db7334a92b4be78e64dd71d35a8c727886112": [
+      {
+        "path": "patches/valve-winegstreamer/0010-winegstreamer-media-converter-Use-a-rb-tree-for-file-chunks.patch",
+        "series_line": 30
+      }
+    ],
+    "f554606e2d9cbc5a444b6ecffa5cdb8b4d0b5b87": [
+      {
+        "path": "patches/valve-windows-media-speech-2/0003-openblas-num-threads.patch",
+        "series_line": 147
+      }
+    ],
+    "f5551ccc9c44b249fd92984a945d136ebc94fcdd": [
+      {
+        "path": "patches/ge-wineland-child-rendering/0026-win32u-Avoid-probing-graphics-adapters-under-the-dis.patch",
+        "series_line": 154
+      }
+    ],
+    "f5aafcf7b8afd8f73c488ea7848bdeb4422ade7a": [
+      {
+        "path": "patches/ge-staging-winex11-fixed-scancodes/0005-winex11-Use-the-user-configured-keyboard-layout-if-a.patch",
+        "series_line": 109
       }
     ],
     "f5afa68c48c5843d1493b1a1ef640bfdd79ff004": [
@@ -1147,16 +4993,46 @@
         "series_line": 33
       }
     ],
+    "f5dadfabfeb900b9b4ca0f4946ebb63d62289817": [
+      {
+        "path": "patches/ge-wineland-child-rendering/0010-winewayland-Respect-xdg-toplevel-configure-bounds.patch",
+        "series_line": 154
+      }
+    ],
+    "f62dade1753ee066eb36703f7be5b9eac0b30345": [
+      {
+        "path": "patches/ge-wineland-child-rendering/0015-wined3d-Support-GL-contexts-without-a-window-device-.patch",
+        "series_line": 154
+      }
+    ],
     "f659165ba0c5453c27d0dc93c44f1bd6481ec73c": [
       {
         "path": "patches/ge-ds5-haptic/0140-mmdevapi-enable-death-stranding-controller-effects.patch",
         "series_line": 33
       }
     ],
+    "f6f2a07854f4c7ca7dd64d5d61e80779fa1d93c6": [
+      {
+        "path": "patches/ge-video-rework/0076-winedmo-enable-bounded-h264-decoder-threading.patch",
+        "series_line": 152
+      }
+    ],
+    "f72d9b6a6db631256c69ab1bbc049565cb82095b": [
+      {
+        "path": "patches/ge-em-fixups/disabled/0030-ntdll-export-PsCreateSystemThread.patch",
+        "series_line": null
+      }
+    ],
+    "f815f7b0f25643d166a172368e06404bdd7bc669": [
+      {
+        "path": "patches/ge-wine-wayland/0282-winewayland-Fix-formatting-of-WAYLAND_WindowPosChang.patch",
+        "series_line": 153
+      }
+    ],
     "f883952155d41ff27cde5893b2a1002af983a710": [
       {
         "path": "patches/ge-ds5-haptic/disabled/0154-kernelbase-enable-death-stranding-environment-state.patch",
-        "series_line": 33
+        "series_line": null
       }
     ],
     "f8b7c52f97c9390db8a5d21bec58890e082709da": [
@@ -1165,10 +5041,40 @@
         "series_line": 71
       }
     ],
+    "f8f8d69ec44456776b3fc44263450f1fe711e2c0": [
+      {
+        "path": "patches/valve-ddraw/0004-ignore-gamma-ramp-by-e-racer.patch",
+        "series_line": 28
+      }
+    ],
+    "f95ed6a53271739350fdb61387c865accdf4ef95": [
+      {
+        "path": "patches/valve-windows-media-speech-2/0004-steam-ui-language-phasmophobia.patch",
+        "series_line": 147
+      }
+    ],
     "fa286228c90f62636452cc7d3f66bf3516e168ca": [
       {
         "path": "patches/ge-ds5-haptic/disabled/0029-mmdevapi-keep-dualsense-mono-speaker-name-distinct.patch",
-        "series_line": 33
+        "series_line": null
+      }
+    ],
+    "fa78e5fc285beec501d734a3d3fe3dcc8674651e": [
+      {
+        "path": "patches/ge-wineland-child-rendering/0074-winewaylanddrv-Keep-client-rendered-popups-mapped.patch",
+        "series_line": 154
+      }
+    ],
+    "fb71d4f4f8e52ff365e52d66f56ea04c69177490": [
+      {
+        "path": "patches/websocket-frames/0003-native-handling.patch",
+        "series_line": 18
+      }
+    ],
+    "fb86757022926eeeec40170b6efb2718599449c2": [
+      {
+        "path": "patches/valve-winegstreamer/0004-winegstreamer-Implement-drain-and-flush-for-the-audi.patch",
+        "series_line": 30
       }
     ],
     "fbbe1ce7285aa831887394f670a35212e9023355": [
@@ -1177,10 +5083,46 @@
         "series_line": 33
       }
     ],
+    "fc1a684ebebb921c1503f394bd26a65b7fb4f47f": [
+      {
+        "path": "patches/ge-wine-wayland/0229-atiadlxx-Add-more-functions-used-by-native-AGS.patch",
+        "series_line": 153
+      }
+    ],
+    "fc31171acdbd03713586eb266a506cf9ae71c48e": [
+      {
+        "path": "patches/ge-video-rework/0074-quartz-implement-IMediaSeeking-GetAvailable-for-the-filter-graph.patch",
+        "series_line": 152
+      }
+    ],
+    "fc3a840e96b080935d5872a7ce1123ac3e99f749": [
+      {
+        "path": "patches/ge-wineland-child-rendering/0009-winewayland-Keep-minimized-toplevels-alive.patch",
+        "series_line": 154
+      }
+    ],
+    "fc6181c30bde7e9f52cf7e0f84a4a7f8b7b75a71": [
+      {
+        "path": "patches/ge-video-rework/0083-winedmo-retry-forbidden-http-with-legacy-user-agent.patch",
+        "series_line": 152
+      }
+    ],
     "fceb823f341d36dbe6ab6e86e72201192024a7a6": [
       {
         "path": "patches/ge-ds5-haptic/0198-dinput-identify-forced-sony-xinput-companion-as-xbox.patch",
         "series_line": 33
+      }
+    ],
+    "fcff1669aedcbc4acbfff3ddad65f07412e5a31b": [
+      {
+        "path": "patches/ge-em-fixups/0001-winewayland-add-SNI-tray-icons-and-native-context-me.patch",
+        "series_line": 32
+      }
+    ],
+    "fd11807ed517eb43d8e06c73890c1caf41b3851e": [
+      {
+        "path": "patches/ge-staging-ntdll-ext4-case-folder/0002-ntdll-server-Mark-drive_c-as-case-insensitive-when-c.patch",
+        "series_line": 106
       }
     ],
     "fd2368344f7fb1b31c6cbe8a68a3700d71fbd89e": [
@@ -1189,19 +5131,57 @@
         "series_line": 32
       }
     ],
+    "fdaf7e43a75b39e5b93ff8e666f298bf5fffd707": [
+      {
+        "path": "patches/ge-wine-wayland/0217-atiadlxx-Implement-ADL2_Display_SourceContentAttribu.patch",
+        "series_line": 153
+      }
+    ],
     "fdb8b853ca86a8efa2ed558c9bcbcd5656e2c015": [
       {
         "path": "patches/ge-pending-cmd-make-choice-timeout-work-on-console-input/0001-cmd-make-choice-timeout-work-on-console-input.patch",
         "series_line": 115
       }
     ],
+    "fddddedabf87af742de626222d2a33d83fcbb607": [
+      {
+        "path": "patches/ge-ds5-haptic/disabled/0086-mmdevapi-winepulse-forget-sony-controller-endpoints-on-disconnect.patch",
+        "series_line": null
+      }
+    ],
     "fe8873774b5fc71e0010c7f09bb99f2c1b748609": [
       {
         "path": "patches/ge-ds5-haptic/disabled/0190-winepulse-pair-speaker-effects-with-active-controller.patch",
+        "series_line": null
+      }
+    ],
+    "ff04881a6286dd73cd660fb06459cc9b3809e230": [
+      {
+        "path": "patches/ge-staging-winedevice-default-drivers/0004-programs-winedevice-Load-some-common-drivers-and-fix.patch",
+        "series_line": 103
+      }
+    ],
+    "ff1a4e48ee88facaffe52ffee8dc5b1eec9e99a9": [
+      {
+        "path": "patches/ge-ds5-haptic/0004-xaudio2-faudio-Implement-taking-device-ids-to-create.patch",
         "series_line": 33
+      }
+    ],
+    "ffd5115e6eb83f7eeb83eccdb5dbf0c8c20cd886": [
+      {
+        "path": "patches/ge-video-rework/0096-winedmo-follow-per-sample-row-order-requests-in-quartz-video-transforms.patch",
+        "series_line": 152
+      }
+    ],
+    "ffee15b80b71665191af1ae7bf371f3b0e6997ea": [
+      {
+        "path": "patches/ge-wine-wayland/0137-ime-Reduce-log-spam-of-ImeSetCompositionString.patch",
+        "series_line": 153
       }
     ]
   },
+  "schema": 2,
   "series_blob": "ef23c1d7996cc2fe9cbbc2e966bab671c475cf77",
-  "wine_commit": "970db1881e1d5924d58f68cccac453587b149c75"
+  "wine_commit": "970db1881e1d5924d58f68cccac453587b149c75",
+  "wine_patch_count": 863
 }

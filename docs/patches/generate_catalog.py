@@ -14,6 +14,7 @@ import subprocess
 from urllib.parse import quote
 
 ROOT = P("patches")
+EVIDENCE_SCHEMA = 2
 MARK = "<!-- generate_catalog.py: generated -->"
 PREP = "patches/protonprep-valve-staging.sh"
 MAKE = "Makefile.in"
@@ -147,8 +148,8 @@ def doc(p):
 def out_for(p):
     return doc(p).with_suffix(".md")
 
-def line_link(start, path, line):
-    return link(f"`{path}:{line}`", rel(start, path), line)
+def line_link(rev, path, line):
+    return f"[`{path}:{line}`]({gh('CaskPort/proton-ge-custom', rev, path, line)})"
 
 def gh(repo, commit, path, line=None, tree=False):
     return f"https://github.com/{repo}/{'tree' if tree else 'blob'}/{commit}/{quote(str(path), safe='/.-_~')}" + (f"#L{line}" if line else "")
@@ -258,16 +259,14 @@ def render(repo, rev, wine):
     all_tree = list(tree(repo, rev))
     patches = {p: sha for mode, kind, sha, p in all_tree if mode in ("100644", "100755") and p.suffix == ".patch"}
     dirs = {p for _, kind, _, p in tree(repo, rev, dirs=True) if kind == "tree"}
-    pins = {p.name: sha for _, kind, sha, p in tree(repo, rev, prefix="wine") if kind == "commit"}
-    if wine["wine_commit"] != pins.get("wine"):
-        raise ValueError("Wine evidence does not match the pinned Wine submodule commit")
+    inventory = validated_inventory(wine, wine_pin(repo, rev))
     refs, skips, caveats, aux = scan_prep(repo, rev, patches)
     rows, pages, metadata = {}, {}, []
     for p, sha in sorted(patches.items()):
         a = out_for(p)
         here = a.parent
         subject, header_commit, header_date, files, hunks = attrs(repo, p, show(repo, rev, p))
-        matches = wine["matches"].get(sha, [])
+        matches = inventory.get(sha, [])
         wine_active = any(x["series_line"] for x in matches)
         status = refs[p][0] if p in refs else WINE if wine_active else SKIP if p in skips else NONE
         tags = tags_for(p, files)
@@ -292,28 +291,33 @@ def render(repo, rev, wine):
                   "", "## 適用経路", "", f"**{status}**（設定の静的確認）。"]
         if p in refs:
             _, path, line = refs[p]
-            output.append(f"- Proton 側の指定: {line_link(here, path, line)}。")
+            output.append(f"- Proton 側の指定: {line_link(rev, path, line)}。")
         if p in skips:
             path, line = skips[p]
-            output.append(f"- Proton 側の明示除外: {line_link(here, path, line)}。")
+            output.append(f"- Proton 側の明示除外: {line_link(rev, path, line)}。")
         if matches:
             w = wine["wine_commit"]
             for x in matches:
                 other, line = x["path"], x["series_line"]
-                detail = f"[series.conf:{line}]({gh('FurDra64/wine', w, 'patches/series.conf', line)}) で指定" if line else "series.conf の有効行に登録なし"
+                if line:
+                    detail = f"[series.conf:{line}]({gh('FurDra64/wine', w, 'patches/series.conf', line)}) で指定"
+                elif P(other).parent.parent != ROOT:
+                    detail = "適用対象の直下 glob には含まれない"
+                else:
+                    detail = "所属ディレクトリは series.conf の有効行に登録なし"
                 output.append(f"- Wine ピンに同一 blob: [{code(other)}]({gh('FurDra64/wine', w, other)})（{detail}）。")
             if p in refs and wine_active:
                 output.append("- Wine ピン経由と Proton 側の両方に同じ blob がある。再適用の成否や最終ツリーへの反映は未確認。")
         elif p not in refs:
-            output.append("- Wine ピンに同一 blob は確認できなかった。別の版や上流で同等の変更が入っているかは未確認。")
+            output.append("- 固定 Wine コミットの patches/ 配下に同一 blob はない。別の版や上流で同等の変更が入っているかは未確認。")
         if p in aux and p not in refs:
             for path, line in aux[p]:
-                output.append(f"- 補助経路で参照: {line_link(here, path, line)}。標準適用の証拠ではない。")
+                output.append(f"- 補助経路で参照: {line_link(rev, path, line)}。標準適用の証拠ではない。")
         extra = NOTES.get(str(p.relative_to(ROOT)))
         if extra:
             output.append("- 注記: " + extra)
         if p.parent == P("patches/wine-hotfixes/bluetooth-le") and caveats.get("bluetooth"):
-            output.append(f"- ドライバーは既定で無効。前処理の指定と起動時の有効化は別。{line_link(here, PREP, caveats['bluetooth'])}。")
+            output.append(f"- ドライバーは既定で無効。前処理の指定と起動時の有効化は別。{line_link(rev, PREP, caveats['bluetooth'])}。")
         output += ["", "## 差分の範囲", "", f"- 対象ファイル: {len(files)} 件。テキストの変更ブロック（hunk）: {hunks} 件。"]
         output += [f"  - {code(f)}" for f in files]
         output += ["", "## 検証範囲", "",
@@ -339,9 +343,9 @@ def render(repo, rev, wine):
                        "", "## 適用状況の読み方", "",
                        "設定を読み取った結果であり、適用・ビルド・配布・動作を実行して確かめた結果ではない。"
                        "「標準経路での指定を確認できず」は削除推奨や上流未対応を意味しない。"
-                       "Wine ピンとの照合は同一 Git blob だけを対象にし、改変版や機能上同等の変更は断定しない。",
-                       "", f"Wine ピンの系列は {line_link(here, PREP, 246)} で先に指定される。"
-                       + (f"基準 CI は {line_link(here, CI, caveats['ci'])} で準備コマンドの失敗をマスクするため、ジョブの緑だけでは個別適用の証明にならない。" if "ci" in caveats else ""),
+                       "Wine ピンの patches/ 配下の全追跡通常 .patch と Git blob を照合する。改変版や機能上同等の変更は断定しない。",
+                       "", (f"Wine ピンの系列は {line_link(rev, PREP, caveats['wine'])} で先に指定される。" if "wine" in caveats else "")
+                       + (f"基準 CI は {line_link(rev, CI, caveats['ci'])} で準備コマンドの失敗をマスクするため、ジョブの緑だけでは個別適用の証明にならない。" if "ci" in caveats else ""),
                        "", "下の件数は主ラベルで集計。明示除外と Wine ピンでの指定は同時に成立し得るため、その場合は Wine ピンを主ラベルにして両方を個別ページに記載する。",
                        "", "## 適用経路の内訳", ""]
         else:
@@ -369,29 +373,65 @@ def render(repo, rev, wine):
                        "", "```sh",
                        f"python3 docs/patches/generate_catalog.py --baseline {rev}",
                        f"python3 docs/patches/generate_catalog.py --baseline {rev} --check",
+                       "python3 docs/patches/test_generate_catalog.py",
                        "```", "",
                        "ソースを解析するだけで、準備スクリプトの実行・パッチ適用・ビルド・ネットワークアクセスは行わない。"
-                       "Wine ピンを更新した場合は、同じ Wine コミットをチェックアウトしたリポジトリを "
+                       "同じ Wine ピンでは保存済みの全件目録を再利用する。ピンを更新した場合や旧形式の場合は、固定 Wine コミットを持つリポジトリを "
                        "`--wine-repo <path>` に指定して照合根拠も更新する。"]
         pages[here / "README.md"] = "\n".join(output) + "\n"
     catalog = {"schema": 1, "baseline": rev, "wine_pin": wine["wine_commit"],
                "directories": [str(d) for d in sorted(dirs)], "patches": metadata}
     return pages, json.dumps(catalog, ensure_ascii=False, indent=2) + "\n", len(patches), len(dirs)
 
+def wine_pin(repo, rev):
+    for mode, kind, sha, path in tree(repo, rev, "wine"):
+        if mode == "160000" and kind == "commit" and path == P("wine"):
+            return sha
+    raise ValueError("Proton baseline has no Wine submodule pin")
+
+
+def validated_inventory(evidence, pin):
+    if evidence.get("wine_commit") != pin:
+        raise ValueError("Wine evidence does not match the pinned Wine submodule commit; refresh using --wine-repo")
+    if evidence.get("schema") != EVIDENCE_SCHEMA:
+        raise ValueError("Wine evidence is not a complete inventory; refresh using --wine-repo")
+    inventory = evidence.get("patch_inventory")
+    if not isinstance(inventory, dict):
+        raise ValueError("Wine evidence has no patch inventory; refresh using --wine-repo")
+    paths = set()
+    for sha, records in inventory.items():
+        if not re.fullmatch(r"[0-9a-f]{40}", sha) or not isinstance(records, list) or not records:
+            raise ValueError("Wine evidence has an invalid blob record; refresh using --wine-repo")
+        for record in records:
+            path = P(record["path"])
+            line = record["series_line"]
+            if ROOT not in path.parents or ".." in path.parts or path.suffix != ".patch" or path in paths:
+                raise ValueError("Wine evidence has an invalid or duplicate patch path; refresh using --wine-repo")
+            if line is not None and (type(line) is not int or line < 1 or path.parent.parent != ROOT):
+                raise ValueError("Wine evidence has an invalid series line; refresh using --wine-repo")
+            paths.add(path)
+    if len(paths) != evidence.get("wine_patch_count"):
+        raise ValueError("Wine evidence patch count does not match its inventory; refresh using --wine-repo")
+    return inventory
+
+
 def refresh_evidence(repo, rev, wine_repo):
-    pin = next(sha for _, kind, sha, p in tree(repo, rev, "wine") if kind == "commit" and p == P("wine"))
+    pin = wine_pin(repo, rev)
     wine_blobs = {p: sha for mode, kind, sha, p in tree(wine_repo, pin) if mode in ("100644", "100755")}
     script_blob = cmd(wine_repo, "rev-parse", f"{pin}:scripts/apply-patches.sh").decode().strip()
     manifest = text(wine_repo, pin, "patches/series.conf")
     order = {s.split("#", 1)[0].strip(): n for n, s in enumerate(manifest, 1) if s.split("#", 1)[0].strip()}
-    patch_blobs = {sha for mode, _, sha, p in tree(repo, rev) if mode in ("100644", "100755") and p.suffix == ".patch"}
-    evidence = {"wine_commit": pin, "series_blob": wine_blobs[P("patches/series.conf")], "apply_blob": script_blob, "matches": {}}
+    evidence = {"schema": EVIDENCE_SCHEMA, "wine_commit": pin,
+                "series_blob": wine_blobs[P("patches/series.conf")], "apply_blob": script_blob,
+                "wine_patch_count": 0, "patch_inventory": {}}
     for p, sha in sorted(wine_blobs.items()):
-        if p.suffix == ".patch" and sha in patch_blobs:
-            line = order.get(p.parent.name) if p.parent.parent == ROOT else None
-            if line and p.parent / "definition" not in wine_blobs:
-                raise ValueError(f"Wine series directory missing definition: {p.parent}")
-            evidence["matches"].setdefault(sha, []).append({"path": str(p), "series_line": line})
+        if p.suffix != ".patch":
+            continue
+        line = order.get(p.parent.name) if p.parent.parent == ROOT else None
+        if line and p.parent / "definition" not in wine_blobs:
+            raise ValueError(f"Wine series directory missing definition: {p.parent}")
+        evidence["patch_inventory"].setdefault(sha, []).append({"path": str(p), "series_line": line})
+        evidence["wine_patch_count"] += 1
     return evidence
 
 def main():
@@ -409,7 +449,10 @@ def main():
         wine = refresh_evidence(args.repo, rev, args.wine_repo)
     else:
         wine = json.loads(fixture.read_text())
-    pages, catalog_json, patch_count, dir_count = render(args.repo, rev, wine)
+    try:
+        pages, catalog_json, patch_count, dir_count = render(args.repo, rev, wine)
+    except (KeyError, ValueError) as exc:
+        parser.exit(1, f"{exc}\n")
     catalog_path = out / "docs/patches/catalog.json"
     stale = []
     for old in (out / "docs/patches").rglob("*.md"):

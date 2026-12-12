@@ -18,7 +18,7 @@
 ## 適用経路
 
 **Proton 準備スクリプトで指定**（設定の静的確認）。
-- Proton 側の指定: [`patches/protonprep-valve-staging.sh:522`](../../../../../patches/protonprep-valve-staging.sh#L522)。
+- Proton 側の指定: [`patches/protonprep-valve-staging.sh:522`](https://github.com/CaskPort/proton-ge-custom/blob/5fb10f6e657045ca5b59b74c395860d6f1b9098f/patches/protonprep-valve-staging.sh#L522)。
 - 注記: 前処理の説明では Wine 側の既存 Input タブと衝突しない並びに変更し、この版に Staging 0002–0005 を重ねる（前処理 516–526 行）。
 
 ## 差分の範囲

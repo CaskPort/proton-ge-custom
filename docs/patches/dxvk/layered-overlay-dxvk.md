@@ -18,7 +18,7 @@
 ## 適用経路
 
 **Proton 準備スクリプトで指定**（設定の静的確認）。
-- Proton 側の指定: [`patches/protonprep-valve-staging.sh:131`](../../../patches/protonprep-valve-staging.sh#L131)。
+- Proton 側の指定: [`patches/protonprep-valve-staging.sh:131`](https://github.com/CaskPort/proton-ge-custom/blob/5fb10f6e657045ca5b59b74c395860d6f1b9098f/patches/protonprep-valve-staging.sh#L131)。
 - 注記: ヘッダーの記述では透過は WINE_LAYERED_OVERLAY_ALPHA で有効化するオプトイン。この台帳では描画、X11/Wayland 差、入力透過を検証していない。
 
 ## 差分の範囲

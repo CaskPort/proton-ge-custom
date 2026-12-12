@@ -9,9 +9,9 @@
 
 ## 適用状況の読み方
 
-設定を読み取った結果であり、適用・ビルド・配布・動作を実行して確かめた結果ではない。「標準経路での指定を確認できず」は削除推奨や上流未対応を意味しない。Wine ピンとの照合は同一 Git blob だけを対象にし、改変版や機能上同等の変更は断定しない。
+設定を読み取った結果であり、適用・ビルド・配布・動作を実行して確かめた結果ではない。「標準経路での指定を確認できず」は削除推奨や上流未対応を意味しない。Wine ピンの patches/ 配下の全追跡通常 .patch と Git blob を照合する。改変版や機能上同等の変更は断定しない。
 
-Wine ピンの系列は [`patches/protonprep-valve-staging.sh:246`](../../patches/protonprep-valve-staging.sh#L246) で先に指定される。基準 CI は [`.github/workflows/_job_build.yml:57`](../../.github/workflows/_job_build.yml#L57) で準備コマンドの失敗をマスクするため、ジョブの緑だけでは個別適用の証明にならない。
+Wine ピンの系列は [`patches/protonprep-valve-staging.sh:246`](https://github.com/CaskPort/proton-ge-custom/blob/5fb10f6e657045ca5b59b74c395860d6f1b9098f/patches/protonprep-valve-staging.sh#L246) で先に指定される。基準 CI は [`.github/workflows/_job_build.yml:57`](https://github.com/CaskPort/proton-ge-custom/blob/5fb10f6e657045ca5b59b74c395860d6f1b9098f/.github/workflows/_job_build.yml#L57) で準備コマンドの失敗をマスクするため、ジョブの緑だけでは個別適用の証明にならない。
 
 下の件数は主ラベルで集計。明示除外と Wine ピンでの指定は同時に成立し得るため、その場合は Wine ピンを主ラベルにして両方を個別ページに記載する。
 
@@ -54,6 +54,7 @@ Wine ピンの系列は [`patches/protonprep-valve-staging.sh:246`](../../patche
 ```sh
 python3 docs/patches/generate_catalog.py --baseline 5fb10f6e657045ca5b59b74c395860d6f1b9098f
 python3 docs/patches/generate_catalog.py --baseline 5fb10f6e657045ca5b59b74c395860d6f1b9098f --check
+python3 docs/patches/test_generate_catalog.py
 ```
 
-ソースを解析するだけで、準備スクリプトの実行・パッチ適用・ビルド・ネットワークアクセスは行わない。Wine ピンを更新した場合は、同じ Wine コミットをチェックアウトしたリポジトリを `--wine-repo <path>` に指定して照合根拠も更新する。
+ソースを解析するだけで、準備スクリプトの実行・パッチ適用・ビルド・ネットワークアクセスは行わない。同じ Wine ピンでは保存済みの全件目録を再利用する。ピンを更新した場合や旧形式の場合は、固定 Wine コミットを持つリポジトリを `--wine-repo <path>` に指定して照合根拠も更新する。

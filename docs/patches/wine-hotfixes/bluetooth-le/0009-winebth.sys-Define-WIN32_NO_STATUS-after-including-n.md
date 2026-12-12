@@ -18,9 +18,9 @@
 ## 適用経路
 
 **Proton 準備スクリプトで指定**（設定の静的確認）。
-- Proton 側の指定: [`patches/protonprep-valve-staging.sh:792`](../../../../patches/protonprep-valve-staging.sh#L792)。
-- Wine ピンに同一 blob: [`patches/ge-bluetooth-le-0009-winebth.sys-Define-WIN32_NO_STATUS-after-including-n/0009-winebth.sys-Define-WIN32_NO_STATUS-after-including-n.patch`](https://github.com/FurDra64/wine/blob/970db1881e1d5924d58f68cccac453587b149c75/patches/ge-bluetooth-le-0009-winebth.sys-Define-WIN32_NO_STATUS-after-including-n/0009-winebth.sys-Define-WIN32_NO_STATUS-after-including-n.patch)（series.conf の有効行に登録なし）。
-- ドライバーは既定で無効。前処理の指定と起動時の有効化は別。[`patches/protonprep-valve-staging.sh:788`](../../../../patches/protonprep-valve-staging.sh#L788)。
+- Proton 側の指定: [`patches/protonprep-valve-staging.sh:792`](https://github.com/CaskPort/proton-ge-custom/blob/5fb10f6e657045ca5b59b74c395860d6f1b9098f/patches/protonprep-valve-staging.sh#L792)。
+- Wine ピンに同一 blob: [`patches/ge-bluetooth-le-0009-winebth.sys-Define-WIN32_NO_STATUS-after-including-n/0009-winebth.sys-Define-WIN32_NO_STATUS-after-including-n.patch`](https://github.com/FurDra64/wine/blob/970db1881e1d5924d58f68cccac453587b149c75/patches/ge-bluetooth-le-0009-winebth.sys-Define-WIN32_NO_STATUS-after-including-n/0009-winebth.sys-Define-WIN32_NO_STATUS-after-including-n.patch)（所属ディレクトリは series.conf の有効行に登録なし）。
+- ドライバーは既定で無効。前処理の指定と起動時の有効化は別。[`patches/protonprep-valve-staging.sh:788`](https://github.com/CaskPort/proton-ge-custom/blob/5fb10f6e657045ca5b59b74c395860d6f1b9098f/patches/protonprep-valve-staging.sh#L788)。
 
 ## 差分の範囲
 

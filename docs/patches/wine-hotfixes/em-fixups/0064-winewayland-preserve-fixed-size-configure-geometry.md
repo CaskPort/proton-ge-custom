@@ -18,9 +18,8 @@
 ## 適用経路
 
 **Proton 準備スクリプトで指定**（設定の静的確認）。
-- Proton 側の指定: [`patches/protonprep-valve-staging.sh:272`](../../../../patches/protonprep-valve-staging.sh#L272)。
-- Wine ピンに同一 blob: [`patches/ge-em-fixups/disabled/0064-winewayland-preserve-fixed-size-configure-geometry.patch`](https://github.com/FurDra64/wine/blob/970db1881e1d5924d58f68cccac453587b149c75/patches/ge-em-fixups/disabled/0064-winewayland-preserve-fixed-size-configure-geometry.patch)（[series.conf:32](https://github.com/FurDra64/wine/blob/970db1881e1d5924d58f68cccac453587b149c75/patches/series.conf#L32) で指定）。
-- Wine ピン経由と Proton 側の両方に同じ blob がある。再適用の成否や最終ツリーへの反映は未確認。
+- Proton 側の指定: [`patches/protonprep-valve-staging.sh:272`](https://github.com/CaskPort/proton-ge-custom/blob/5fb10f6e657045ca5b59b74c395860d6f1b9098f/patches/protonprep-valve-staging.sh#L272)。
+- Wine ピンに同一 blob: [`patches/ge-em-fixups/disabled/0064-winewayland-preserve-fixed-size-configure-geometry.patch`](https://github.com/FurDra64/wine/blob/970db1881e1d5924d58f68cccac453587b149c75/patches/ge-em-fixups/disabled/0064-winewayland-preserve-fixed-size-configure-geometry.patch)（適用対象の直下 glob には含まれない）。
 
 ## 差分の範囲
 

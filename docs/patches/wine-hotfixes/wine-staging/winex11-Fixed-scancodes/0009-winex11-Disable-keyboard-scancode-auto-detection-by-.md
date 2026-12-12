@@ -18,8 +18,8 @@
 ## 適用経路
 
 **標準経路での指定を確認できず**（設定の静的確認）。
-- Wine ピンに同一 blob は確認できなかった。別の版や上流で同等の変更が入っているかは未確認。
-- 補助経路で参照: [`patches/em10debug.sh:197`](../../../../../patches/em10debug.sh#L197)。標準適用の証拠ではない。
+- 固定 Wine コミットの patches/ 配下に同一 blob はない。別の版や上流で同等の変更が入っているかは未確認。
+- 補助経路で参照: [`patches/em10debug.sh:197`](https://github.com/CaskPort/proton-ge-custom/blob/5fb10f6e657045ca5b59b74c395860d6f1b9098f/patches/em10debug.sh#L197)。標準適用の証拠ではない。
 
 ## 差分の範囲
 

@@ -18,8 +18,8 @@
 ## 適用経路
 
 **Proton 準備スクリプトで指定**（設定の静的確認）。
-- Proton 側の指定: [`patches/protonprep-valve-staging.sh:631`](../../../../patches/protonprep-valve-staging.sh#L631)。
-- Wine ピンに同一 blob: [`patches/ge-pending-winex11-handle-unsupported-minimization-on-satellite/0001-winex11-handle-unsupported-minimization-on-satellite.patch`](https://github.com/FurDra64/wine/blob/970db1881e1d5924d58f68cccac453587b149c75/patches/ge-pending-winex11-handle-unsupported-minimization-on-satellite/0001-winex11-handle-unsupported-minimization-on-satellite.patch)（series.conf の有効行に登録なし）。
+- Proton 側の指定: [`patches/protonprep-valve-staging.sh:631`](https://github.com/CaskPort/proton-ge-custom/blob/5fb10f6e657045ca5b59b74c395860d6f1b9098f/patches/protonprep-valve-staging.sh#L631)。
+- Wine ピンに同一 blob: [`patches/ge-pending-winex11-handle-unsupported-minimization-on-satellite/0001-winex11-handle-unsupported-minimization-on-satellite.patch`](https://github.com/FurDra64/wine/blob/970db1881e1d5924d58f68cccac453587b149c75/patches/ge-pending-winex11-handle-unsupported-minimization-on-satellite/0001-winex11-handle-unsupported-minimization-on-satellite.patch)（所属ディレクトリは series.conf の有効行に登録なし）。
 
 ## 差分の範囲
 
