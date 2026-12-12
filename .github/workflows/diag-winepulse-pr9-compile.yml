@@ -108,6 +108,38 @@ jobs:
           sdk="$(make --silent SRCDIR=. --file Makefile.in TARGET_ARCH=x86_64 get-steamrt-image)"
           [[ "$sdk" == "$EXPECTED_STEAMRT4" ]]
           printf 'SteamRT4 SDK tag: %s\n' "$sdk"
+      - name: Restore the missing Valve i386 TEB setter for this diagnostic only
+        shell: bash
+        run: |
+          set -euo pipefail
+          # ValveSoftware/wine proton_11.0 signal_i386.c blob 862ec8be034194e870b2fdeada3f04ab0e6adc26.
+          # The current Wine pin carries the loader call and the x64 implementation only.
+          python3 - <<'PY'
+          from hashlib import sha256
+          from pathlib import Path
+
+          source = Path('wine/dlls/ntdll/unix/signal_i386.c')
+          before = source.read_bytes()
+          marker = b'/**********************************************************************\n *\t\tsignal_alloc_thread\n */\n'
+          if sha256(before).hexdigest() != '6869c960c19f1c738ee25560d3ae30a6b0684f7096946ff18ffa8c9ad1fa0b63':
+              raise SystemExit('Unexpected prepared signal_i386.c; do not apply this overlay')
+          if before.count(marker) != 1 or b'set_thread_teb(' in before:
+              raise SystemExit('Unexpected i386 TEB setter state')
+          setter = b"""void set_thread_teb( TEB *teb )
+          {
+              struct x86_thread_data *thread_data = (struct x86_thread_data *)&teb->GdiTebBatch;
+
+              ldt_set_fs( thread_data->fs, teb );
+          }
+
+          """
+          after = before.replace(marker, setter + marker)
+          if sha256(after).hexdigest() != 'f0001c5a6756b5b945f93a2cde353a0c58d08124a2e19048a7a51d759b448b7b':
+              raise SystemExit('Unexpected i386 TEB repair')
+          source.write_bytes(after)
+          PY
+          sha256sum wine/dlls/ntdll/unix/signal_i386.c
+
       - name: Configure
         shell: bash
         working-directory: ./build
@@ -144,6 +176,7 @@ jobs:
           test -f .wine-x86_64-tools
           test -x obj-wine-x86_64/tools/widl/widl
           pulse_make module
+          cmp ../wine/dlls/ntdll/unix/signal_i386.c src-wine/dlls/ntdll/unix/signal_i386.c
           cmp ../wine/dlls/winepulse.drv/pulse.c src-wine/dlls/winepulse.drv/pulse.c
 
           check_elf() {
