@@ -1,0 +1,43 @@
+name: AV1 dav1d A/B (standalone)
+on:
+  workflow_dispatch:
+  pull_request:
+    types: [opened, reopened]
+    paths:
+      - '.github/workflows/dav1d-ab.yml'
+      - 'scripts/ci/dav1d/**'
+permissions:
+  contents: read
+concurrency:
+  group: dav1d-ab
+  cancel-in-progress: false
+jobs:
+  compare:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.head_ref == 'test/dav1d-av1-ab' &&
+       github.event.pull_request.head.repo.full_name == github.repository)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+          submodules: false
+          sparse-checkout: |
+            scripts/ci/dav1d
+      - name: Install build tools
+        env:
+          DIAGNOSTIC_HOST: ${{ runner.environment }}
+        run: |
+          [[ "$DIAGNOSTIC_HOST" == github-hosted && "$(uname -m)" == x86_64 ]]
+          [[ "$(git rev-parse HEAD)" == "$EXPECTED_SHA" ]]
+          sudo apt-get update -q
+          sudo apt-get install -y --no-install-recommends build-essential meson ninja-build nasm pkg-config
+      - name: Compare AV1 only (no Proton or RTSP)
+        env:
+          DIAGNOSTIC_HOST: ${{ runner.environment }}
+        run: bash scripts/ci/dav1d/run.sh
