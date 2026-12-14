@@ -14,13 +14,11 @@ behavior: a raw stream belongs to its original physical connection and is
 invalidated when that device generation disappears. Mono controller-speaker
 stream hotplugging remains enabled in both modes.
 ---
- dlls/winepulse.drv/pulse.c | 24 ++++++++++++++++++------
- 1 file changed, 18 insertions(+), 6 deletions(-)
-
 diff --git a/dlls/winepulse.drv/pulse.c b/dlls/winepulse.drv/pulse.c
+index d8e417f44395a8b8804dd0d5d3eecc543cfe3dad..a2fd4b769ad6ae4bed06f7e83c01b3be996f540b 100644
 --- a/dlls/winepulse.drv/pulse.c
 +++ b/dlls/winepulse.drv/pulse.c
-@@ -812,6 +812,7 @@ again:
+@@ -794,6 +794,7 @@ again:
  
  static BOOL pulse_refresh_devices(EDataFlow flow);
  static void pulse_retarget_dualsense_mono_streams(const char *preferred);
@@ -28,7 +26,7 @@ diff --git a/dlls/winepulse.drv/pulse.c b/dlls/winepulse.drv/pulse.c
  static void pulse_retarget_dualsense_haptic_streams(const char *target);
  static void pulse_retarget_dualsense_haptic_streams_to_alsa(const char *path);
  static char *find_dualsense_haptic_alsa_path(void);
-@@ -839,6 +840,7 @@ static NTSTATUS pulse_get_endpoint_ids(void *args)
+@@ -821,6 +822,7 @@ static NTSTATUS pulse_get_endpoint_ids(void *args)
      PhysDevice *dev, *dev_next;
      BOOL delta = params->delta;
      BOOL find_dualsense_haptic_alsa = FALSE;
@@ -36,7 +34,7 @@ diff --git a/dlls/winepulse.drv/pulse.c b/dlls/winepulse.drv/pulse.c
      BOOL retarget_dualsense_mono = FALSE;
      char *dualsense_mono_target = NULL;
      char *dualsense_haptic_target = NULL;
-@@ -970,10 +972,10 @@ static NTSTATUS pulse_get_endpoint_ids(void *args)
+@@ -952,10 +954,10 @@ static NTSTATUS pulse_get_endpoint_ids(void *args)
                  retarget_dualsense_mono = TRUE;
                  free(dualsense_mono_target);
                  dualsense_mono_target = strdup(dev->pulse_name);
@@ -49,7 +47,7 @@ diff --git a/dlls/winepulse.drv/pulse.c b/dlls/winepulse.drv/pulse.c
              {
                  char *target = strdup(dev->raw_haptic_target);
  
-@@ -1017,10 +1019,10 @@ static NTSTATUS pulse_get_endpoint_ids(void *args)
+@@ -999,10 +1001,10 @@ static NTSTATUS pulse_get_endpoint_ids(void *args)
                  retarget_dualsense_mono = TRUE;
                  free(dualsense_mono_target);
                  dualsense_mono_target = strdup(dev->pulse_name);
@@ -62,7 +60,7 @@ diff --git a/dlls/winepulse.drv/pulse.c b/dlls/winepulse.drv/pulse.c
              {
                  char *target = strdup(dev->raw_haptic_target);
  
-@@ -1132,7 +1134,8 @@ static BOOL pulse_stream_valid(struct pulse_stream *stream)
+@@ -1135,7 +1137,8 @@ static BOOL pulse_stream_valid(struct pulse_stream *stream)
      if (stream->dualsense_mono_stream || stream->dualsense_mono_registered)
          return TRUE;
  
@@ -72,7 +70,7 @@ diff --git a/dlls/winepulse.drv/pulse.c b/dlls/winepulse.drv/pulse.c
          return stream->dataflow == eRender;
  
      if (!stream->stream)
-@@ -3374,6 +3377,14 @@ static BOOL pulse_haptic_refresh_path(struct pulse_stream *stream)
+@@ -3336,6 +3339,14 @@ static BOOL pulse_haptic_refresh_path(struct pulse_stream *stream)
      char *alsa_path;
      BOOL changed;
  
@@ -87,15 +85,13 @@ diff --git a/dlls/winepulse.drv/pulse.c b/dlls/winepulse.drv/pulse.c
      if (stream->haptic_path_check_time && now < stream->haptic_path_check_time)
          return stream->haptic_pcm != NULL;
  
-@@ -3758,7 +3769,8 @@ static NTSTATUS pulse_create_stream(void *args)
+@@ -3717,7 +3728,8 @@ static NTSTATUS pulse_create_stream(void *args)
              list_add_tail(&dualsense_mono_streams, &stream->dualsense_mono_entry);
              stream->dualsense_mono_registered = TRUE;
          }
--        if (SUCCEEDED(hr) && haptic_candidate)
-+        if (SUCCEEDED(hr) && haptic_candidate &&
-+                use_pipewire_dualsense_haptic_target())
+-        if ((SUCCEEDED(hr) && haptic_candidate) || dualsense_haptic_candidate)
++        if ((SUCCEEDED(hr) && haptic_candidate &&
++                use_pipewire_dualsense_haptic_target()) || dualsense_haptic_candidate)
          {
              list_add_tail(&dualsense_haptic_streams, &stream->dualsense_haptic_entry);
              stream->dualsense_haptic_registered = TRUE;
--- 
-2.55.0

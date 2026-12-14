@@ -20,53 +20,29 @@ hold the old audio client.
 
 Normal game audio and the raw four-channel haptics ALSA path are unchanged.
 ---
- dlls/winepulse.drv/pulse.c | 74 +++++++++++++++++++++++++++++++++++++
- 1 file changed, 74 insertions(+)
-
 diff --git a/dlls/winepulse.drv/pulse.c b/dlls/winepulse.drv/pulse.c
+index 06c08d6d81a12d0aba430ad5180e15b8b95335ec..a62c5e0ef26407380d9c68c563aaca4425ac303d 100644
 --- a/dlls/winepulse.drv/pulse.c
 +++ b/dlls/winepulse.drv/pulse.c
-@@ -306,6 +307,9 @@ static struct pulse_stream *handle_get_stream(stream_handle h)
-     return (struct pulse_stream *)(UINT_PTR)h;
+@@ -295,6 +295,14 @@ static BOOL pulse_stream_ready(struct pulse_stream *stream)
+     return pa_stream_get_state(stream->stream) == PA_STREAM_READY;
  }
  
++static void pulse_stream_disconnect(struct pulse_stream *stream);
++static HRESULT pulse_stream_connect_dualsense_speaker(struct pulse_stream *stream, const char *pulse_name,
++        UINT32 period_bytes);
++static BOOL wait_pa_operation_complete(pa_operation *o);
++static void pulse_op_cb(pa_stream *s, int success, void *user);
 +static void remove_stream_from_period(struct pulse_stream *stream);
 +static void pulse_add_stream_to_period(struct pulse_stream *stream);
 +
- static void dump_attr(const pa_buffer_attr *attr)
+ static char *get_dualsense_speaker_sink(const char *preferred)
  {
-     TRACE("maxlength: %u\n", attr->maxlength);
-@@ -812,6 +816,9 @@ static BOOL pulse_stream_valid(struct pulse_stream *stream)
- {
-     pa_stream_state_t state;
- 
-+    if (stream->dualsense_mono_registered)
-+        return TRUE;
-+
-     if (!stream->stream)
-         return stream->dataflow == eRender && (stream->haptic_alsa_path
-                 || pulse_stream_dualsense_mono(stream) || pulse_stream_dualsense_pulse_haptic(stream));
-@@ -2289,6 +2296,68 @@ static char *get_dualsense_speaker_sink(const char *preferred)
+     static struct list *const lists[] = { &g_phys_speakers_added, &g_phys_speakers, NULL };
+@@ -341,6 +349,51 @@ static char *get_dualsense_speaker_sink(const char *preferred)
      return direct_fallback;
  }
  
-+static BOOL pulse_stream_dualsense_mono(const struct pulse_stream *stream)
-+{
-+    return pulse_stream_dualsense_mono_format(stream) && string_contains_dualsense_name(stream->device);
-+}
-+
-+static void pulse_stream_disconnect(struct pulse_stream *stream)
-+{
-+    if (!stream->stream)
-+        return;
-+
-+    if (PA_STREAM_IS_GOOD(pa_stream_get_state(stream->stream)))
-+        pa_stream_disconnect(stream->stream);
-+    pa_stream_unref(stream->stream);
-+    stream->stream = NULL;
-+    stream->update_timing_info_pending = FALSE;
-+}
-+
 +static HRESULT pulse_retarget_dualsense_mono_stream(struct pulse_stream *stream)
 +{
 +    char *dualsense_speaker;
@@ -115,5 +91,13 @@ diff --git a/dlls/winepulse.drv/pulse.c b/dlls/winepulse.drv/pulse.c
  static int g_phys_cond_timedwait_ms(unsigned int timeout_ms)
  {
      struct timespec ts;
--- 
-2.54.0
+@@ -923,6 +976,9 @@ static BOOL pulse_stream_valid(struct pulse_stream *stream)
+ {
+     pa_stream_state_t state;
+ 
++    if (stream->dualsense_mono_registered)
++        return TRUE;
++
+     if (!stream->stream)
+         return stream->dataflow == eRender && (stream->haptic_alsa_path
+                 || pulse_stream_dualsense_mono(stream) || pulse_stream_dualsense_pulse_haptic(stream));
