@@ -59,9 +59,80 @@ diff --git a/dlls/mmdevapi/devenum.c b/dlls/mmdevapi/devenum.c
          if (device && params->flow == eRender &&
                  (is_dualsense_mono_endpoint(device) ||
 diff --git a/dlls/winepulse.drv/pulse.c b/dlls/winepulse.drv/pulse.c
+index c76b1e42971b2f78df5f59ca8bcecc5693d7896a..ae13bb60089fa7084fd951d0c24829b47959b95f 100644
 --- a/dlls/winepulse.drv/pulse.c
 +++ b/dlls/winepulse.drv/pulse.c
-@@ -965,6 +965,8 @@
+@@ -379,6 +379,8 @@ static void pulse_op_cb(pa_stream *s, int success, void *user);
+ static void remove_stream_from_period(struct pulse_stream *stream);
+ static void pulse_add_stream_to_period(struct pulse_stream *stream);
+ static char *get_dualsense_speaker_sink(const char *preferred, BOOL require_speaker);
++static BOOL pulse_get_device_container_id(const char *name, GUID *container_id);
++static BOOL pulse_container_is_present(const GUID *container_id);
+ 
+ static char *get_dualsense_reconnect_sink_legacy(const char *preferred)
+ {
+@@ -428,7 +430,9 @@ static char *get_dualsense_reconnect_sink_legacy(const char *preferred)
+ 
+ static HRESULT pulse_retarget_dualsense_mono_stream(struct pulse_stream *stream, const char *preferred)
+ {
++    GUID target_container_id;
+     char *dualsense_speaker;
++    BOOL target_container_valid;
+     int success;
+     HRESULT hr;
+ 
+@@ -437,7 +441,24 @@ static HRESULT pulse_retarget_dualsense_mono_stream(struct pulse_stream *stream,
+         return S_FALSE;
+ 
+     if (!(dualsense_speaker = get_dualsense_speaker_sink(preferred, TRUE)))
+-        return E_FAIL;
++        if (!(dualsense_speaker = get_dualsense_speaker_sink(NULL, TRUE)))
++            return E_FAIL;
++
++    target_container_valid = pulse_get_device_container_id(dualsense_speaker,
++            &target_container_id);
++
++    if (target_container_valid && stream->sony_controller_container_valid &&
++            !IsEqualGUID(&stream->sony_controller_container_id, &target_container_id) &&
++            pulse_container_is_present(&stream->sony_controller_container_id))
++    {
++        TRACE("Keeping Sony controller mono stream %p on live container %s instead of %s.\n",
++                stream, debugstr_guid(&stream->sony_controller_container_id),
++                debugstr_guid(&target_container_id));
++        stream->dualsense_mono_hotplug_generation = g_dualsense_mono_speaker_add_generation;
++        stream->haptic_hotplug_generation = g_haptic_hotplug_generation;
++        free(dualsense_speaker);
++        return S_FALSE;
++    }
+ 
+     if (!strcmp(stream->device, dualsense_speaker))
+     {
+@@ -445,6 +466,11 @@ static HRESULT pulse_retarget_dualsense_mono_stream(struct pulse_stream *stream,
+         {
+             TRACE("Skipping unchanged DualSense mono stream %p on %s.\n",
+                     stream, debugstr_a(dualsense_speaker));
++            if (target_container_valid)
++            {
++                stream->sony_controller_container_id = target_container_id;
++                stream->sony_controller_container_valid = TRUE;
++            }
+             stream->haptic_hotplug_generation = g_haptic_hotplug_generation;
+             stream->dualsense_mono_hotplug_generation = g_dualsense_mono_speaker_add_generation;
+             free(dualsense_speaker);
+@@ -471,6 +497,11 @@ static HRESULT pulse_retarget_dualsense_mono_stream(struct pulse_stream *stream,
+     hr = pulse_stream_connect_dualsense_speaker(stream, stream->device, stream->period_bytes);
+     if (SUCCEEDED(hr))
+     {
++        if (target_container_valid)
++        {
++            stream->sony_controller_container_id = target_container_id;
++            stream->sony_controller_container_valid = TRUE;
++        }
+         stream->haptic_hotplug_generation = g_haptic_hotplug_generation;
+         stream->dualsense_mono_hotplug_generation = g_dualsense_mono_speaker_add_generation;
+         if (!stream->period)
+@@ -947,6 +978,8 @@ static void pulse_retarget_dualsense_haptic_streams(const char *target);
+ static void pulse_retarget_dualsense_haptic_streams_to_alsa(const char *path);
  static char *find_dualsense_haptic_alsa_path(void);
  static BOOL is_dualsense_speaker_sink(const PhysDevice *dev);
 +static char *pulse_find_shared_sony_speaker_survivor(const PhysDevice *removed,
@@ -69,8 +140,7 @@ diff --git a/dlls/winepulse.drv/pulse.c b/dlls/winepulse.drv/pulse.c
  
  /* for winepulse, this function can be called in a separate thread from other functions. */
  /* this function cannot be called from multiple threads at the same time however. */
- /* for the list variable, all devices in it must be ready by the end of the lock. */
-@@ -878,6 +880,25 @@ static NTSTATUS pulse_get_endpoint_ids(void *args)
+@@ -1085,6 +1118,25 @@ static NTSTATUS pulse_get_endpoint_ids(void *args)
          pulse_wait_devices(list_added);
          pulse_wait_devices(list_removed);
  
@@ -96,7 +166,7 @@ diff --git a/dlls/winepulse.drv/pulse.c b/dlls/winepulse.drv/pulse.c
          params->num = list_count(list_added);
          params->num_removed = list_count(list_removed);
          offset = needed = (params->num + params->num_removed) * sizeof(*params->endpoints);
-@@ -2860,6 +2881,34 @@ static char *get_dualsense_speaker_sink(const char *preferred, BOOL require_spea
+@@ -3098,6 +3150,34 @@ static char *get_dualsense_speaker_sink(const char *preferred, BOOL require_spea
      return direct_fallback;
  }
  
@@ -128,75 +198,10 @@ diff --git a/dlls/winepulse.drv/pulse.c b/dlls/winepulse.drv/pulse.c
 +    return NULL;
 +}
 +
- static BOOL pulse_stream_dualsense_mono(const struct pulse_stream *stream)
+ static HRESULT pulse_dualsense_mono_reconnect_internal(struct pulse_stream *stream, BOOL force)
  {
-     return pulse_stream_dualsense_mono_format(stream) && string_contains_dualsense_name(stream->device);
-@@ -429,28 +429,52 @@ static void pulse_set_dualsense_mono_preferred_sink(const char *preferred)
- static HRESULT pulse_retarget_dualsense_mono_stream(struct pulse_stream *stream, const char *preferred)
- {
-+    GUID target_container_id;
-     char *dualsense_speaker;
-+    BOOL target_container_valid;
-     int success;
-     HRESULT hr;
- 
-     if (!stream->dualsense_mono_stream && !stream->dualsense_mono_registered
-             && !pulse_stream_dualsense_mono(stream))
-         return S_FALSE;
- 
-     if (!(dualsense_speaker = get_dualsense_speaker_sink(preferred, TRUE)))
--        return E_FAIL;
-+        if (!(dualsense_speaker = get_dualsense_speaker_sink(NULL, TRUE)))
-+            return E_FAIL;
- 
-+    target_container_valid = pulse_get_device_container_id(dualsense_speaker,
-+            &target_container_id);
-+
-+    if (target_container_valid && stream->sony_controller_container_valid &&
-+            !IsEqualGUID(&stream->sony_controller_container_id, &target_container_id) &&
-+            pulse_container_is_present(&stream->sony_controller_container_id))
-+    {
-+        TRACE("Keeping Sony controller mono stream %p on live container %s instead of %s.\n",
-+                stream, debugstr_guid(&stream->sony_controller_container_id),
-+                debugstr_guid(&target_container_id));
-+        stream->dualsense_mono_hotplug_generation = g_dualsense_mono_speaker_add_generation;
-+        stream->haptic_hotplug_generation = g_haptic_hotplug_generation;
-+        free(dualsense_speaker);
-+        return S_FALSE;
-+    }
-+
-     if (!strcmp(stream->device, dualsense_speaker))
-     {
-         if (pulse_stream_ready(stream))
-         {
-             TRACE("Skipping unchanged DualSense mono stream %p on %s.\n",
-                     stream, debugstr_a(dualsense_speaker));
-+            if (target_container_valid)
-+            {
-+                stream->sony_controller_container_id = target_container_id;
-+                stream->sony_controller_container_valid = TRUE;
-+            }
-             stream->haptic_hotplug_generation = g_haptic_hotplug_generation;
-             stream->dualsense_mono_hotplug_generation = g_dualsense_mono_speaker_add_generation;
-             free(dualsense_speaker);
-             return S_OK;
-         }
- 
-         free(dualsense_speaker);
-         return E_FAIL;
-     }
-@@ -471,5 +497,10 @@ static HRESULT pulse_retarget_dualsense_mono_stream(struct pulse_stream *stream, const char *preferred)
-     hr = pulse_stream_connect_dualsense_speaker(stream, stream->device, stream->period_bytes);
-     if (SUCCEEDED(hr))
-     {
-+        if (target_container_valid)
-+        {
-+            stream->sony_controller_container_id = target_container_id;
-+            stream->sony_controller_container_valid = TRUE;
-+        }
-         stream->haptic_hotplug_generation = g_haptic_hotplug_generation;
-         stream->dualsense_mono_hotplug_generation = g_dualsense_mono_speaker_add_generation;
-@@ -4439,11 +4470,12 @@ static NTSTATUS pulse_create_stream(void *args)
+     const char *current_device = NULL;
+@@ -4402,11 +4482,12 @@ static NTSTATUS pulse_create_stream(void *args)
      connect_device = params->device;
      if (dualsense_mono_candidate)
      {
@@ -214,9 +219,7 @@ diff --git a/dlls/winepulse.drv/pulse.c b/dlls/winepulse.drv/pulse.c
          if (dualsense_speaker)
              connect_device = dualsense_speaker;
      }
-@@ -4554,8 +4586,15 @@ static NTSTATUS pulse_create_stream(void *args)
-             list_add_tail(&dualsense_haptic_streams, &stream->dualsense_haptic_entry);
-             stream->dualsense_haptic_registered = TRUE;
+@@ -4517,6 +4598,13 @@ static NTSTATUS pulse_create_stream(void *args)
          }
          if (dualsense_mono_candidate)
          {
@@ -230,5 +233,3 @@ diff --git a/dlls/winepulse.drv/pulse.c b/dlls/winepulse.drv/pulse.c
              pulse_set_dualsense_mono_preferred_sink(connect_device);
  
              g_phys_lock();
--- 
-2.55.0

@@ -25,13 +25,11 @@ connected controller.
 Normal game audio and the four-channel raw haptics path are unchanged.
 
 ---
-
- dlls/winepulse.drv/pulse.c | 286 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 275 insertions(+), 11 deletions(-)
-
+diff --git a/dlls/winepulse.drv/pulse.c b/dlls/winepulse.drv/pulse.c
+index 23c7699a6fd3f685e4d7838e58fc77a36afe9355..6df472f5cb778bec31144c9391ff96c8456cd715 100644
 --- a/dlls/winepulse.drv/pulse.c
 +++ b/dlls/winepulse.drv/pulse.c
-@@ -82,6 +82,7 @@ struct pulse_stream
+@@ -85,6 +85,7 @@ struct pulse_stream
  {
      EDataFlow dataflow;
  
@@ -39,7 +37,7 @@ Normal game audio and the four-channel raw haptics path are unchanged.
      pa_stream *stream;
      snd_pcm_t *haptic_pcm;
      char *haptic_alsa_path;
-@@ -118,11 +119,16 @@ struct pulse_stream
+@@ -122,11 +123,16 @@ struct pulse_stream
      struct list packet_free_head;
      struct list packet_filled_head;
      struct list period_entry;
@@ -56,7 +54,7 @@ Normal game audio and the four-channel raw haptics path are unchanged.
  typedef struct _ACPacket
  {
      struct list entry;
-@@ -261,11 +267,17 @@ static int pulse_cond_timedwait_ms(unsigned int timeout_ms)
+@@ -268,11 +274,17 @@ static int pulse_cond_timedwait_ms(unsigned int timeout_ms)
  static BOOL is_dualsense_audio_device(const PhysDevice *dev);
  static BOOL pulse_stream_wait_until_not(pa_mainloop *ml, pa_stream *stream, pa_stream_state_t wait_state, const char *what);
  static BOOL pulse_stream_valid(struct pulse_stream *stream);
@@ -75,7 +73,7 @@ Normal game audio and the four-channel raw haptics path are unchanged.
  }
  
  static char *get_dualsense_speaker_sink(const char *preferred)
-@@ -887,10 +899,15 @@ static void silence_buffer(pa_sample_format_t format, BYTE *buffer, UINT32 bytes
+@@ -901,10 +913,15 @@ static void silence_buffer(pa_sample_format_t format, BYTE *buffer, UINT32 bytes
  
  static BOOL pulse_stream_valid(struct pulse_stream *stream)
  {
@@ -93,7 +91,7 @@ Normal game audio and the four-channel raw haptics path are unchanged.
  }
  
  static BOOL pulse_stream_haptic(struct pulse_stream *stream)
-@@ -1313,6 +1330,16 @@ static BOOL string_contains_dualsense_name(const char *name)
+@@ -1329,6 +1346,16 @@ static BOOL string_contains_dualsense_name(const char *name)
              || strstr(name, "Wireless Controller") || strstr(name, "Sony_Interactive_Entertainment"));
  }
  
@@ -110,7 +108,7 @@ Normal game audio and the four-channel raw haptics path are unchanged.
  static void pulse_add_device(struct list *list, EDataFlow flow, pa_proplist *proplist, int index, EndpointFormFactor form,
                               UINT channel_mask, const char *pulse_name, const char *desc)
  {
-@@ -2147,6 +2174,18 @@ static HRESULT pulse_stream_connect_dualsense_speaker(struct pulse_stream *strea
+@@ -2089,6 +2116,18 @@ static HRESULT pulse_stream_connect_dualsense_speaker(struct pulse_stream *strea
      return pulse_stream_connect_timeout(stream, pulse_name, NULL, period_bytes, 5000, FALSE);
  }
  
@@ -129,56 +127,10 @@ Normal game audio and the four-channel raw haptics path are unchanged.
  static HRESULT get_device_period_helper(EDataFlow flow, const char *pulse_name, REFERENCE_TIME *def, REFERENCE_TIME *min)
  {
      struct list *list = (flow == eRender) ? &g_phys_speakers : &g_phys_sources;
-@@ -2248,6 +2287,185 @@ static char *get_dualsense_haptic_alsa_path(const char *pulse_name, const struct
+@@ -2190,6 +2229,139 @@ static char *get_dualsense_haptic_alsa_path(const char *pulse_name, const struct
      return path;
  }
  
-+static char *get_dualsense_speaker_sink(const char *preferred)
-+{
-+    static struct list *const lists[] = { &g_phys_speakers_added, &g_phys_speakers, NULL };
-+    struct list *const *list;
-+    PhysDevice *dev;
-+    char *fallback = NULL, *direct_fallback = NULL;
-+
-+    g_phys_lock();
-+    for (list = lists; *list; ++list)
-+    {
-+        LIST_FOR_EACH_ENTRY(dev, *list, PhysDevice, entry)
-+        {
-+            BOOL direct;
-+
-+            if (!is_dualsense_audio_device(dev))
-+                continue;
-+
-+            direct = strstr(dev->pulse_name, "Direct__Direct__sink") || dev->raw_haptic_target;
-+            if (preferred && !strcmp(preferred, dev->pulse_name) && !direct)
-+            {
-+                char *ret = strdup(dev->pulse_name);
-+
-+                g_phys_unlock();
-+                free(fallback);
-+                free(direct_fallback);
-+                return ret;
-+            }
-+
-+            if (!direct && (!fallback || strstr(dev->pulse_name, "Speaker__sink")))
-+            {
-+                free(fallback);
-+                fallback = strdup(dev->pulse_name);
-+            }
-+            else if (direct && !direct_fallback)
-+                direct_fallback = strdup(dev->pulse_name);
-+        }
-+    }
-+    g_phys_unlock();
-+    if (fallback)
-+    {
-+        free(direct_fallback);
-+        return fallback;
-+    }
-+    return direct_fallback;
-+}
-+
 +static HRESULT pulse_dualsense_mono_reconnect_internal(struct pulse_stream *stream, BOOL force)
 +{
 +    const char *current_device = NULL;
@@ -315,7 +267,7 @@ Normal game audio and the four-channel raw haptics path are unchanged.
  static char *find_dualsense_haptic_alsa_path(void)
  {
      snd_pcm_info_t *info;
-@@ -2685,7 +2903,7 @@ static NTSTATUS pulse_create_stream(void *args)
+@@ -2627,7 +2799,7 @@ static NTSTATUS pulse_create_stream(void *args)
      HRESULT hr;
      char *name, *haptic_target = NULL, *haptic_alsa_path = NULL, *dualsense_speaker = NULL;
      const char *connect_device;
@@ -324,7 +276,7 @@ Normal game audio and the four-channel raw haptics path are unchanged.
  
      if (params->share == AUDCLNT_SHAREMODE_EXCLUSIVE) {
          params->result = AUDCLNT_E_EXCLUSIVE_MODE_NOT_ALLOWED;
-@@ -2712,6 +2930,7 @@ static NTSTATUS pulse_create_stream(void *args)
+@@ -2654,6 +2826,7 @@ static NTSTATUS pulse_create_stream(void *args)
      }
  
      stream->dataflow = params->flow;
@@ -332,7 +284,7 @@ Normal game audio and the four-channel raw haptics path are unchanged.
      for (i = 0; i < ARRAY_SIZE(stream->vol); ++i)
          stream->vol[i] = 1.f;
  
-@@ -2724,6 +2943,8 @@ static NTSTATUS pulse_create_stream(void *args)
+@@ -2666,6 +2839,8 @@ static NTSTATUS pulse_create_stream(void *args)
      haptic_candidate = is_dualsense_haptic_format(stream)
              && (string_contains_dualsense_name(params->device)
                      || (haptic_target = get_dualsense_haptic_target(params->device, stream)));
@@ -341,7 +293,7 @@ Normal game audio and the four-channel raw haptics path are unchanged.
      if (haptic_candidate)
      {
          stream->map.map[0] = PA_CHANNEL_POSITION_AUX0;
-@@ -2758,6 +2979,8 @@ static NTSTATUS pulse_create_stream(void *args)
+@@ -2700,6 +2875,8 @@ static NTSTATUS pulse_create_stream(void *args)
      stream->share = params->share;
      stream->flags = params->flags;
      connect_device = params->device;
@@ -350,7 +302,7 @@ Normal game audio and the four-channel raw haptics path are unchanged.
      if (haptic_candidate)
      {
          stream->haptic_alsa_path = strdup(haptic_alsa_path ? haptic_alsa_path : "");
-@@ -2784,7 +3007,15 @@ static NTSTATUS pulse_create_stream(void *args)
+@@ -2726,7 +2903,15 @@ static NTSTATUS pulse_create_stream(void *args)
              hr = E_OUTOFMEMORY;
      }
      else
@@ -366,7 +318,7 @@ Normal game audio and the four-channel raw haptics path are unchanged.
      if (SUCCEEDED(hr)) {
          UINT32 unalign;
          const pa_buffer_attr *attr = pulse_stream_ready(stream) ? pa_stream_get_buffer_attr(stream->stream) : &stream->attr;
-@@ -2826,6 +3057,16 @@ static NTSTATUS pulse_create_stream(void *args)
+@@ -2768,6 +2953,16 @@ static NTSTATUS pulse_create_stream(void *args)
                  }
              }
          }
@@ -383,7 +335,7 @@ Normal game audio and the four-channel raw haptics path are unchanged.
      }
  
      *params->channel_count = stream->ss.channels;
-@@ -2859,6 +3100,11 @@ static int write_buffer(struct pulse_stream *stream, BYTE *buffer, UINT32 bytes)
+@@ -2801,6 +2996,11 @@ static int write_buffer(struct pulse_stream *stream, BYTE *buffer, UINT32 bytes)
      BYTE *end;
  
      if (!bytes) return 0;
@@ -395,7 +347,7 @@ Normal game audio and the four-channel raw haptics path are unchanged.
  
      /* Adjust the buffer based on the volume for each channel */
      channels = stream->ss.channels;
-@@ -3300,6 +3546,7 @@ static NTSTATUS pulse_release_stream(void *args)
+@@ -3448,6 +3648,7 @@ static NTSTATUS pulse_release_stream(void *args)
      free(stream->peek_buffer);
      free(stream->haptic_buffer);
      free(stream->haptic_alsa_path);
@@ -403,7 +355,7 @@ Normal game audio and the four-channel raw haptics path are unchanged.
      free(stream);
      return STATUS_SUCCESS;
  }
-@@ -3341,16 +3588,22 @@ static NTSTATUS pulse_start(void *args)
+@@ -3489,16 +3690,22 @@ static NTSTATUS pulse_start(void *args)
              pulse_write(stream);
          }
      }
@@ -433,7 +385,7 @@ Normal game audio and the four-channel raw haptics path are unchanged.
          }
      }
  
-@@ -3626,6 +3879,17 @@ static NTSTATUS pulse_release_render_buffer(void *args)
+@@ -3779,6 +3986,17 @@ static NTSTATUS pulse_release_render_buffer(void *args)
      written_bytes = params->written_frames * pa_frame_size(&stream->ss);
      if (params->flags & AUDCLNT_BUFFERFLAGS_SILENT)
          silence_buffer(stream->ss.format, buffer, written_bytes);
