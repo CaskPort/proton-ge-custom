@@ -1,0 +1,88 @@
+Subject: [PATCH] winepulse: Drop orphaned timer stub and unreferenced reconnect sweeps.
+
+Keep live retarget, reconnect and period callbacks unchanged.
+
+--- a/dlls/winepulse.drv/pulse.c
++++ b/dlls/winepulse.drv/pulse.c
+@@ -352,8 +352,6 @@
+ static BOOL pulse_stream_dualsense_pulse_haptic(const struct pulse_stream *stream);
+ static HRESULT pulse_dualsense_mono_reconnect(struct pulse_stream *stream);
+ static HRESULT pulse_dualsense_pulse_haptic_reconnect(struct pulse_stream *stream);
+-static void pulse_reconnect_dualsense_mono_streams(struct pulse_period *current_period);
+-static void pulse_reconnect_dualsense_pulse_haptic_streams(struct pulse_period *current_period);
+ static void convert_channel_map(const pa_channel_map *pa_map, WAVEFORMATEXTENSIBLE *fmt);
+ 
+ static const char *pulse_endpoint_id(const PhysDevice *dev)
+@@ -3537,60 +3535,9 @@
+     return hr;
+ }
+ 
+-static void pulse_reconnect_dualsense_mono_streams(struct pulse_period *current_period)
+-{
+-    struct pulse_stream *stream, *next;
+-    unsigned int generation;
+-
+-    if (list_empty(&dualsense_mono_streams))
+-        return;
+-
+-    g_phys_lock();
+-    generation = g_dualsense_mono_hotplug_generation;
+-    g_phys_unlock();
+-
+-    LIST_FOR_EACH_ENTRY_SAFE(stream, next, &dualsense_mono_streams, struct pulse_stream, dualsense_mono_entry)
+-    {
+-        if (!stream->started)
+-            continue;
+-        if (stream->period == current_period && stream->dualsense_mono_hotplug_generation == generation
+-                && pulse_stream_ready(stream))
+-            continue;
+-
+-        if (stream->dualsense_mono_hotplug_generation != generation || !pulse_stream_ready(stream))
+-            pulse_dualsense_mono_reconnect(stream);
+-    }
+-}
+-
+ static HRESULT pulse_dualsense_pulse_haptic_reconnect(struct pulse_stream *stream)
+ {
+     return pulse_dualsense_mono_reconnect_internal(stream, FALSE);
+-}
+-
+-static void pulse_reconnect_dualsense_pulse_haptic_streams(struct pulse_period *current_period)
+-{
+-    struct pulse_stream *stream, *next;
+-    unsigned int generation;
+-
+-    if (list_empty(&dualsense_haptic_streams))
+-        return;
+-
+-    g_phys_lock();
+-    generation = g_haptic_hotplug_generation;
+-    g_phys_unlock();
+-
+-    LIST_FOR_EACH_ENTRY_SAFE(stream, next, &dualsense_haptic_streams, struct pulse_stream,
+-            dualsense_haptic_entry)
+-    {
+-        if (!stream->started)
+-            continue;
+-        if (stream->period == current_period && stream->haptic_hotplug_generation == generation
+-                && pulse_stream_ready(stream))
+-            continue;
+-
+-        if (stream->haptic_hotplug_generation != generation || !pulse_stream_ready(stream))
+-            pulse_dualsense_pulse_haptic_reconnect(stream);
+-    }
+ }
+ 
+ static char *find_dualsense_haptic_alsa_path(void)
+@@ -5396,11 +5343,6 @@
+ 
+         bytes -= stream->period_bytes;
+     }
+-}
+-
+-static void pulse_timer_loop(void *args)
+-{
+-    /* Stream's data are read and written from the main loop timer callback. */
+ }
+ 
+ #define TIMER_ADJUST_DELAY (5 * PA_USEC_PER_SEC)

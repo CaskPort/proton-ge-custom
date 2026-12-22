@@ -13,65 +13,97 @@ Keep the existing fallback behavior for haptic routing, but require mono
 speaker/effect streams to wait for a real DualSense Speaker__sink before
 initial binding or live retargeting.
 ---
- dlls/winepulse.drv/pulse.c | 18 +++++++++++-------
- 1 file changed, 11 insertions(+), 7 deletions(-)
-
 diff --git a/dlls/winepulse.drv/pulse.c b/dlls/winepulse.drv/pulse.c
-index 3795006c06a7eae328e4aff84035a407a543602e..d4f60f5b181366cc55aa6e7eb592b339149ea667 100644
+index 6aff91ba54958148cad4d0f3518a40cf4f2308c8..b8987d6af5a2b71d56cae4a7e08b5fbf59b9b755 100644
 --- a/dlls/winepulse.drv/pulse.c
 +++ b/dlls/winepulse.drv/pulse.c
-@@ -2401,7 +2401,7 @@ static char *get_dualsense_haptic_alsa_path(const char *pulse_name, const struct
-     return path;
- }
-
+@@ -303,8 +303,9 @@ static BOOL wait_pa_operation_complete(pa_operation *o);
+ static void pulse_op_cb(pa_stream *s, int success, void *user);
+ static void remove_stream_from_period(struct pulse_stream *stream);
+ static void pulse_add_stream_to_period(struct pulse_stream *stream);
++static char *get_dualsense_speaker_sink(const char *preferred, BOOL require_speaker);
+ 
 -static char *get_dualsense_speaker_sink(const char *preferred)
-+static char *get_dualsense_speaker_sink(const char *preferred, BOOL require_speaker)
++static char *get_dualsense_reconnect_sink_legacy(const char *preferred)
  {
      static struct list *const lists[] = { &g_phys_speakers_added, &g_phys_speakers, NULL };
      struct list *const *list;
-@@ -2413,12 +2413,16 @@ static char *get_dualsense_speaker_sink(const char *preferred)
-     {
-         LIST_FOR_EACH_ENTRY(dev, *list, PhysDevice, entry)
-         {
--            BOOL direct;
+@@ -359,7 +360,7 @@ static HRESULT pulse_retarget_dualsense_mono_stream(struct pulse_stream *stream)
+     if (!stream->dualsense_mono_registered && !pulse_stream_dualsense_mono(stream))
+         return S_FALSE;
+ 
+-    if (!(dualsense_speaker = get_dualsense_speaker_sink(NULL)))
++    if (!(dualsense_speaker = get_dualsense_speaker_sink(NULL, TRUE)))
+         return E_FAIL;
+ 
+     TRACE("Retargeting DualSense mono stream %p from %s to %s.\n",
+@@ -2328,6 +2329,56 @@ static char *get_dualsense_haptic_alsa_path(const char *pulse_name, const struct
+     return path;
+ }
+ 
++static char *get_dualsense_speaker_sink(const char *preferred, BOOL require_speaker)
++{
++    static struct list *const lists[] = { &g_phys_speakers_added, &g_phys_speakers, NULL };
++    struct list *const *list;
++    PhysDevice *dev;
++    char *fallback = NULL, *direct_fallback = NULL;
++
++    g_phys_lock();
++    for (list = lists; *list; ++list)
++    {
++        LIST_FOR_EACH_ENTRY(dev, *list, PhysDevice, entry)
++        {
 +            BOOL direct, speaker;
-
-             if (!is_dualsense_audio_device(dev))
-                 continue;
-
-             direct = strstr(dev->pulse_name, "Direct__Direct__sink") || dev->raw_haptic_target;
++
++            if (!is_dualsense_audio_device(dev))
++                continue;
++
++            direct = strstr(dev->pulse_name, "Direct__Direct__sink") || dev->raw_haptic_target;
 +            speaker = is_dualsense_speaker_sink(dev);
 +            if (require_speaker && !speaker)
 +                continue;
 +
-             if (preferred && !strcmp(preferred, dev->pulse_name) && !direct)
-             {
-                 char *ret = strdup(dev->pulse_name);
-@@ -2426,12 +2426,12 @@ static char *get_dualsense_speaker_sink(const char *preferred)
-                 return ret;
-             }
-
--            if (!direct && (!fallback || strstr(dev->pulse_name, "Speaker__sink")))
++            if (preferred && !strcmp(preferred, dev->pulse_name) && !direct)
++            {
++                char *ret = strdup(dev->pulse_name);
++
++                g_phys_unlock();
++                free(fallback);
++                free(direct_fallback);
++                return ret;
++            }
++
 +            if (!direct && (!fallback || speaker))
-             {
-                 free(fallback);
-                 fallback = strdup(dev->pulse_name);
-             }
--            else if (direct && !direct_fallback)
++            {
++                free(fallback);
++                fallback = strdup(dev->pulse_name);
++            }
 +            else if (!require_speaker && direct && !direct_fallback)
-                 direct_fallback = strdup(dev->pulse_name);
-         }
++                direct_fallback = strdup(dev->pulse_name);
++        }
++    }
++    g_phys_unlock();
++    if (fallback)
++    {
++        free(direct_fallback);
++        return fallback;
++    }
++    return direct_fallback;
++}
++
+ static HRESULT pulse_dualsense_mono_reconnect_internal(struct pulse_stream *stream, BOOL force)
+ {
+     const char *current_device = NULL;
+@@ -2366,7 +2417,7 @@ static HRESULT pulse_dualsense_mono_reconnect_internal(struct pulse_stream *stre
+         return AUDCLNT_E_DEVICE_INVALIDATED;
      }
-@@ -361,7 +361,7 @@ static HRESULT pulse_retarget_dualsense_mono_stream(struct pulse_stream *stream)
-     if (!stream->dualsense_mono_registered && !pulse_stream_dualsense_mono(stream))
-         return S_FALSE;
-
--    if (!(dualsense_speaker = get_dualsense_speaker_sink(NULL)))
-+    if (!(dualsense_speaker = get_dualsense_speaker_sink(NULL, TRUE)))
-         return E_FAIL;
-
-     TRACE("Retargeting DualSense mono stream %p from %s to %s.\n",
-@@ -3113,7 +3113,7 @@ static NTSTATUS pulse_create_stream(void *args)
+ 
+-    device = get_dualsense_speaker_sink(stream->device);
++    device = get_dualsense_reconnect_sink_legacy(stream->device);
+     if (!device)
+     {
+         TRACE("DualSense speaker/effects sink is not currently available, generation %u -> %u.\n",
+@@ -3028,7 +3079,7 @@ static NTSTATUS pulse_create_stream(void *args)
      stream->share = params->share;
      stream->flags = params->flags;
      connect_device = params->device;
@@ -80,7 +112,7 @@ index 3795006c06a7eae328e4aff84035a407a543602e..d4f60f5b181366cc55aa6e7eb592b339
          connect_device = dualsense_speaker;
      if (haptic_candidate)
      {
-@@ -3127,7 +3127,7 @@ static NTSTATUS pulse_create_stream(void *args)
+@@ -3044,7 +3095,7 @@ static NTSTATUS pulse_create_stream(void *args)
                  TRACE("Falling back to Pulse routing for DualSense haptic stream.\n");
                  free(stream->haptic_alsa_path);
                  stream->haptic_alsa_path = NULL;
