@@ -19,6 +19,12 @@ with Path(sys.argv[1]).open(encoding="utf-8", errors="replace") as log:
             skips += 1
         detail = safe_line(line)
         if detail is None:
+            # A missing executable can explain exit 127 without exposing a raw command.
+            missing = re.fullmatch(r"\s*(?:g?make(?:\[\d+\])?:|/bin/(?:ba)?sh: (?:\d+:)?)\s+"
+                    r"([A-Za-z0-9_+.-]{1,80}): (?:command not found|not found|No such file or directory)\s*", line)
+            if missing and not filter_source["CREDENTIAL"].search(missing[1]) and not filter_source["TOKEN"].search(missing[1]):
+                detail = "missing executable: " + missing[1]
+        if detail is None:
             continue
         # Include dependency/link/download failures as distinct from source errors.
         kind = "source" if source.fullmatch(detail) else "other"
