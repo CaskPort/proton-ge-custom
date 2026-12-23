@@ -17,19 +17,19 @@ jobs:
         with:
           fetch-depth: 2
           persist-credentials: false
-      - name: Require the previously verified registry assembly plus only the mmdevapi cleanup
+      - name: Require the prior diagnostic assembly plus only the Wayland donor cleanup
         shell: bash
         run: |
           set -euo pipefail
-          original=222d80bde71d65023e776315f140eed2d4ce0ad2
+          original=5058cee184f749fc5a91d981612c6142aba982b6
           [[ "$GITHUB_REPOSITORY" == CaskPort/proton-ge-custom && "$GITHUB_EVENT_NAME" == push &&
              "$GITHUB_REF_NAME" == dot/diag-proton18-registry-build && "$RUNNER_ENVIRONMENT" == github-hosted &&
              "$GITHUB_RUN_ATTEMPT" == 1 && "$(git rev-parse HEAD)" == "$GITHUB_SHA" &&
              "$(git show -s --format=%P HEAD)" == "$original" &&
-             "$(git rev-parse HEAD:wine)" == b625d1f628963c31ea4061dc9b7fc7c7aab10491 ]]
+             "$(git rev-parse HEAD:wine)" == 59d7e2899fa06db380ec5a7fb3bb7764dae56b6d ]]
           [[ "$(git rev-parse HEAD:patches/proton-ds5-haptic/0211-mmdevapi-remove-shadowed-sony-audioendpoint-helpers.patch)" == 62595ff31ea89f5035eae6fb412e3f88e229b065 ]]
           git diff --name-status --no-renames "$original" HEAD > "$RUNNER_TEMP/scope-diff"
-          printf 'M\t.github/workflows/proton18-registry-build.yml\nA\tpatches/proton-ds5-haptic/0211-mmdevapi-remove-shadowed-sony-audioendpoint-helpers.patch\n' | cmp - "$RUNNER_TEMP/scope-diff"
+          printf 'M\t.github/workflows/proton18-registry-build.yml\nM\twine\n' | cmp - "$RUNNER_TEMP/scope-diff"
   build:
     needs: scope
     uses: ./.github/workflows/_job_build.yml
