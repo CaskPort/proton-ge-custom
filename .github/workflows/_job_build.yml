@@ -12,10 +12,16 @@ on:
         type: boolean
         default: false
 
+      wine_compile_sweep:
+        description: Diagnostic Wine targets only; no Proton distribution
+        type: boolean
+        default: false
+
 jobs:
   proton:
     name: Build ${{ inputs.name }}
     runs-on: ubuntu-latest
+    timeout-minutes: ${{ inputs.wine_compile_sweep && 150 || 360 }}
     steps:
       - name: Cleanup disk space
         uses: endersonmenezes/free-disk-space@v3
@@ -73,6 +79,7 @@ jobs:
 
       - name: Make ${{ inputs.name }}
         id: make-redist
+        if: ${{ !inputs.wine_compile_sweep }}
         shell: bash
         working-directory: ./build
         env:
@@ -98,6 +105,26 @@ jobs:
           fi
           exit "$status"
 
+      - name: Sweep both Wine build targets with keep-going
+        id: wine-sweep
+        if: inputs.wine_compile_sweep
+        shell: bash
+        working-directory: ./build
+        run: |
+          set -euo pipefail
+          [[ "${GITHUB_REF_NAME}" == dot/diag-proton18-registry-build &&
+             "${RUNNER_ENVIRONMENT}" == github-hosted ]]
+          bash ../scripts/ci/proton18-wine-sweep.sh
+
+      - name: Upload bounded Wine sweep results
+        if: always() && inputs.wine_compile_sweep && steps.wine-sweep.outcome != 'skipped'
+        uses: actions/upload-artifact@v5
+        with:
+          name: proton18-wine-compile-sweep-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/proton18-wine-sweep.txt
+          if-no-files-found: error
+          retention-days: 3
+
       - name: Upload filtered Make failure evidence
         if: failure() && steps.make-redist.outcome == 'failure' && inputs.smoke_failure_excerpt
         uses: actions/upload-artifact@v5
@@ -116,12 +143,14 @@ jobs:
           key: ${{ steps.ccache-restore.outputs.cache-primary-key }}
 
       - name: Upload artifact ${{ inputs.name }}.tar.gz
+        if: ${{ !inputs.wine_compile_sweep }}
         uses: actions/upload-artifact@v5
         with:
           name: ${{ inputs.name }}.tar.gz
           path: ./build/${{ inputs.name }}.tar.gz
 
       - name: Upload artifact ${{ inputs.name }}.sha512sum
+        if: ${{ !inputs.wine_compile_sweep }}
         uses: actions/upload-artifact@v5
         with:
           name: ${{ inputs.name }}.sha512sum
