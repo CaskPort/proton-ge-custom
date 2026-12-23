@@ -17,16 +17,16 @@ jobs:
         with:
           fetch-depth: 2
           persist-credentials: false
-      - name: Require prior redist and exact external makedep repair
+      - name: Require prior redist and exact built-library import repair
         shell: bash
         run: |
           set -euo pipefail
-          original=35ffdbb3bee6ef22baa64f9080f06ff7acabb053
+          original=9e93270858e1fca594dba124d774c5c71e10ff02
           [[ "$GITHUB_REPOSITORY" == CaskPort/proton-ge-custom && "$GITHUB_EVENT_NAME" == push &&
              "$GITHUB_REF_NAME" == dot/diag-proton18-registry-build && "$RUNNER_ENVIRONMENT" == github-hosted &&
              "$GITHUB_RUN_ATTEMPT" == 1 && "$(git rev-parse HEAD)" == "$GITHUB_SHA" &&
              "$(git show -s --format=%P HEAD)" == "$original" &&
-             "$(git rev-parse HEAD:wine)" == 80e2326e53ce75fcf51b7ed147210c9be2946502 ]]
+             "$(git rev-parse HEAD:wine)" == 409c8d3af72ea779fc45fda0c56ce2d71fdb388b ]]
           [[ "$(git rev-parse HEAD:patches/proton-ds5-haptic/0211-mmdevapi-remove-shadowed-sony-audioendpoint-helpers.patch)" == 62595ff31ea89f5035eae6fb412e3f88e229b065 ]]
           [[ "$(git rev-parse HEAD:patches/protonprep-valve-staging.sh)" == c77501995683eca7dd7c6c9a11a97720e28978ef ]]
           [[ "$(git rev-parse HEAD:scripts/ci/proton18-prep-gate.sh)" == 4bf56e10d1bf9aacac7103f0a885131f60e30619 ]]
