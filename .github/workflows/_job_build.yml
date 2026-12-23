@@ -17,6 +17,12 @@ on:
         type: boolean
         default: false
 
+      diagnostic_redist:
+        description: Strict preflight for isolated Proton 18 full distribution build
+        type: boolean
+        required: false
+        default: false
+
 jobs:
   proton:
     name: Build ${{ inputs.name }}
@@ -63,19 +69,44 @@ jobs:
           persist-credentials: ${{ !inputs.smoke_failure_excerpt }}
 
       - name: Patch
+        id: prep
         shell: bash
+        env:
+          DIAGNOSTIC_REDIST: ${{ inputs.diagnostic_redist }}
         run: |
           git submodule update --init --filter=tree:0 --recursive
           # Legacy fallback stays inside protonprep; mandatory failures stop before Make.
-          ./patches/protonprep-valve-staging.sh
+          if [[ "$DIAGNOSTIC_REDIST" == true ]]; then
+            [[ "$GITHUB_REPOSITORY" == CaskPort/proton-ge-custom &&
+               "$GITHUB_REF_NAME" == dot/diag-proton18-registry-build &&
+               "$RUNNER_ENVIRONMENT" == github-hosted && "$GITHUB_RUN_ATTEMPT" == 1 ]]
+            bash scripts/ci/proton18-prep-gate.sh
+          else
+            ./patches/protonprep-valve-staging.sh
+          fi
           # strip binaries at compile time to save space in the runner
           patch -Np1 -i ./.github/patches/0001-build-strip-binaries-early.patch
           mkdir ./build
+
+      - name: Upload bounded prep evidence
+        if: always() && inputs.diagnostic_redist && steps.prep.outcome != 'skipped'
+        uses: actions/upload-artifact@v5
+        with:
+          name: proton18-prep-summary-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/proton18-prep-summary.txt
+          retention-days: 3
+          if-no-files-found: warn
 
       - name: Configure
         working-directory: ./build
         run: |
           ../configure.sh --build-name=${{ inputs.name }} --container-engine=docker
+
+      - name: Validate xrandr archive via configured Make target
+        if: inputs.diagnostic_redist
+        shell: bash
+        working-directory: ./build
+        run: bash ../scripts/ci/proton18-xrandr-preflight.sh
 
       - name: Make ${{ inputs.name }}
         id: make-redist
@@ -148,6 +179,7 @@ jobs:
         with:
           name: ${{ inputs.name }}.tar.gz
           path: ./build/${{ inputs.name }}.tar.gz
+          if-no-files-found: ${{ inputs.diagnostic_redist && 'error' || 'warn' }}
 
       - name: Upload artifact ${{ inputs.name }}.sha512sum
         if: ${{ !inputs.wine_compile_sweep }}
@@ -155,3 +187,4 @@ jobs:
         with:
           name: ${{ inputs.name }}.sha512sum
           path: ./build/${{ inputs.name }}.sha512sum
+          if-no-files-found: ${{ inputs.diagnostic_redist && 'error' || 'warn' }}

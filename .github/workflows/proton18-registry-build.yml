@@ -1,4 +1,4 @@
-name: Proton 18 Wine compile sweep
+name: Proton 18 full distribution verification
 on:
   push:
     branches: [dot/diag-proton18-registry-build]
@@ -17,11 +17,11 @@ jobs:
         with:
           fetch-depth: 2
           persist-credentials: false
-      - name: Require prior sweep and exact WineOpenXR patch application fix
+      - name: Require verified sweep source and isolated redist guards
         shell: bash
         run: |
           set -euo pipefail
-          original=baf3656c98223a7fe6aab73f50b29eedb3b94118
+          original=d6b3cea9913e90d6b57278b5c4d4fd0fee8c48eb
           [[ "$GITHUB_REPOSITORY" == CaskPort/proton-ge-custom && "$GITHUB_EVENT_NAME" == push &&
              "$GITHUB_REF_NAME" == dot/diag-proton18-registry-build && "$RUNNER_ENVIRONMENT" == github-hosted &&
              "$GITHUB_RUN_ATTEMPT" == 1 && "$(git rev-parse HEAD)" == "$GITHUB_SHA" &&
@@ -29,12 +29,15 @@ jobs:
              "$(git rev-parse HEAD:wine)" == 59c1443f3dad588133cf63e0d6cba48204a1072b ]]
           [[ "$(git rev-parse HEAD:patches/proton-ds5-haptic/0211-mmdevapi-remove-shadowed-sony-audioendpoint-helpers.patch)" == 62595ff31ea89f5035eae6fb412e3f88e229b065 ]]
           [[ "$(git rev-parse HEAD:patches/protonprep-valve-staging.sh)" == c77501995683eca7dd7c6c9a11a97720e28978ef ]]
+          [[ "$(git rev-parse HEAD:scripts/ci/proton18-prep-gate.sh)" == 4bf56e10d1bf9aacac7103f0a885131f60e30619 ]]
+          [[ "$(git rev-parse HEAD:scripts/ci/proton18-xrandr-preflight.sh)" == 0ad753424738aeb30615d4520cd486e71e4e50b3 ]]
           git diff --name-status --no-renames "$original" HEAD > "$RUNNER_TEMP/scope-diff"
-          printf 'M\t.github/workflows/proton18-registry-build.yml\nM\tpatches/protonprep-valve-staging.sh\n' | cmp - "$RUNNER_TEMP/scope-diff"
+          printf 'M\t.github/workflows/_job_build.yml\nM\t.github/workflows/proton18-registry-build.yml\nA\tscripts/ci/proton18-prep-gate.sh\nA\tscripts/ci/proton18-xrandr-preflight.sh\n' | cmp - "$RUNNER_TEMP/scope-diff"
   build:
     needs: scope
     uses: ./.github/workflows/_job_build.yml
     with:
       name: devel-base-20261209-24-g880f2519-diag-p9-winepulse-8cd755ee
       smoke_failure_excerpt: true
-      wine_compile_sweep: true
+      wine_compile_sweep: false
+      diagnostic_redist: true
