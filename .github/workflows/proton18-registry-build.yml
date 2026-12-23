@@ -1,0 +1,37 @@
+name: Proton 18 registry build diagnostic
+on:
+  push:
+    branches: [dot/diag-proton18-registry-build]
+    paths: [.github/workflows/proton18-registry-build.yml]
+permissions:
+  contents: read
+concurrency:
+  group: proton18-registry-build
+  cancel-in-progress: false
+jobs:
+  scope:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Require the original Smoke assembly with only the registry donor substitution
+        shell: bash
+        run: |
+          set -euo pipefail
+          original=880f251937b6964653348a3b35f4cbc3c98b3fe5
+          [[ "$GITHUB_REPOSITORY" == CaskPort/proton-ge-custom && "$GITHUB_EVENT_NAME" == push &&
+             "$GITHUB_REF_NAME" == dot/diag-proton18-registry-build && "$RUNNER_ENVIRONMENT" == github-hosted &&
+             "$GITHUB_RUN_ATTEMPT" == 1 && "$(git rev-parse HEAD)" == "$GITHUB_SHA" &&
+             "$(git show -s --format=%P HEAD)" == "$original" &&
+             "$(git rev-parse HEAD:wine)" == b625d1f628963c31ea4061dc9b7fc7c7aab10491 ]]
+          git diff --name-status --no-renames "$original" HEAD > "$RUNNER_TEMP/scope-diff"
+          printf 'A\t.github/workflows/proton18-registry-build.yml\nM\twine\n' | cmp - "$RUNNER_TEMP/scope-diff"
+  build:
+    needs: scope
+    uses: ./.github/workflows/_job_build.yml
+    with:
+      name: devel-base-20261209-24-g880f2519-diag-p9-winepulse-8cd755ee
+      smoke_failure_excerpt: true
