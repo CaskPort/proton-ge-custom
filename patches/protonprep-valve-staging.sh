@@ -234,12 +234,17 @@ fi
     git clean -xdf
     popd
 
-    pushd wineopenxr
-    git checkout .
-    git clean -xdf
+    git checkout -- wineopenxr || exit 1
+    git clean -xdf -- wineopenxr || exit 1
     echo "WINEOPENXR: patch wineopenxr so it can be built as part of wine"
-    apply_all_in_dir "../patches/wineopenxr/"
-    popd
+    # wineopenxr is tracked in the Proton repository; applying a patch from
+    # its subdirectory can silently skip paths relative to the repository root.
+    for xr_patch in patches/wineopenxr/*.patch; do
+        git apply --directory=wineopenxr -p1 --whitespace=fix "$xr_patch" &&
+            git apply --check -R --directory=wineopenxr -p1 "$xr_patch" || exit 1
+    done
+    grep -Eq '^UNIX_LIBS[[:space:]]*=[[:space:]]*-lopenxr_loader$' \
+        wineopenxr/Makefile.in || exit 1
 
     pushd vklayers/low_latency_layer
     git reset --hard HEAD
