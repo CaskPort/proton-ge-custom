@@ -1,0 +1,106 @@
+name: Proton 14 pinned patch ledger verification
+on:
+  push:
+    branches: [dot/diag-proton14-port-ledger]
+    paths: [.github/workflows/proton14-port-ledger.yml]
+permissions:
+  contents: read
+concurrency:
+  group: proton14-port-ledger
+  cancel-in-progress: false
+jobs:
+  catalog:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - name: Verify exact documentation-only source and manifest
+        run: |
+          set -euo pipefail
+          [[ "$GITHUB_REPOSITORY" == CaskPort/proton-ge-custom &&
+             "$GITHUB_REPOSITORY_ID" == 1389971584 &&
+             "$RUNNER_ENVIRONMENT" == github-hosted && "$GITHUB_EVENT_NAME" == push &&
+             "$GITHUB_RUN_ATTEMPT" == 1 && "$GITHUB_REF_NAME" == dot/diag-proton14-port-ledger &&
+             "$(git rev-parse HEAD)" == "$GITHUB_SHA" &&
+             "$(git show -s --format=%P HEAD)" == 1cc6e1964218fae129fe9d17798a7d81fffa7325 &&
+             "$(git rev-parse HEAD^1^{tree})" == 82319ac779c5d3ce030328582230845371979c95 ]]
+          [[ "$(git diff --name-only HEAD^ HEAD)" == .github/workflows/proton14-port-ledger.yml ]]
+          # The source baseline is not necessarily a direct ancestor of the
+          # documentation draft. Fetch the exact public commits, never a branch.
+          git fetch --no-tags --depth=1 origin 5ccd12a73098779111b257b9492a89c981b03423 5fb10f6e657045ca5b59b74c395860d6f1b9098f
+          [[ "$(git rev-parse 5ccd12a73098779111b257b9492a89c981b03423^{tree})" == cc697369389d6c33ca6f499164ae54cd3024958c &&
+             "$(git rev-parse 5fb10f6e657045ca5b59b74c395860d6f1b9098f^{tree})" == 9d7464f4b02c156ad3425fc956d4aaf7cdf43e68 ]]
+          printf '%s  %s\n' 41a47755ed38df9d6d5f2fc24c1b65d2c0d3c34b787c10970deae27c62b88fbf diagnostics/proton14-catalog/manifest.json | sha256sum -c
+          python3 - <<'PY'
+          import hashlib,json,subprocess
+          from pathlib import Path
+          def git(*a): return subprocess.check_output(['git',*a],text=True).strip()
+          m=json.loads(Path('diagnostics/proton14-catalog/manifest.json').read_text())
+          fs=m['files']; assert len(fs)==68
+          expected={r['path'] for r in fs}|{'.github/workflows/proton14-port-ledger.yml','diagnostics/proton14-catalog/manifest.json'}
+          assert len(expected)==70 and set(git('diff','--name-only','5ccd12a73098779111b257b9492a89c981b03423','HEAD').splitlines())==expected
+          for r in fs:
+              p=r['path']; assert p.startswith('docs/patches/') and r['mode']=='100644'
+              assert git('rev-parse','5ccd12a73098779111b257b9492a89c981b03423:'+p)==r['old_blob'] and git('rev-parse','HEAD:'+p)==r['new_blob']
+              data=Path(p).read_bytes()
+              assert len(data)==r['bytes'] and hashlib.sha256(data).hexdigest()==r['sha256']
+          print('EXACT_68_DOC_FILES_AND_TWO_DIAGNOSTICS_PASS')
+          PY
+          mkdir "$RUNNER_TEMP/catalog-evidence"
+          cp diagnostics/proton14-catalog/manifest.json "$RUNNER_TEMP/catalog-evidence/"
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: CaskPort/wine
+          ref: 970db1881e1d5924d58f68cccac453587b149c75
+          path: .diag-wine-pin
+          fetch-depth: 1
+          persist-credentials: false
+          submodules: false
+      - name: Test and regenerate from exact pinned public source without applying patches
+        run: |
+          set -euo pipefail
+          git -C .diag-wine-pin rev-parse HEAD HEAD^{tree} HEAD:patches/series.conf
+          [[ "$(git -C .diag-wine-pin rev-parse HEAD)" == 970db1881e1d5924d58f68cccac453587b149c75 &&
+             "$(git -C .diag-wine-pin rev-parse HEAD^{tree})" == 21043b0be1348555a85cd8f6d04441fff0926cfc &&
+             "$(git -C .diag-wine-pin rev-parse HEAD:patches/series.conf)" == ef23c1d7996cc2fe9cbbc2e966bab671c475cf77 ]]
+          mkdir -m 700 "$RUNNER_TEMP/catalog-home"
+          out="$RUNNER_TEMP/catalog-evidence"
+          env -i PATH=/usr/bin:/bin HOME="$RUNNER_TEMP/catalog-home" LC_ALL=C.UTF-8 GIT_CONFIG_NOSYSTEM=1 \
+            GIT_ALLOW_PROTOCOL=file PYTHONDONTWRITEBYTECODE=1 python3 docs/patches/test_generate_catalog.py 2>&1 | tee "$out/unit.txt"
+          grep -Fx 'OK' "$out/unit.txt"
+          for mode in cached fresh; do
+            args=(); [[ "$mode" != fresh ]] || args+=(--wine-repo .diag-wine-pin)
+            env -i PATH=/usr/bin:/bin HOME="$RUNNER_TEMP/catalog-home" LC_ALL=C.UTF-8 GIT_CONFIG_NOSYSTEM=1 \
+              GIT_ALLOW_PROTOCOL=file PYTHONDONTWRITEBYTECODE=1 python3 docs/patches/generate_catalog.py \
+              --baseline 5fb10f6e657045ca5b59b74c395860d6f1b9098f "${args[@]}" --check | tee "$out/$mode.txt"
+            grep -Fx '402 patch pages; 38 directory pages; 440 Markdown files; baseline 5fb10f6e657045ca5b59b74c395860d6f1b9098f' "$out/$mode.txt"
+          done
+          python3 - <<'PY'
+          import json,subprocess
+          from collections import Counter
+          from pathlib import Path
+          old=json.loads(subprocess.check_output(['git','show','5ccd12a73098779111b257b9492a89c981b03423:docs/patches/catalog.json']))
+          new=json.loads(Path('docs/patches/catalog.json').read_text())
+          by={x['source']:x for x in old['patches']}
+          assert len(by)==len(new['patches'])==402
+          states=Counter()
+          for row in new['patches']:
+              r=dict(row); status=r.pop('wine_port_status',None); targets=r.pop('wine_port_targets',None)
+              assert r==by[row['source']]
+              states[status]+=1
+              if targets:
+                  assert all(t['equivalence']=='unverified' for t in targets)
+          assert states=={None:351,'configured_candidate':50,'no_definition_match':1},states
+          print('PROTON14_51_UNKNOWN_ROWS_50_CONFIGURED_CANDIDATES_PASS')
+          PY
+          echo 'Exact source-derived catalog verification passed. 50 configured candidate paths, no semantic equivalence or runtime claims.' >>"$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: proton14-port-ledger-evidence-${{ github.run_id }}
+          path: ${{ runner.temp }}/catalog-evidence/
+          retention-days: 7
+          if-no-files-found: warn

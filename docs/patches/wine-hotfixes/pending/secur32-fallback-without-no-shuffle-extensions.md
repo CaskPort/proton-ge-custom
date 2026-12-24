@@ -17,8 +17,14 @@
 
 ## 適用経路
 
-**標準経路での指定を確認できず**（設定の静的確認）。
+**標準経路での指定を確認できず**（設定の静的確認：直接指定・同一 blob の主ラベル。移植元記述は下記補足）。
 - 固定 Wine コミットの patches/ 配下に同一 blob はない。別の版や上流で同等の変更が入っているかは未確認。
+- 補足（移植元の明示記述）: **Wine 移植先候補が有効系列に登録（同等性未判定）**。主ラベルとは別の根拠。
+  - [`patches/ge-pending-secur32-fallback-without-no-shuffle-extensions/definition`:2](https://github.com/CaskPort/wine/blob/970db1881e1d5924d58f68cccac453587b149c75/patches/ge-pending-secur32-fallback-without-no-shuffle-extensions/definition#L2) （元ファイルの明示記述: `wine-hotfixes/pending/secur32-fallback-without-no-shuffle-extensions.patch`、Git blob `b7dc27a75490251bb144199ff36150946c280a50`）。
+    - 固定 Wine の [series.conf:66](https://github.com/CaskPort/wine/blob/970db1881e1d5924d58f68cccac453587b149c75/patches/series.conf#L66) に登録（有効行の順番 52、静的な設定）。
+    - 移植先系列の直下候補（個別 hunk の対応は未判定）:
+      - [`patches/ge-pending-secur32-fallback-without-no-shuffle-extensions/0001-secur32-fallback-without-no-shuffle-extensions.patch`](https://github.com/CaskPort/wine/blob/970db1881e1d5924d58f68cccac453587b149c75/patches/ge-pending-secur32-fallback-without-no-shuffle-extensions/0001-secur32-fallback-without-no-shuffle-extensions.patch) （Git blob `9200f196d2d1ab77267ae89b0b9710cca9bb87a3`）。
+- 差分・機能同等性は未判定。系列登録は適用成功・ビルド・動作を保証しない。
 
 ## 差分の範囲
 

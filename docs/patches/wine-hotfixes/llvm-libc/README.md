@@ -17,9 +17,13 @@ LLVM libc 環境向けの Linux 互換性。コメントだけでは Proton 側�
 - Proton 側は直接適用せず、Wine ピンの同一 blob を指定: 1 件
 - 標準経路での指定を確認できず: 1 件
 
+### 移植先の補足（主ラベルとは別集計）
+
+- Wine 移植先候補が有効系列に登録（同等性未判定）: 1 件
+
 ## 直下のパッチ
 
 | パッチ | 設定上の適用経路 | ファイル | hunk |
 | --- | --- | ---: | ---: |
 | [`0001-ntdll-Ask-the-kernel-for-the-thread-ID-on-Linux.patch`](0001-ntdll-Ask-the-kernel-for-the-thread-ID-on-Linux.md) | Proton 側は直接適用せず、Wine ピンの同一 blob を指定 | 1 | 1 |
-| [`0002-loader-Do-not-warn-when-the-interpreter-has-no-_r_de.patch`](0002-loader-Do-not-warn-when-the-interpreter-has-no-_r_de.md) | 標準経路での指定を確認できず | 1 | 1 |
+| [`0002-loader-Do-not-warn-when-the-interpreter-has-no-_r_de.patch`](0002-loader-Do-not-warn-when-the-interpreter-has-no-_r_de.md) | 標準経路での指定を確認できず / Wine 移植先候補が有効系列に登録（同等性未判定） | 1 | 1 |

@@ -1,0 +1,565 @@
+{
+  "pr_head": "5ccd12a73098779111b257b9492a89c981b03423",
+  "pr_head_tree": "cc697369389d6c33ca6f499164ae54cd3024958c",
+  "proton_baseline": "5fb10f6e657045ca5b59b74c395860d6f1b9098f",
+  "proton_baseline_tree": "9d7464f4b02c156ad3425fc956d4aaf7cdf43e68",
+  "wine_pin": "970db1881e1d5924d58f68cccac453587b149c75",
+  "wine_pin_tree": "21043b0be1348555a85cd8f6d04441fff0926cfc",
+  "wine_series_blob": "ef23c1d7996cc2fe9cbbc2e966bab671c475cf77",
+  "counts": {
+    "unchanged": 351,
+    "configured_candidate": 50,
+    "file_claim_patchset_members": 38,
+    "no_definition_match": 1,
+    "directory_exact_basename": 12
+  },
+  "patch_inventory_count": 863,
+  "port_definition_count": 98,
+  "series_count": 106,
+  "files": [
+    {
+      "path": "docs/patches/README.md",
+      "mode": "100644",
+      "old_blob": "4445d33d69fadd5ea24483fc2d4a4392877f2cc1",
+      "new_blob": "bd869c1c2eee55021102fdccc5b8cc0c711af3aa",
+      "sha256": "32656077ad9d94944f860c8b2263600a9db0b143410aa65a8905ff5e9c14260d",
+      "bytes": 5287
+    },
+    {
+      "path": "docs/patches/catalog.json",
+      "mode": "100644",
+      "old_blob": "0183698293ced4b9d73794f25515af887f10a38f",
+      "new_blob": "c6dfd795d0c665df51fa86da2ae666f84be5f7f3",
+      "sha256": "2a192eaadf13b947361561e1d03261b7623865d11800a9d30c0a76cf0d0d6ff6",
+      "bytes": 450710
+    },
+    {
+      "path": "docs/patches/game-patches/README.md",
+      "mode": "100644",
+      "old_blob": "b4d291b02f8512fc034d290d02b1d70477cc0ed8",
+      "new_blob": "66884ce78d6953f8aee27bc8f129e7db0c454041",
+      "sha256": "c2f6ff94b15a7b53527529b53cd2510b0fa9b9fa630192e3e317d420e9778a02",
+      "bytes": 4667
+    },
+    {
+      "path": "docs/patches/game-patches/ace-driverentry-kernel-return-address.md",
+      "mode": "100644",
+      "old_blob": "5d290bc9c5bde9e00ddb3568265eed51d3a9b7db",
+      "new_blob": "8bddb3777b0e27d56fbf56d303d66a6abf614b63",
+      "sha256": "d95875164d08a19d0894db846705e96641022712dd3a41eee11d25c619d99d3b",
+      "bytes": 3037
+    },
+    {
+      "path": "docs/patches/game-patches/ace-ntoskrnl-mmcopymemory-stub.md",
+      "mode": "100644",
+      "old_blob": "921c0b38a73a679b915aceabb7c28324a9494e91",
+      "new_blob": "fb5272c46e7f0c29fb64f743431a616c12a05cea",
+      "sha256": "21575b7b42958e1b8367334621880fd07650d989d30d15181061ba3013a303bb",
+      "bytes": 2924
+    },
+    {
+      "path": "docs/patches/game-patches/ace-wineboot-start-samss-service.md",
+      "mode": "100644",
+      "old_blob": "86f8a6a124c38964dde19992625961476cb35b6c",
+      "new_blob": "965947d42f7ecca439a5bcbfbaa065af0f24e826",
+      "sha256": "7759a461941cbe1a61b4985f0dff85ca1ceacb66e948e40c062decd9a9f8c498",
+      "bytes": 2876
+    },
+    {
+      "path": "docs/patches/game-patches/ai-limit-dx12-compute-shader-fallback.md",
+      "mode": "100644",
+      "old_blob": "96e1c9cd9a63afb534da2dad0231b7a7c990742a",
+      "new_blob": "89a4d00d727a507a2888f467eb895f92d45baf0c",
+      "sha256": "70e7739f2cbea3659a32715b787a33630bdc4c226b18b3b4144dfd1e3a91fba2",
+      "bytes": 3001
+    },
+    {
+      "path": "docs/patches/game-patches/eac_60101_timeout.md",
+      "mode": "100644",
+      "old_blob": "93013b0b528344b5aee282d38e6e29ef1ccb58e3",
+      "new_blob": "300cb2f309b478ff3db0f4d77761b6e24ae7e6b2",
+      "sha256": "e9bb395fc95c8587b08c188ac4c3d3be8a2d95c7c1ece3667afa796f724e6a57",
+      "bytes": 2702
+    },
+    {
+      "path": "docs/patches/game-patches/layered-overlay-wine.md",
+      "mode": "100644",
+      "old_blob": "79927ad63bdeb7044ef9114e4dc1b8196c12c897",
+      "new_blob": "fc866496604f5365e5771a80d1809aba55a87e22",
+      "sha256": "0141708b71ecfa4820af6b9b7b0037c86a8d1cea3d71cf5f9a76cfdc13bdeb8f",
+      "bytes": 2893
+    },
+    {
+      "path": "docs/patches/game-patches/nascar25-protector.md",
+      "mode": "100644",
+      "old_blob": "129654e7f75e779989ce1d2ac5d994692cd003f6",
+      "new_blob": "58fa7e166780cade1013a2c113525448cb6966bf",
+      "sha256": "0e6573bf637c3252b6110bb70ec9c67d459e52e5ff453d073bece91d9459eb4b",
+      "bytes": 2813
+    },
+    {
+      "path": "docs/patches/generate_catalog.py",
+      "mode": "100644",
+      "old_blob": "a152158bb5966b6b710d2362596ad0f38ff4d501",
+      "new_blob": "8390ebf720264254978d103b69ad2508af088aa4",
+      "sha256": "f462c2c2c6b96f4aaf20f5de63750ea85714c0d9670a3d35dad7b9ad8e742707",
+      "bytes": 47118
+    },
+    {
+      "path": "docs/patches/proton/0001-De-steamify-proton-s-WINE-so-it-can-be-used-as-a-sta.md",
+      "mode": "100644",
+      "old_blob": "026edef8b196ab3b7866cf91ed9cb8fd14e08ac3",
+      "new_blob": "db740f6b647446bc3e2e5bb2a836a4d89af9be32",
+      "sha256": "e451d1dbd9352b5f9d81e4efe51d77975751036360a71cc439efb99249a50ab5",
+      "bytes": 2383
+    },
+    {
+      "path": "docs/patches/proton/0001-HACK-kernelbase-allow-overriding-dlls-for-DLSS-XeSS-.md",
+      "mode": "100644",
+      "old_blob": "695ee05097135a65c4df40a0f65e7da3916022fd",
+      "new_blob": "6127dcd70d92757647cebbc1ab3b811723173542",
+      "sha256": "2a6074b2ba4e49a09f83dccee7d75a526f0e78965173891b094828226cc70129",
+      "bytes": 3154
+    },
+    {
+      "path": "docs/patches/proton/0001-fshack-Implement-AMD-FSR-upscaler-for-fullscreen-hac.md",
+      "mode": "100644",
+      "old_blob": "d89fe8c713c010d824f334d7ea31708d219c9d33",
+      "new_blob": "ca66f52456029176b335cfbd31f77704f7acfb1d",
+      "sha256": "05a71e6744b3007a9bde1886ee2c9ac028f09bda6886a2478a1e0aa226e1fda9",
+      "bytes": 3230
+    },
+    {
+      "path": "docs/patches/proton/0001-ntdll-Read-QueryPerformanceCounter-from-the-TSC-in-us.md",
+      "mode": "100644",
+      "old_blob": "8d1186c0f5bda6bf6748269c9b0daf504721f487",
+      "new_blob": "a81f47e3e68484a822525cac5954e691e5f3f27e",
+      "sha256": "55fe7ebdda0af4c237893a6829b13aade63688d98a97866391f832e85e11bb0e",
+      "bytes": 3146
+    },
+    {
+      "path": "docs/patches/proton/0001-win32u-Implement-NtGdiDdDDIQueryAdapterInfo-cases.md",
+      "mode": "100644",
+      "old_blob": "9acf357a2c77b94935356ed572adac141a949250",
+      "new_blob": "e9e8ecf658dfdc1003395b53e0dcf0d7661ed0fb",
+      "sha256": "96e8456efb122944f20635a42a3a63347ae3852b49b6d91a80c542fc056612a5",
+      "bytes": 3108
+    },
+    {
+      "path": "docs/patches/proton/0001-win32u-add-env-switch-to-disable-wm-decorations.md",
+      "mode": "100644",
+      "old_blob": "d9027d42c480b4008675ee217701e75ed9c53308",
+      "new_blob": "6b76c877950582074e95cef0eafb1c8ff785e39e",
+      "sha256": "780e3d2dc67e3fbc55e5f5c4f07e3ecafaf8a7fc45797bc4cbc1e0bd5e6de6e5",
+      "bytes": 3056
+    },
+    {
+      "path": "docs/patches/proton/0002-HACK-ntdll-add-optiscaler-inection-hack.md",
+      "mode": "100644",
+      "old_blob": "5f5d3323d63004f84dc11fd5247a4984524361be",
+      "new_blob": "5c6a8d1717a43fe083213969e9a93a0c9378767b",
+      "sha256": "dce5f51dbc45dfeec442bfe084a41c2386851d82db0f4c275c330e4ae5b46e00",
+      "bytes": 2952
+    },
+    {
+      "path": "docs/patches/proton/README.md",
+      "mode": "100644",
+      "old_blob": "f54124957a00495357ede6922bdab43d54aff034",
+      "new_blob": "c8da8f092697429a949379a95d800651346a5b2f",
+      "sha256": "7cea1beb8a894343533d214e1b5a73bfe6a6843c2906a1248b083d4e556451e5",
+      "bytes": 4115
+    },
+    {
+      "path": "docs/patches/proton/build_failure_prevention-add-nls.md",
+      "mode": "100644",
+      "old_blob": "d06b58aa13a431072374492cc4e9831a279f9008",
+      "new_blob": "05c8d94ddf878e1152012ef77be38fc2ac76c223",
+      "sha256": "5834bbc53d90a1650576594ab652dd681573d9eec4ccb108da9228af252cab73",
+      "bytes": 2848
+    },
+    {
+      "path": "docs/patches/proton/wine_host_block_envvar.md",
+      "mode": "100644",
+      "old_blob": "896944d3e7407069c73ebfec74f7ba45590e5de7",
+      "new_blob": "e98f383b1aa844c04a2d23456e2569d590845a1a",
+      "sha256": "14e5ccf22aa2febe57a99312ad24eb2336b73de56fb6cded84217b8dd948ce1d",
+      "bytes": 2815
+    },
+    {
+      "path": "docs/patches/test_generate_catalog.py",
+      "mode": "100644",
+      "old_blob": "a88c91a6fc62e16393eaa91b0cb0c1f303472fee",
+      "new_blob": "3de17f9c3e63f8472c06db7fa43089f882d895e1",
+      "sha256": "0723a13d44f86d981cb382d4cb9545359a542b15a79b1f11da34b360e86bd48d",
+      "bytes": 15585
+    },
+    {
+      "path": "docs/patches/wine-hotfixes/README.md",
+      "mode": "100644",
+      "old_blob": "92f49b1d5d52bed1ca516d07a0afd21ba68c2531",
+      "new_blob": "1f50cd94de6cabc90dd3911caaeb907e51e9fe27",
+      "sha256": "cebf1c9a5d6c1a2e14ee85acb2c9a22346eb620f10e02e8107e03ec31a72e901",
+      "bytes": 1728
+    },
+    {
+      "path": "docs/patches/wine-hotfixes/llvm-libc/0002-loader-Do-not-warn-when-the-interpreter-has-no-_r_de.md",
+      "mode": "100644",
+      "old_blob": "78db8d1541bf1b554357aa4cd8613b5772be27ec",
+      "new_blob": "0d851b942f1ffece9ee3ea6c75c24aee9c73e817",
+      "sha256": "84763a7f15bfaf739c597e3759918a19787cd7b785c6d969efad2a1dfc731066",
+      "bytes": 3253
+    },
+    {
+      "path": "docs/patches/wine-hotfixes/llvm-libc/README.md",
+      "mode": "100644",
+      "old_blob": "d90904fe9dc10557e9485fd39900992cf555d9b6",
+      "new_blob": "db96be5fa1b1bfd44aa053279c36750fe331e51b",
+      "sha256": "7c5d4b18d7c3b4f3f784ffd68268b3d4d36ac80f5b42ed85a181ffb27908ff9a",
+      "bytes": 1635
+    },
+    {
+      "path": "docs/patches/wine-hotfixes/pending/0001-decouple-wineopenxr-from-steamvr-and-integrate-it-in.md",
+      "mode": "100644",
+      "old_blob": "9628ee5a75ef4a4bfb78702268bd8a57727673c3",
+      "new_blob": "d207d623a4c4337e7af971072deaeea9703e7792",
+      "sha256": "94735e4ad012f601a92a8fc7e1a9c39d72891bc97750bc1d0c75b1dbe738868e",
+      "bytes": 3676
+    },
+    {
+      "path": "docs/patches/wine-hotfixes/pending/0001-server-Dynamically-relocate-.exes-by-default-too.md",
+      "mode": "100644",
+      "old_blob": "1ff5d8ee911221a402f9e90055796e6c0da08061",
+      "new_blob": "318b4d5ffd1027d70d27be1ea6166dc9cf215936",
+      "sha256": "9c8bd9354be317e0b3838bcbff543a303e24cff2c36111bdfe50393ab59627ce",
+      "bytes": 3179
+    },
+    {
+      "path": "docs/patches/wine-hotfixes/pending/0002-ntdll-allow-disabling-executable-ASLR.md",
+      "mode": "100644",
+      "old_blob": "2940ae1840a7d8dbe81185ef9f2b67fedc1b8516",
+      "new_blob": "5cd7ade84029b55ab9d2bfc9f1d52a60d83db49c",
+      "sha256": "8b3ab8530c0cbd8ab25a2703f9ca5dd0b7e1fcae4aea7643cf61aa5c30d8bac3",
+      "bytes": 3037
+    },
+    {
+      "path": "docs/patches/wine-hotfixes/pending/README.md",
+      "mode": "100644",
+      "old_blob": "2400be84dbc071f9e7ef41e8f157051cae3599a4",
+      "new_blob": "cb25ecf1d1543d4536ab4db1d2fff81918639dbb",
+      "sha256": "27dd9ee3e060b7c706dcd567f3641e8a52f07eb63b8b498c730e6180dcd516e5",
+      "bytes": 10340
+    },
+    {
+      "path": "docs/patches/wine-hotfixes/pending/crypt32-pfx-record-machine-keyset-in-prov-info.md",
+      "mode": "100644",
+      "old_blob": "6f408293d3e285f3c0cdf0c11438c281d2e70b7a",
+      "new_blob": "c05eb19ac4aa5bf32f3f0ed1240eb63d6f0f583a",
+      "sha256": "b524fa04576165053278ad21f616a6c6b9bd41a6950b28cd39ff1fb0c47c4a53",
+      "bytes": 3160
+    },
+    {
+      "path": "docs/patches/wine-hotfixes/pending/crypt32-pfx-use-the-container-key-spec.md",
+      "mode": "100644",
+      "old_blob": "464d934e26b56fb2158776f5fb46ae4fb7371a6b",
+      "new_blob": "c3ef6b93374e024ac92ad31c7d8acbcfe96c32cd",
+      "sha256": "293b0b2504a0374b3594cd45834b3f7eeef01c493c4c6f8f927ab459ae6139a0",
+      "bytes": 3072
+    },
+    {
+      "path": "docs/patches/wine-hotfixes/pending/d2d1-register-tint-effect.md",
+      "mode": "100644",
+      "old_blob": "0347ce605ff3268b197f07ecef3defb6bcac7b59",
+      "new_blob": "d773b9eea693cc318c5eede545e03b5d62b24723",
+      "sha256": "be961ed3822dc606f681b86c2bddea8617057c87714980991d2a5718594d27ee",
+      "bytes": 2960
+    },
+    {
+      "path": "docs/patches/wine-hotfixes/pending/d2d1-render-bitmap-sprites-tint-and-layers.md",
+      "mode": "100644",
+      "old_blob": "5a610636ed724daf49e290de8c44d3a3fae22559",
+      "new_blob": "ef69d60d17d02d4d7212c16317413b23ef67341d",
+      "sha256": "fbf2081848c8be4dba23eabcbac91264ece17bcbae4e7686f31c662ba4e1635f",
+      "bytes": 3177
+    },
+    {
+      "path": "docs/patches/wine-hotfixes/pending/ntdll-block-apcs-until-process-exit-state-is-set.md",
+      "mode": "100644",
+      "old_blob": "9d89cbeb6f2c9a8f1245e19b0c6aad57729e4e30",
+      "new_blob": "b1f3580ce52d868bdab6dbaf7845a36f42e58219",
+      "sha256": "97d96269cd50c8dde324e22b9673f2d33b66fd8880129fe3c190dd2d9e822d65",
+      "bytes": 3188
+    },
+    {
+      "path": "docs/patches/wine-hotfixes/pending/ntdll-keep-builtin-amd-ags-ahead-of-version-heuristic.md",
+      "mode": "100644",
+      "old_blob": "c523a7bff8e98045932acae3ab00394805f70ac9",
+      "new_blob": "68f42881f654436060a773e061ec1bbba0cc4aa5",
+      "sha256": "c8747b76ed06f74c6c243e41abcc7a375c577ed4aadab30256fc078dbc6ec897",
+      "bytes": 3206
+    },
+    {
+      "path": "docs/patches/wine-hotfixes/pending/ntdll-keep-nvidia-dlss-address-range-free.md",
+      "mode": "100644",
+      "old_blob": "b204f0975c5bd18ea9228917a53c6f56f5aae643",
+      "new_blob": "cbee195d839c0d382b2bb6bda5c25d3765f56120",
+      "sha256": "b9d9ffe863de6967796f5a7b88826d8dcb2c950354d1f3def96aff1f133bd444",
+      "bytes": 3125
+    },
+    {
+      "path": "docs/patches/wine-hotfixes/pending/ntdll-remove-redundant-packed-split-lock.md",
+      "mode": "100644",
+      "old_blob": "ee4aeedfa31fabc93571ce997efc9c88605b8b03",
+      "new_blob": "c5a4a05274f3a6b29f32f43e4bda29659daf3f0e",
+      "sha256": "6b53618ae963ed7a96bc925fb071139b70dda85780827cb5f958dfa5b176a788",
+      "bytes": 3046
+    },
+    {
+      "path": "docs/patches/wine-hotfixes/pending/ntdll-retry-native-view-allocation-with-effective-range.md",
+      "mode": "100644",
+      "old_blob": "06ad92650d6317652857d43eaab0e000eb5dbe9d",
+      "new_blob": "a7567beaa24f6f4a5c300e707b5788d01ee9644f",
+      "sha256": "f5f1f9da5e7f691677ed10fa6f873ef3482cfeae41766c72982360fe4e3173ce",
+      "bytes": 3257
+    },
+    {
+      "path": "docs/patches/wine-hotfixes/pending/ntdll-run-purple-agent-in-new-wow64-mode.md",
+      "mode": "100644",
+      "old_blob": "d6c25f6bdf25fa9ab8c82e171969f5ed0b67ec53",
+      "new_blob": "7edce221d58b4891168dfabd4bb17557ede0f587",
+      "sha256": "cbdd9d07d6e8fc392a40cf556fc2480cc224dfbf394ee650f3860457c881effe",
+      "bytes": 3109
+    },
+    {
+      "path": "docs/patches/wine-hotfixes/pending/secur32-fallback-without-no-shuffle-extensions.md",
+      "mode": "100644",
+      "old_blob": "93dbbc7bacb2b0fbf124588fa2821639ac4833ef",
+      "new_blob": "95e023042863b25fcb9c95c362067e94160ccdee",
+      "sha256": "7f1639a5286b5cb23d6299c3973bdc733776048206519b3d34c07cac98da59d8",
+      "bytes": 3161
+    },
+    {
+      "path": "docs/patches/wine-hotfixes/pending/server-dont-touch-freed-handle-table-in-close-handle.md",
+      "mode": "100644",
+      "old_blob": "c06a21c51e887366f1d5fdd1c69f20e71943a680",
+      "new_blob": "2d90b234fac044176bfb4c045c48c03a51befb3c",
+      "sha256": "1d51652f8a820d6b39805d705cd5131053cacf41d0b21bc0233c7472665f835e",
+      "bytes": 3185
+    },
+    {
+      "path": "docs/patches/wine-hotfixes/pending/win32u-defer-nvidia-wayland-host-instance-destroy.md",
+      "mode": "100644",
+      "old_blob": "ea050b3fa83e8b06612b94fdc0a66afb08361aff",
+      "new_blob": "c58ec8e1ce8db60a335003243f9e0cb2e6b48795",
+      "sha256": "bcab725b8af306e965fddccd3295146eda57b6161f369e9ca8b484349bb5ce0f",
+      "bytes": 3211
+    },
+    {
+      "path": "docs/patches/wine-hotfixes/pending/win32u-report-b8g8r8a8-unorm-surface-format-first.md",
+      "mode": "100644",
+      "old_blob": "2f94b5847dbb563ece7432405e5f2e9283048424",
+      "new_blob": "813800f4e3b8b1fa781e6b67b14a86186c8d1c4a",
+      "sha256": "b42510a4f88f69893dc706de879e1f2f1e0d7dca177c3275cb2c3d96cca35dd1",
+      "bytes": 3163
+    },
+    {
+      "path": "docs/patches/wine-hotfixes/pending/win32u-share-selected-cursors-across-processes.md",
+      "mode": "100644",
+      "old_blob": "ec40b6df341152bdc2dc03179cc752b86f03dd58",
+      "new_blob": "6545155856f70ea7cfb914e2cc20594d5e9f4c53",
+      "sha256": "2f5ed6102ace51c660c5d9d405180e18f353e6e8953708d581b3ae98bed2bb40",
+      "bytes": 3189
+    },
+    {
+      "path": "docs/patches/wine-hotfixes/pending/win32u-use-three-image-present-modes-for-hades-wayland.md",
+      "mode": "100644",
+      "old_blob": "058b4b571f0192130711e371adbebb5dabf93d48",
+      "new_blob": "92095ceb473a7af2245f7b33a99814f6dfb98045",
+      "sha256": "6d023d1e7d54dee290e36793515b00c116337cd2175824ebacde637e9d883346",
+      "bytes": 3248
+    },
+    {
+      "path": "docs/patches/wine-hotfixes/pending/win32u-use-three-image-present-modes-for-path-of-exile.md",
+      "mode": "100644",
+      "old_blob": "12e9772a087a641268b594738822406fde305168",
+      "new_blob": "147c5dcfc04a4ecd733e1ddc10a79aaa9e9600aa",
+      "sha256": "2f5c52f746c82c6154b277044f4a964715d842351f248268f71d225db711c953",
+      "bytes": 3256
+    },
+    {
+      "path": "docs/patches/wine-hotfixes/pending/winex11-use-x11-drawables-for-steam-opengl-overlay.md",
+      "mode": "100644",
+      "old_blob": "2b4df65804412a60e717023fc1162f90239bb4e7",
+      "new_blob": "6baf85cdc1b001afdda1fcf0c9fa4969c94311cb",
+      "sha256": "7a5a06694118a9b17c4fef7c313cfb5df070b3ef8b36a97a20befde3b5b8bc39",
+      "bytes": 3192
+    },
+    {
+      "path": "docs/patches/wine-hotfixes/pending/ws2_32-validate-connect-address.md",
+      "mode": "100644",
+      "old_blob": "24ca2dfa8668aec25fec877f66b1b5d0f456fe0a",
+      "new_blob": "1faffc6cd3eb48c393487fec1241f4a4c624a0f2",
+      "sha256": "7efd659f009361326858b02eb4ef8d66ae9e6be82b02d66eb938b78df60fcc75",
+      "bytes": 2976
+    },
+    {
+      "path": "docs/patches/wine-hotfixes/wine-staging/README.md",
+      "mode": "100644",
+      "old_blob": "3336064549f2b785033dd3fce865f07d5e6d66e2",
+      "new_blob": "82edeaab81c6c2d7d6891dbacf2846e445b21b61",
+      "sha256": "3b7d6a14ecb94de08a0a6332df0b8c237471ef52d88c951190baaa5f3a259f44",
+      "bytes": 2216
+    },
+    {
+      "path": "docs/patches/wine-hotfixes/wine-staging/kernel32-Debugger/0001-kernel32-Always-start-debugger-on-WinSta0.md",
+      "mode": "100644",
+      "old_blob": "25fbc9d4c209840b1f5404cc50760c3d64311dbb",
+      "new_blob": "3dcbb8b96d5c7631e10d852ea5be1931a084845d",
+      "sha256": "07eee1686ecddb60f048747bc3ce4d016b8b772dcc0bb1e8287260c85a8327a2",
+      "bytes": 3080
+    },
+    {
+      "path": "docs/patches/wine-hotfixes/wine-staging/kernel32-Debugger/README.md",
+      "mode": "100644",
+      "old_blob": "5837de206c526f79cf06c464650fbb2b50a844aa",
+      "new_blob": "bea3da5bfe879b324bb60dacb03173d94b086b68",
+      "sha256": "15638ecf15f6fd9e0e7e571a0107ce7f689b038b91c31f08bd57906dcd801560",
+      "bytes": 1356
+    },
+    {
+      "path": "docs/patches/wine-hotfixes/wine-staging/ntdll-Hide_Wine_Exports/0001-ntdll-Add-support-for-hiding-wine-version-informatio.md",
+      "mode": "100644",
+      "old_blob": "7db09e1dfaa2cdd0c9e9ff27b82a2e2768dcdc52",
+      "new_blob": "85928c5a8ae7b446cd7afb957a7763de7c7afa0a",
+      "sha256": "5ccfc55af7195a68a5422844bdc5abc000cefb2d9db0990086cd3538d914be76",
+      "bytes": 3286
+    },
+    {
+      "path": "docs/patches/wine-hotfixes/wine-staging/ntdll-Hide_Wine_Exports/README.md",
+      "mode": "100644",
+      "old_blob": "dd875b67d1d0130c71147a9b2fca54791e34705e",
+      "new_blob": "76e89f60a612f178ae82df62d8649d22bbee1bca",
+      "sha256": "9948cf5253e4118166e9db0ffa999cc71621d574691436a8666b193e24b11201",
+      "bytes": 1365
+    },
+    {
+      "path": "docs/patches/wine-hotfixes/wine-staging/ntdll-ext4-case-folder/0002-ntdll-server-Mark-drive_c-as-case-insensitive-when-c.md",
+      "mode": "100644",
+      "old_blob": "b5ea178b902661c8a1cf99776f0f8401a6ee39cf",
+      "new_blob": "1ddbdf8e00a61ed40ecce1ca0ef94cbce169847d",
+      "sha256": "01c2716f42078ffb3bb08d3fbff083e200b4a2e3fe750efa70f03a46cc82053c",
+      "bytes": 3224
+    },
+    {
+      "path": "docs/patches/wine-hotfixes/wine-staging/ntdll-ext4-case-folder/README.md",
+      "mode": "100644",
+      "old_blob": "7d40b97e4448211c939ab7721e6ce2e204c2a9ae",
+      "new_blob": "9db41703df932b9b4d398b7ace707ad24c36d9b3",
+      "sha256": "c055039e1f04ed448ea7d89507eedf6128886f3c6840327d04daf35bf5bb9998",
+      "bytes": 1390
+    },
+    {
+      "path": "docs/patches/wine-hotfixes/wine-staging/winedevice-Default_Drivers/0001-win32k.sys-Add-stub-driver.md",
+      "mode": "100644",
+      "old_blob": "c1e541210f001c9a3374c3b16b01bc57d39f0cac",
+      "new_blob": "91fcda77678a945dcbf2e33313f28b31a3cfdbb0",
+      "sha256": "ce51d4b12747a28f7d521e2fc72cfcfc3b3a08cf0ac91f04d94fd97cb70946a7",
+      "bytes": 3183
+    },
+    {
+      "path": "docs/patches/wine-hotfixes/wine-staging/winedevice-Default_Drivers/0004-programs-winedevice-Load-some-common-drivers-and-fix.md",
+      "mode": "100644",
+      "old_blob": "551354b8296a528bf8ecc9dde6327957d51f7930",
+      "new_blob": "587890edee43ca7bb07f427b775811dfa46687c1",
+      "sha256": "df789eacd2a41bdda8db0ba72ae00ff0df17667d3664088bfa1aab7a327c1908",
+      "bytes": 3330
+    },
+    {
+      "path": "docs/patches/wine-hotfixes/wine-staging/winedevice-Default_Drivers/README.md",
+      "mode": "100644",
+      "old_blob": "2e51b18dda5e43f656c39e81b434d3cca3cd6d1a",
+      "new_blob": "1c64284730d0603b9ced7d25b709b454a96d6d29",
+      "sha256": "dc9e5c92577b4ff8d2dea74052c5cd4c839d3d2fce8da2160bcc2d46e8897966",
+      "bytes": 1996
+    },
+    {
+      "path": "docs/patches/wine-hotfixes/wine-staging/winex11-Fixed-scancodes/0001-winecfg-Move-input-config-options-to-a-dedicated-tab.md",
+      "mode": "100644",
+      "old_blob": "c53a90410129238a04748768d24cbd797411bc40",
+      "new_blob": "875cc6978c18f6717d21aed7d3ea1d0fdc019336",
+      "sha256": "7526a0a4ddd1314325dc1973b3d3ae669bc3f9e36d113ec5553d8e323f5f90b1",
+      "bytes": 3658
+    },
+    {
+      "path": "docs/patches/wine-hotfixes/wine-staging/winex11-Fixed-scancodes/0003-winex11-Write-supported-keyboard-layout-list-in-regi.md",
+      "mode": "100644",
+      "old_blob": "fbd8014789e9b3b800053f38ec6c4f5608909b7d",
+      "new_blob": "09e6f5fa7b41bfaa8dea1a57d50da05778b2e02d",
+      "sha256": "3f9f087dcf0bb10419c25eac04f966058d4633d032d73d68d4092ff55737bf23",
+      "bytes": 3525
+    },
+    {
+      "path": "docs/patches/wine-hotfixes/wine-staging/winex11-Fixed-scancodes/0005-winex11-Use-the-user-configured-keyboard-layout-if-a.md",
+      "mode": "100644",
+      "old_blob": "90bd9acc78644a9354efd84769c98b19bc8789ea",
+      "new_blob": "e77bf8ccced75a7c8e6e733390c1e73472d11641",
+      "sha256": "0696e8f9f497c6f52fa4043a0afa7f7086067fc2f3d26c7964d553c0fe97adfe",
+      "bytes": 3522
+    },
+    {
+      "path": "docs/patches/wine-hotfixes/wine-staging/winex11-Fixed-scancodes/0007-winex11-Use-scancode-high-bit-to-set-KEYEVENTF_EXTEN.md",
+      "mode": "100644",
+      "old_blob": "515bb536aa6c334a8c13a1198e5b4baf74f070c4",
+      "new_blob": "91414bb8620de2185873645afe05c8140d2977a1",
+      "sha256": "e6c07e84d825cb53ab184c14f669a0754960e8f9b5645bf297e7e6e27dd1f803",
+      "bytes": 3470
+    },
+    {
+      "path": "docs/patches/wine-hotfixes/wine-staging/winex11-Fixed-scancodes/0008-winex11-Support-fixed-X11-keycode-to-scancode-conver.md",
+      "mode": "100644",
+      "old_blob": "51bc2caa8841b1594c87e641a8fdf41471bb13bc",
+      "new_blob": "42f12523fb88aaae03e067ae7b7b838e8930bca0",
+      "sha256": "d55a07c10f3eb7bdda9a9961186ecce65abb6e84fa7eac6f4c06c0d30c3dfc29",
+      "bytes": 3525
+    },
+    {
+      "path": "docs/patches/wine-hotfixes/wine-staging/winex11-Fixed-scancodes/0009-winex11-Disable-keyboard-scancode-auto-detection-by-.md",
+      "mode": "100644",
+      "old_blob": "15164df010d1e6ca7c331cf4d558b078232e2ac6",
+      "new_blob": "96e0af2d8490dc49077ea3eafba73f02a5fd89ef",
+      "sha256": "e39aafa32e2cfa2ab627c91ad45374fd9440a231bc412e4e8e6e98648d73ccd6",
+      "bytes": 3496
+    },
+    {
+      "path": "docs/patches/wine-hotfixes/wine-staging/winex11-Fixed-scancodes/README.md",
+      "mode": "100644",
+      "old_blob": "b059691e6db1c0dcc6db6d876faaa44dbf643c33",
+      "new_blob": "aae5c22aa7515d59ac9ac0a31d82dbddfa5d9ea0",
+      "sha256": "cbe357c7e8c94b098fac5ae6811e39ca67cc8c2ddf16455e4e346e271a82095f",
+      "bytes": 3452
+    },
+    {
+      "path": "docs/patches/wine-hotfixes/wine-staging/winex11-Window_Style/0001-winex11-Fix-handling-of-window-attributes-for-WS_EX_.md",
+      "mode": "100644",
+      "old_blob": "bf6cde3c476dd1a12683c8cd121dcc556c886b21",
+      "new_blob": "0d9a32d1a0660f035a7abb99b65c64b13f716739",
+      "sha256": "f2a7976503b5f11d11a89179cb9d814fb2d29de4385930d80aabb134443a4a81",
+      "bytes": 3256
+    },
+    {
+      "path": "docs/patches/wine-hotfixes/wine-staging/winex11-Window_Style/README.md",
+      "mode": "100644",
+      "old_blob": "ea8f8a50dae98a809bf106f9401b9654e69ef36e",
+      "new_blob": "411193a1798f24eaa906ba15725616b28e287222",
+      "sha256": "b51e11616cc1e4434c7c5eb745160d338e1467689aaeee43622432142cb298ce",
+      "bytes": 1367
+    },
+    {
+      "path": "docs/patches/wine-pin-evidence.json",
+      "mode": "100644",
+      "old_blob": "2d0595fa00d282f36377cade4cf48579df4e6957",
+      "new_blob": "1fbb13cfceb0acf2a48cc5578c6ce380fc20bae3",
+      "sha256": "c846bb2930cce5befab177d2c128bf0c743e5de53df5a3de421d89ba77d60c28",
+      "bytes": 231872
+    }
+  ]
+}

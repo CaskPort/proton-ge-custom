@@ -16,8 +16,12 @@ X11 のウィンドウ属性・スタイルに関わる Staging 修正。
 - 直下: 1 件、子ディレクトリを含む: 1 件。
 - 標準経路での指定を確認できず: 1 件
 
+### 移植先の補足（主ラベルとは別集計）
+
+- Wine 移植先候補が有効系列に登録（同等性未判定）: 1 件
+
 ## 直下のパッチ
 
 | パッチ | 設定上の適用経路 | ファイル | hunk |
 | --- | --- | ---: | ---: |
-| [`0001-winex11-Fix-handling-of-window-attributes-for-WS_EX_.patch`](0001-winex11-Fix-handling-of-window-attributes-for-WS_EX_.md) | 標準経路での指定を確認できず | 1 | 2 |
+| [`0001-winex11-Fix-handling-of-window-attributes-for-WS_EX_.patch`](0001-winex11-Fix-handling-of-window-attributes-for-WS_EX_.md) | 標準経路での指定を確認できず / Wine 移植先候補が有効系列に登録（同等性未判定） | 1 | 2 |
