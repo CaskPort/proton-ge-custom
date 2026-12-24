@@ -144,6 +144,25 @@ def diagnostic_phase(name, action, *args, **kwargs):
     return result
 
 
+def diagnostic_child(phase, args, *, env, check):
+    # Tag merged child stdout/stderr for independent attribution in the
+    # redacted excerpt. Preserve its real exit (including a signal).
+    with subprocess.Popen(args, env=env, stdout=subprocess.PIPE,
+                          stderr=subprocess.STDOUT) as child:
+        while True:
+            line = child.stdout.readline(4096)
+            if not line:
+                break
+            # Prefix even continuation chunks; no child line can forge a phase
+            # marker. The full hosted Make log is never uploaded as an artifact.
+            print("PROTON_DEFAULT_PFX_CHILD", phase,
+                  line.decode("utf-8", errors="replace").rstrip("\r\n"), flush=True)
+        rc = child.wait()
+    if check and rc:
+        raise subprocess.CalledProcessError(rc, args)
+    return subprocess.CompletedProcess(args, rc)
+
+
 def diagnostic_registry_state(default_pfx_dir, name):
     # Expose only existence/type, never the contents or build-machine paths.
     for registry in ("user.reg", "system.reg"):
@@ -153,11 +172,11 @@ def diagnostic_registry_state(default_pfx_dir, name):
 
 
 def make_default_pfx_diagnostic(default_pfx_dir, dist_dir, arm64, bin_dir, local_env, runtime_args):
-    diagnostic_phase("wineboot", subprocess.run,
+    diagnostic_phase("wineboot", diagnostic_child, "wineboot",
                      runtime_args + [os.path.join(bin_dir, "wine"), "wineboot"],
                      env=local_env, check=True)
     diagnostic_registry_state(default_pfx_dir, "after-wineboot")
-    diagnostic_phase("wineserver-wait", subprocess.run,
+    diagnostic_phase("wineserver-wait", diagnostic_child, "wineserver-wait",
                      runtime_args + [os.path.join(bin_dir, "wineserver"), "-w"],
                      env=local_env, check=True)
     diagnostic_registry_state(default_pfx_dir, "after-wineserver")

@@ -59,6 +59,26 @@ def pfx_code(line):
             return label + suffix
     return None
 
+PFX_CHILD = re.compile(r"^PROTON_DEFAULT_PFX_CHILD (wineboot|wineserver-wait) (.{0,4096})$")
+# Remove absolute build/host/Windows paths, quoted registry records, and
+# credential-like content before retaining bounded child output.
+ABSOLUTE_PATH = re.compile(r"(?:(?:[A-Za-z]:[\\/]|/(?!/))[^\s'\";,<>]+)")
+REGISTRY_LINE = re.compile(r"^(?:WINE REGISTRY|REGEDIT|Windows Registry Editor|\[|\"|@=|[A-Z]+_LOCAL_MACHINE|HKEY_)", re.I)
+CHILD_PREFIX = re.compile(r"^(?:wine(?:64|boot|server|-preloader)?(?::|\b)|(?:[0-9a-f]{4,8}:)?(?:err|warn|fixme|trace):|(?:[A-Za-z0-9_.+-]+: )?error while loading shared libraries:|(?:[A-Za-z0-9_.+-]+: )?cannot open shared object file)", re.I)
+
+
+def safe_child(raw):
+    line = CONTROL.sub("", ANSI.sub("", raw[:4096])).strip()
+    if not line or REGISTRY_LINE.search(line) or CREDENTIAL.search(line) or "-----BEGIN " in line:
+        return None
+    if not CHILD_PREFIX.search(line):
+        return None
+    line = URL.sub("[redacted URL]", line)
+    line = EMAIL.sub("[redacted identifier]", line)
+    line = ABSOLUTE_PATH.sub("[redacted path]", line)
+    line = TOKEN.sub("[redacted token]", line)
+    return line[:280]
+
 
 def safe_line(raw):
     line = CONTROL.sub("", ANSI.sub("", raw[:4096].rstrip())).strip()
@@ -86,6 +106,8 @@ def safe_line(raw):
 def extract(path):
     first, tail = [], deque(maxlen=18)
     phases, pfx_codes = deque(maxlen=40), deque(maxlen=20)
+    child_lines = deque(maxlen=24)
+    child_counts = {"wineboot": [0, 0], "wineserver-wait": [0, 0]}
     active_phase = False
     with path.open(encoding="utf-8", errors="replace") as log:
         for number, line in enumerate(log, 1):
@@ -93,9 +115,18 @@ def extract(path):
             if PFX_MARKER.fullmatch(clean):
                 phases.append((number, clean))
                 active_phase = clean.endswith(" begin") and clean.split()[1] in ("wineboot", "wineserver-wait")
+            elif (child := PFX_CHILD.fullmatch(clean)) is not None:
+                name, value = child.groups()
+                child_counts[name][0] += 1
+                detail = safe_child(value)
+                if detail is not None:
+                    child_counts[name][1] += 1
+                    child_lines.append((number, name, detail))
+                    if (code := pfx_code(value)) is not None:
+                        pfx_codes.append((number, code))
             elif active_phase and not CREDENTIAL.search(clean) and (code := pfx_code(clean)) is not None:
                 pfx_codes.append((number, code))
-            if (detail := safe_line(line)) is not None:
+            if not clean.startswith("PROTON_DEFAULT_PFX_CHILD ") and (detail := safe_line(line)) is not None:
                 if len(first) < 20:
                     first.append((number, detail))
                 tail.append((number, detail))
@@ -104,6 +135,11 @@ def extract(path):
         print("\nDefault-prefix phase witnesses (fixed markers only):")
         for number, marker in phases:
             print(f"{number}: {marker}")
+        for name, (total, safe) in child_counts.items():
+            if total:
+                print(f"PROTON_DEFAULT_PFX child {name} lines {total} safe {safe}")
+        for number, name, detail in child_lines:
+            print(f"{number}: PROTON_DEFAULT_PFX child {name}: {detail}")
         for number, code in pfx_codes:
             print(f"{number}: PROTON_DEFAULT_PFX code {code}")
     if not first:

@@ -172,6 +172,33 @@ jobs:
           if-no-files-found: warn
           retention-days: 3
 
+      - name: Seal generated public runtime on exact Wine boot failure
+        id: preprefix
+        if: failure() && steps.make-redist.outcome == 'failure' && inputs.diagnostic_redist
+        shell: bash
+        run: |
+          set -euo pipefail
+          excerpt="$RUNNER_TEMP/proton-smoke-make-excerpt.txt"
+          [[ -f "$excerpt" ]]
+          if ! grep -Eq '^[0-9]+: PROTON_DEFAULT_PFX wineboot failed child-exit 1$' "$excerpt"; then
+            echo "No exact Wine boot exit-1 witness; no pre-prefix archive."
+            exit 0
+          fi
+          python3 scripts/ci/proton18-preprefix-archive.py "$GITHUB_WORKSPACE" "$RUNNER_TEMP/proton18-preprefix" "$excerpt"
+          echo "sealed=true" >> "$GITHUB_OUTPUT"
+
+      - name: Upload sealed pre-prefix runtime for archive-only diagnosis
+        if: always() && steps.preprefix.outputs.sealed == 'true'
+        uses: actions/upload-artifact@v5
+        with:
+          name: proton18-unverified-preprefix-runtime-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/proton18-preprefix/proton18-preprefix-runtime.tar.gz
+            ${{ runner.temp }}/proton18-preprefix/provenance.json
+          retention-days: 3
+          compression-level: 0
+          if-no-files-found: error
+
       - name: Save cache
         id: ccache-save
         if: always()
