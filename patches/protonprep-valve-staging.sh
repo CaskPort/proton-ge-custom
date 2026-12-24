@@ -280,6 +280,8 @@ fi
 
     git checkout -- \
         vrclient_x64/json_converter.cpp \
+        vrclient_x64/jsoncpp.cpp \
+        vrclient_x64/json/json.h \
         vrclient_x64/unix_private.h
 
     echo "VRCLIENT: apply build fixes"

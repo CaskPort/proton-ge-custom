@@ -1,0 +1,126 @@
+diff --git a/vrclient_x64/json/json.h b/vrclient_x64/json/json.h
+index d27f65d..261ff25 100644
+--- a/vrclient_x64/json/json.h
++++ b/vrclient_x64/json/json.h
+@@ -269,9 +269,7 @@ typedef UInt64 LargestUInt;
+ #ifndef JSON_FORWARDS_H_INCLUDED
+ #define JSON_FORWARDS_H_INCLUDED
+ 
+-#if !defined(JSON_IS_AMALGAMATION)
+-#include "config.h"
+-#endif // if !defined(JSON_IS_AMALGAMATION)
++/* Split-build includes omitted: this file is an amalgamation. */
+ 
+ namespace Json {
+ 
+@@ -320,9 +318,7 @@ class ValueConstIterator;
+ #ifndef CPPTL_JSON_FEATURES_H_INCLUDED
+ #define CPPTL_JSON_FEATURES_H_INCLUDED
+ 
+-#if !defined(JSON_IS_AMALGAMATION)
+-#include "forwards.h"
+-#endif // if !defined(JSON_IS_AMALGAMATION)
++/* Split-build includes omitted: this file is an amalgamation. */
+ 
+ namespace Json {
+ 
+@@ -391,9 +387,7 @@ public:
+ #ifndef CPPTL_JSON_H_INCLUDED
+ #define CPPTL_JSON_H_INCLUDED
+ 
+-#if !defined(JSON_IS_AMALGAMATION)
+-#include "forwards.h"
+-#endif // if !defined(JSON_IS_AMALGAMATION)
++/* Split-build includes omitted: this file is an amalgamation. */
+ #include <string>
+ #include <vector>
+ #include <exception>
+@@ -1255,10 +1249,7 @@ inline void swap(Json::Value& a, Json::Value& b) { a.swap(b); }
+ #ifndef CPPTL_JSON_READER_H_INCLUDED
+ #define CPPTL_JSON_READER_H_INCLUDED
+ 
+-#if !defined(JSON_IS_AMALGAMATION)
+-#include "features.h"
+-#include "value.h"
+-#endif // if !defined(JSON_IS_AMALGAMATION)
++/* Split-build includes omitted: this file is an amalgamation. */
+ #include <deque>
+ #include <iosfwd>
+ #include <stack>
+@@ -1674,9 +1665,7 @@ JSON_API std::istream& operator>>(std::istream&, Value&);
+ #ifndef JSON_WRITER_H_INCLUDED
+ #define JSON_WRITER_H_INCLUDED
+ 
+-#if !defined(JSON_IS_AMALGAMATION)
+-#include "value.h"
+-#endif // if !defined(JSON_IS_AMALGAMATION)
++/* Split-build includes omitted: this file is an amalgamation. */
+ #include <vector>
+ #include <string>
+ #include <ostream>
+@@ -2022,9 +2011,7 @@ JSON_API std::ostream& operator<<(std::ostream&, const Value& root);
+ #include <stdlib.h>
+ #include <sstream>
+ 
+-#if !defined(JSON_IS_AMALGAMATION)
+-#include "config.h"
+-#endif // if !defined(JSON_IS_AMALGAMATION)
++/* Split-build includes omitted: this file is an amalgamation. */
+ 
+ /** It should not be possible for a maliciously designed file to
+  *  cause an abort() or seg-fault, so these macros are used only
+diff --git a/vrclient_x64/jsoncpp.cpp b/vrclient_x64/jsoncpp.cpp
+index 867e49b..954ac1f 100644
+--- a/vrclient_x64/jsoncpp.cpp
++++ b/vrclient_x64/jsoncpp.cpp
+@@ -189,12 +189,7 @@ static inline void fixNumericLocale(char* begin, char* end) {
+ // recognized in your jurisdiction.
+ // See file LICENSE for detail or copy at http://jsoncpp.sourceforge.net/LICENSE
+ 
+-#if !defined(JSON_IS_AMALGAMATION)
+-#include <json/assertions.h>
+-#include <json/reader.h>
+-#include <json/value.h>
+-#include "json_tool.h"
+-#endif // if !defined(JSON_IS_AMALGAMATION)
++/* Split-build includes omitted: this file is an amalgamation. */
+ #include <utility>
+ #include <cstdio>
+ #include <cassert>
+@@ -2433,11 +2428,7 @@ ValueIterator& ValueIterator::operator=(const SelfType& other) {
+ // recognized in your jurisdiction.
+ // See file LICENSE for detail or copy at http://jsoncpp.sourceforge.net/LICENSE
+ 
+-#if !defined(JSON_IS_AMALGAMATION)
+-#include <json/assertions.h>
+-#include <json/value.h>
+-#include <json/writer.h>
+-#endif // if !defined(JSON_IS_AMALGAMATION)
++/* Split-build includes omitted: this file is an amalgamation. */
+ #include <math.h>
+ #include <sstream>
+ #include <utility>
+@@ -2582,10 +2573,7 @@ static inline void releaseStringValue(char* value) { free(value); }
+ // //////////////////////////////////////////////////////////////////
+ // //////////////////////////////////////////////////////////////////
+ // //////////////////////////////////////////////////////////////////
+-#if !defined(JSON_IS_AMALGAMATION)
+-
+-#include "json_valueiterator.inl"
+-#endif // if !defined(JSON_IS_AMALGAMATION)
++/* Split-build includes omitted: this file is an amalgamation. */
+ 
+ namespace Json {
+ 
+@@ -4045,10 +4033,7 @@ Value& Path::make(Value& root) const {
+ // recognized in your jurisdiction.
+ // See file LICENSE for detail or copy at http://jsoncpp.sourceforge.net/LICENSE
+ 
+-#if !defined(JSON_IS_AMALGAMATION)
+-#include <json/writer.h>
+-#include "json_tool.h"
+-#endif // if !defined(JSON_IS_AMALGAMATION)
++/* Split-build includes omitted: this file is an amalgamation. */
+ #include <iomanip>
+ #include <memory>
+ #include <sstream>
