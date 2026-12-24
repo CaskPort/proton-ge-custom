@@ -17,23 +17,27 @@ jobs:
         with:
           fetch-depth: 2
           persist-credentials: false
-      - name: Require prior redist and exact JsonCpp amalgamation repair
+      - name: Require exact prior redist and phase-only default prefix diagnosis
         shell: bash
         run: |
           set -euo pipefail
-          original=5d1c6e1b4f12a96f8c26ae2acfe643d68d71fee2
+          original=645686ea6f7c7527f796342a03560edc81e0e0a8
           [[ "$GITHUB_REPOSITORY" == CaskPort/proton-ge-custom && "$GITHUB_EVENT_NAME" == push &&
              "$GITHUB_REF_NAME" == dot/diag-proton18-registry-build && "$RUNNER_ENVIRONMENT" == github-hosted &&
              "$GITHUB_RUN_ATTEMPT" == 1 && "$(git rev-parse HEAD)" == "$GITHUB_SHA" &&
              "$(git show -s --format=%P HEAD)" == "$original" &&
+             "$(git rev-parse "$original^{tree}")" == 6cc1c96e142803f02c6b6088c2058c5963122940 &&
              "$(git rev-parse HEAD:wine)" == c58c5af3568aad567ba0c10b72c75976618e33e5 ]]
           [[ "$(git rev-parse HEAD:patches/proton-ds5-haptic/0211-mmdevapi-remove-shadowed-sony-audioendpoint-helpers.patch)" == 62595ff31ea89f5035eae6fb412e3f88e229b065 ]]
           [[ "$(git rev-parse HEAD:patches/protonprep-valve-staging.sh)" == 35bf09520dcce719a0e223c0035055a04bb069f7 ]]
           [[ "$(git rev-parse HEAD:scripts/ci/proton18-prep-gate.sh)" == 4bf56e10d1bf9aacac7103f0a885131f60e30619 ]]
           [[ "$(git rev-parse HEAD:scripts/ci/proton18-xrandr-preflight.sh)" == 0ad753424738aeb30615d4520cd486e71e4e50b3 ]]
           [[ "$(git rev-parse HEAD:patches/vrclient/0002-vrclient-omit-inactive-jsoncpp-amalgamation-includes.patch)" == aaa51ec59ab0b349304964871d63a6813ffffeba ]]
+          [[ "$(git rev-parse HEAD:default_pfx.py)" == ddf3d8d7aa7dd4f10c931a17d8f751c1a4ab7138 ]]
+          [[ "$(git rev-parse HEAD:scripts/ci/proton-smoke-build-excerpt.py)" == b23188e774c8225ddcfa41752402b1fc8d08756a ]]
+          [[ "$(git rev-parse HEAD:.github/workflows/_job_build.yml)" == c65b0a51ee5c831a70d5eaa28a301db0d5bf4f72 ]]
           git diff --name-status --no-renames "$original" HEAD > "$RUNNER_TEMP/scope-diff"
-          printf 'M\t.github/workflows/proton18-registry-build.yml\nM\tpatches/protonprep-valve-staging.sh\nA\tpatches/vrclient/0002-vrclient-omit-inactive-jsoncpp-amalgamation-includes.patch\n' | cmp - "$RUNNER_TEMP/scope-diff"
+          printf 'M\t.github/workflows/_job_build.yml\nM\t.github/workflows/proton18-registry-build.yml\nM\tdefault_pfx.py\nM\tscripts/ci/proton-smoke-build-excerpt.py\n' | cmp - "$RUNNER_TEMP/scope-diff"
   build:
     needs: scope
     uses: ./.github/workflows/_job_build.yml
@@ -42,3 +46,4 @@ jobs:
       smoke_failure_excerpt: true
       wine_compile_sweep: false
       diagnostic_redist: true
+

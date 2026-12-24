@@ -122,6 +122,51 @@ def fixup_drive_links(default_pfx_dir):
             if ":" in dir_:
                 os.remove(os.path.join(walk_dir, dir_))
 
+# Diagnostic-only phase witnesses: no dynamic paths or exception text in markers.
+# The regular redist code path below remains unchanged.
+def diagnostic_phase(name, action, *args, **kwargs):
+    print("PROTON_DEFAULT_PFX", name, "begin", flush=True)
+    try:
+        result = action(*args, **kwargs)
+    except subprocess.CalledProcessError as exc:
+        print("PROTON_DEFAULT_PFX", name, "failed child-exit", exc.returncode, flush=True)
+        raise
+    except OSError as exc:
+        category = os.path.basename(os.fsdecode(exc.filename)) if exc.filename is not None else ""
+        category = category if category in ("wine", "wineserver", "user.reg", "system.reg") else "other"
+        print("PROTON_DEFAULT_PFX", name, "failed os-error",
+              type(exc).__name__, exc.errno if exc.errno is not None else -1, category, flush=True)
+        raise
+    except Exception as exc:
+        print("PROTON_DEFAULT_PFX", name, "failed python-error", type(exc).__name__, flush=True)
+        raise
+    print("PROTON_DEFAULT_PFX", name, "ok", flush=True)
+    return result
+
+
+def diagnostic_registry_state(default_pfx_dir, name):
+    # Expose only existence/type, never the contents or build-machine paths.
+    for registry in ("user.reg", "system.reg"):
+        path = os.path.join(default_pfx_dir, registry)
+        state = "file" if os.path.isfile(path) else "other" if os.path.lexists(path) else "absent"
+        print("PROTON_DEFAULT_PFX", name, registry, state, flush=True)
+
+
+def make_default_pfx_diagnostic(default_pfx_dir, dist_dir, arm64, bin_dir, local_env, runtime_args):
+    diagnostic_phase("wineboot", subprocess.run,
+                     runtime_args + [os.path.join(bin_dir, "wine"), "wineboot"],
+                     env=local_env, check=True)
+    diagnostic_registry_state(default_pfx_dir, "after-wineboot")
+    diagnostic_phase("wineserver-wait", subprocess.run,
+                     runtime_args + [os.path.join(bin_dir, "wineserver"), "-w"],
+                     env=local_env, check=True)
+    diagnostic_registry_state(default_pfx_dir, "after-wineserver")
+    diagnostic_phase("dll-symlinks", setup_dll_symlinks, default_pfx_dir, dist_dir, arm64)
+    diagnostic_phase("drive-links", fixup_drive_links, default_pfx_dir)
+    diagnostic_phase("user-registry", filter_registry, os.path.join(default_pfx_dir, "user.reg"))
+    diagnostic_phase("system-registry", filter_registry, os.path.join(default_pfx_dir, "system.reg"))
+
+
 def make_default_pfx(default_pfx_dir, dist_dir, arm64):
     local_env = dict(os.environ)
     libdir = dist_dir + '/lib/'
@@ -141,6 +186,9 @@ def make_default_pfx(default_pfx_dir, dist_dir, arm64):
 
 
     bin_dir = os.path.join(dist_dir, 'bin-arm64' if arm64 else 'bin')
+    if os.environ.get("PROTON_DEFAULT_PFX_DIAGNOSTIC") == "1":
+        make_default_pfx_diagnostic(default_pfx_dir, dist_dir, arm64, bin_dir, local_env, runtime_args)
+        return
     subprocess.run(runtime_args + ["/bin/bash", "-c",
         os.path.join(bin_dir, 'wine') + " wineboot && " +
         os.path.join(bin_dir, 'wineserver') + " -w"],

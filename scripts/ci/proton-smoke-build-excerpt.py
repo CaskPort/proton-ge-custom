@@ -34,6 +34,31 @@ RECOGNIZED = re.compile(
     r"no such file|multiple definition|duplicate symbol)\b).+$", re.I,
 )
 
+# The diagnostic emits only fixed phase names and bounded numeric/class tokens.
+# Exact grammar keeps arbitrary path/registry/exception contents out of evidence.
+PFX_MARKER = re.compile(
+    r"^PROTON_DEFAULT_PFX "
+    r"(?:(?:wineboot|wineserver-wait|dll-symlinks|drive-links|user-registry|system-registry) "
+    r"(?:begin|ok|failed child-exit -?\d{1,4}|failed os-error [A-Za-z]{1,40} -?\d{1,4} "
+    r"(?:wine|wineserver|user\.reg|system\.reg|other)|failed python-error [A-Za-z]{1,40})"
+    r"|(?:after-wineboot|after-wineserver) (?:user\.reg|system\.reg) (?:file|other|absent))$"
+)
+PFX_WINE_CODES = (
+    (re.compile(r"^wine: could not load (?:kernel32\.dll|ntdll\.dll), status ([0-9a-fA-F]{8})$"), "wine-loader-status"),
+    (re.compile(r"^.*?error while loading shared libraries: ([A-Za-z0-9_.+-]{1,80}): cannot open shared object file"), "elf-shared-library-missing"),
+    (re.compile(r"^wine: .*?failed to initialize.*$", re.I), "wine-initialize-failed"),
+    (re.compile(r"^wineserver: .*?(?:permission denied|access denied).*$", re.I), "wineserver-permission-denied"),
+)
+
+
+def pfx_code(line):
+    for regex, label in PFX_WINE_CODES:
+        match = regex.search(line)
+        if match:
+            suffix = " " + TOKEN.sub("[redacted]", match.group(1)) if match.lastindex else ""
+            return label + suffix
+    return None
+
 
 def safe_line(raw):
     line = CONTROL.sub("", ANSI.sub("", raw[:4096].rstrip())).strip()
@@ -60,13 +85,27 @@ def safe_line(raw):
 
 def extract(path):
     first, tail = [], deque(maxlen=18)
+    phases, pfx_codes = deque(maxlen=40), deque(maxlen=20)
+    active_phase = False
     with path.open(encoding="utf-8", errors="replace") as log:
         for number, line in enumerate(log, 1):
+            clean = CONTROL.sub("", ANSI.sub("", line[:4096].rstrip())).strip()
+            if PFX_MARKER.fullmatch(clean):
+                phases.append((number, clean))
+                active_phase = clean.endswith(" begin") and clean.split()[1] in ("wineboot", "wineserver-wait")
+            elif active_phase and not CREDENTIAL.search(clean) and (code := pfx_code(clean)) is not None:
+                pfx_codes.append((number, code))
             if (detail := safe_line(line)) is not None:
                 if len(first) < 20:
                     first.append((number, detail))
                 tail.append((number, detail))
     print("Hosted Proton Make failure excerpt (filtered diagnostics only).")
+    if phases:
+        print("\nDefault-prefix phase witnesses (fixed markers only):")
+        for number, marker in phases:
+            print(f"{number}: {marker}")
+        for number, code in pfx_codes:
+            print(f"{number}: PROTON_DEFAULT_PFX code {code}")
     if not first:
         print("No safe recognized diagnostics; see the hosted Make step log.")
         return

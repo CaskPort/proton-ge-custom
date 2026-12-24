@@ -115,16 +115,23 @@ jobs:
         working-directory: ./build
         env:
           SMOKE_FAILURE_EXCERPT: ${{ inputs.smoke_failure_excerpt }}
+          DIAGNOSTIC_REDIST: ${{ inputs.diagnostic_redist }}
         run: |
           set -euo pipefail
           if [[ "$SMOKE_FAILURE_EXCERPT" != true ]]; then
             exec make -j"$(nproc)" redist
           fi
+          make_args=()
+          if [[ "$DIAGNOSTIC_REDIST" == true ]]; then
+            # Passed as a Make command-line variable: MAKEOVERRIDES forwards it
+            # through the existing SteamRT container invocation to the recipe.
+            make_args+=(PROTON_DEFAULT_PFX_DIAGNOSTIC=1)
+          fi
           raw_log="$(mktemp "$RUNNER_TEMP/proton-smoke-make.XXXXXX")"
           trap 'rm -f -- "$raw_log"' EXIT
           # The temporary full log is never published. Return Make's status, not tee's.
           set +e
-          make -j"$(nproc)" redist 2>&1 | tee "$raw_log"
+          make -j"$(nproc)" "${make_args[@]}" redist 2>&1 | tee "$raw_log"
           status=${PIPESTATUS[0]}
           set -e
           if (( status != 0 )); then
