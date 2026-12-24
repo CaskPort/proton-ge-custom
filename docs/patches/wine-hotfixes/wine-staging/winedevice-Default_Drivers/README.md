@@ -17,11 +17,15 @@ Wine 仮想デバイスの既定ドライバーに関わる Staging 修正。
 - Proton 側は直接適用せず、Wine ピンの同一 blob を指定: 2 件
 - 標準経路での指定を確認できず: 2 件
 
+### 移植先の補足（主ラベルとは別集計）
+
+- Wine 移植先候補が有効系列に登録（同等性未判定）: 2 件
+
 ## 直下のパッチ
 
 | パッチ | 設定上の適用経路 | ファイル | hunk |
 | --- | --- | ---: | ---: |
-| [`0001-win32k.sys-Add-stub-driver.patch`](0001-win32k.sys-Add-stub-driver.md) | 標準経路での指定を確認できず | 6 | 6 |
+| [`0001-win32k.sys-Add-stub-driver.patch`](0001-win32k.sys-Add-stub-driver.md) | 標準経路での指定を確認できず / Wine 移植先候補が有効系列に登録（同等性未判定） | 6 | 6 |
 | [`0002-dxgkrnl.sys-Add-stub-driver.patch`](0002-dxgkrnl.sys-Add-stub-driver.md) | Proton 側は直接適用せず、Wine ピンの同一 blob を指定 | 4 | 4 |
 | [`0003-dxgmms1.sys-Add-stub-driver.patch`](0003-dxgmms1.sys-Add-stub-driver.md) | Proton 側は直接適用せず、Wine ピンの同一 blob を指定 | 4 | 4 |
-| [`0004-programs-winedevice-Load-some-common-drivers-and-fix.patch`](0004-programs-winedevice-Load-some-common-drivers-and-fix.md) | 標準経路での指定を確認できず | 2 | 7 |
+| [`0004-programs-winedevice-Load-some-common-drivers-and-fix.patch`](0004-programs-winedevice-Load-some-common-drivers-and-fix.md) | 標準経路での指定を確認できず / Wine 移植先候補が有効系列に登録（同等性未判定） | 2 | 7 |

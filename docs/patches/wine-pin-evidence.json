@@ -5180,7 +5180,1326 @@
       }
     ]
   },
-  "schema": 2,
+  "port_definition_count": 98,
+  "port_definitions": [
+    {
+      "definition_blob": "ad55bdb6346a572cf6fa3888b659aa30a5258da8",
+      "definition_line": 2,
+      "definition_path": "patches/ge-bluetooth-le-0001-winebth.sys-bluetoothapis-windows.devices.bluetooth-/definition",
+      "scope": "file",
+      "source": "patches/wine-hotfixes/bluetooth-le/0001-winebth.sys-bluetoothapis-windows.devices.bluetooth-.patch",
+      "source_claim": "wine-hotfixes/bluetooth-le/0001-winebth.sys-bluetoothapis-windows.devices.bluetooth-.patch"
+    },
+    {
+      "definition_blob": "d55f88c77fdf5b539e6148f1edf6d38beb3b214b",
+      "definition_line": 2,
+      "definition_path": "patches/ge-bluetooth-le-0002-windows.devices.radios-Return-Bluetooth-radios-from-/definition",
+      "scope": "file",
+      "source": "patches/wine-hotfixes/bluetooth-le/0002-windows.devices.radios-Return-Bluetooth-radios-from-.patch",
+      "source_claim": "wine-hotfixes/bluetooth-le/0002-windows.devices.radios-Return-Bluetooth-radios-from-.patch"
+    },
+    {
+      "definition_blob": "dcb9acc3a2dbf273ae921e3cc96bf504002aa602",
+      "definition_line": 2,
+      "definition_path": "patches/ge-bluetooth-le-0003-windows.devices.bluetooth-Add-BluetoothUuidHelper/definition",
+      "scope": "file",
+      "source": "patches/wine-hotfixes/bluetooth-le/0003-windows.devices.bluetooth-Add-BluetoothUuidHelper.patch",
+      "source_claim": "wine-hotfixes/bluetooth-le/0003-windows.devices.bluetooth-Add-BluetoothUuidHelper.patch"
+    },
+    {
+      "definition_blob": "e10fd9c6404a13861e39006196194da7064a7721",
+      "definition_line": 2,
+      "definition_path": "patches/ge-bluetooth-le-0004-wintypes-Add-DataReader-and-implement-the-DataWriter/definition",
+      "scope": "file",
+      "source": "patches/wine-hotfixes/bluetooth-le/0004-wintypes-Add-DataReader-and-implement-the-DataWriter.patch",
+      "source_claim": "wine-hotfixes/bluetooth-le/0004-wintypes-Add-DataReader-and-implement-the-DataWriter.patch"
+    },
+    {
+      "definition_blob": "8920d21b2a94cae479156accced36c6421ffcd52",
+      "definition_line": 2,
+      "definition_path": "patches/ge-bluetooth-le-0005-windows.devices.bluetooth-Connect-when-GattSession.M/definition",
+      "scope": "file",
+      "source": "patches/wine-hotfixes/bluetooth-le/0005-windows.devices.bluetooth-Connect-when-GattSession.M.patch",
+      "source_claim": "wine-hotfixes/bluetooth-le/0005-windows.devices.bluetooth-Connect-when-GattSession.M.patch"
+    },
+    {
+      "definition_blob": "49e48e75575c19f03772e2b08fd9d0cd73476e1a",
+      "definition_line": 2,
+      "definition_path": "patches/ge-bluetooth-le-0006-windows.devices.bluetooth-Wait-for-GATT-service-devi/definition",
+      "scope": "file",
+      "source": "patches/wine-hotfixes/bluetooth-le/0006-windows.devices.bluetooth-Wait-for-GATT-service-devi.patch",
+      "source_claim": "wine-hotfixes/bluetooth-le/0006-windows.devices.bluetooth-Wait-for-GATT-service-devi.patch"
+    },
+    {
+      "definition_blob": "75e7fcfff24a2bb5c7a84e87d225dfe9607b7aec",
+      "definition_line": 2,
+      "definition_path": "patches/ge-bluetooth-le-0007-windows.devices.bluetooth-Retry-GATT-connection-fast/definition",
+      "scope": "file",
+      "source": "patches/wine-hotfixes/bluetooth-le/0007-windows.devices.bluetooth-Retry-GATT-connection-fast.patch",
+      "source_claim": "wine-hotfixes/bluetooth-le/0007-windows.devices.bluetooth-Retry-GATT-connection-fast.patch"
+    },
+    {
+      "definition_blob": "adc7d074bc21c8bdec7a3f8a653c80235cdd3c6b",
+      "definition_line": 2,
+      "definition_path": "patches/ge-bluetooth-le-0008-ntoskrnl.exe-Drop-pending-relation-updates-for-remov/definition",
+      "scope": "file",
+      "source": "patches/wine-hotfixes/bluetooth-le/0008-ntoskrnl.exe-Drop-pending-relation-updates-for-remov.patch",
+      "source_claim": "wine-hotfixes/bluetooth-le/0008-ntoskrnl.exe-Drop-pending-relation-updates-for-remov.patch"
+    },
+    {
+      "definition_blob": "a7fbd5d78d75358f3f76bcef77d301270879f938",
+      "definition_line": 2,
+      "definition_path": "patches/ge-bluetooth-le-0009-winebth.sys-Define-WIN32_NO_STATUS-after-including-n/definition",
+      "scope": "file",
+      "source": "patches/wine-hotfixes/bluetooth-le/0009-winebth.sys-Define-WIN32_NO_STATUS-after-including-n.patch",
+      "source_claim": "wine-hotfixes/bluetooth-le/0009-winebth.sys-Define-WIN32_NO_STATUS-after-including-n.patch"
+    },
+    {
+      "definition_blob": "e8260a09a9c0e35325b4b8a1d115761ee6b8393e",
+      "definition_line": 2,
+      "definition_path": "patches/ge-ds5-haptic/definition",
+      "scope": "directory",
+      "source": "patches/proton-ds5-haptic",
+      "source_claim": "patches/proton-ds5-haptic/"
+    },
+    {
+      "definition_blob": "991871cdf2debb727a8d3705ea822049633fd972",
+      "definition_line": 2,
+      "definition_path": "patches/ge-em-fixups/definition",
+      "scope": "directory",
+      "source": "patches/wine-hotfixes/em-fixups",
+      "source_claim": "patches/wine-hotfixes/em-fixups/"
+    },
+    {
+      "definition_blob": "3eb9d88958e7f0e5e301101cf91d9161b6677f49",
+      "definition_line": 2,
+      "definition_path": "patches/ge-game-ace-driverentry-kernel-return-address/definition",
+      "scope": "file",
+      "source": "patches/game-patches/ace-driverentry-kernel-return-address.patch",
+      "source_claim": "game-patches/ace-driverentry-kernel-return-address.patch"
+    },
+    {
+      "definition_blob": "c40952a202bc9052b63b1436695ca74f87c2c1cc",
+      "definition_line": 2,
+      "definition_path": "patches/ge-game-ace-ntoskrnl-keep-mdl-section-views-mapped/definition",
+      "scope": "file",
+      "source": "patches/game-patches/ace-ntoskrnl-keep-mdl-section-views-mapped.patch",
+      "source_claim": "game-patches/ace-ntoskrnl-keep-mdl-section-views-mapped.patch"
+    },
+    {
+      "definition_blob": "3c96ce393d9d9d626d707e0f5304a0cde608f6fb",
+      "definition_line": 2,
+      "definition_path": "patches/ge-game-ace-ntoskrnl-mmcopymemory-stub/definition",
+      "scope": "file",
+      "source": "patches/game-patches/ace-ntoskrnl-mmcopymemory-stub.patch",
+      "source_claim": "game-patches/ace-ntoskrnl-mmcopymemory-stub.patch"
+    },
+    {
+      "definition_blob": "520408f062c66d0be0bc2f405ab63761e5b2ca49",
+      "definition_line": 2,
+      "definition_path": "patches/ge-game-ace-ntoskrnl-psgetcontextthread-thunk/definition",
+      "scope": "file",
+      "source": "patches/game-patches/ace-ntoskrnl-psgetcontextthread-thunk.patch",
+      "source_claim": "game-patches/ace-ntoskrnl-psgetcontextthread-thunk.patch"
+    },
+    {
+      "definition_blob": "678be24fb17e213cd722ee9289cc8a586b3618a8",
+      "definition_line": 2,
+      "definition_path": "patches/ge-game-ace-ntoskrnl-service-key-name/definition",
+      "scope": "file",
+      "source": "patches/game-patches/ace-ntoskrnl-service-key-name.patch",
+      "source_claim": "game-patches/ace-ntoskrnl-service-key-name.patch"
+    },
+    {
+      "definition_blob": "fab10afa0fa56521c36655e938107f2bcc269337",
+      "definition_line": 2,
+      "definition_path": "patches/ge-game-ace-wineboot-start-samss-service/definition",
+      "scope": "file",
+      "source": "patches/game-patches/ace-wineboot-start-samss-service.patch",
+      "source_claim": "game-patches/ace-wineboot-start-samss-service.patch"
+    },
+    {
+      "definition_blob": "e7b2add2b217270166e768f11bd66b4edf871aef",
+      "definition_line": 2,
+      "definition_path": "patches/ge-game-ai-limit-dx12-compute-shader-fallback/definition",
+      "scope": "file",
+      "source": "patches/game-patches/ai-limit-dx12-compute-shader-fallback.patch",
+      "source_claim": "game-patches/ai-limit-dx12-compute-shader-fallback.patch"
+    },
+    {
+      "definition_blob": "c70917ad215eb51250559ddc26acb0b8b8811b6a",
+      "definition_line": 2,
+      "definition_path": "patches/ge-game-assettocorsa-hud/definition",
+      "scope": "file",
+      "source": "patches/game-patches/assettocorsa-hud.patch",
+      "source_claim": "game-patches/assettocorsa-hud.patch"
+    },
+    {
+      "definition_blob": "2c383177c0320c89f417ac04568d5b83b481bfec",
+      "definition_line": 2,
+      "definition_path": "patches/ge-game-black-desert-keep-fullscreen-on-focus-loss/definition",
+      "scope": "file",
+      "source": "patches/game-patches/black-desert-keep-fullscreen-on-focus-loss.patch",
+      "source_claim": "game-patches/black-desert-keep-fullscreen-on-focus-loss.patch"
+    },
+    {
+      "definition_blob": "c8ca211d6bd369f6e019b2bfa3f1124f0fa9f690",
+      "definition_line": 2,
+      "definition_path": "patches/ge-game-eac_60101_timeout/definition",
+      "scope": "file",
+      "source": "patches/game-patches/eac_60101_timeout.patch",
+      "source_claim": "game-patches/eac_60101_timeout.patch"
+    },
+    {
+      "definition_blob": "02e80cc2e99882ff7257ac890c2a0372a998da70",
+      "definition_line": 2,
+      "definition_path": "patches/ge-game-layered-overlay-wine/definition",
+      "scope": "file",
+      "source": "patches/game-patches/layered-overlay-wine.patch",
+      "source_claim": "game-patches/layered-overlay-wine.patch"
+    },
+    {
+      "definition_blob": "916a4fcca339b43f0d4e5ccdc1082d53e7a049ba",
+      "definition_line": 2,
+      "definition_path": "patches/ge-game-maplestory-spi-stickykeys-filterkeys/definition",
+      "scope": "file",
+      "source": "patches/game-patches/maplestory-spi-stickykeys-filterkeys.patch",
+      "source_claim": "game-patches/maplestory-spi-stickykeys-filterkeys.patch"
+    },
+    {
+      "definition_blob": "31da4c7bb6c71f540c8373d8de9352d335c44165",
+      "definition_line": 2,
+      "definition_path": "patches/ge-game-max-payne-cpu-detection/definition",
+      "scope": "file",
+      "source": "patches/game-patches/max-payne-cpu-detection.patch",
+      "source_claim": "game-patches/max-payne-cpu-detection.patch"
+    },
+    {
+      "definition_blob": "964ea3209fa9f28a55d61c62ac1ea86b91aeccef",
+      "definition_line": 2,
+      "definition_path": "patches/ge-game-nascar25-protector/definition",
+      "scope": "file",
+      "source": "patches/game-patches/nascar25-protector.patch",
+      "source_claim": "game-patches/nascar25-protector.patch"
+    },
+    {
+      "definition_blob": "5430b07646beb7a181d30444180679272af6b7f8",
+      "definition_line": 2,
+      "definition_path": "patches/ge-game-pso2_hack/definition",
+      "scope": "file",
+      "source": "patches/game-patches/pso2_hack.patch",
+      "source_claim": "game-patches/pso2_hack.patch"
+    },
+    {
+      "definition_blob": "59df8e58455e7e0765ea212c5351860c310e7add",
+      "definition_line": 2,
+      "definition_path": "patches/ge-game-return-to-krondor-text-bitmap-readback/definition",
+      "scope": "file",
+      "source": "patches/game-patches/return-to-krondor-text-bitmap-readback.patch",
+      "source_claim": "game-patches/return-to-krondor-text-bitmap-readback.patch"
+    },
+    {
+      "definition_blob": "754d2190de0337e3f82a4a439d544ccea5448117",
+      "definition_line": 2,
+      "definition_path": "patches/ge-game-silence-starcitizen-unsupported-os/definition",
+      "scope": "file",
+      "source": "patches/game-patches/silence-starcitizen-unsupported-os.patch",
+      "source_claim": "game-patches/silence-starcitizen-unsupported-os.patch"
+    },
+    {
+      "definition_blob": "78429a24d7a5709ffb916e816fab0bbd121289e7",
+      "definition_line": 2,
+      "definition_path": "patches/ge-game-vgsoh/definition",
+      "scope": "file",
+      "source": "patches/game-patches/vgsoh.patch",
+      "source_claim": "game-patches/vgsoh.patch"
+    },
+    {
+      "definition_blob": "29ec51ab6405f6d898a03f1179180ac716851196",
+      "definition_line": 2,
+      "definition_path": "patches/ge-game-win32u-Avoid-zero-WM_ACTIVATEAPP-lparam-on-first-for/definition",
+      "scope": "file",
+      "source": "patches/game-patches/0001-win32u-Avoid-zero-WM_ACTIVATEAPP-lparam-on-first-for.patch",
+      "source_claim": "game-patches/0001-win32u-Avoid-zero-WM_ACTIVATEAPP-lparam-on-first-for.patch"
+    },
+    {
+      "definition_blob": "da1956433c0c6a22820353d5b7a5f2014131c8c1",
+      "definition_line": 2,
+      "definition_path": "patches/ge-llvm-libc-0001-ntdll-Ask-the-kernel-for-the-thread-ID-on-Linux/definition",
+      "scope": "file",
+      "source": "patches/wine-hotfixes/llvm-libc/0001-ntdll-Ask-the-kernel-for-the-thread-ID-on-Linux.patch",
+      "source_claim": "wine-hotfixes/llvm-libc/0001-ntdll-Ask-the-kernel-for-the-thread-ID-on-Linux.patch"
+    },
+    {
+      "definition_blob": "a77ee686e59879a102c0ba7dcd1632efff94e7e5",
+      "definition_line": 2,
+      "definition_path": "patches/ge-llvm-libc-0002-loader-Do-not-warn-when-the-interpreter-has-no-_r_de/definition",
+      "scope": "file",
+      "source": "patches/wine-hotfixes/llvm-libc/0002-loader-Do-not-warn-when-the-interpreter-has-no-_r_de.patch",
+      "source_claim": "wine-hotfixes/llvm-libc/0002-loader-Do-not-warn-when-the-interpreter-has-no-_r_de.patch"
+    },
+    {
+      "definition_blob": "c3ab736fdd67668761dbabbe69eae3d3894a09d4",
+      "definition_line": 2,
+      "definition_path": "patches/ge-pending-HACK-kernel32-Spoof-GetProcAddress-of-KiUserApcDispa/definition",
+      "scope": "file",
+      "source": "patches/wine-hotfixes/pending/0009-HACK-kernel32-Spoof-GetProcAddress-of-KiUserApcDispa.patch",
+      "source_claim": "wine-hotfixes/pending/0009-HACK-kernel32-Spoof-GetProcAddress-of-KiUserApcDispa.patch"
+    },
+    {
+      "definition_blob": "b6ecee59d677bc371a987533d339f68747710250",
+      "definition_line": 2,
+      "definition_path": "patches/ge-pending-cmd-make-choice-timeout-work-on-console-input/definition",
+      "scope": "file",
+      "source": "patches/wine-hotfixes/pending/cmd-make-choice-timeout-work-on-console-input.patch",
+      "source_claim": "wine-hotfixes/pending/cmd-make-choice-timeout-work-on-console-input.patch"
+    },
+    {
+      "definition_blob": "02acfe37f85376863fca5bf427db3f2ea55eb544",
+      "definition_line": 2,
+      "definition_path": "patches/ge-pending-crypt32-pfx-record-machine-keyset-in-prov-info/definition",
+      "scope": "file",
+      "source": "patches/wine-hotfixes/pending/crypt32-pfx-record-machine-keyset-in-prov-info.patch",
+      "source_claim": "wine-hotfixes/pending/crypt32-pfx-record-machine-keyset-in-prov-info.patch"
+    },
+    {
+      "definition_blob": "8b629f43b770e30f4e4c5d55ab17b13abb2c9d05",
+      "definition_line": 2,
+      "definition_path": "patches/ge-pending-crypt32-pfx-use-the-container-key-spec/definition",
+      "scope": "file",
+      "source": "patches/wine-hotfixes/pending/crypt32-pfx-use-the-container-key-spec.patch",
+      "source_claim": "wine-hotfixes/pending/crypt32-pfx-use-the-container-key-spec.patch"
+    },
+    {
+      "definition_blob": "4b4a32965573308e5cda692de680e5a44d64e314",
+      "definition_line": 2,
+      "definition_path": "patches/ge-pending-crypt32-reject-ncrypt-only-private-keys/definition",
+      "scope": "file",
+      "source": "patches/wine-hotfixes/pending/crypt32-reject-ncrypt-only-private-keys.patch",
+      "source_claim": "wine-hotfixes/pending/crypt32-reject-ncrypt-only-private-keys.patch"
+    },
+    {
+      "definition_blob": "4fdc8ca28071b970624e3fb2d7696c0449978d0d",
+      "definition_line": 2,
+      "definition_path": "patches/ge-pending-crypt32-support-sha256-certificate-properties/definition",
+      "scope": "file",
+      "source": "patches/wine-hotfixes/mta-certificate/0001-crypt32-support-sha256-certificate-properties.patch",
+      "source_claim": "wine-hotfixes/mta-certificate/0001-crypt32-support-sha256-certificate-properties.patch"
+    },
+    {
+      "definition_blob": "97daa2c69a2a663441f1cb1316a238cf98ba9b21",
+      "definition_line": 2,
+      "definition_path": "patches/ge-pending-crypt32-wc3-preserve-exclusive-root-and-test-layouts/definition",
+      "scope": "file",
+      "source": "patches/wine-hotfixes/pending/crypt32-wc3-preserve-exclusive-root-and-test-layouts.patch",
+      "source_claim": "wine-hotfixes/pending/crypt32-wc3-preserve-exclusive-root-and-test-layouts.patch"
+    },
+    {
+      "definition_blob": "2dd7e7961d28c507b87c8cfd6ea5d090eb45df8d",
+      "definition_line": 2,
+      "definition_path": "patches/ge-pending-d2d1-isolate-target-clip-stacks/definition",
+      "scope": "file",
+      "source": "patches/wine-hotfixes/pending/d2d1-isolate-target-clip-stacks.patch",
+      "source_claim": "wine-hotfixes/pending/d2d1-isolate-target-clip-stacks.patch"
+    },
+    {
+      "definition_blob": "2815bdc383b55f33d59f14d6f4e19bb647a66bb9",
+      "definition_line": 2,
+      "definition_path": "patches/ge-pending-d2d1-register-tint-effect/definition",
+      "scope": "file",
+      "source": "patches/wine-hotfixes/pending/d2d1-register-tint-effect.patch",
+      "source_claim": "wine-hotfixes/pending/d2d1-register-tint-effect.patch"
+    },
+    {
+      "definition_blob": "93cf650421b807004234251243b49293349d8cd9",
+      "definition_line": 2,
+      "definition_path": "patches/ge-pending-d2d1-render-bitmap-sprites-tint-and-layers/definition",
+      "scope": "file",
+      "source": "patches/wine-hotfixes/pending/d2d1-render-bitmap-sprites-tint-and-layers.patch",
+      "source_claim": "wine-hotfixes/pending/d2d1-render-bitmap-sprites-tint-and-layers.patch"
+    },
+    {
+      "definition_blob": "e1fa516eb1130395f71c6bd8a481b854ff65cb84",
+      "definition_line": 2,
+      "definition_path": "patches/ge-pending-decouple-wineopenxr-from-steamvr-and-integrate-it-in/definition",
+      "scope": "file",
+      "source": "patches/wine-hotfixes/pending/0001-decouple-wineopenxr-from-steamvr-and-integrate-it-in.patch",
+      "source_claim": "wine-hotfixes/pending/0001-decouple-wineopenxr-from-steamvr-and-integrate-it-in.patch"
+    },
+    {
+      "definition_blob": "1599b3869495eac6db9067a69e70706dedc64a1f",
+      "definition_line": 2,
+      "definition_path": "patches/ge-pending-kernel32-refresh-power-status-asynchronously/definition",
+      "scope": "file",
+      "source": "patches/wine-hotfixes/pending/kernel32-refresh-power-status-asynchronously.patch",
+      "source_claim": "wine-hotfixes/pending/kernel32-refresh-power-status-asynchronously.patch"
+    },
+    {
+      "definition_blob": "16ab77d6a68906bca1d278a035794f25964b2d73",
+      "definition_line": 2,
+      "definition_path": "patches/ge-pending-ntdll-allow-disabling-executable-ASLR/definition",
+      "scope": "file",
+      "source": "patches/wine-hotfixes/pending/0002-ntdll-allow-disabling-executable-ASLR.patch",
+      "source_claim": "wine-hotfixes/pending/0002-ntdll-allow-disabling-executable-ASLR.patch"
+    },
+    {
+      "definition_blob": "89bca0efc00906d57bb6d07000e3b12833cc26fa",
+      "definition_line": 2,
+      "definition_path": "patches/ge-pending-ntdll-block-apcs-until-process-exit-state-is-set/definition",
+      "scope": "file",
+      "source": "patches/wine-hotfixes/pending/ntdll-block-apcs-until-process-exit-state-is-set.patch",
+      "source_claim": "wine-hotfixes/pending/ntdll-block-apcs-until-process-exit-state-is-set.patch"
+    },
+    {
+      "definition_blob": "0185e3c779a8f00bb870c7f3f5c2783b66902245",
+      "definition_line": 2,
+      "definition_path": "patches/ge-pending-ntdll-keep-builtin-amd-ags-ahead-of-version-heuristic/definition",
+      "scope": "file",
+      "source": "patches/wine-hotfixes/pending/ntdll-keep-builtin-amd-ags-ahead-of-version-heuristic.patch",
+      "source_claim": "wine-hotfixes/pending/ntdll-keep-builtin-amd-ags-ahead-of-version-heuristic.patch"
+    },
+    {
+      "definition_blob": "c02f191f2205a9370ba3507ae1fb47270571f3f7",
+      "definition_line": 2,
+      "definition_path": "patches/ge-pending-ntdll-keep-nvidia-dlss-address-range-free/definition",
+      "scope": "file",
+      "source": "patches/wine-hotfixes/pending/ntdll-keep-nvidia-dlss-address-range-free.patch",
+      "source_claim": "wine-hotfixes/pending/ntdll-keep-nvidia-dlss-address-range-free.patch"
+    },
+    {
+      "definition_blob": "daf4069c1e4bbbe90f477a5c6dce38b6946724e4",
+      "definition_line": 2,
+      "definition_path": "patches/ge-pending-ntdll-remove-redundant-packed-split-lock/definition",
+      "scope": "file",
+      "source": "patches/wine-hotfixes/pending/ntdll-remove-redundant-packed-split-lock.patch",
+      "source_claim": "wine-hotfixes/pending/ntdll-remove-redundant-packed-split-lock.patch"
+    },
+    {
+      "definition_blob": "4748d6e1f1d1d4388f54706feffe6788764adc27",
+      "definition_line": 2,
+      "definition_path": "patches/ge-pending-ntdll-retry-native-view-allocation-with-effective-range/definition",
+      "scope": "file",
+      "source": "patches/wine-hotfixes/pending/ntdll-retry-native-view-allocation-with-effective-range.patch",
+      "source_claim": "wine-hotfixes/pending/ntdll-retry-native-view-allocation-with-effective-range.patch"
+    },
+    {
+      "definition_blob": "10bbf96241c721b8609973ebcad2bfbd7b3e4288",
+      "definition_line": 2,
+      "definition_path": "patches/ge-pending-ntdll-run-purple-agent-in-new-wow64-mode/definition",
+      "scope": "file",
+      "source": "patches/wine-hotfixes/pending/ntdll-run-purple-agent-in-new-wow64-mode.patch",
+      "source_claim": "wine-hotfixes/pending/ntdll-run-purple-agent-in-new-wow64-mode.patch"
+    },
+    {
+      "definition_blob": "8634d2477d708639f37d7b81f62501b03ec1c368",
+      "definition_line": 2,
+      "definition_path": "patches/ge-pending-ntdll-srwlock-skip-needless-shared-release-wake/definition",
+      "scope": "file",
+      "source": "patches/wine-hotfixes/pending/ntdll-srwlock-skip-needless-shared-release-wake.patch",
+      "source_claim": "wine-hotfixes/pending/ntdll-srwlock-skip-needless-shared-release-wake.patch"
+    },
+    {
+      "definition_blob": "789c9ce1d75f326b99e1b7954ed5dee7cee2c117",
+      "definition_line": 2,
+      "definition_path": "patches/ge-pending-ntdll-take-in-flight-alert-when-wait-on-address-times-out/definition",
+      "scope": "file",
+      "source": "patches/wine-hotfixes/pending/ntdll-take-in-flight-alert-when-wait-on-address-times-out.patch",
+      "source_claim": "wine-hotfixes/pending/ntdll-take-in-flight-alert-when-wait-on-address-times-out.patch"
+    },
+    {
+      "definition_blob": "250f2073354a98181de6e6cda8cb1edcd27f1f23",
+      "definition_line": 2,
+      "definition_path": "patches/ge-pending-registry_RRF_RT_REG_SZ-RRF_RT_REG_EXPAND_SZ/definition",
+      "scope": "file",
+      "source": "patches/wine-hotfixes/pending/registry_RRF_RT_REG_SZ-RRF_RT_REG_EXPAND_SZ.patch",
+      "source_claim": "wine-hotfixes/pending/registry_RRF_RT_REG_SZ-RRF_RT_REG_EXPAND_SZ.patch"
+    },
+    {
+      "definition_blob": "b7dc27a75490251bb144199ff36150946c280a50",
+      "definition_line": 2,
+      "definition_path": "patches/ge-pending-secur32-fallback-without-no-shuffle-extensions/definition",
+      "scope": "file",
+      "source": "patches/wine-hotfixes/pending/secur32-fallback-without-no-shuffle-extensions.patch",
+      "source_claim": "wine-hotfixes/pending/secur32-fallback-without-no-shuffle-extensions.patch"
+    },
+    {
+      "definition_blob": "e1347ea7191915c01ac3346324016d9e32736509",
+      "definition_line": 2,
+      "definition_path": "patches/ge-pending-server-Dynamically-relocate-.exes-by-default-too/definition",
+      "scope": "file",
+      "source": "patches/wine-hotfixes/pending/0001-server-Dynamically-relocate-.exes-by-default-too.patch",
+      "source_claim": "wine-hotfixes/pending/0001-server-Dynamically-relocate-.exes-by-default-too.patch"
+    },
+    {
+      "definition_blob": "4b541b659cdf39e44b9d3acece7af9e21a4c74bd",
+      "definition_line": 2,
+      "definition_path": "patches/ge-pending-server-clip-off-desktop-minimized-window-paint/definition",
+      "scope": "file",
+      "source": "patches/wine-hotfixes/pending/server-clip-off-desktop-minimized-window-paint.patch",
+      "source_claim": "wine-hotfixes/pending/server-clip-off-desktop-minimized-window-paint.patch"
+    },
+    {
+      "definition_blob": "e3dd6142e554c3bdf73a3f47b88bd8f93551fefe",
+      "definition_line": 2,
+      "definition_path": "patches/ge-pending-server-dont-touch-freed-handle-table-in-close-handle/definition",
+      "scope": "file",
+      "source": "patches/wine-hotfixes/pending/server-dont-touch-freed-handle-table-in-close-handle.patch",
+      "source_claim": "wine-hotfixes/pending/server-dont-touch-freed-handle-table-in-close-handle.patch"
+    },
+    {
+      "definition_blob": "e9d7e414e403bb82295fbac425f940bbc3a57e5c",
+      "definition_line": 2,
+      "definition_path": "patches/ge-pending-unity_crash_hotfix/definition",
+      "scope": "file",
+      "source": "patches/wine-hotfixes/pending/unity_crash_hotfix.patch",
+      "source_claim": "wine-hotfixes/pending/unity_crash_hotfix.patch"
+    },
+    {
+      "definition_blob": "5f40790a31515666d4072fed4dd5159c48af1b32",
+      "definition_line": 2,
+      "definition_path": "patches/ge-pending-urlmon-pump-thread-user-messages-during-synchronous-bind/definition",
+      "scope": "file",
+      "source": "patches/wine-hotfixes/pending/urlmon-pump-thread-user-messages-during-synchronous-bind.patch",
+      "source_claim": "wine-hotfixes/pending/urlmon-pump-thread-user-messages-during-synchronous-bind.patch"
+    },
+    {
+      "definition_blob": "2cdfc9f917cb7107d4c1781ed24632afda67f60b",
+      "definition_line": 2,
+      "definition_path": "patches/ge-pending-version-GetFileVersionInfoByHandle-stub/definition",
+      "scope": "file",
+      "source": "patches/wine-hotfixes/pending/version-GetFileVersionInfoByHandle-stub.patch",
+      "source_claim": "wine-hotfixes/pending/version-GetFileVersionInfoByHandle-stub.patch"
+    },
+    {
+      "definition_blob": "73a0fe384cac4f2ae4bbf258de3e683acf129593",
+      "definition_line": 2,
+      "definition_path": "patches/ge-pending-win32u-defer-nvidia-wayland-host-instance-destroy/definition",
+      "scope": "file",
+      "source": "patches/wine-hotfixes/pending/win32u-defer-nvidia-wayland-host-instance-destroy.patch",
+      "source_claim": "wine-hotfixes/pending/win32u-defer-nvidia-wayland-host-instance-destroy.patch"
+    },
+    {
+      "definition_blob": "7bee0c372199043e2972ff7dfaca2c4b8d09a87b",
+      "definition_line": 2,
+      "definition_path": "patches/ge-pending-win32u-limit-extra-swapchain-image-to-doom/definition",
+      "scope": "file",
+      "source": "patches/wine-hotfixes/pending/win32u-limit-extra-swapchain-image-to-doom.patch",
+      "source_claim": "wine-hotfixes/pending/win32u-limit-extra-swapchain-image-to-doom.patch"
+    },
+    {
+      "definition_blob": "d503e2a774677a73f4784f261176a11a329ef1af",
+      "definition_line": 2,
+      "definition_path": "patches/ge-pending-win32u-release-images-presented-to-hidden-windows/definition",
+      "scope": "file",
+      "source": "patches/wine-hotfixes/pending/win32u-release-images-presented-to-hidden-windows.patch",
+      "source_claim": "wine-hotfixes/pending/win32u-release-images-presented-to-hidden-windows.patch"
+    },
+    {
+      "definition_blob": "204a9ae1fb939a943f3c0947ecbbfed10430a255",
+      "definition_line": 2,
+      "definition_path": "patches/ge-pending-win32u-report-b8g8r8a8-unorm-surface-format-first/definition",
+      "scope": "file",
+      "source": "patches/wine-hotfixes/pending/win32u-report-b8g8r8a8-unorm-surface-format-first.patch",
+      "source_claim": "wine-hotfixes/pending/win32u-report-b8g8r8a8-unorm-surface-format-first.patch"
+    },
+    {
+      "definition_blob": "0a7c30abdbadfbe21d54a786c936d59ab2fec457",
+      "definition_line": 2,
+      "definition_path": "patches/ge-pending-win32u-share-selected-cursors-across-processes/definition",
+      "scope": "file",
+      "source": "patches/wine-hotfixes/pending/win32u-share-selected-cursors-across-processes.patch",
+      "source_claim": "wine-hotfixes/pending/win32u-share-selected-cursors-across-processes.patch"
+    },
+    {
+      "definition_blob": "9e070124326af8b4ef918d424fe43d19da876ef1",
+      "definition_line": 2,
+      "definition_path": "patches/ge-pending-win32u-use-three-image-present-modes-for-hades-wayland/definition",
+      "scope": "file",
+      "source": "patches/wine-hotfixes/pending/win32u-use-three-image-present-modes-for-hades-wayland.patch",
+      "source_claim": "wine-hotfixes/pending/win32u-use-three-image-present-modes-for-hades-wayland.patch"
+    },
+    {
+      "definition_blob": "f3a6e130315cc103f7ae4efb09244ddc6a863607",
+      "definition_line": 2,
+      "definition_path": "patches/ge-pending-win32u-use-three-image-present-modes-for-path-of-exile/definition",
+      "scope": "file",
+      "source": "patches/wine-hotfixes/pending/win32u-use-three-image-present-modes-for-path-of-exile.patch",
+      "source_claim": "wine-hotfixes/pending/win32u-use-three-image-present-modes-for-path-of-exile.patch"
+    },
+    {
+      "definition_blob": "99fa51ce148c0b11dc4bc076c8fdaffeb6101415",
+      "definition_line": 2,
+      "definition_path": "patches/ge-pending-winebus-diablo-iv-dualsense-edge-identity/definition",
+      "scope": "file",
+      "source": "patches/wine-hotfixes/pending/winebus-diablo-iv-dualsense-edge-identity.patch",
+      "source_claim": "wine-hotfixes/pending/winebus-diablo-iv-dualsense-edge-identity.patch"
+    },
+    {
+      "definition_blob": "d26ab7a8b13d0fa67b010d4a263dd33e77c18946",
+      "definition_line": 2,
+      "definition_path": "patches/ge-pending-winebus-switch-pro-xinput-identity/definition",
+      "scope": "file",
+      "source": "patches/wine-hotfixes/pending/winebus-switch-pro-xinput-identity.patch",
+      "source_claim": "wine-hotfixes/pending/winebus-switch-pro-xinput-identity.patch"
+    },
+    {
+      "definition_blob": "0b8dcfc1dd2e20e21360b81242412430e9964f89",
+      "definition_line": 2,
+      "definition_path": "patches/ge-pending-wined3d-preserve-runtime-opengl-gpu-description/definition",
+      "scope": "file",
+      "source": "patches/wine-hotfixes/pending/wined3d-preserve-runtime-opengl-gpu-description.patch",
+      "source_claim": "wine-hotfixes/pending/wined3d-preserve-runtime-opengl-gpu-description.patch"
+    },
+    {
+      "definition_blob": "d19271d04a58fd14dc00fe7b5c9f18db1945f50c",
+      "definition_line": 2,
+      "definition_path": "patches/ge-pending-winewayland-advertise-openvr-openxr-device-extensions/definition",
+      "scope": "file",
+      "source": "patches/wine-hotfixes/pending/winewayland-advertise-openvr-openxr-device-extensions.patch",
+      "source_claim": "wine-hotfixes/pending/winewayland-advertise-openvr-openxr-device-extensions.patch"
+    },
+    {
+      "definition_blob": "34e86664d01306d3f5833ea1f26be7b5a48161a1",
+      "definition_line": 2,
+      "definition_path": "patches/ge-pending-winex11-handle-unsupported-minimization-on-satellite/definition",
+      "scope": "file",
+      "source": "patches/wine-hotfixes/pending/winex11-handle-unsupported-minimization-on-satellite.patch",
+      "source_claim": "wine-hotfixes/pending/winex11-handle-unsupported-minimization-on-satellite.patch"
+    },
+    {
+      "definition_blob": "965b05bff4f3e2ee37c3b93a825e08b6f0ed5ced",
+      "definition_line": 2,
+      "definition_path": "patches/ge-pending-winex11-keep-forza-background-windows-unmapped-on-wlroots/definition",
+      "scope": "file",
+      "source": "patches/wine-hotfixes/pending/winex11-keep-forza-background-windows-unmapped-on-wlroots.patch",
+      "source_claim": "wine-hotfixes/pending/winex11-keep-forza-background-windows-unmapped-on-wlroots.patch"
+    },
+    {
+      "definition_blob": "ac9566502a22049d104aad20ee3e60df81100b87",
+      "definition_line": 2,
+      "definition_path": "patches/ge-pending-winex11-use-x11-drawables-for-steam-opengl-overlay/definition",
+      "scope": "file",
+      "source": "patches/wine-hotfixes/pending/winex11-use-x11-drawables-for-steam-opengl-overlay.patch",
+      "source_claim": "wine-hotfixes/pending/winex11-use-x11-drawables-for-steam-opengl-overlay.patch"
+    },
+    {
+      "definition_blob": "fb932d0b87068919ff11f3ca6d951ec76be414d3",
+      "definition_line": 2,
+      "definition_path": "patches/ge-pending-ws2_32-validate-connect-address/definition",
+      "scope": "file",
+      "source": "patches/wine-hotfixes/pending/ws2_32-validate-connect-address.patch",
+      "source_claim": "wine-hotfixes/pending/ws2_32-validate-connect-address.patch"
+    },
+    {
+      "definition_blob": "0aa17d1aa9e037206eaa37c180392f30aa87c21b",
+      "definition_line": 2,
+      "definition_path": "patches/ge-proton-HACK-kernelbase-allow-overriding-dlls-for-DLSS-XeSS-/definition",
+      "scope": "file",
+      "source": "patches/proton/0001-HACK-kernelbase-allow-overriding-dlls-for-DLSS-XeSS-.patch",
+      "source_claim": "proton/0001-HACK-kernelbase-allow-overriding-dlls-for-DLSS-XeSS-.patch"
+    },
+    {
+      "definition_blob": "1b3c4d1d8c3ce8617182e7de152b0d42f3a18f21",
+      "definition_line": 2,
+      "definition_path": "patches/ge-proton-HACK-ntdll-add-optiscaler-inection-hack/definition",
+      "scope": "file",
+      "source": "patches/proton/0002-HACK-ntdll-add-optiscaler-inection-hack.patch",
+      "source_claim": "proton/0002-HACK-ntdll-add-optiscaler-inection-hack.patch"
+    },
+    {
+      "definition_blob": "60ff7baa7b258df82624f09add2d556a06be1fce",
+      "definition_line": 2,
+      "definition_path": "patches/ge-proton-build_failure_prevention-add-nls/definition",
+      "scope": "file",
+      "source": "patches/proton/build_failure_prevention-add-nls.patch",
+      "source_claim": "proton/build_failure_prevention-add-nls.patch"
+    },
+    {
+      "definition_blob": "1331872b25abd883594296d100bc43d51c235e47",
+      "definition_line": 2,
+      "definition_path": "patches/ge-proton-fshack-Implement-AMD-FSR-upscaler-for-fullscreen-hac/definition",
+      "scope": "file",
+      "source": "patches/proton/0001-fshack-Implement-AMD-FSR-upscaler-for-fullscreen-hac.patch",
+      "source_claim": "proton/0001-fshack-Implement-AMD-FSR-upscaler-for-fullscreen-hac.patch"
+    },
+    {
+      "definition_blob": "6c850049a3f464696f44d8352955b6dbafc7811e",
+      "definition_line": 2,
+      "definition_path": "patches/ge-proton-ntdll-Implement-IOCTL_SERIAL_GET_DTRRTS-for-serial-dev/definition",
+      "scope": "file",
+      "source": "patches/proton/0001-ntdll-Implement-IOCTL_SERIAL_GET_DTRRTS-for-serial-dev.patch",
+      "source_claim": "proton/0001-ntdll-Implement-IOCTL_SERIAL_GET_DTRRTS-for-serial-dev.patch"
+    },
+    {
+      "definition_blob": "85618d6c809d5a957b37e76e8aa40cca8592e3b8",
+      "definition_line": 2,
+      "definition_path": "patches/ge-proton-ntdll-Only-read-the-kernel-clocksource-for-QPC-at-start-up/definition",
+      "scope": "file",
+      "source": "patches/proton/0002-ntdll-Only-read-the-kernel-clocksource-for-QPC-at-start-up.patch",
+      "source_claim": "proton/0002-ntdll-Only-read-the-kernel-clocksource-for-QPC-at-start-up.patch"
+    },
+    {
+      "definition_blob": "c9caa291de9aa467252dfe29935f17b758fb5693",
+      "definition_line": 2,
+      "definition_path": "patches/ge-proton-ntdll-Read-QueryPerformanceCounter-from-the-TSC-in-us/definition",
+      "scope": "file",
+      "source": "patches/proton/0001-ntdll-Read-QueryPerformanceCounter-from-the-TSC-in-us.patch",
+      "source_claim": "proton/0001-ntdll-Read-QueryPerformanceCounter-from-the-TSC-in-us.patch"
+    },
+    {
+      "definition_blob": "5bef8da22a5a799a3b4b186bfb8e4e2ddd36dfd8",
+      "definition_line": 2,
+      "definition_path": "patches/ge-proton-nv_low_latency_wine/definition",
+      "scope": "file",
+      "source": "patches/proton/83-nv_low_latency_wine.patch",
+      "source_claim": "proton/83-nv_low_latency_wine.patch"
+    },
+    {
+      "definition_blob": "63e00e51230a74ecc8d877ef72aca367e3e8710b",
+      "definition_line": 2,
+      "definition_path": "patches/ge-proton-win32u-Implement-NtGdiDdDDIQueryAdapterInfo-cases/definition",
+      "scope": "file",
+      "source": "patches/proton/0001-win32u-Implement-NtGdiDdDDIQueryAdapterInfo-cases.patch",
+      "source_claim": "proton/0001-win32u-Implement-NtGdiDdDDIQueryAdapterInfo-cases.patch"
+    },
+    {
+      "definition_blob": "67aaf15d30c112463254913a49bbc8a8e912b524",
+      "definition_line": 2,
+      "definition_path": "patches/ge-proton-win32u-add-env-switch-to-disable-wm-decorations/definition",
+      "scope": "file",
+      "source": "patches/proton/0001-win32u-add-env-switch-to-disable-wm-decorations.patch",
+      "source_claim": "proton/0001-win32u-add-env-switch-to-disable-wm-decorations.patch"
+    },
+    {
+      "definition_blob": "841745204b098c9c9397c38fb7bc825df0947552",
+      "definition_line": 2,
+      "definition_path": "patches/ge-proton-wine_host_block_envvar/definition",
+      "scope": "file",
+      "source": "patches/proton/wine_host_block_envvar.patch",
+      "source_claim": "proton/wine_host_block_envvar.patch"
+    },
+    {
+      "definition_blob": "ca93322110c359741b0e479c01409c3225e6b1f5",
+      "definition_line": 2,
+      "definition_path": "patches/ge-proton-winealsa-override-channel-count/definition",
+      "scope": "file",
+      "source": "patches/proton/winealsa-override-channel-count.patch",
+      "source_claim": "proton/winealsa-override-channel-count.patch"
+    },
+    {
+      "definition_blob": "a12fce8cb986a6c016d8b8362f3bd7a4d3b88c3d",
+      "definition_line": 2,
+      "definition_path": "patches/ge-qcap-dshow/definition",
+      "scope": "directory",
+      "source": "patches/wine-hotfixes/qcap-dshow-fixes",
+      "source_claim": "patches/wine-hotfixes/qcap-dshow-fixes/"
+    },
+    {
+      "definition_blob": "9337cd4cb6d1a32eb21d49c10bc9be2f697218d2",
+      "definition_line": 2,
+      "definition_path": "patches/ge-staging-kernel32-debugger/definition",
+      "scope": "directory",
+      "source": "patches/wine-hotfixes/wine-staging/kernel32-Debugger",
+      "source_claim": "patches/wine-hotfixes/wine-staging/kernel32-Debugger/"
+    },
+    {
+      "definition_blob": "5ebe6453b542f79ca3f7946bce2ae9db8e319f18",
+      "definition_line": 2,
+      "definition_path": "patches/ge-staging-ntdll-ext4-case-folder/definition",
+      "scope": "directory",
+      "source": "patches/wine-hotfixes/wine-staging/ntdll-ext4-case-folder",
+      "source_claim": "patches/wine-hotfixes/wine-staging/ntdll-ext4-case-folder/"
+    },
+    {
+      "definition_blob": "34a42e83f431b381ca61d2518416ad1731bae195",
+      "definition_line": 2,
+      "definition_path": "patches/ge-staging-ntdll-hide-wine-exports/definition",
+      "scope": "directory",
+      "source": "patches/wine-hotfixes/wine-staging/ntdll-Hide_Wine_Exports",
+      "source_claim": "patches/wine-hotfixes/wine-staging/ntdll-Hide_Wine_Exports/"
+    },
+    {
+      "definition_blob": "00796eb22762e3e827ff2af0732fd7c064d118b1",
+      "definition_line": 2,
+      "definition_path": "patches/ge-staging-winedevice-default-drivers/definition",
+      "scope": "directory",
+      "source": "patches/wine-hotfixes/wine-staging/winedevice-Default_Drivers",
+      "source_claim": "patches/wine-hotfixes/wine-staging/winedevice-Default_Drivers/"
+    },
+    {
+      "definition_blob": "9eec61b0bb422856b05b2b46fa2c62271c43d77a",
+      "definition_line": 2,
+      "definition_path": "patches/ge-staging-winex11-fixed-scancodes/definition",
+      "scope": "directory",
+      "source": "patches/wine-hotfixes/wine-staging/winex11-Fixed-scancodes",
+      "source_claim": "patches/wine-hotfixes/wine-staging/winex11-Fixed-scancodes/"
+    },
+    {
+      "definition_blob": "9e1327423bfbf04897c0870b566f061797f9984b",
+      "definition_line": 2,
+      "definition_path": "patches/ge-staging-winex11-ime-check-thread-data/definition",
+      "scope": "directory",
+      "source": "patches/wine-hotfixes/wine-staging/winex11-ime-check-thread-data",
+      "source_claim": "patches/wine-hotfixes/wine-staging/winex11-ime-check-thread-data/"
+    },
+    {
+      "definition_blob": "68f2cfe63fad06097da263eb98dffd105a70cb80",
+      "definition_line": 2,
+      "definition_path": "patches/ge-staging-winex11-window-style/definition",
+      "scope": "directory",
+      "source": "patches/wine-hotfixes/wine-staging/winex11-Window_Style",
+      "source_claim": "patches/wine-hotfixes/wine-staging/winex11-Window_Style/"
+    },
+    {
+      "definition_blob": "f374f4fbbef426041c228eea7fa5be6d554b7eb4",
+      "definition_line": 2,
+      "definition_path": "patches/ge-video-rework/definition",
+      "scope": "directory",
+      "source": "patches/ge-video-rework",
+      "source_claim": "patches/ge-video-rework/"
+    },
+    {
+      "definition_blob": "2ac811e78f0a0b99f661e170c415a4ef8313874e",
+      "definition_line": 2,
+      "definition_path": "patches/ge-wineland-child-rendering/definition",
+      "scope": "directory",
+      "source": "patches/wine-hotfixes/wineland-child-rendering",
+      "source_claim": "patches/wine-hotfixes/wineland-child-rendering/"
+    }
+  ],
+  "schema": 3,
+  "series": [
+    {
+      "index": 1,
+      "line": 14,
+      "name": "dpi-hosting-behavior"
+    },
+    {
+      "index": 2,
+      "line": 15,
+      "name": "http-listener-prefix"
+    },
+    {
+      "index": 3,
+      "line": 16,
+      "name": "websocket-handshake"
+    },
+    {
+      "index": 4,
+      "line": 17,
+      "name": "http-opaque-body"
+    },
+    {
+      "index": 5,
+      "line": 18,
+      "name": "websocket-frames"
+    },
+    {
+      "index": 6,
+      "line": 19,
+      "name": "valve-extra-modules"
+    },
+    {
+      "index": 7,
+      "line": 20,
+      "name": "valve-build"
+    },
+    {
+      "index": 8,
+      "line": 21,
+      "name": "valve-common-interfaces"
+    },
+    {
+      "index": 9,
+      "line": 22,
+      "name": "valve-runtime-server"
+    },
+    {
+      "index": 10,
+      "line": 23,
+      "name": "valve-kernel"
+    },
+    {
+      "index": 11,
+      "line": 24,
+      "name": "valve-device-input"
+    },
+    {
+      "index": 12,
+      "line": 25,
+      "name": "valve-native-overrides"
+    },
+    {
+      "index": 13,
+      "line": 26,
+      "name": "valve-graphics-wsi"
+    },
+    {
+      "index": 14,
+      "line": 27,
+      "name": "valve-audio"
+    },
+    {
+      "index": 15,
+      "line": 28,
+      "name": "valve-ddraw"
+    },
+    {
+      "index": 16,
+      "line": 29,
+      "name": "valve-revert"
+    },
+    {
+      "index": 17,
+      "line": 30,
+      "name": "valve-winegstreamer"
+    },
+    {
+      "index": 18,
+      "line": 32,
+      "name": "ge-em-fixups"
+    },
+    {
+      "index": 19,
+      "line": 33,
+      "name": "ge-ds5-haptic"
+    },
+    {
+      "index": 20,
+      "line": 34,
+      "name": "ge-game-assettocorsa-hud"
+    },
+    {
+      "index": 21,
+      "line": 35,
+      "name": "ge-game-pso2_hack"
+    },
+    {
+      "index": 22,
+      "line": 36,
+      "name": "ge-game-vgsoh"
+    },
+    {
+      "index": 23,
+      "line": 37,
+      "name": "ge-game-silence-starcitizen-unsupported-os"
+    },
+    {
+      "index": 24,
+      "line": 38,
+      "name": "ge-game-eac_60101_timeout"
+    },
+    {
+      "index": 25,
+      "line": 39,
+      "name": "ge-game-layered-overlay-wine"
+    },
+    {
+      "index": 26,
+      "line": 40,
+      "name": "ge-game-win32u-Avoid-zero-WM_ACTIVATEAPP-lparam-on-first-for"
+    },
+    {
+      "index": 27,
+      "line": 41,
+      "name": "ge-game-black-desert-keep-fullscreen-on-focus-loss"
+    },
+    {
+      "index": 28,
+      "line": 42,
+      "name": "ge-game-maplestory-spi-stickykeys-filterkeys"
+    },
+    {
+      "index": 29,
+      "line": 43,
+      "name": "ge-game-ai-limit-dx12-compute-shader-fallback"
+    },
+    {
+      "index": 30,
+      "line": 44,
+      "name": "ge-game-max-payne-cpu-detection"
+    },
+    {
+      "index": 31,
+      "line": 45,
+      "name": "ge-game-return-to-krondor-text-bitmap-readback"
+    },
+    {
+      "index": 32,
+      "line": 46,
+      "name": "ge-game-nascar25-protector"
+    },
+    {
+      "index": 33,
+      "line": 47,
+      "name": "ge-game-ace-driverentry-kernel-return-address"
+    },
+    {
+      "index": 34,
+      "line": 48,
+      "name": "ge-game-ace-ntoskrnl-mmcopymemory-stub"
+    },
+    {
+      "index": 35,
+      "line": 49,
+      "name": "ge-game-ace-ntoskrnl-service-key-name"
+    },
+    {
+      "index": 36,
+      "line": 50,
+      "name": "ge-game-ace-ntoskrnl-keep-mdl-section-views-mapped"
+    },
+    {
+      "index": 37,
+      "line": 51,
+      "name": "ge-game-ace-ntoskrnl-psgetcontextthread-thunk"
+    },
+    {
+      "index": 38,
+      "line": 52,
+      "name": "ge-game-ace-wineboot-start-samss-service"
+    },
+    {
+      "index": 39,
+      "line": 53,
+      "name": "ge-qcap-dshow"
+    },
+    {
+      "index": 40,
+      "line": 54,
+      "name": "ge-pending-urlmon-pump-thread-user-messages-during-synchronous-bind"
+    },
+    {
+      "index": 41,
+      "line": 55,
+      "name": "ge-pending-crypt32-pfx-record-machine-keyset-in-prov-info"
+    },
+    {
+      "index": 42,
+      "line": 56,
+      "name": "ge-pending-crypt32-pfx-use-the-container-key-spec"
+    },
+    {
+      "index": 43,
+      "line": 57,
+      "name": "ge-pending-crypt32-reject-ncrypt-only-private-keys"
+    },
+    {
+      "index": 44,
+      "line": 58,
+      "name": "ge-pending-crypt32-wc3-preserve-exclusive-root-and-test-layouts"
+    },
+    {
+      "index": 45,
+      "line": 59,
+      "name": "ge-pending-crypt32-support-sha256-certificate-properties"
+    },
+    {
+      "index": 46,
+      "line": 60,
+      "name": "ge-pending-d2d1-register-tint-effect"
+    },
+    {
+      "index": 47,
+      "line": 61,
+      "name": "ge-pending-d2d1-render-bitmap-sprites-tint-and-layers"
+    },
+    {
+      "index": 48,
+      "line": 62,
+      "name": "ge-pending-d2d1-isolate-target-clip-stacks"
+    },
+    {
+      "index": 49,
+      "line": 63,
+      "name": "ge-pending-version-GetFileVersionInfoByHandle-stub"
+    },
+    {
+      "index": 50,
+      "line": 64,
+      "name": "ge-pending-ws2_32-validate-connect-address"
+    },
+    {
+      "index": 51,
+      "line": 65,
+      "name": "ge-pending-kernel32-refresh-power-status-asynchronously"
+    },
+    {
+      "index": 52,
+      "line": 66,
+      "name": "ge-pending-secur32-fallback-without-no-shuffle-extensions"
+    },
+    {
+      "index": 53,
+      "line": 67,
+      "name": "ge-pending-wined3d-preserve-runtime-opengl-gpu-description"
+    },
+    {
+      "index": 54,
+      "line": 68,
+      "name": "ge-pending-winex11-use-x11-drawables-for-steam-opengl-overlay"
+    },
+    {
+      "index": 55,
+      "line": 71,
+      "name": "ge-pending-server-clip-off-desktop-minimized-window-paint"
+    },
+    {
+      "index": 56,
+      "line": 72,
+      "name": "ge-pending-win32u-share-selected-cursors-across-processes"
+    },
+    {
+      "index": 57,
+      "line": 74,
+      "name": "ge-pending-win32u-use-three-image-present-modes-for-hades-wayland"
+    },
+    {
+      "index": 58,
+      "line": 75,
+      "name": "ge-pending-win32u-use-three-image-present-modes-for-path-of-exile"
+    },
+    {
+      "index": 59,
+      "line": 76,
+      "name": "ge-pending-ntdll-retry-native-view-allocation-with-effective-range"
+    },
+    {
+      "index": 60,
+      "line": 77,
+      "name": "ge-pending-ntdll-keep-nvidia-dlss-address-range-free"
+    },
+    {
+      "index": 61,
+      "line": 78,
+      "name": "ge-pending-ntdll-remove-redundant-packed-split-lock"
+    },
+    {
+      "index": 62,
+      "line": 79,
+      "name": "ge-pending-ntdll-block-apcs-until-process-exit-state-is-set"
+    },
+    {
+      "index": 63,
+      "line": 80,
+      "name": "ge-pending-server-dont-touch-freed-handle-table-in-close-handle"
+    },
+    {
+      "index": 64,
+      "line": 81,
+      "name": "ge-pending-ntdll-keep-builtin-amd-ags-ahead-of-version-heuristic"
+    },
+    {
+      "index": 65,
+      "line": 82,
+      "name": "ge-pending-unity_crash_hotfix"
+    },
+    {
+      "index": 66,
+      "line": 83,
+      "name": "ge-llvm-libc-0001-ntdll-Ask-the-kernel-for-the-thread-ID-on-Linux"
+    },
+    {
+      "index": 67,
+      "line": 84,
+      "name": "ge-llvm-libc-0002-loader-Do-not-warn-when-the-interpreter-has-no-_r_de"
+    },
+    {
+      "index": 68,
+      "line": 85,
+      "name": "ge-pending-registry_RRF_RT_REG_SZ-RRF_RT_REG_EXPAND_SZ"
+    },
+    {
+      "index": 69,
+      "line": 86,
+      "name": "ge-pending-HACK-kernel32-Spoof-GetProcAddress-of-KiUserApcDispa"
+    },
+    {
+      "index": 70,
+      "line": 87,
+      "name": "ge-proton-wineopenxr-sources"
+    },
+    {
+      "index": 71,
+      "line": 88,
+      "name": "ge-pending-decouple-wineopenxr-from-steamvr-and-integrate-it-in"
+    },
+    {
+      "index": 72,
+      "line": 89,
+      "name": "ge-pending-server-Dynamically-relocate-.exes-by-default-too"
+    },
+    {
+      "index": 73,
+      "line": 90,
+      "name": "ge-pending-ntdll-allow-disabling-executable-ASLR"
+    },
+    {
+      "index": 74,
+      "line": 91,
+      "name": "ge-proton-winealsa-override-channel-count"
+    },
+    {
+      "index": 75,
+      "line": 92,
+      "name": "ge-proton-fshack-Implement-AMD-FSR-upscaler-for-fullscreen-hac"
+    },
+    {
+      "index": 76,
+      "line": 93,
+      "name": "ge-proton-win32u-Implement-NtGdiDdDDIQueryAdapterInfo-cases"
+    },
+    {
+      "index": 77,
+      "line": 95,
+      "name": "ge-proton-build_failure_prevention-add-nls"
+    },
+    {
+      "index": 78,
+      "line": 96,
+      "name": "ge-proton-win32u-add-env-switch-to-disable-wm-decorations"
+    },
+    {
+      "index": 79,
+      "line": 97,
+      "name": "ge-proton-wine_host_block_envvar"
+    },
+    {
+      "index": 80,
+      "line": 98,
+      "name": "ge-proton-HACK-kernelbase-allow-overriding-dlls-for-DLSS-XeSS-"
+    },
+    {
+      "index": 81,
+      "line": 99,
+      "name": "ge-proton-HACK-ntdll-add-optiscaler-inection-hack"
+    },
+    {
+      "index": 82,
+      "line": 100,
+      "name": "ge-proton-ntdll-Read-QueryPerformanceCounter-from-the-TSC-in-us"
+    },
+    {
+      "index": 83,
+      "line": 101,
+      "name": "ge-proton-ntdll-Only-read-the-kernel-clocksource-for-QPC-at-start-up"
+    },
+    {
+      "index": 84,
+      "line": 102,
+      "name": "ge-proton-ntdll-Implement-IOCTL_SERIAL_GET_DTRRTS-for-serial-dev"
+    },
+    {
+      "index": 85,
+      "line": 103,
+      "name": "ge-staging-winedevice-default-drivers"
+    },
+    {
+      "index": 86,
+      "line": 104,
+      "name": "ge-staging-ntdll-hide-wine-exports"
+    },
+    {
+      "index": 87,
+      "line": 105,
+      "name": "ge-staging-kernel32-debugger"
+    },
+    {
+      "index": 88,
+      "line": 106,
+      "name": "ge-staging-ntdll-ext4-case-folder"
+    },
+    {
+      "index": 89,
+      "line": 107,
+      "name": "ge-staging-winex11-window-style"
+    },
+    {
+      "index": 90,
+      "line": 109,
+      "name": "ge-staging-winex11-fixed-scancodes"
+    },
+    {
+      "index": 91,
+      "line": 112,
+      "name": "ge-pending-ntdll-srwlock-skip-needless-shared-release-wake"
+    },
+    {
+      "index": 92,
+      "line": 113,
+      "name": "ge-pending-ntdll-take-in-flight-alert-when-wait-on-address-times-out"
+    },
+    {
+      "index": 93,
+      "line": 114,
+      "name": "ge-pending-ntdll-run-purple-agent-in-new-wow64-mode"
+    },
+    {
+      "index": 94,
+      "line": 115,
+      "name": "ge-pending-cmd-make-choice-timeout-work-on-console-input"
+    },
+    {
+      "index": 95,
+      "line": 117,
+      "name": "ge-pending-win32u-report-b8g8r8a8-unorm-surface-format-first"
+    },
+    {
+      "index": 96,
+      "line": 119,
+      "name": "ge-pending-win32u-defer-nvidia-wayland-host-instance-destroy"
+    },
+    {
+      "index": 97,
+      "line": 128,
+      "name": "ge-bluetooth-le-0008-ntoskrnl.exe-Drop-pending-relation-updates-for-remov"
+    },
+    {
+      "index": 98,
+      "line": 144,
+      "name": "valve-hack-winegstreamer"
+    },
+    {
+      "index": 99,
+      "line": 146,
+      "name": "valve-windows-media-speech"
+    },
+    {
+      "index": 100,
+      "line": 147,
+      "name": "valve-windows-media-speech-2"
+    },
+    {
+      "index": 101,
+      "line": 148,
+      "name": "valve-d3dx10"
+    },
+    {
+      "index": 102,
+      "line": 150,
+      "name": "valve-misc-22"
+    },
+    {
+      "index": 103,
+      "line": 151,
+      "name": "valve-misc-6"
+    },
+    {
+      "index": 104,
+      "line": 152,
+      "name": "ge-video-rework"
+    },
+    {
+      "index": 105,
+      "line": 153,
+      "name": "ge-wine-wayland"
+    },
+    {
+      "index": 106,
+      "line": 154,
+      "name": "ge-wineland-child-rendering"
+    }
+  ],
   "series_blob": "ef23c1d7996cc2fe9cbbc2e966bab671c475cf77",
   "wine_commit": "970db1881e1d5924d58f68cccac453587b149c75",
   "wine_patch_count": 863

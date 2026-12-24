@@ -17,8 +17,14 @@
 
 ## 適用経路
 
-**標準経路での指定を確認できず**（設定の静的確認）。
+**標準経路での指定を確認できず**（設定の静的確認：直接指定・同一 blob の主ラベル。移植元記述は下記補足）。
 - 固定 Wine コミットの patches/ 配下に同一 blob はない。別の版や上流で同等の変更が入っているかは未確認。
+- 補足（移植元の明示記述）: **Wine 移植先候補が有効系列に登録（同等性未判定）**。主ラベルとは別の根拠。
+  - [`patches/ge-pending-win32u-defer-nvidia-wayland-host-instance-destroy/definition`:2](https://github.com/CaskPort/wine/blob/970db1881e1d5924d58f68cccac453587b149c75/patches/ge-pending-win32u-defer-nvidia-wayland-host-instance-destroy/definition#L2) （元ファイルの明示記述: `wine-hotfixes/pending/win32u-defer-nvidia-wayland-host-instance-destroy.patch`、Git blob `73a0fe384cac4f2ae4bbf258de3e683acf129593`）。
+    - 固定 Wine の [series.conf:119](https://github.com/CaskPort/wine/blob/970db1881e1d5924d58f68cccac453587b149c75/patches/series.conf#L119) に登録（有効行の順番 96、静的な設定）。
+    - 移植先系列の直下候補（個別 hunk の対応は未判定）:
+      - [`patches/ge-pending-win32u-defer-nvidia-wayland-host-instance-destroy/0001-win32u-defer-nvidia-wayland-host-instance-destroy.patch`](https://github.com/CaskPort/wine/blob/970db1881e1d5924d58f68cccac453587b149c75/patches/ge-pending-win32u-defer-nvidia-wayland-host-instance-destroy/0001-win32u-defer-nvidia-wayland-host-instance-destroy.patch) （Git blob `6a98a185a23175b7c7cbae3c387d5fdd1be75fb6`）。
+- 差分・機能同等性は未判定。系列登録は適用成功・ビルド・動作を保証しない。
 
 ## 差分の範囲
 

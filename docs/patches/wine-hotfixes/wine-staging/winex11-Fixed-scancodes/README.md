@@ -17,16 +17,20 @@ X11 のキーボードレイアウト・スキャンコードと winecfg の入�
 - Proton 側は直接適用せず、Wine ピンの同一 blob を指定: 3 件
 - 標準経路での指定を確認できず: 6 件
 
+### 移植先の補足（主ラベルとは別集計）
+
+- Wine 移植先候補が有効系列に登録（同等性未判定）: 6 件
+
 ## 直下のパッチ
 
 | パッチ | 設定上の適用経路 | ファイル | hunk |
 | --- | --- | ---: | ---: |
-| [`0001-winecfg-Move-input-config-options-to-a-dedicated-tab.patch`](0001-winecfg-Move-input-config-options-to-a-dedicated-tab.md) | 標準経路での指定を確認できず | 8 | 18 |
+| [`0001-winecfg-Move-input-config-options-to-a-dedicated-tab.patch`](0001-winecfg-Move-input-config-options-to-a-dedicated-tab.md) | 標準経路での指定を確認できず / Wine 移植先候補が有効系列に登録（同等性未判定） | 8 | 18 |
 | [`0002-winex11-Always-create-the-HKCU-configuration-registr.patch`](0002-winex11-Always-create-the-HKCU-configuration-registr.md) | Proton 側は直接適用せず、Wine ピンの同一 blob を指定 | 1 | 3 |
-| [`0003-winex11-Write-supported-keyboard-layout-list-in-regi.patch`](0003-winex11-Write-supported-keyboard-layout-list-in-regi.md) | 標準経路での指定を確認できず | 3 | 4 |
+| [`0003-winex11-Write-supported-keyboard-layout-list-in-regi.patch`](0003-winex11-Write-supported-keyboard-layout-list-in-regi.md) | 標準経路での指定を確認できず / Wine 移植先候補が有効系列に登録（同等性未判定） | 3 | 4 |
 | [`0004-winecfg-Add-a-keyboard-layout-selection-config-optio.patch`](0004-winecfg-Add-a-keyboard-layout-selection-config-optio.md) | Proton 側は直接適用せず、Wine ピンの同一 blob を指定 | 3 | 7 |
-| [`0005-winex11-Use-the-user-configured-keyboard-layout-if-a.patch`](0005-winex11-Use-the-user-configured-keyboard-layout-if-a.md) | 標準経路での指定を確認できず | 3 | 10 |
+| [`0005-winex11-Use-the-user-configured-keyboard-layout-if-a.patch`](0005-winex11-Use-the-user-configured-keyboard-layout-if-a.md) | 標準経路での指定を確認できず / Wine 移植先候補が有効系列に登録（同等性未判定） | 3 | 10 |
 | [`0006-winecfg-Add-a-keyboard-scancode-detection-toggle-opt.patch`](0006-winecfg-Add-a-keyboard-scancode-detection-toggle-opt.md) | Proton 側は直接適用せず、Wine ピンの同一 blob を指定 | 3 | 5 |
-| [`0007-winex11-Use-scancode-high-bit-to-set-KEYEVENTF_EXTEN.patch`](0007-winex11-Use-scancode-high-bit-to-set-KEYEVENTF_EXTEN.md) | 標準経路での指定を確認できず | 1 | 3 |
-| [`0008-winex11-Support-fixed-X11-keycode-to-scancode-conver.patch`](0008-winex11-Support-fixed-X11-keycode-to-scancode-conver.md) | 標準経路での指定を確認できず | 3 | 6 |
-| [`0009-winex11-Disable-keyboard-scancode-auto-detection-by-.patch`](0009-winex11-Disable-keyboard-scancode-auto-detection-by-.md) | 標準経路での指定を確認できず | 2 | 2 |
+| [`0007-winex11-Use-scancode-high-bit-to-set-KEYEVENTF_EXTEN.patch`](0007-winex11-Use-scancode-high-bit-to-set-KEYEVENTF_EXTEN.md) | 標準経路での指定を確認できず / Wine 移植先候補が有効系列に登録（同等性未判定） | 1 | 3 |
+| [`0008-winex11-Support-fixed-X11-keycode-to-scancode-conver.patch`](0008-winex11-Support-fixed-X11-keycode-to-scancode-conver.md) | 標準経路での指定を確認できず / Wine 移植先候補が有効系列に登録（同等性未判定） | 3 | 6 |
+| [`0009-winex11-Disable-keyboard-scancode-auto-detection-by-.patch`](0009-winex11-Disable-keyboard-scancode-auto-detection-by-.md) | 標準経路での指定を確認できず / Wine 移植先候補が有効系列に登録（同等性未判定） | 2 | 2 |

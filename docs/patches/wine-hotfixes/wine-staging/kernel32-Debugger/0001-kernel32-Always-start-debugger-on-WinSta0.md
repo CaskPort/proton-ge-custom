@@ -17,8 +17,14 @@
 
 ## 適用経路
 
-**標準経路での指定を確認できず**（設定の静的確認）。
+**標準経路での指定を確認できず**（設定の静的確認：直接指定・同一 blob の主ラベル。移植元記述は下記補足）。
 - 固定 Wine コミットの patches/ 配下に同一 blob はない。別の版や上流で同等の変更が入っているかは未確認。
+- 補足（移植元の明示記述）: **Wine 移植先候補が有効系列に登録（同等性未判定）**。主ラベルとは別の根拠。
+  - [`patches/ge-staging-kernel32-debugger/definition`:2](https://github.com/CaskPort/wine/blob/970db1881e1d5924d58f68cccac453587b149c75/patches/ge-staging-kernel32-debugger/definition#L2) （元ディレクトリの明示記述: `patches/wine-hotfixes/wine-staging/kernel32-Debugger/`、Git blob `9337cd4cb6d1a32eb21d49c10bc9be2f697218d2`）。
+    - 固定 Wine の [series.conf:105](https://github.com/CaskPort/wine/blob/970db1881e1d5924d58f68cccac453587b149c75/patches/series.conf#L105) に登録（有効行の順番 87、静的な設定）。
+    - 同名の直下候補（名前と系列の根拠であり同等性の証明ではない）:
+      - [`patches/ge-staging-kernel32-debugger/0001-kernel32-Always-start-debugger-on-WinSta0.patch`](https://github.com/CaskPort/wine/blob/970db1881e1d5924d58f68cccac453587b149c75/patches/ge-staging-kernel32-debugger/0001-kernel32-Always-start-debugger-on-WinSta0.patch) （Git blob `edcc06b8c186ec92130bc78d156c8b9110be6b0e`）。
+- 差分・機能同等性は未判定。系列登録は適用成功・ビルド・動作を保証しない。
 
 ## 差分の範囲
 
