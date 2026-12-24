@@ -1,0 +1,66 @@
+name: Proton 17 pinned sync offline verification
+on:
+  push:
+    branches: [dot/diag-proton17-offline-ci]
+    paths: [.github/workflows/proton17-offline-ci.yml]
+permissions:
+  contents: read
+concurrency:
+  group: proton17-offline-ci
+  cancel-in-progress: false
+jobs:
+  fixture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - name: Verify exact draft source and read-only diagnostic scope
+        run: |
+          set -euo pipefail
+          [[ "$GITHUB_REPOSITORY" == CaskPort/proton-ge-custom &&
+             "$GITHUB_REPOSITORY_ID" == 1389971584 &&
+             "$GITHUB_EVENT_NAME" == push && "$GITHUB_REF_NAME" == dot/diag-proton17-offline-ci &&
+             "$GITHUB_RUN_ATTEMPT" == 1 && "$RUNNER_ENVIRONMENT" == github-hosted &&
+             "$(git rev-parse HEAD)" == "$GITHUB_SHA" &&
+             "$(git show -s --format=%P HEAD)" == 72533bf7e494c85cb56b414aac4f535a3eb98f76 &&
+             "$(git rev-parse HEAD^1^{tree})" == 03b142c0cff0fec5900ffb72caeec797214ead33 ]]
+          [[ "$(git rev-parse HEAD:.github/workflows/upstream-sync.yml)" == cd22dd46721b34f1d3985b5fe10c00b66eb546b8 ]]
+          [[ "$(git rev-parse HEAD:scripts/upstream-sync.py)" == 19d792a4fe033b59c7dc82005432e34bd5c66b9d ]]
+          [[ "$(git rev-parse HEAD:tests/test_upstream_sync.py)" == a69bceed351c286ed4d62057e738a2c36493db4a ]]
+          [[ "$(git rev-parse HEAD:docs/SYNC.md)" == e892546836b566b988131c152f371fc780c934a0 ]]
+          [[ "$(git diff --name-status --no-renames HEAD^ HEAD)" == $'A\t.github/workflows/proton17-offline-ci.yml' ]]
+      - name: Ensure fixture dependencies only
+        run: |
+          set -euo pipefail
+          if ! /usr/bin/python3 -c 'import yaml'; then
+            sudo apt-get -o Acquire::Retries=1 update -qq
+            sudo apt-get install -y --no-install-recommends python3-yaml
+          fi
+          /usr/bin/python3 -c 'import yaml; print("PyYAML",yaml.__version__)'
+      - name: Run actual sync shell and Python steps with local remotes and fake gh
+        run: |
+          set -euo pipefail
+          mkdir -m 700 "$RUNNER_TEMP/fixture-home" "$RUNNER_TEMP/results"
+          git --version | tee "$RUNNER_TEMP/results/versions.txt"
+          /usr/bin/python3 --version | tee -a "$RUNNER_TEMP/results/versions.txt"
+          /usr/bin/python3 -c 'import yaml; print("PyYAML",yaml.__version__)' | tee -a "$RUNNER_TEMP/results/versions.txt"
+          printf 'source=%s\nsource_tree=%s\n' "$(git rev-parse HEAD^1)" "$(git rev-parse HEAD^1^{tree})" > "$RUNNER_TEMP/results/source.txt"
+          # No GitHub token in the test process. The fixture itself sets only
+          # GITHUB_TOKEN=fake and prepends its fake gh; Git file transport only.
+          env -i PATH=/usr/bin:/bin HOME="$RUNNER_TEMP/fixture-home" LC_ALL=C.UTF-8 \
+            GIT_CONFIG_NOSYSTEM=1 GIT_ALLOW_PROTOCOL=file PYTHONDONTWRITEBYTECODE=1 \
+            timeout --kill-after=5s 240s /usr/bin/python3 tests/test_upstream_sync.py | tee "$RUNNER_TEMP/results/offline.txt"
+          grep -Fx 'PASS 87 workflow runs' "$RUNNER_TEMP/results/offline.txt"
+          [[ "$(grep -c '^receive-pack rejected contested create: 0000000000000000000000000000000000000000 ' "$RUNNER_TEMP/results/offline.txt")" == 2 ]]
+          echo PROTON17_EXACT_OFFLINE_RUNS_PASS | tee "$RUNNER_TEMP/results/gate.txt"
+          echo '87 exact workflow runs passed against local fixture remotes. Hosted runner validated; live GitHub write permissions and production sync NOT_RUN.' >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: proton17-offline-evidence-${{ github.run_id }}
+          path: ${{ runner.temp }}/results/
+          if-no-files-found: warn
+          retention-days: 7
