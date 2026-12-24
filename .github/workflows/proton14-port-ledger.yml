@@ -25,8 +25,8 @@ jobs:
              "$RUNNER_ENVIRONMENT" == github-hosted && "$GITHUB_EVENT_NAME" == push &&
              "$GITHUB_RUN_ATTEMPT" == 1 && "$GITHUB_REF_NAME" == dot/diag-proton14-port-ledger &&
              "$(git rev-parse HEAD)" == "$GITHUB_SHA" &&
-             "$(git show -s --format=%P HEAD)" == 39c9ba9b8541cbcc28975bd93ad58931cc5c9c05 &&
-             "$(git rev-parse HEAD^1^{tree})" == cc8887963cd2953b65b835100bbe13d14a2bd829 ]]
+             "$(git show -s --format=%P HEAD)" == 1cc6e1964218fae129fe9d17798a7d81fffa7325 &&
+             "$(git rev-parse HEAD^1^{tree})" == 82319ac779c5d3ce030328582230845371979c95 ]]
           [[ "$(git diff --name-only HEAD^ HEAD)" == .github/workflows/proton14-port-ledger.yml ]]
           # The source baseline is not necessarily a direct ancestor of the
           # documentation draft. Fetch the exact public commits, never a branch.
@@ -62,9 +62,10 @@ jobs:
       - name: Test and regenerate from exact pinned public source without applying patches
         run: |
           set -euo pipefail
+          git -C .diag-wine-pin rev-parse HEAD HEAD^{tree} HEAD:patches/series.conf
           [[ "$(git -C .diag-wine-pin rev-parse HEAD)" == 970db1881e1d5924d58f68cccac453587b149c75 &&
              "$(git -C .diag-wine-pin rev-parse HEAD^{tree})" == 21043b0be1348555a85cd8f6d04441fff0926cfc &&
-             "$(git -C .diag-wine-pin rev-parse HEAD:patches/series.conf)" == ef23c1d7996cc2e966bab671c475cf77 ]]
+             "$(git -C .diag-wine-pin rev-parse HEAD:patches/series.conf)" == ef23c1d7996cc2fe9cbbc2e966bab671c475cf77 ]]
           mkdir -m 700 "$RUNNER_TEMP/catalog-home"
           out="$RUNNER_TEMP/catalog-evidence"
           env -i PATH=/usr/bin:/bin HOME="$RUNNER_TEMP/catalog-home" LC_ALL=C.UTF-8 GIT_CONFIG_NOSYSTEM=1 \
