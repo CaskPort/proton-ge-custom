@@ -1,0 +1,273 @@
+name: Proton 18 clean product verification (protected SDK)
+on:
+  push:
+    branches: [dot/diag-proton18-registry-build]
+    paths: [.github/workflows/proton18-clean-product-build.yml]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: proton18-clean-product-build
+  cancel-in-progress: false
+env:
+  PRODUCT_COMMIT: db0423602c57f72b0f4543104abb45cd6e339310
+  PRODUCT_TREE: 4c931df443b352efd2ae9bc4b7fd92dab426a50d
+  WINE_COMMIT: 70b71981bd278d4c381f8ac3d8164d90e22bc3cb
+  WINE_TREE: 15583c1935fa81a89c5c08a2e1cabc30f1497528
+  BUILD_NAME: clean-proton18-external-build
+jobs:
+  redist:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 360
+    steps:
+      - name: Begin isolated build budget
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$GITHUB_REPOSITORY" == CaskPort/proton-ge-custom &&
+             "$GITHUB_EVENT_NAME" == push && "$GITHUB_REF_NAME" == dot/diag-proton18-registry-build &&
+             "$RUNNER_ENVIRONMENT" == github-hosted && "$GITHUB_RUN_ATTEMPT" == 1 &&
+             "$PRODUCT_COMMIT" =~ ^[a-f0-9]{40}$ ]]
+          printf 'PROTON18_JOB_EPOCH=%s\n' "$(date +%s)" >> "$GITHUB_ENV"
+      - name: Cleanup disk space using existing verified build procedure
+        uses: endersonmenezes/free-disk-space@v3
+        with:
+          remove_android: true
+          remove_dotnet: true
+          remove_haskell: true
+          remove_tool_cache: true
+          remove_codeql: true
+          remove_docker_images: true
+          remove_swap: true
+          remove_packages: |
+            azure-cli google-cloud-cli google-chrome-stable firefox microsoft-edge-stable
+            postgresql* mysql* php* temurin-* *llvm* clang* mono-devel powershell dotnet-sdk-*
+          remove_folders: |
+            /usr/share/swift /usr/share/miniconda /usr/local/lib/node_modules
+            /usr/local/share/chromium /usr/local/share/powershell /usr/local/julia*
+            /usr/local/aws-cli /usr/local/aws-sam-cli /usr/share/gradle /usr/share/az*
+            /usr/local/.ghcup
+      - name: Prepare host
+        run: sudo apt update && sudo apt-get install -y ccache fontforge-nox
+      - name: Checkout exact independent product source at original build path
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ env.PRODUCT_COMMIT }}
+          fetch-depth: 0
+          submodules: false
+          persist-credentials: false
+      - name: Verify exact product scope and existing diagnostic helper bytes
+        shell: bash
+        run: |
+          set -euo pipefail
+          workflow_parent=b61126eaa0e8bf1560d72e7b111eebb5c9fae2e1
+          base=75e2e7034c24f4adb83a5dd49e279a46ee2e76c9
+          [[ "$(git rev-parse HEAD)" == "$PRODUCT_COMMIT" && "$(git rev-parse HEAD^{tree})" == "$PRODUCT_TREE" &&
+             "$(git show -s --format=%P HEAD)" == "$base" && "$(git rev-parse "$base^{tree}")" == b77bd8063e1db3bd4dbacde8d60895c9a0cbc74b &&
+             "$(git show -s --format=%P "$GITHUB_SHA")" == "$workflow_parent" &&
+             "$(git rev-parse "$workflow_parent^{tree}")" == f0871f3861eb28e9c2032b2b32d2846e097019d9 &&
+             "$(git rev-parse HEAD:wine)" == "$WINE_COMMIT" ]]
+          git diff --name-status --no-renames "$workflow_parent" "$GITHUB_SHA" | cmp - <(printf 'A\t.github/workflows/proton18-clean-product-build.yml\n')
+          git diff --name-status --no-renames "$base" HEAD | cmp - <(printf 'A\tdocs/proton-external-build-repair.md\nA\tpatches/proton-ds5-haptic/0211-mmdevapi-remove-shadowed-sony-audioendpoint-helpers.patch\nM\tpatches/protonprep-valve-staging.sh\nA\tpatches/vrclient/0002-vrclient-omit-inactive-jsoncpp-amalgamation-includes.patch\nM\tproton\nA\tscripts/tests/test_d3d8_policy.py\nM\twine\n')
+          [[ "$(git rev-parse HEAD:default_pfx.py)" == 6c3df876881f245dfeb73f0a536ce1e9cd5ee246 &&
+             "$(git rev-parse HEAD:.github/workflows/_job_build.yml)" == bb1eeb2e9700646164c75131764c36bac8cb86c9 &&
+             "$(git rev-parse HEAD:proton)" == c03c7609e98db2f1c3af43f9e8a81f9d3e509a49 &&
+             "$(git rev-parse HEAD:patches/protonprep-valve-staging.sh)" == 35bf09520dcce719a0e223c0035055a04bb069f7 ]]
+          # Only untracked container witness helpers are copied into the source
+          # mount. Host helpers and inventory remain outside the product tree.
+          mkdir "$RUNNER_TEMP/clean-ci"
+          while read -r blob path location; do
+            [[ "$(git rev-parse "$workflow_parent:$path")" == "$blob" ]]
+            if [[ "$location" == container ]]; then
+              [[ -z "$(git ls-files -- "$path")" && ! -e "$path" && ! -L "$path" ]]
+              target="$path"; mkdir -p "$(dirname "$target")"
+            else
+              target="$RUNNER_TEMP/clean-ci/$(basename "$path")"
+            fi
+            git show "$workflow_parent:$path" > "$target"
+            [[ "$(git hash-object "$target")" == "$blob" ]]
+          done <<'PINS'
+          d1ac6209e515f87f2516d457d5cc2b71226398e6 scripts/ci/proton18-secure-engine.sh host
+          4bf56e10d1bf9aacac7103f0a885131f60e30619 scripts/ci/proton18-prep-gate.sh host
+          0ad753424738aeb30615d4520cd486e71e4e50b3 scripts/ci/proton18-xrandr-preflight.sh host
+          5147c730efc35eecd9e98b53579bb82d27fa08cb scripts/ci/proton-smoke-build-excerpt.py host
+          8c9bd6d18d8a0e3c6a3cbd16df8537b575d04721 scripts/ci/proton18-container-quiesce.sh host
+          6c0db2e584b047a920f586e17ac02a17e961cb24 scripts/ci/proton18-redist-assets.py host
+          9951b19303f460a7da6aa97838640cf2be0b16ef scripts/ci/proton18-redist-verify.py host
+          5879e9e3bfc50a35f13120c00d51f0d5ed9dd9c9 scripts/ci/proton18-budget.mk container
+          fea4b5a75c17777e6a4f71b156a2127c4dd387b6 scripts/ci/proton18-cache-witness.sh container
+          cf6f85f9754fbacba6947bda4228b953d48b8136 scripts/ci/proton18-secure-build-gate.sh container
+          0c20631fd840c86f879a4123922fdf1046ff97f5 scripts/ci/proton18-secure-socket-gate.c container
+          PINS
+          git diff --quiet HEAD --
+          python3 scripts/tests/test_d3d8_policy.py
+          python3 - <<'PY'
+          import json,os,pathlib
+          result={key:os.environ[key] for key in ("PRODUCT_COMMIT","PRODUCT_TREE","WINE_COMMIT","WINE_TREE","BUILD_NAME","GITHUB_SHA","GITHUB_RUN_ID","GITHUB_RUN_ATTEMPT")}
+          pathlib.Path(os.environ["RUNNER_TEMP"],"clean-source-seal.json").write_text(json.dumps(result,sort_keys=True,indent=2)+"\n")
+          PY
+      - name: Establish verified protected Docker engine
+        id: secure-engine
+        run: bash "$RUNNER_TEMP/clean-ci/proton18-secure-engine.sh" "$RUNNER_TEMP/proton18-secure-engine.txt"
+      - name: Strict full combined product preparation
+        id: prep
+        shell: bash
+        run: |
+          set -euo pipefail
+          git submodule update --init --filter=tree:0 --recursive
+          [[ "$(git -C wine rev-parse HEAD)" == "$WINE_COMMIT" &&
+             "$(git -C wine rev-parse HEAD^{tree})" == "$WINE_TREE" &&
+             "$(git -C wine rev-parse HEAD:patches/valve-graphics-wsi/0001-valve-graphics-wsi.patch)" == 2347a430b9f6394a437b4a4a03676ba2cc3a9081 &&
+             "$(git -C wine rev-parse HEAD:patches/valve-graphics-wsi/0002-valve-graphics-wsi-preserve-disabled-raw-button-build.patch)" == 64820e0996c50fcc85e5846c789e3185d33dc73e ]]
+          bash "$RUNNER_TEMP/clean-ci/proton18-prep-gate.sh"
+          git -C wine apply --check -R patches/valve-build/0005-valve-makedep-use-arch-module-output-name.patch
+          git -C wine apply --check -R ../patches/proton-ds5-haptic/0211-mmdevapi-remove-shadowed-sony-audioendpoint-helpers.patch
+          git apply --check -R patches/vrclient/0002-vrclient-omit-inactive-jsoncpp-amalgamation-includes.patch
+          grep -Fxq '        module_name = arch_module_name( module, arch );' wine/tools/makedep.c
+          ! grep -E '^ *case XI_RawButton(Press|Release):' wine/dlls/winex11.drv/mouse.c
+          [[ "$(git hash-object default_pfx.py)" == 6c3df876881f245dfeb73f0a536ce1e9cd5ee246 && "$(git hash-object proton)" == c03c7609e98db2f1c3af43f9e8a81f9d3e509a49 ]]
+          patch -Np1 -i ./.github/patches/0001-build-strip-binaries-early.patch
+          mkdir ./build
+      - name: Configure exact SDK for newly built product
+        working-directory: ./build
+        shell: bash
+        run: |
+          set -euo pipefail
+          name="proton18-diag-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          ../configure.sh --build-name="$BUILD_NAME" --container-engine=docker --docker-opts " --name=$name --label=io.caskport.proton18.run=$name" --proton-sdk-image=registry.gitlab.steamos.cloud/proton/steamrt4/sdk/x86_64@sha256:6c1789cad862fd8ed9d46d71bbf8752bb7cb2336ab5e9680c0f0e3e7c88d77f1
+      - name: Verify protected socket routes in actual configured Steam SDK
+        id: secure-socket
+        working-directory: ./build
+        shell: bash
+        run: |
+          set -euo pipefail
+          raw="$(mktemp "$RUNNER_TEMP/proton18-secure-gate.XXXXXX")"
+          trap 'rm -f -- "$raw"' EXIT
+          set +e
+          timeout --kill-after=15s 180s make -f Makefile -f ../scripts/ci/proton18-budget.mk proton18-secure-socket-witness 2>&1 | tee "$raw"
+          status=${PIPESTATUS[0]}
+          set -e
+          receipt="$RUNNER_TEMP/proton18-secure-gate.txt"
+          grep -E '^(CONTAINER_APPARMOR docker-default enforce|SOCKET_SECURITY_GATE bits=(32|64) route=(libc|direct|socketcall) family=(unix|alg) type=(plain|cloexec) errno=[0-9]+ result=(pass|fail)|SECURE_BUILD_GATE PASS)$' "$raw" > "$receipt" || true
+          bash "$RUNNER_TEMP/clean-ci/proton18-container-quiesce.sh" "proton18-diag-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          [[ "$status" == 0 ]]
+          grep -Fxq 'CONTAINER_APPARMOR docker-default enforce' "$receipt"
+          grep -Fxq 'SECURE_BUILD_GATE PASS' "$receipt"
+          [[ "$(grep -c '^SOCKET_SECURITY_GATE .* result=pass$' "$receipt")" == 15 ]]
+          ! grep -q ' result=fail$' "$receipt"
+      - name: Restore previously verified compiler cache within same diagnostic-ref scope
+        id: ccache-restore
+        uses: actions/cache/restore@v4
+        with:
+          path: ~/.ccache
+          key: ccache-proton-${{ github.run_id }}
+          restore-keys: |
+            ccache-proton-51973939368
+      - name: Validate xrandr archive and exact compiler cache witness
+        working-directory: ./build
+        shell: bash
+        env:
+          MATCHED_CACHE: ${{ steps.ccache-restore.outputs.cache-matched-key }}
+        run: |
+          set -euo pipefail
+          [[ "$MATCHED_CACHE" == ccache-proton-51973939368 ]]
+          test -d "$HOME/.ccache"
+          bash "$RUNNER_TEMP/clean-ci/proton18-xrandr-preflight.sh"
+          timeout --kill-after=15s 120s make -f Makefile -f ../scripts/ci/proton18-budget.mk proton18-cache-witness
+          bash "$RUNNER_TEMP/clean-ci/proton18-container-quiesce.sh" "proton18-diag-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+      - name: Build fresh redist using ordinary product default prefix recipe
+        id: make-redist
+        working-directory: ./build
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ ! -v PROTON_DEFAULT_PFX_DIAGNOSTIC ]]
+          elapsed=$(( $(date +%s) - PROTON18_JOB_EPOCH ))
+          budget=$(( 340 * 60 - elapsed ))
+          (( budget <= 330 * 60 )) || budget=$((330 * 60))
+          (( budget > 0 )) || exit 1
+          raw="$(mktemp "$RUNNER_TEMP/proton-smoke-make.XXXXXX")"
+          trap 'rm -f -- "$raw"' EXIT
+          set +e
+          timeout --kill-after=30s "${budget}s" make -j"$(nproc)" redist 2>&1 | tee "$raw"
+          status=${PIPESTATUS[0]}
+          set -e
+          if (( status != 0 )); then
+            python3 "$RUNNER_TEMP/clean-ci/proton-smoke-build-excerpt.py" "$raw" > "$RUNNER_TEMP/proton-smoke-make-excerpt.txt" || true
+          fi
+          exit "$status"
+      - name: Quiesce exact run-owned container
+        id: clean-quiet
+        if: always() && steps.prep.outcome == 'success'
+        run: bash "$RUNNER_TEMP/clean-ci/proton18-container-quiesce.sh" "proton18-diag-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+      - name: Verify newly assembled asset contract and source seal
+        id: assets
+        if: steps.make-redist.outcome == 'success' && steps.clean-quiet.outcome == 'success'
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$(git rev-parse HEAD)" == "$PRODUCT_COMMIT" && "$(git hash-object default_pfx.py)" == 6c3df876881f245dfeb73f0a536ce1e9cd5ee246 ]]
+          python3 - <<'PY'
+          import importlib.util,json,os,pathlib
+          temp=pathlib.Path(os.environ["RUNNER_TEMP"])
+          spec=importlib.util.spec_from_file_location("assets",temp/"clean-ci/proton18-redist-assets.py")
+          a=importlib.util.module_from_spec(spec);spec.loader.exec_module(a)
+          product=pathlib.Path("build",os.environ["BUILD_NAME"]).resolve(strict=True)
+          data=a.inventory(product)
+          try:
+              data["core"]=a.v.inspect_product(product,"c03c7609e98db2f1c3af43f9e8a81f9d3e509a49")
+          except ValueError as exc:
+              data["core_error"]=str(exc)[:200]
+          (temp/"proton18-built-assets.json").write_text(json.dumps(data,sort_keys=True,indent=2)+"\n")
+          assert not data["missing_or_invalid_default"] and not data["missing_or_invalid_feature"] and "core" in data
+          assert all(r["match"] for r in data["rows"] if r["condition"]=="not-built")
+          print("CLEAN_PRODUCT_ASSETS_PASS",len(data["rows"]))
+          PY
+      - name: Upload bounded source/security/preparation/asset receipts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: proton18-clean-product-evidence-${{ github.run_attempt }}
+          retention-days: 7
+          if-no-files-found: warn
+          path: |
+            ${{ runner.temp }}/proton18-secure-engine.txt
+            ${{ runner.temp }}/proton18-secure-gate.txt
+            ${{ runner.temp }}/proton18-prep-summary.txt
+            ${{ runner.temp }}/proton-smoke-make-excerpt.txt
+      - name: Upload exact product source seal
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: proton18-clean-source-seal-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/clean-source-seal.json
+          retention-days: 7
+          if-no-files-found: warn
+      - name: Upload new clean staged asset receipt
+        if: always() && steps.assets.outcome != 'skipped'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: proton18-clean-built-assets-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/proton18-built-assets.json
+          retention-days: 7
+          if-no-files-found: error
+      - name: Save compiler cache only after exact container quiescence
+        if: always() && steps.ccache-restore.outcome == 'success' && steps.clean-quiet.outcome == 'success'
+        uses: actions/cache/save@v4
+        with:
+          path: ~/.ccache
+          key: ${{ steps.ccache-restore.outputs.cache-primary-key }}
+      - name: Upload newly built redist archive
+        if: steps.make-redist.outcome == 'success' && steps.clean-quiet.outcome == 'success' && steps.assets.outcome == 'success'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: clean-proton18-external-build.tar.gz
+          path: ./build/clean-proton18-external-build.tar.gz
+          if-no-files-found: error
+      - name: Upload newly built redist checksum
+        if: steps.make-redist.outcome == 'success' && steps.clean-quiet.outcome == 'success' && steps.assets.outcome == 'success'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: clean-proton18-external-build.sha512sum
+          path: ./build/clean-proton18-external-build.sha512sum
+          if-no-files-found: error
