@@ -1,0 +1,37 @@
+{
+  "archive": {
+    "id": 17927446699,
+    "inner_sha512": "6a8df84ad1942704a9b9736097f2e3c75c2f531f8f993e6e329b66381dead507dd01cdb1618128f00962adb0fa44eb98d1e499d99d486097d53398a0bd5f2aa7",
+    "sha256": "aa0f199f3184720c6e74b1fca967e5ac38b400b67e5910e60b9bf4e891f3dfa7",
+    "size": 586696236
+  },
+  "build_evidence": {
+    "id": 17927710788,
+    "sha256": "231f6d06317430fe9563b270d8e3843842b7dc8154f935ea1dc6f7ef79c2a692",
+    "size": 857
+  },
+  "checksum": {
+    "id": 17927567105,
+    "sha256": "0b0f9510ffcb529e3fd0407d3a0f3fa749e987814d99755a367c767f4295d819",
+    "size": 321
+  },
+  "conclusion": "success",
+  "head_sha": "db0423602c57f72b0f4543104abb45cd6e339310",
+  "product_tree": "4c931df443b352efd2ae9bc4b7fd92dab426a50d",
+  "run_attempt": 1,
+  "run_id": 51983033252,
+  "source_seal": {
+    "id": 17927014401,
+    "sha256": "5267c9225b3bd5809aadd40677efc5267d21342582ffa266d77ec3e078dc5d58",
+    "size": 431
+  },
+  "stage_assets": {
+    "id": 17927084016,
+    "sha256": "37f8c73360430fe22909584f0efb3d27187aad363c3fea0d949942916a30c840",
+    "size": 5352
+  },
+  "wine_commit": "70b71981bd278d4c381f8ac3d8164d90e22bc3cb",
+  "wine_tree": "15583c1935fa81a89c5c08a2e1cabc30f1497528",
+  "workflow_head_sha": "a9312f671cb2caf87ba7bb83613631e15cdd6f10",
+  "workflow_tree": "327811acbfdac03a7e4273d3ef536281b1e0f637"
+}
