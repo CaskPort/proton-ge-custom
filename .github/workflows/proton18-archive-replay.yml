@@ -22,17 +22,18 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          parent=1781ceb22eb1309fab689caf40adbf0f2377970c
+          parent=936494dab47fc57964411195a20f7a860be56b47
           [[ "$GITHUB_REPOSITORY" == CaskPort/proton-ge-custom && "$GITHUB_EVENT_NAME" == push &&
              "$GITHUB_REF_NAME" == dot/diag-proton18-registry-build && "$RUNNER_ENVIRONMENT" == github-hosted &&
              "$GITHUB_RUN_ATTEMPT" == 1 && "$(git rev-parse HEAD)" == "$GITHUB_SHA" &&
              "$(git show -s --format=%P HEAD)" == "$parent" &&
-             "$(git rev-parse "$parent^{tree}")" == 35b5e912fbe48a3ce40a0734f1a5e16f779bb19d ]]
+             "$(git rev-parse "$parent^{tree}")" == 922e98f063aa7d4a1ab34e7f18e1a75d81137cd4 ]]
           git diff --name-status --no-renames "$parent" HEAD > "$RUNNER_TEMP/replay-scope"
-          printf 'A\t.github/workflows/proton18-archive-replay.yml\nA\tscripts/ci/proton18-archive-replay.sh\nA\tscripts/ci/proton18-replay-unpack.py\nA\tscripts/tests/test_proton18_replay_unpack.py\n' | cmp - "$RUNNER_TEMP/replay-scope"
-          [[ "$(git rev-parse HEAD:scripts/ci/proton18-archive-replay.sh)" == b35ee68f9a95ddb12475237011e6dd91580a803e ]]
-          [[ "$(git rev-parse HEAD:scripts/ci/proton18-replay-unpack.py)" == 9c1aa3822eb06df5f587cdcaedc5d77c13740cf8 ]]
-          [[ "$(git rev-parse HEAD:scripts/tests/test_proton18_replay_unpack.py)" == f7f7f4f80e60b03ea3f51facda8940cf7002d249 ]]
+          printf 'M\t.github/workflows/proton18-archive-replay.yml\nM\tscripts/ci/proton18-archive-replay.sh\nM\tscripts/ci/proton18-replay-unpack.py\nA\tscripts/ci/proton18-socket-probe.c\nM\tscripts/tests/test_proton18_replay_unpack.py\n' | cmp - "$RUNNER_TEMP/replay-scope"
+          [[ "$(git rev-parse HEAD:scripts/ci/proton18-archive-replay.sh)" == aa9410816d2c7eb41c4f9b546f2fe382ca82307d ]]
+          [[ "$(git rev-parse HEAD:scripts/ci/proton18-replay-unpack.py)" == 05d67c65ebc22c5046d51dd512379aabcb526277 ]]
+          [[ "$(git rev-parse HEAD:scripts/tests/test_proton18_replay_unpack.py)" == d202400d1998f5ebd31597947a424998bda586db ]]
+          [[ "$(git rev-parse HEAD:scripts/ci/proton18-socket-probe.c)" == 6d9ff0a28bec1f8d6a2372c2f8e97960a9a4fa78 ]]
           python3 scripts/tests/test_proton18_replay_unpack.py
           bash -n scripts/ci/proton18-archive-replay.sh
       - name: Acquire and verify exact failed-runtime archives
@@ -53,12 +54,12 @@ jobs:
           root="$RUNNER_TEMP/verified/files"
           out="$RUNNER_TEMP/replay"
           mkdir -p "$out"
-          sdk=registry.gitlab.steamos.cloud/proton/steamrt4/sdk/x86_64:4.0.20260714.251823-0
+          sdk=registry.gitlab.steamos.cloud/proton/steamrt4/sdk/x86_64@sha256:6c1789cad862fd8ed9d46d71bbf8752bb7cb2336ab5e9680c0f0e3e7c88d77f1
           docker pull "$sdk"
           docker image inspect --format '{{json .RepoDigests}}' "$sdk" > "$out/sdk-image.txt"
           # Actual SDK tag/default Docker security profile, with isolated HOME.
           # The replay is not the original build environment; no host home is mounted.
-          for mode in baseline trace; do
+          for mode in interpose trace; do
             name="proton18-diag-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
             set +e
             timeout --kill-after=10s 180s docker run --rm --name "$name" --label "io.caskport.proton18.run=$name" \
@@ -70,9 +71,10 @@ jobs:
             echo "SDK_CONTAINER_EXIT $mode $status" >> "$out/sdk-image.txt"
             bash scripts/ci/proton18-container-quiesce.sh "$name"
           done
+          # Previous hosted baseline succeeded; preserve its receipt and only repeat tracing.
           # Same verified runtime and independent fresh prefix; hosted environment is not SDK.
           command -v strace || { sudo apt-get update && sudo apt-get install -y strace; }
-          for mode in baseline trace; do
+          for mode in trace; do
             set +e
             env -i PATH=/usr/bin:/bin USER=runner /bin/bash scripts/ci/proton18-archive-replay.sh "$mode" "$root" "$out/host-$mode" "$GITHUB_WORKSPACE"
             status=$?
@@ -97,3 +99,5 @@ jobs:
             ${{ runner.temp }}/replay/*/status.txt
             ${{ runner.temp }}/replay/*/excerpt.txt
             ${{ runner.temp }}/replay/*/trace-summary.txt
+            ${{ runner.temp }}/replay/*/native-socket.txt
+            ${{ runner.temp }}/replay/*/interpose-summary.txt

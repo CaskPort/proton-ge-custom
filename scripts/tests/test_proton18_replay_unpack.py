@@ -47,22 +47,50 @@ with tempfile.TemporaryDirectory() as directory:
     process(1,uid+1,"S",runtime/"bin/wine",marker) # foreign UID untouched
     process(2,uid,"Z",None,b"") # dead process ignored
     process(3,uid,"S","/usr/bin/bash",b"WINEPREFIX=/different\0")
-    assert u.scan_prefix_processes(proc,prefix,runtime,uid)==(0,0)
+    assert u.scan_prefix_processes(proc,prefix,runtime,uid)==(0,0,0)
     process(4,uid,"S","/usr/bin/other",marker+b"\0SECRET=not-retained")
-    assert u.scan_prefix_processes(proc,prefix,runtime,uid)==(1,0)
+    assert u.scan_prefix_processes(proc,prefix,runtime,uid)==(1,0,0)
     process(5,uid,"S",runtime/"bin/wineserver",b"",True)
-    assert u.scan_prefix_processes(proc,prefix,runtime,uid)==(2,0)
+    assert u.scan_prefix_processes(proc,prefix,runtime,uid)==(2,0,0)
     process(6,uid,"S","/usr/bin/other",b"",True)
-    assert u.scan_prefix_processes(proc,prefix,runtime,uid)==(2,1)
+    assert u.scan_prefix_processes(proc,prefix,runtime,uid)==(2,1,0)
+    # Same PID/starttime preexisting opaque is distinguishable from a new
+    # opaque PID or PID reuse, and never overrides a positive exact match.
+    def stat(pid,start):
+        (proc/str(pid)/"stat").write_text(f"{pid} (opaque) S "+" ".join(["0"]*18+[str(start)])+"\n")
+    stat(4,100);stat(5,101);stat(6,102)
+    before=u.snapshot_identities(proc)
+    assert u.scan_prefix_processes(proc,prefix,runtime,uid,before)==(2,0,1)
+    stat(6,103)
+    assert u.scan_prefix_processes(proc,prefix,runtime,uid,before)==(2,1,0)
     shutil.rmtree(proc/"4");shutil.rmtree(proc/"5");shutil.rmtree(proc/"6")
-    assert u.scan_prefix_processes(proc,prefix,runtime,uid)==(0,0)
+    assert u.scan_prefix_processes(proc,prefix,runtime,uid)==(0,0,0)
     (d/"raw.log").write_bytes(b"wine: socket : Function not implemented\nSECRET=no-log\n")
-    (d/"syscall.42").write_text('socket(AF_UNIX, SOCK_STREAM|SOCK_CLOEXEC, 0) = -1 ENOSYS (Function not implemented)\nconnect(5, {sun_path="/private-secret"}, 100) = -1 ECONNREFUSED\n')
+    (d/"syscall.42").write_text('[  41] [00007fabcdef] socket(AF_UNIX, SOCK_STREAM|SOCK_CLOEXEC, 0) = -1 ENOSYS (Function not implemented)\n > /path/libc.so.6(socket+0x10)[0xabc]\n > /path/ntdll.so(server_connect+0x11)[0xabc]\nconnect(5, {sun_path="/private-secret"}, 100) = -1 ECONNREFUSED\n')
     u.summarize_trace(d)
     summary=(d/"trace-summary.txt").read_text()
     assert 'TRACE_WINE_SOCKET_ENOSYS yes' in summary and 'socket AF_UNIX SOCK_STREAM|SOCK_CLOEXEC 0 ENOSYS' in summary
     assert 'connect ECONNREFUSED' in summary and 'secret' not in summary.lower() and '42' not in summary
+    assert 'TRACE_ENOSYS_NR 41' in summary and 'STACK_MODULE libc.so.6' in summary and 'STACK_MODULE ntdll.so' in summary and '/path/' not in summary
     (d/"raw.log").write_bytes(b"noise wine: socket : Function not implemented\n")
     u.summarize_trace(d)
     assert "TRACE_WINE_SOCKET_ENOSYS no" in (d/"trace-summary.txt").read_text()
 print("7 additional synthetic process absence/foreign UID/live/unknown and bounded trace marker controls passed")
+
+# Compile the exact diagnostic interposer and inject an ENOSYS-returning
+# next implementation. The original return/errno must remain unchanged even
+# when the direct syscall produces a different result.
+import subprocess, os
+with tempfile.TemporaryDirectory() as directory:
+    d=pathlib.Path(directory)
+    native=d/"native";probe=d/"probe.so";fake=d/"fake.so"
+    src=root/"proton18-socket-probe.c"
+    subprocess.run(["cc","-Wall","-Wextra","-Werror",str(src),"-o",str(native)],check=True)
+    subprocess.run(["cc","-Wall","-Wextra","-Werror","-DINTERPOSE","-shared","-fPIC",str(src),"-ldl","-o",str(probe)],check=True)
+    (d/"fake.c").write_text("#include <errno.h>\nint socket(int a,int b,int c){(void)a;(void)b;(void)c;errno=ENOSYS;return -1;}\n")
+    subprocess.run(["cc","-shared","-fPIC",str(d/"fake.c"),"-o",str(fake)],check=True)
+    run=subprocess.run([str(native)],env=dict(os.environ,LD_PRELOAD=f"{probe}:{fake}"),capture_output=True,text=True,check=True)
+    assert "NATIVE_SOCKET flags=plain route=libc errno=38" in run.stdout,run
+    assert "NATIVE_SOCKET flags=cloexec route=libc errno=38" in run.stdout,run
+    assert "SOCKET_INTERPOSE bits=" in run.stderr and "original=38" in run.stderr,run
+print("Native interposer preserves injected ENOSYS; opaque PID reuse and syscall-number/stack filters passed")

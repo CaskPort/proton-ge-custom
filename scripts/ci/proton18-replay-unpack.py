@@ -113,53 +113,84 @@ def verify(bundle, receipt, extracted, expected, outer, evidence_outer):
     print("Archive members",m["members"],"regular",m["regular_members"],"symlink",m["symlink_members"])
     return m
 
-def scan_prefix_processes(proc, prefix, runtime, uid):
-    """Only same-UID live processes; summarize counts, never PID/env/path."""
-    live=unknown=0
+def identity(path):
+    # /proc stat field 22, after the final ')' which may occur in comm.
+    fields=(path/"stat").read_text().rsplit(")",1)[1].split()
+    return (path.name,fields[19])
+
+def snapshot_identities(proc):
+    result=set()
+    for path in proc.iterdir():
+        if path.name.isdecimal():
+            try:result.add(identity(path))
+            except (OSError,IndexError,ValueError):continue
+    return result
+
+def scan_prefix_processes(proc, prefix, runtime, uid, before=frozenset()):
+    """Preexisting PID+starttime is not a new replay descendant; never ignore an exact match."""
+    live=unknown=preexisting=0
     runtime=Path(runtime).resolve()
     env_marker=b"WINEPREFIX="+os.fsencode(prefix)
     for path in proc.iterdir():
-        if not path.name.isdecimal():
-            continue
+        if not path.name.isdecimal():continue
         try:
             status=(path/"status").read_text(errors="replace")
             ids=re.search(r"(?m)^Uid:\s+(\d+)\s+(\d+)",status)
             state=re.search(r"(?m)^State:\s+(\S)",status)
-            if not ids or uid not in (int(ids[1]),int(ids[2])) or (state and state[1] in ("Z","X")):
-                continue
-            # Do not retain or output procfs details. A live exact runtime
-            # executable is sufficient, independently of prefix env access.
+            if not ids or uid not in (int(ids[1]),int(ids[2])) or (state and state[1] in ("Z","X")):continue
             exe_raw=os.readlink(path/"exe")
             exe=Path(exe_raw.removesuffix(" (deleted)"))
-            runtime_match=exe.is_absolute() and exe.is_relative_to(runtime)
-            if runtime_match:
-                live+=1
-                continue
+            if exe.is_absolute() and exe.is_relative_to(runtime):
+                live+=1;continue
             if env_marker in (path/"environ").read_bytes().split(b"\0"):
                 live+=1
-        except (FileNotFoundError,ProcessLookupError):
-            # Normal exit race; if still live and same UID, cannot prove absence.
+        except OSError:
+            # An exiting process may vanish while inspected. Otherwise use
+            # PID + kernel starttime, never PID alone, to classify preexisting
+            # opaque processes. A new opaque process still blocks replay.
             try:
                 status=(path/"status").read_text(errors="replace")
                 ids=re.search(r"(?m)^Uid:\s+(\d+)\s+(\d+)",status)
                 state=re.search(r"(?m)^State:\s+(\S)",status)
-                if ids and uid in (int(ids[1]),int(ids[2])) and not (state and state[1] in ("Z","X")):
-                    unknown+=1
-            except (FileNotFoundError,ProcessLookupError):
-                pass
+                if ids and uid not in (int(ids[1]),int(ids[2])):continue
+                if state and state[1] in ("Z","X"):continue
+            except (FileNotFoundError,ProcessLookupError):continue
             except OSError:
-                unknown+=1
-        except OSError:
-            # Refuse to proceed if a potentially relevant process cannot be inspected.
+                try:
+                    if path.stat().st_uid!=uid:continue
+                except (FileNotFoundError,ProcessLookupError):continue
+                except OSError:pass
+            try:
+                if identity(path) in before:preexisting+=1;continue
+            except (FileNotFoundError,ProcessLookupError):
+                if not path.exists():continue
+            except (OSError,IndexError,ValueError):pass
             unknown+=1
-    return live,unknown
+    return live,unknown,preexisting
 
 def summarize_trace(directory):
     marker=b"wine: socket : Function not implemented"
     raw=(directory/"raw.log").read_bytes()
-    found=collections.Counter()
+    found=collections.Counter(); contexts=collections.Counter()
     for path in directory.glob("syscall.*"):
+        current=False
         for line in path.read_text(errors="replace").splitlines():
+            # strace -n / -i prefixes are bounded bracket fields; never emit IP.
+            prefixes=re.findall(r"^\s*(?:\[([^\]]+)\])",line)
+            nr=None
+            while line.lstrip().startswith("[") and (p:=re.match(r"^\s*\[([^\]]+)\]\s*",line)):
+                token=p[1].strip()
+                if token.isdecimal() and len(token)<=6:nr=token
+                if not re.fullmatch(r"[0-9a-fA-F ?]+",token):break
+                line=line[p.end():]
+            if line.lstrip().startswith(">"):
+                if current:
+                    for module in ("ntdll.so","libc.so.6","wine","wineserver"):
+                        if re.search(r"/"+re.escape(module)+r"(?:\(|\s|$)",line):contexts[("STACK_MODULE",module)]+=1;break
+                continue
+            current=False
+            m=re.search(r"runs in (32|64) bit mode",line)
+            if m:contexts[("TRACE_ABI_BITS",m[1])]+=1
             err=re.search(r"= -1 ([A-Z][A-Z0-9_]+)\b",line)
             call=re.match(r"^(socket|socketpair|socketcall|connect|bind|listen|accept|accept4|getsockopt|setsockopt|sendmsg|recvmsg|shutdown)\(",line)
             if not (err and call): continue
@@ -168,22 +199,29 @@ def summarize_trace(directory):
             args=re.match(r"^(?:socket|socketpair)\(((?:AF|PF)_[A-Z0-9_]+|\d+),\s*(SOCK_[A-Z0-9_]+(?:\|SOCK_[A-Z0-9_]+)*|\d+),\s*(IPPROTO_[A-Z0-9_]+|\d+)(?:,|\))",line)
             if args: fields=(call[1],*args.groups(),err[1])
             found[fields]+=1
+            if call[1] in ("socket","socketcall","socketpair") and err[1]=="ENOSYS":
+                current=True
+                if nr is not None:contexts[("TRACE_ENOSYS_NR",nr)]+=1
     with (directory/"trace-summary.txt").open("w") as f:
         print("TRACE_FILES",len(list(directory.glob("syscall.*"))),file=f)
         print("TRACE_WINE_SOCKET_ENOSYS","yes" if marker in raw.splitlines() else "no",file=f)
         for fields,n in sorted(found.items())[:100]:print("TRACE_ERRNO",*fields,"count",n,file=f)
+        for fields,n in sorted(contexts.items())[:50]:print(*fields,"count",n,file=f)
 
 if __name__=="__main__":
     if len(sys.argv)>1 and sys.argv[1]=="--trace-summary":
         summarize_trace(Path(sys.argv[2]));sys.exit(0)
+    if len(sys.argv)>1 and sys.argv[1]=="--snapshot-proc":
+        Path(sys.argv[2]).write_text(json.dumps(sorted(snapshot_identities(Path("/proc")))));sys.exit(0)
     if len(sys.argv)>1 and sys.argv[1]=="--check-quiescence":
-        prefix,runtime=sys.argv[2:]
+        prefix,runtime,snapshot=sys.argv[2:]
+        before={tuple(pair) for pair in json.loads(Path(snapshot).read_text())}
         # Two bounded passes after kill/wait to catch exit races.
-        first=scan_prefix_processes(Path("/proc"),prefix,runtime,os.getuid())
+        first=scan_prefix_processes(Path("/proc"),prefix,runtime,os.getuid(),before)
         time.sleep(.1)
-        second=scan_prefix_processes(Path("/proc"),prefix,runtime,os.getuid())
-        live,unknown=max(first[0],second[0]),max(first[1],second[1])
-        print("PREFIX_PROC_QUIESCENCE",f"live={live}",f"unknown={unknown}")
+        second=scan_prefix_processes(Path("/proc"),prefix,runtime,os.getuid(),before)
+        live,unknown,preexisting=(max(first[i],second[i]) for i in range(3))
+        print("PREFIX_PROC_QUIESCENCE",f"live={live}",f"unknown={unknown}",f"preexisting_opaque={preexisting}")
         sys.exit(1 if live or unknown else 0)
     p=argparse.ArgumentParser()
     p.add_argument("bundle",type=Path);p.add_argument("receipt",type=Path);p.add_argument("extracted",type=Path)
