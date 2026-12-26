@@ -26,7 +26,7 @@ on:
 jobs:
   proton:
     name: Build ${{ inputs.name }}
-    runs-on: ubuntu-latest
+    runs-on: ${{ inputs.diagnostic_redist && 'ubuntu-26.04' || 'ubuntu-latest' }}
     timeout-minutes: ${{ inputs.wine_compile_sweep && 150 || 360 }}
     steps:
       - name: Begin diagnostic job budget
@@ -57,13 +57,14 @@ jobs:
         run: sudo apt update && sudo apt-get install -y ccache fontforge-nox
 
       - name: Restore cache
-        id: ccache-restore
+        id: ccache-restore-normal
+        if: ${{ !inputs.diagnostic_redist }}
         uses: actions/cache/restore@v4
         with:
           path: ~/.ccache
           key: ccache-proton-${{ github.run_id }}
           restore-keys: |
-            ${{ inputs.diagnostic_redist && 'ccache-proton-51606153953' || 'ccache-proton' }}
+            ccache-proton
 
       - name: Checkout
         uses: actions/checkout@v6
@@ -72,6 +73,12 @@ jobs:
           fetch-tags: true
           submodules: false
           persist-credentials: ${{ !inputs.smoke_failure_excerpt }}
+
+      - name: Establish previously verified protected Docker engine
+        id: secure-engine
+        if: inputs.diagnostic_redist
+        shell: bash
+        run: bash scripts/ci/proton18-secure-engine.sh "$RUNNER_TEMP/proton18-secure-engine.txt"
 
       - name: Patch
         id: prep
@@ -112,8 +119,52 @@ jobs:
             # split values starting "--". A leading space preserves both
             # Docker assignments via the separate-argument form.
             args+=(--docker-opts " --name=$name --label=io.caskport.proton18.run=$name")
+            args+=(--proton-sdk-image=registry.gitlab.steamos.cloud/proton/steamrt4/sdk/x86_64@sha256:6c1789cad862fd8ed9d46d71bbf8752bb7cb2336ab5e9680c0f0e3e7c88d77f1)
           fi
           ../configure.sh --build-name=${{ inputs.name }} --container-engine=docker "${args[@]}"
+
+      - name: Verify protected socket routes in actual configured Steam SDK
+        id: secure-socket
+        if: inputs.diagnostic_redist
+        shell: bash
+        working-directory: ./build
+        run: |
+          set -euo pipefail
+          raw="$(mktemp "$RUNNER_TEMP/proton18-secure-gate.XXXXXX")"
+          trap 'rm -f -- "$raw"' EXIT
+          set +e
+          timeout --kill-after=15s 180s make -f Makefile -f ../scripts/ci/proton18-budget.mk proton18-secure-socket-witness 2>&1 | tee "$raw"
+          status=${PIPESTATUS[0]}
+          set -e
+          receipt="$RUNNER_TEMP/proton18-secure-gate.txt"
+          grep -E '^(CONTAINER_APPARMOR docker-default enforce|SOCKET_SECURITY_GATE bits=(32|64) route=(libc|direct|socketcall) family=(unix|alg) type=(plain|cloexec) errno=[0-9]+ result=(pass|fail)|SECURE_BUILD_GATE PASS)$' "$raw" > "$receipt" || true
+          bash ../scripts/ci/proton18-container-quiesce.sh "proton18-diag-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          [[ "$status" == 0 ]]
+          grep -Fxq 'CONTAINER_APPARMOR docker-default enforce' "$receipt"
+          grep -Fxq 'SECURE_BUILD_GATE PASS' "$receipt"
+          [[ "$(grep -c '^SOCKET_SECURITY_GATE .* result=pass$' "$receipt")" == 15 ]]
+          ! grep -q ' result=fail$' "$receipt"
+
+      - name: Upload bounded protected-engine and socket receipts
+        if: always() && inputs.diagnostic_redist && steps.secure-engine.outcome != 'skipped'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: proton18-full-build-security-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/proton18-secure-engine.txt
+            ${{ runner.temp }}/proton18-secure-gate.txt
+          retention-days: 3
+          if-no-files-found: warn
+
+      - name: Restore exact diagnostic build cache
+        id: ccache-restore
+        if: inputs.diagnostic_redist
+        uses: actions/cache/restore@v4
+        with:
+          path: ~/.ccache
+          key: ccache-proton-${{ github.run_id }}
+          restore-keys: |
+            ccache-proton-51955897061
 
       - name: Validate xrandr archive via configured Make target
         if: inputs.diagnostic_redist
@@ -122,6 +173,7 @@ jobs:
         run: bash ../scripts/ci/proton18-xrandr-preflight.sh
 
       - name: Verify restored cache in configured Steam SDK
+        id: ccache-witness
         if: inputs.diagnostic_redist
         shell: bash
         working-directory: ./build
@@ -129,7 +181,7 @@ jobs:
           MATCHED_CACHE: ${{ steps.ccache-restore.outputs.cache-matched-key }}
         run: |
           set -euo pipefail
-          [[ "$MATCHED_CACHE" == ccache-proton-51606153953 ]]
+          [[ "$MATCHED_CACHE" == ccache-proton-51955897061 ]]
           test -d "$HOME/.ccache"
           du -sh "$HOME/.ccache"
           timeout --kill-after=15s 120s make -f Makefile -f ../scripts/ci/proton18-budget.mk proton18-cache-witness
@@ -245,11 +297,11 @@ jobs:
 
       - name: Save cache
         id: ccache-save
-        if: always() && (!inputs.diagnostic_redist || steps.redist-quiesce.outcome == 'success')
+        if: always() && (!inputs.diagnostic_redist || (steps.redist-quiesce.outcome == 'success' && steps.ccache-witness.outcome == 'success'))
         uses: actions/cache/save@v4
         with:
           path: ~/.ccache
-          key: ${{ steps.ccache-restore.outputs.cache-primary-key }}
+          key: ${{ inputs.diagnostic_redist && steps.ccache-restore.outputs.cache-primary-key || steps.ccache-restore-normal.outputs.cache-primary-key }}
 
       - name: Upload artifact ${{ inputs.name }}.tar.gz
         if: ${{ !inputs.wine_compile_sweep }}
