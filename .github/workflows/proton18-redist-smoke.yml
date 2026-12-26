@@ -12,28 +12,28 @@ concurrency:
 jobs:
   smoke:
     runs-on: ubuntu-26.04
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           fetch-depth: 2
           persist-credentials: false
-      - name: Scope exact successful repair source parent and local synthetic controls
+      - name: Scope exact red runtime receipt parent and console witness controls
         shell: bash
         run: |
           set -euo pipefail
-          parent=c1ed2438d9ce60cf9140e45dd0a19bffec97b50a
+          parent=3b5120450f4b08417dfeb046b35aaf91a682ba8f
           [[ "$GITHUB_REPOSITORY" == CaskPort/proton-ge-custom && "$GITHUB_EVENT_NAME" == push &&
              "$GITHUB_REF_NAME" == dot/diag-proton18-registry-build && "$RUNNER_ENVIRONMENT" == github-hosted &&
              "$GITHUB_RUN_ATTEMPT" == 1 && "$(git rev-parse HEAD)" == "$GITHUB_SHA" &&
              "$(git show -s --format=%P HEAD)" == "$parent" &&
-             "$(git rev-parse "$parent^{tree}")" == 5b3fa38a8050f71916baaf2e2fce2ec5871228b7 ]]
+             "$(git rev-parse "$parent^{tree}")" == 84c46974188b6c87f1b3e93bc23dfd956684dc0b ]]
           git diff --name-status --no-renames "$parent" HEAD > "$RUNNER_TEMP/redist-scope"
-          printf 'M\t.github/workflows/proton18-redist-smoke.yml\nM\tscripts/ci/proton18-redist-smoke.sh\nM\tscripts/ci/proton18-redist-source.json\nA\tscripts/ci/proton18-redist-stage-proof.py\nM\tscripts/ci/proton18-redist-verify.py\nM\tscripts/tests/test_proton18_redist_failure_excerpt.py\nA\tscripts/tests/test_proton18_redist_stage_proof.py\n' | cmp - "$RUNNER_TEMP/redist-scope"
+          printf 'M\t.github/workflows/proton18-redist-smoke.yml\nM\tscripts/ci/proton18-redist-pe.c\nM\tscripts/ci/proton18-redist-smoke.sh\nM\tscripts/tests/test_proton18_redist_failure_excerpt.py\n' | cmp - "$RUNNER_TEMP/redist-scope"
           [[ "$(git rev-parse HEAD:scripts/ci/proton18-redist-source.json)" == 60e3f53a31ef1446c4ade81be156f2e2a33e39a3 ]]
           [[ "$(git rev-parse HEAD:proton)" == c03c7609e98db2f1c3af43f9e8a81f9d3e509a49 ]]
           [[ "$(git rev-parse HEAD:wine)" == 0207a72c5853a286b0f2ced8cd466ea8d5e888e5 ]]
-          [[ "$(git rev-parse HEAD:scripts/ci/proton18-redist-smoke.sh)" == 1ffb3e5219daf4002a94310695b8c4bc6617a3cc ]]
+          [[ "$(git rev-parse HEAD:scripts/ci/proton18-redist-smoke.sh)" == f74ee7a91e48179cbc480d4910bda8fe5c85697a ]]
           [[ "$(git rev-parse HEAD:scripts/ci/proton18-redist-verify.py)" == 9951b19303f460a7da6aa97838640cf2be0b16ef ]]
           [[ "$(git rev-parse HEAD:scripts/ci/proton18-redist-stage-proof.py)" == cf58c04a4721f57cdc6b02a6f405bb68ab594a77 ]]
           [[ "$(git rev-parse HEAD:scripts/tests/test_proton18_redist_stage_proof.py)" == 95be6f529beccef2960f32c7ea0d8b8941309e85 ]]
@@ -41,9 +41,9 @@ jobs:
           [[ "$(git rev-parse HEAD:scripts/tests/test_proton18_redist_assets.py)" == 22c053b78aa6105aadff2c314f5ad94e5be82c2b ]]
           [[ "$(git rev-parse HEAD:scripts/tests/test_proton18_redist_verify.py)" == e24b3e1ba658f7596ad896da68b87886d5257f7a ]]
           [[ "$(git rev-parse HEAD:scripts/ci/proton18-redist-failure-excerpt.py)" == 7ce50c04d07f0b6e7fc8bb356a318da49e617800 ]]
-          [[ "$(git rev-parse HEAD:scripts/tests/test_proton18_redist_failure_excerpt.py)" == 5004414b1c1d97e37b547c4c6baaddf551586b79 ]]
+          [[ "$(git rev-parse HEAD:scripts/tests/test_proton18_redist_failure_excerpt.py)" == 9c1968c93b28a8dd84c24f317a3097fda24eb5e9 ]]
           [[ "$(git rev-parse HEAD:scripts/ci/proton-smoke-build-excerpt.py)" == 5147c730efc35eecd9e98b53579bb82d27fa08cb ]]
-          [[ "$(git rev-parse HEAD:scripts/ci/proton18-redist-pe.c)" == 3629bca885c8143cc29819f69687bb141e4986f3 ]]
+          [[ "$(git rev-parse HEAD:scripts/ci/proton18-redist-pe.c)" == 56ffb76468fe117bbaa920ef3bc641b0bcf9addd ]]
           python3 scripts/tests/test_proton18_redist_verify.py
           python3 scripts/tests/test_proton18_redist_failure_excerpt.py
           python3 scripts/tests/test_proton18_redist_assets.py
@@ -75,6 +75,20 @@ jobs:
           done
           python3 scripts/ci/proton18-redist-verify.py "$RUNNER_TEMP/redist-archive.zip" "$RUNNER_TEMP/redist-checksum.zip" "$RUNNER_TEMP/redist-verified" "$source"
           python3 scripts/ci/proton18-redist-stage-proof.py stage "$RUNNER_TEMP/redist-verified/product/$name" "$RUNNER_TEMP/redist-verified/manifest-receipt.json" "$RUNNER_TEMP/redist-stage_assets.zip" "$source" "$RUNNER_TEMP/redist-verified/stage-receipt.json"
+          python3 - "$RUNNER_TEMP/redist-verified/product/$name" "$RUNNER_TEMP/redist-verified/manifest-receipt.json" <<'PY'
+          import importlib.util,json,pathlib,sys
+          spec=importlib.util.spec_from_file_location("v","scripts/ci/proton18-redist-verify.py")
+          v=importlib.util.module_from_spec(spec);spec.loader.exec_module(v)
+          product=pathlib.Path(sys.argv[1])
+          m=json.loads(pathlib.Path(sys.argv[2]).read_text())
+          assert m["manifest_sha256"]=="148d9ec24308f2f0f1e907e5c7a43588423e77d62677576015c5ab6596f89996"
+          for name in ("steam.exe","umu.exe"):
+              module=product/"files/lib/wine/x86_64-windows"/name
+              prefix=product/"files/share/default_pfx/drive_c/windows/system32"/name
+              assert module.is_file() and prefix.is_file() and v.pe_class(module)==v.pe_class(prefix)==64
+              assert v.hash_file(module,"sha256")==v.hash_file(prefix,"sha256")
+              print("PACKAGED_HELPER_PE64",name,v.hash_file(module,"sha256"))
+          PY
           rm "$RUNNER_TEMP/redist-archive.zip" "$RUNNER_TEMP/redist-checksum.zip" "$RUNNER_TEMP/redist-stage_assets.zip"
       - name: Compile independent PE32 and PE64 test witnesses (no product build)
         shell: bash
@@ -131,4 +145,4 @@ jobs:
             ${{ runner.temp }}/redist-verified/stage-receipt.json
             ${{ runner.temp }}/redist-smoke/*/prefix-assets.json
             ${{ runner.temp }}/redist-smoke/*/receipt.txt
-            ${{ runner.temp }}/redist-smoke/*/failure-excerpt.txt
+            ${{ runner.temp }}/redist-smoke/*/*-failure-excerpt.txt
