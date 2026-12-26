@@ -20,6 +20,12 @@
 **標準経路での指定を確認できず**（設定の静的確認）。
 - 固定 Wine コミットの patches/ 配下に同一 blob はない。別の版や上流で同等の変更が入っているかは未確認。
 
+### Wine 移植元の記載（直接適用とは独立）
+- [`patches/ge-pending-win32u-use-three-image-present-modes-for-hades-wayland/definition`](https://github.com/CaskPort/wine/blob/970db1881e1d5924d58f68cccac453587b149c75/patches/ge-pending-win32u-use-three-image-present-modes-for-hades-wayland/definition#L2)（元ファイルを明記、blob `9e070124326af8b4ef918d424fe43d19da876ef1`、[series.conf:74](https://github.com/CaskPort/wine/blob/970db1881e1d5924d58f68cccac453587b149c75/patches/series.conf#L74) で指定）。
+  - 系列内の移植先: [`patches/ge-pending-win32u-use-three-image-present-modes-for-hades-wayland/0001-win32u-use-three-image-present-modes-for-hades-wayland.patch`](https://github.com/CaskPort/wine/blob/970db1881e1d5924d58f68cccac453587b149c75/patches/ge-pending-win32u-use-three-image-present-modes-for-hades-wayland/0001-win32u-use-three-image-present-modes-for-hades-wayland.patch)、blob `8394281031f94a44e080c8b6e07458d296f239df`。
+  - 順序付き変更パス・追加削除行の静的照合: 一致（hunk 10→10、変更行 116→116）。
+  - 機能同等性、適用、ビルド、実行結果は未検証。
+
 ## 差分の範囲
 
 - 対象ファイル: 1 件。テキストの変更ブロック（hunk）: 10 件。

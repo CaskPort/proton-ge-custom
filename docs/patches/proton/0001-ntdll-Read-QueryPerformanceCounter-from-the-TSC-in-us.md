@@ -20,6 +20,12 @@
 **標準経路での指定を確認できず**（設定の静的確認）。
 - 固定 Wine コミットの patches/ 配下に同一 blob はない。別の版や上流で同等の変更が入っているかは未確認。
 
+### Wine 移植元の記載（直接適用とは独立）
+- [`patches/ge-proton-ntdll-Read-QueryPerformanceCounter-from-the-TSC-in-us/definition`](https://github.com/CaskPort/wine/blob/970db1881e1d5924d58f68cccac453587b149c75/patches/ge-proton-ntdll-Read-QueryPerformanceCounter-from-the-TSC-in-us/definition#L2)（元ファイルを明記、blob `c9caa291de9aa467252dfe29935f17b758fb5693`、[series.conf:100](https://github.com/CaskPort/wine/blob/970db1881e1d5924d58f68cccac453587b149c75/patches/series.conf#L100) で指定）。
+  - 系列内の移植先: [`patches/ge-proton-ntdll-Read-QueryPerformanceCounter-from-the-TSC-in-us/0001-ntdll-Read-QueryPerformanceCounter-from-the-TSC-in-us.patch`](https://github.com/CaskPort/wine/blob/970db1881e1d5924d58f68cccac453587b149c75/patches/ge-proton-ntdll-Read-QueryPerformanceCounter-from-the-TSC-in-us/0001-ntdll-Read-QueryPerformanceCounter-from-the-TSC-in-us.patch)、blob `300995543f23ff0e27095faf7220ba9cbcfbd88e`。
+  - 順序付き変更パス・追加削除行の静的照合: 一致（hunk 2→2、変更行 347→347）。
+  - 機能同等性、適用、ビルド、実行結果は未検証。
+
 ## 差分の範囲
 
 - 対象ファイル: 1 件。テキストの変更ブロック（hunk）: 2 件。

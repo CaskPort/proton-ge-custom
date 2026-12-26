@@ -20,6 +20,12 @@
 **標準経路での指定を確認できず**（設定の静的確認）。
 - 固定 Wine コミットの patches/ 配下に同一 blob はない。別の版や上流で同等の変更が入っているかは未確認。
 
+### Wine 移植元の記載（直接適用とは独立）
+- [`patches/ge-proton-win32u-add-env-switch-to-disable-wm-decorations/definition`](https://github.com/CaskPort/wine/blob/970db1881e1d5924d58f68cccac453587b149c75/patches/ge-proton-win32u-add-env-switch-to-disable-wm-decorations/definition#L2)（元ファイルを明記、blob `67aaf15d30c112463254913a49bbc8a8e912b524`、[series.conf:96](https://github.com/CaskPort/wine/blob/970db1881e1d5924d58f68cccac453587b149c75/patches/series.conf#L96) で指定）。
+  - 系列内の移植先: [`patches/ge-proton-win32u-add-env-switch-to-disable-wm-decorations/0001-win32u-add-env-switch-to-disable-wm-decorations.patch`](https://github.com/CaskPort/wine/blob/970db1881e1d5924d58f68cccac453587b149c75/patches/ge-proton-win32u-add-env-switch-to-disable-wm-decorations/0001-win32u-add-env-switch-to-disable-wm-decorations.patch)、blob `f2fae4e12ecd4d0bb4c758a269fea63bcdaf7eaf`。
+  - 順序付き変更パス・追加削除行の静的照合: 一致（hunk 1→1、変更行 7→7）。
+  - 機能同等性、適用、ビルド、実行結果は未検証。
+
 ## 差分の範囲
 
 - 対象ファイル: 1 件。テキストの変更ブロック（hunk）: 1 件。

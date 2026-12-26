@@ -1,5 +1,5 @@
 {
-  "schema": 1,
+  "schema": 2,
   "baseline": "5fb10f6e657045ca5b59b74c395860d6f1b9098f",
   "wine_pin": "970db1881e1d5924d58f68cccac453587b149c75",
   "directories": [
@@ -61,6 +61,7 @@
       ],
       "proton_explicit_skip": null,
       "wine_blob_matches": [],
+      "wine_port_routes": null,
       "touched_paths": [
         "src/util/util_bit.h"
       ],
@@ -84,6 +85,7 @@
       ],
       "proton_explicit_skip": null,
       "wine_blob_matches": [],
+      "wine_port_routes": null,
       "touched_paths": [
         "src/bridge-sc.c"
       ],
@@ -107,6 +109,7 @@
       ],
       "proton_explicit_skip": null,
       "wine_blob_matches": [],
+      "wine_port_routes": null,
       "touched_paths": [
         "steam_helper/steam.c"
       ],
@@ -130,6 +133,7 @@
       ],
       "proton_explicit_skip": null,
       "wine_blob_matches": [],
+      "wine_port_routes": null,
       "touched_paths": [
         "umu_helper/umu.c"
       ],
@@ -154,6 +158,7 @@
       ],
       "proton_explicit_skip": null,
       "wine_blob_matches": [],
+      "wine_port_routes": null,
       "touched_paths": [
         "dxvk.conf",
         "src/util/config/config.cpp"
@@ -179,6 +184,7 @@
       ],
       "proton_explicit_skip": null,
       "wine_blob_matches": [],
+      "wine_port_routes": null,
       "touched_paths": [
         "dxvk.conf",
         "src/util/config/config.cpp"
@@ -204,6 +210,7 @@
         142
       ],
       "wine_blob_matches": [],
+      "wine_port_routes": null,
       "touched_paths": [
         "src/dxvk/dxvk_device_info.cpp",
         "src/dxvk/dxvk_device_info.h",
@@ -231,6 +238,7 @@
       ],
       "proton_explicit_skip": null,
       "wine_blob_matches": [],
+      "wine_port_routes": null,
       "touched_paths": [
         "src/dxgi/dxgi_options.cpp",
         "dxvk.conf"
@@ -256,6 +264,7 @@
       ],
       "proton_explicit_skip": null,
       "wine_blob_matches": [],
+      "wine_port_routes": null,
       "touched_paths": [
         "dxvk.conf",
         "src/dxgi/dxgi_options.cpp",
@@ -285,6 +294,7 @@
       ],
       "proton_explicit_skip": null,
       "wine_blob_matches": [],
+      "wine_port_routes": null,
       "touched_paths": [
         "src/dxgi/dxgi_swapchain.cpp",
         "src/dxgi/dxgi_swapchain.h"
@@ -310,6 +320,7 @@
       ],
       "proton_explicit_skip": null,
       "wine_blob_matches": [],
+      "wine_port_routes": null,
       "touched_paths": [
         "dxvk.conf",
         "src/dxgi/dxgi_options.cpp",
@@ -338,6 +349,7 @@
       ],
       "proton_explicit_skip": null,
       "wine_blob_matches": [],
+      "wine_port_routes": null,
       "touched_paths": [
         "src/dxgi/dxgi_output.cpp",
         "src/dxgi/dxgi_swapchain.cpp",
@@ -368,6 +380,7 @@
       ],
       "proton_explicit_skip": null,
       "wine_blob_matches": [],
+      "wine_port_routes": null,
       "touched_paths": [
         "src/dxvk/dxvk_presenter.cpp"
       ],
@@ -392,6 +405,7 @@
       ],
       "proton_explicit_skip": null,
       "wine_blob_matches": [],
+      "wine_port_routes": null,
       "touched_paths": [
         "src/dxvk/dxvk_presenter.cpp"
       ],
@@ -416,6 +430,7 @@
       ],
       "proton_explicit_skip": null,
       "wine_blob_matches": [],
+      "wine_port_routes": null,
       "touched_paths": [
         "src/util/config/config.cpp"
       ],
@@ -441,6 +456,7 @@
           "series_line": 40
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/win32u/input.c"
       ],
@@ -461,6 +477,39 @@
       "proton_script_ref": null,
       "proton_explicit_skip": null,
       "wine_blob_matches": [],
+      "wine_port_routes": [
+        {
+          "definition": "patches/ge-game-ace-driverentry-kernel-return-address/definition",
+          "definition_blob": "3eb9d88958e7f0e5e301101cf91d9161b6677f49",
+          "definition_line": 2,
+          "provenance_scope": "file",
+          "source_claim": "patches/game-patches/ace-driverentry-kernel-return-address.patch",
+          "series_line": 47,
+          "target_match": "explicit_file_provenance",
+          "targets": [
+            {
+              "path": "patches/ge-game-ace-driverentry-kernel-return-address/0001-ace-driverentry-kernel-return-address.patch",
+              "blob": "b962cf43041d51ac37ad4c36fe8326bcec1770b8"
+            }
+          ],
+          "comparison": {
+            "status": "identical_signed_edits",
+            "source": {
+              "hunks": 5,
+              "edits": 66,
+              "signed_sha256": "0588265a881931ef1fb59e70c327d51590a8f44b1beef5443d9f78211e002145",
+              "context_sha256": "1d3461938279e3773e7800380595010b181f54288e80d0438a73fae2227137e1"
+            },
+            "destination": {
+              "hunks": 5,
+              "edits": 66,
+              "signed_sha256": "0588265a881931ef1fb59e70c327d51590a8f44b1beef5443d9f78211e002145",
+              "context_sha256": "e5eae8a79e6b27e2eafef49fe4759ab6a41eb934c55f1afe4db15449e7d38866"
+            }
+          },
+          "equivalence": "unverified"
+        }
+      ],
       "touched_paths": [
         "dlls/ntoskrnl.exe/instr.c",
         "dlls/ntoskrnl.exe/ntoskrnl.c"
@@ -487,6 +536,7 @@
           "series_line": 50
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/ntoskrnl.exe/ntoskrnl.c",
         "dlls/ntoskrnl.exe/ntoskrnl.exe.spec"
@@ -508,6 +558,34 @@
       "proton_script_ref": null,
       "proton_explicit_skip": null,
       "wine_blob_matches": [],
+      "wine_port_routes": [
+        {
+          "definition": "patches/ge-game-ace-ntoskrnl-mmcopymemory-stub/definition",
+          "definition_blob": "3c96ce393d9d9d626d707e0f5304a0cde608f6fb",
+          "definition_line": 2,
+          "provenance_scope": "file",
+          "source_claim": "patches/game-patches/ace-ntoskrnl-mmcopymemory-stub.patch",
+          "series_line": 48,
+          "target_match": "explicit_file_provenance",
+          "targets": [
+            {
+              "path": "patches/ge-game-ace-ntoskrnl-mmcopymemory-stub/0001-ace-ntoskrnl-mmcopymemory-stub.patch",
+              "blob": "452652be05d15675c54d82061cc44a73e1ebac74"
+            }
+          ],
+          "comparison": {
+            "status": "not_comparable",
+            "source": {
+              "hunks": 4,
+              "edits": 24,
+              "signed_sha256": "094a52abee84c78fb83f5ba8f40df8592498d7fb2c69983c1b1b6de0e53d6770",
+              "context_sha256": "03ea947c1d5af80eaf912dbbd41270ed97a43571d43834364ea8f15eb92c18d8"
+            },
+            "destination": null
+          },
+          "equivalence": "unverified"
+        }
+      ],
       "touched_paths": [
         "dlls/ntoskrnl.exe/ntoskrnl.c",
         "dlls/ntoskrnl.exe/ntoskrnl.exe.spec",
@@ -535,6 +613,7 @@
           "series_line": 51
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/ntoskrnl.exe/ntoskrnl.c"
       ],
@@ -560,6 +639,7 @@
           "series_line": 49
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/ntoskrnl.exe/ntoskrnl.c",
         "dlls/ntoskrnl.exe/ntoskrnl_private.h"
@@ -581,6 +661,34 @@
       "proton_script_ref": null,
       "proton_explicit_skip": null,
       "wine_blob_matches": [],
+      "wine_port_routes": [
+        {
+          "definition": "patches/ge-game-ace-wineboot-start-samss-service/definition",
+          "definition_blob": "fab10afa0fa56521c36655e938107f2bcc269337",
+          "definition_line": 2,
+          "provenance_scope": "file",
+          "source_claim": "patches/game-patches/ace-wineboot-start-samss-service.patch",
+          "series_line": 52,
+          "target_match": "explicit_file_provenance",
+          "targets": [
+            {
+              "path": "patches/ge-game-ace-wineboot-start-samss-service/0001-ace-wineboot-start-samss-service.patch",
+              "blob": "d3819f333fb6d0ba9fd6107ce51e85ba05605e33"
+            }
+          ],
+          "comparison": {
+            "status": "not_comparable",
+            "source": {
+              "hunks": 2,
+              "edits": 22,
+              "signed_sha256": "0789af7aa69984aef377082ba371db50d8a9d600881135c163cb21d7d2bee334",
+              "context_sha256": "41b6759ef77a3234f7be33475cf02bde80044416ebea19e65887cacf713ca965"
+            },
+            "destination": null
+          },
+          "equivalence": "unverified"
+        }
+      ],
       "touched_paths": [
         "programs/wineboot/wineboot.c"
       ],
@@ -601,6 +709,39 @@
       "proton_script_ref": null,
       "proton_explicit_skip": null,
       "wine_blob_matches": [],
+      "wine_port_routes": [
+        {
+          "definition": "patches/ge-game-ai-limit-dx12-compute-shader-fallback/definition",
+          "definition_blob": "e7b2add2b217270166e768f11bd66b4edf871aef",
+          "definition_line": 2,
+          "provenance_scope": "file",
+          "source_claim": "patches/game-patches/ai-limit-dx12-compute-shader-fallback.patch",
+          "series_line": 43,
+          "target_match": "explicit_file_provenance",
+          "targets": [
+            {
+              "path": "patches/ge-game-ai-limit-dx12-compute-shader-fallback/0001-ai-limit-dx12-compute-shader-fallback.patch",
+              "blob": "4275060d5ad77ecceb3bc1459cba69dab7a23d5a"
+            }
+          ],
+          "comparison": {
+            "status": "identical_signed_edits",
+            "source": {
+              "hunks": 4,
+              "edits": 144,
+              "signed_sha256": "ae0c96eb1fad45af4b911ab2b12e0d37171d54d0ea623309ef7e63a8cfaaa2cd",
+              "context_sha256": "1da35d0e74aa35038aae303bcdd84c647e7d2d767e8e955d5a1742f089ae9df8"
+            },
+            "destination": {
+              "hunks": 4,
+              "edits": 144,
+              "signed_sha256": "ae0c96eb1fad45af4b911ab2b12e0d37171d54d0ea623309ef7e63a8cfaaa2cd",
+              "context_sha256": "7bfe23b675c0c1b335e4c5a1326d9ddb11c5e14602a8fe0aed38fc6479bc1870"
+            }
+          },
+          "equivalence": "unverified"
+        }
+      ],
       "touched_paths": [
         "dlls/ntdll/loader.c"
       ],
@@ -626,6 +767,7 @@
           "series_line": 34
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/dwrite/font.c"
       ],
@@ -651,6 +793,7 @@
           "series_line": 41
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/win32u/input.c"
       ],
@@ -671,6 +814,39 @@
       "proton_script_ref": null,
       "proton_explicit_skip": null,
       "wine_blob_matches": [],
+      "wine_port_routes": [
+        {
+          "definition": "patches/ge-game-eac_60101_timeout/definition",
+          "definition_blob": "c8ca211d6bd369f6e019b2bfa3f1124f0fa9f690",
+          "definition_line": 2,
+          "provenance_scope": "file",
+          "source_claim": "patches/game-patches/eac_60101_timeout.patch",
+          "series_line": 38,
+          "target_match": "explicit_file_provenance",
+          "targets": [
+            {
+              "path": "patches/ge-game-eac_60101_timeout/0001-eac_60101_timeout.patch",
+              "blob": "0456c8042ddcb9b8c3022bc798f6dfef3d1d09b6"
+            }
+          ],
+          "comparison": {
+            "status": "identical_signed_edits",
+            "source": {
+              "hunks": 3,
+              "edits": 31,
+              "signed_sha256": "0188a7081d16d48787b38adb996185f0402b96ff03824d08b7543b8ac435df62",
+              "context_sha256": "84bc90d1044da2bd5e325ce2de1f97fbe02b611e14f221578336ba0798d9a819"
+            },
+            "destination": {
+              "hunks": 3,
+              "edits": 31,
+              "signed_sha256": "0188a7081d16d48787b38adb996185f0402b96ff03824d08b7543b8ac435df62",
+              "context_sha256": "44b0de00ec9e5e999605a633e46dc740bbee764da6a679541b41f6bf1710f5f0"
+            }
+          },
+          "equivalence": "unverified"
+        }
+      ],
       "touched_paths": [
         "dlls/ntdll/unix/server.c",
         "dlls/ntdll/unix/thread.c"
@@ -693,6 +869,34 @@
       "proton_script_ref": null,
       "proton_explicit_skip": null,
       "wine_blob_matches": [],
+      "wine_port_routes": [
+        {
+          "definition": "patches/ge-game-layered-overlay-wine/definition",
+          "definition_blob": "02e80cc2e99882ff7257ac890c2a0372a998da70",
+          "definition_line": 2,
+          "provenance_scope": "file",
+          "source_claim": "patches/game-patches/layered-overlay-wine.patch",
+          "series_line": 39,
+          "target_match": "explicit_file_provenance",
+          "targets": [
+            {
+              "path": "patches/ge-game-layered-overlay-wine/0001-layered-overlay-wine.patch",
+              "blob": "a407094f11070c30540ed0ce4e284674c77af571"
+            }
+          ],
+          "comparison": {
+            "status": "not_comparable",
+            "source": {
+              "hunks": 15,
+              "edits": 420,
+              "signed_sha256": "9ecba5183027e4ce221dbad10b5923c39d8245232e23d70c0a68b2bbeb68ebe6",
+              "context_sha256": "bb938c58db36f498ea070d406eabcd29f20b9f1858a995789564998c4948a0c2"
+            },
+            "destination": null
+          },
+          "equivalence": "unverified"
+        }
+      ],
       "touched_paths": [
         "dlls/winex11.drv/x11drv.h",
         "dlls/winex11.drv/init.c",
@@ -720,6 +924,7 @@
           "series_line": 42
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/win32u/sysparams.c"
       ],
@@ -745,6 +950,7 @@
           "series_line": 44
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/ntdll/loader.c"
       ],
@@ -768,6 +974,7 @@
         566
       ],
       "wine_blob_matches": [],
+      "wine_port_routes": null,
       "touched_paths": [
         "programs/explorer/desktop.c",
         "dlls/user32/user_main.c"
@@ -789,6 +996,39 @@
       "proton_script_ref": null,
       "proton_explicit_skip": null,
       "wine_blob_matches": [],
+      "wine_port_routes": [
+        {
+          "definition": "patches/ge-game-nascar25-protector/definition",
+          "definition_blob": "964ea3209fa9f28a55d61c62ac1ea86b91aeccef",
+          "definition_line": 2,
+          "provenance_scope": "file",
+          "source_claim": "patches/game-patches/nascar25-protector.patch",
+          "series_line": 46,
+          "target_match": "explicit_file_provenance",
+          "targets": [
+            {
+              "path": "patches/ge-game-nascar25-protector/0001-nascar25-protector.patch",
+              "blob": "cb66b52e413bc9ea4b866fd6e8757f508c239916"
+            }
+          ],
+          "comparison": {
+            "status": "different_signed_edits",
+            "source": {
+              "hunks": 4,
+              "edits": 38,
+              "signed_sha256": "dfa894c5d606b7531b6111020e8a72b8d3911fe355abd4e53fa6913f96f7876a",
+              "context_sha256": "2107e6bf86c77afe8f9b9d34a2caafe44a34709c67023a094af58c7a6a27491d"
+            },
+            "destination": {
+              "hunks": 4,
+              "edits": 49,
+              "signed_sha256": "ed47afe39954920883a236bbc457988293185af20a5e0229e9285111241ef484",
+              "context_sha256": "d9df1802e0cfade8c9934aabe8804cb22402a51aaa0d8c3186ba9a56c784c0b6"
+            }
+          },
+          "equivalence": "unverified"
+        }
+      ],
       "touched_paths": [
         "dlls/ntdll/unix/signal_x86_64.c"
       ],
@@ -814,6 +1054,7 @@
           "series_line": 35
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/ntdll/unix/file.c"
       ],
@@ -839,6 +1080,7 @@
           "series_line": 45
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/win32u/dib.c"
       ],
@@ -864,6 +1106,7 @@
           "series_line": 37
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/user32/msgbox.c"
       ],
@@ -889,6 +1132,7 @@
           "series_line": 36
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/kernelbase/file.c"
       ],
@@ -914,6 +1158,7 @@
       ],
       "proton_explicit_skip": null,
       "wine_blob_matches": [],
+      "wine_port_routes": null,
       "touched_paths": [
         "low_latency_layer.json.in"
       ],
@@ -937,6 +1182,7 @@
       ],
       "proton_explicit_skip": null,
       "wine_blob_matches": [],
+      "wine_port_routes": null,
       "touched_paths": [
         "lsteamclient/Makefile.in",
         "lsteamclient/gen_wrapper.py",
@@ -964,6 +1210,7 @@
       ],
       "proton_explicit_skip": null,
       "wine_blob_matches": [],
+      "wine_port_routes": null,
       "touched_paths": [
         "lsteamclient/gen_wrapper.py",
         "lsteamclient/steam_input_manual.c",
@@ -990,6 +1237,7 @@
       ],
       "proton_explicit_skip": null,
       "wine_blob_matches": [],
+      "wine_port_routes": null,
       "touched_paths": [
         "lsteamclient/gen_wrapper.py",
         "lsteamclient/steam_input_manual.c",
@@ -1015,6 +1263,7 @@
       ],
       "proton_explicit_skip": null,
       "wine_blob_matches": [],
+      "wine_port_routes": null,
       "touched_paths": [
         "lsteamclient/steam_input_manual.c"
       ],
@@ -1038,6 +1287,7 @@
       ],
       "proton_explicit_skip": null,
       "wine_blob_matches": [],
+      "wine_port_routes": null,
       "touched_paths": [
         "lsteamclient/gen_wrapper.py",
         "lsteamclient/steam_input_manual.c",
@@ -1064,6 +1314,7 @@
       ],
       "proton_explicit_skip": null,
       "wine_blob_matches": [],
+      "wine_port_routes": null,
       "touched_paths": [
         "lsteamclient/gen_wrapper.py",
         "lsteamclient/steam_input_manual.c",
@@ -1089,6 +1340,7 @@
       ],
       "proton_explicit_skip": null,
       "wine_blob_matches": [],
+      "wine_port_routes": null,
       "touched_paths": [
         "lsteamclient/steam_input_manual.c"
       ],
@@ -1112,6 +1364,7 @@
       ],
       "proton_explicit_skip": null,
       "wine_blob_matches": [],
+      "wine_port_routes": null,
       "touched_paths": [
         "lsteamclient/gen_wrapper.py",
         "lsteamclient/steam_input_manual.c",
@@ -1138,6 +1391,7 @@
       ],
       "proton_explicit_skip": null,
       "wine_blob_matches": [],
+      "wine_port_routes": null,
       "touched_paths": [
         "lsteamclient/steamclient_main.c"
       ],
@@ -1161,6 +1415,7 @@
       ],
       "proton_explicit_skip": null,
       "wine_blob_matches": [],
+      "wine_port_routes": null,
       "touched_paths": [
         "lsteamclient/steam_overlay_focus.h",
         "lsteamclient/unixlib.cpp"
@@ -1185,6 +1440,7 @@
       ],
       "proton_explicit_skip": null,
       "wine_blob_matches": [],
+      "wine_port_routes": null,
       "touched_paths": [
         "lsteamclient/gen_wrapper.py",
         "lsteamclient/steam_input_manual.c",
@@ -1212,6 +1468,7 @@
       ],
       "proton_explicit_skip": null,
       "wine_blob_matches": [],
+      "wine_port_routes": null,
       "touched_paths": [
         "lsteamclient/steam_input_manual.c"
       ],
@@ -1235,6 +1492,7 @@
       ],
       "proton_explicit_skip": null,
       "wine_blob_matches": [],
+      "wine_port_routes": null,
       "touched_paths": [
         "lsteamclient/gen_wrapper.py",
         "lsteamclient/steam_input_manual.c",
@@ -1262,6 +1520,7 @@
       ],
       "proton_explicit_skip": null,
       "wine_blob_matches": [],
+      "wine_port_routes": null,
       "touched_paths": [
         "lsteamclient/steam_input_manual.c"
       ],
@@ -1285,6 +1544,7 @@
       ],
       "proton_explicit_skip": null,
       "wine_blob_matches": [],
+      "wine_port_routes": null,
       "touched_paths": [
         "lsteamclient/unix_private.h",
         "lsteamclient/unixlib.cpp"
@@ -1309,6 +1569,7 @@
       ],
       "proton_explicit_skip": null,
       "wine_blob_matches": [],
+      "wine_port_routes": null,
       "touched_paths": [
         "lsteamclient/steam_input_manual.c"
       ],
@@ -1332,6 +1593,7 @@
       ],
       "proton_explicit_skip": null,
       "wine_blob_matches": [],
+      "wine_port_routes": null,
       "touched_paths": [
         "lsteamclient/steam_input_manual.c"
       ],
@@ -1355,6 +1617,7 @@
       ],
       "proton_explicit_skip": null,
       "wine_blob_matches": [],
+      "wine_port_routes": null,
       "touched_paths": [
         "lsteamclient/steam_matchmaking_manual.c"
       ],
@@ -1378,6 +1641,7 @@
       ],
       "proton_explicit_skip": null,
       "wine_blob_matches": [],
+      "wine_port_routes": null,
       "touched_paths": [
         "src/vrcore/strtools_public.h"
       ],
@@ -1401,6 +1665,7 @@
       ],
       "proton_explicit_skip": null,
       "wine_blob_matches": [],
+      "wine_port_routes": null,
       "touched_paths": [
         "pcm_pipewire.c"
       ],
@@ -1421,6 +1686,7 @@
       "proton_script_ref": null,
       "proton_explicit_skip": null,
       "wine_blob_matches": [],
+      "wine_port_routes": [],
       "touched_paths": [
         "dlls/advapi32/advapi.c",
         "dlls/kernelbase/process.c",
@@ -1455,6 +1721,34 @@
       "proton_script_ref": null,
       "proton_explicit_skip": null,
       "wine_blob_matches": [],
+      "wine_port_routes": [
+        {
+          "definition": "patches/ge-proton-HACK-kernelbase-allow-overriding-dlls-for-DLSS-XeSS-/definition",
+          "definition_blob": "0aa17d1aa9e037206eaa37c180392f30aa87c21b",
+          "definition_line": 2,
+          "provenance_scope": "file",
+          "source_claim": "patches/proton/0001-HACK-kernelbase-allow-overriding-dlls-for-DLSS-XeSS-.patch",
+          "series_line": 98,
+          "target_match": "explicit_file_provenance",
+          "targets": [
+            {
+              "path": "patches/ge-proton-HACK-kernelbase-allow-overriding-dlls-for-DLSS-XeSS-/0001-HACK-kernelbase-allow-overriding-dlls-for-DLSS-XeSS-.patch",
+              "blob": "4b726ace2e38bc3e1700057fd6df05d0ea6c0edb"
+            }
+          ],
+          "comparison": {
+            "status": "not_comparable",
+            "source": {
+              "hunks": 3,
+              "edits": 53,
+              "signed_sha256": "1f0c97cfd0f5760f173ebfbc51062023241af4cc783a6c6890eca2c78edf9b99",
+              "context_sha256": "4343c301819ff9c8e4c4f399c39ae8d34805d2ab7361256ad413ea8ed6d7ff89"
+            },
+            "destination": null
+          },
+          "equivalence": "unverified"
+        }
+      ],
       "touched_paths": [
         "dlls/kernelbase/loader.c"
       ],
@@ -1473,6 +1767,39 @@
       "proton_script_ref": null,
       "proton_explicit_skip": null,
       "wine_blob_matches": [],
+      "wine_port_routes": [
+        {
+          "definition": "patches/ge-proton-fshack-Implement-AMD-FSR-upscaler-for-fullscreen-hac/definition",
+          "definition_blob": "1331872b25abd883594296d100bc43d51c235e47",
+          "definition_line": 2,
+          "provenance_scope": "file",
+          "source_claim": "patches/proton/0001-fshack-Implement-AMD-FSR-upscaler-for-fullscreen-hac.patch",
+          "series_line": 92,
+          "target_match": "explicit_file_provenance",
+          "targets": [
+            {
+              "path": "patches/ge-proton-fshack-Implement-AMD-FSR-upscaler-for-fullscreen-hac/0001-fshack-Implement-AMD-FSR-upscaler-for-fullscreen-hac.patch",
+              "blob": "95483fb0e16cbd0ac954c8c32bd691703acf3ea8"
+            }
+          ],
+          "comparison": {
+            "status": "different_signed_edits",
+            "source": {
+              "hunks": 32,
+              "edits": 1919,
+              "signed_sha256": "2b034846ea36e5d4acf213f034fbedfa1a3b6902c9eb9a7063d6db9a6fa939e3",
+              "context_sha256": "c067105c1a222b587a42eadfc7240c796dbe89509d854771c23776295d1004b7"
+            },
+            "destination": {
+              "hunks": 32,
+              "edits": 1919,
+              "signed_sha256": "0e671832256985559c2df5dce8959552903ce21694e195372c630228c028f43c",
+              "context_sha256": "b50c9da14a788a93b0d5d833fdc8d923da6893ce0ef11f0c0eac209282d5b9f1"
+            }
+          },
+          "equivalence": "unverified"
+        }
+      ],
       "touched_paths": [
         "dlls/win32u/fsr_spv.h",
         "dlls/win32u/sysparams.c",
@@ -1499,6 +1826,7 @@
           "series_line": 102
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/ntdll/unix/serial.c"
       ],
@@ -1517,6 +1845,39 @@
       "proton_script_ref": null,
       "proton_explicit_skip": null,
       "wine_blob_matches": [],
+      "wine_port_routes": [
+        {
+          "definition": "patches/ge-proton-ntdll-Read-QueryPerformanceCounter-from-the-TSC-in-us/definition",
+          "definition_blob": "c9caa291de9aa467252dfe29935f17b758fb5693",
+          "definition_line": 2,
+          "provenance_scope": "file",
+          "source_claim": "patches/proton/0001-ntdll-Read-QueryPerformanceCounter-from-the-TSC-in-us.patch",
+          "series_line": 100,
+          "target_match": "explicit_file_provenance",
+          "targets": [
+            {
+              "path": "patches/ge-proton-ntdll-Read-QueryPerformanceCounter-from-the-TSC-in-us/0001-ntdll-Read-QueryPerformanceCounter-from-the-TSC-in-us.patch",
+              "blob": "300995543f23ff0e27095faf7220ba9cbcfbd88e"
+            }
+          ],
+          "comparison": {
+            "status": "identical_signed_edits",
+            "source": {
+              "hunks": 2,
+              "edits": 347,
+              "signed_sha256": "6b496d5db3309c4274eb55cf8c10de75d195d134572267680ce01ad85b146626",
+              "context_sha256": "9daa666d3db34e9a45e84bda90eb756c1f3653aaf34a5124265d2405f3363a91"
+            },
+            "destination": {
+              "hunks": 2,
+              "edits": 347,
+              "signed_sha256": "6b496d5db3309c4274eb55cf8c10de75d195d134572267680ce01ad85b146626",
+              "context_sha256": "acd895ac80d584f47cdd16b6e1f16e7ad4fe956ffadffba17de6f765c8f48af8"
+            }
+          },
+          "equivalence": "unverified"
+        }
+      ],
       "touched_paths": [
         "dlls/ntdll/time.c"
       ],
@@ -1535,6 +1896,39 @@
       "proton_script_ref": null,
       "proton_explicit_skip": null,
       "wine_blob_matches": [],
+      "wine_port_routes": [
+        {
+          "definition": "patches/ge-proton-win32u-Implement-NtGdiDdDDIQueryAdapterInfo-cases/definition",
+          "definition_blob": "63e00e51230a74ecc8d877ef72aca367e3e8710b",
+          "definition_line": 2,
+          "provenance_scope": "file",
+          "source_claim": "patches/proton/0001-win32u-Implement-NtGdiDdDDIQueryAdapterInfo-cases.patch",
+          "series_line": 93,
+          "target_match": "explicit_file_provenance",
+          "targets": [
+            {
+              "path": "patches/ge-proton-win32u-Implement-NtGdiDdDDIQueryAdapterInfo-cases/0001-win32u-Implement-NtGdiDdDDIQueryAdapterInfo-cases.patch",
+              "blob": "1c48b89667238bb4157d3f5609e5ce0eb02f5e3c"
+            }
+          ],
+          "comparison": {
+            "status": "different_signed_edits",
+            "source": {
+              "hunks": 4,
+              "edits": 144,
+              "signed_sha256": "710e6b76b4c3613b995c1591d83c6de151bfb86f886d3fffa167826fa8b77126",
+              "context_sha256": "cd6e15ce4262cf6bb13d0a05d7db4c35bac1b0faf3c2386e676d0609ced1dcf2"
+            },
+            "destination": {
+              "hunks": 4,
+              "edits": 147,
+              "signed_sha256": "fc541139361a507641de6c38aa16b6b5b05d8199e9b26a434524b6e277c023d3",
+              "context_sha256": "582b28de509f0381e2e0759282a237b8b330f7a1696c133af097016988416797"
+            }
+          },
+          "equivalence": "unverified"
+        }
+      ],
       "touched_paths": [
         "dlls/win32u/d3dkmt.c",
         "include/ddk/d3dkmthk.h"
@@ -1554,6 +1948,39 @@
       "proton_script_ref": null,
       "proton_explicit_skip": null,
       "wine_blob_matches": [],
+      "wine_port_routes": [
+        {
+          "definition": "patches/ge-proton-win32u-add-env-switch-to-disable-wm-decorations/definition",
+          "definition_blob": "67aaf15d30c112463254913a49bbc8a8e912b524",
+          "definition_line": 2,
+          "provenance_scope": "file",
+          "source_claim": "patches/proton/0001-win32u-add-env-switch-to-disable-wm-decorations.patch",
+          "series_line": 96,
+          "target_match": "explicit_file_provenance",
+          "targets": [
+            {
+              "path": "patches/ge-proton-win32u-add-env-switch-to-disable-wm-decorations/0001-win32u-add-env-switch-to-disable-wm-decorations.patch",
+              "blob": "f2fae4e12ecd4d0bb4c758a269fea63bcdaf7eaf"
+            }
+          ],
+          "comparison": {
+            "status": "identical_signed_edits",
+            "source": {
+              "hunks": 1,
+              "edits": 7,
+              "signed_sha256": "1342f8dfaf1d4bb3bd32314f21e08f8bf9c96a952fa664af1cfb5f25c4e75cd6",
+              "context_sha256": "5754adebd604c9bd2b7faac5ef9eb0c24f92b133ed2b77141a7e0d0dc4fc6a22"
+            },
+            "destination": {
+              "hunks": 1,
+              "edits": 7,
+              "signed_sha256": "1342f8dfaf1d4bb3bd32314f21e08f8bf9c96a952fa664af1cfb5f25c4e75cd6",
+              "context_sha256": "d1931f56e906987adf23618344b80e0ce97c6b1987b97ffada50149d89b16ed1"
+            }
+          },
+          "equivalence": "unverified"
+        }
+      ],
       "touched_paths": [
         "dlls/win32u/sysparams.c"
       ],
@@ -1572,6 +1999,39 @@
       "proton_script_ref": null,
       "proton_explicit_skip": null,
       "wine_blob_matches": [],
+      "wine_port_routes": [
+        {
+          "definition": "patches/ge-proton-HACK-ntdll-add-optiscaler-inection-hack/definition",
+          "definition_blob": "1b3c4d1d8c3ce8617182e7de152b0d42f3a18f21",
+          "definition_line": 2,
+          "provenance_scope": "file",
+          "source_claim": "patches/proton/0002-HACK-ntdll-add-optiscaler-inection-hack.patch",
+          "series_line": 99,
+          "target_match": "explicit_file_provenance",
+          "targets": [
+            {
+              "path": "patches/ge-proton-HACK-ntdll-add-optiscaler-inection-hack/0002-HACK-ntdll-add-optiscaler-inection-hack.patch",
+              "blob": "93bf81d7ecaa09f312e315ffb9519f7e11c9684f"
+            }
+          ],
+          "comparison": {
+            "status": "different_signed_edits",
+            "source": {
+              "hunks": 3,
+              "edits": 48,
+              "signed_sha256": "d728c691f9139105d60d1ec9fa90d1fe02ba0c7cf4a0f806fd3d3f45705c3a65",
+              "context_sha256": "2dd1416f87867d20414d73ef7a275c00d73f58cae2cbb7c35a2c6cf69f62aa81"
+            },
+            "destination": {
+              "hunks": 3,
+              "edits": 53,
+              "signed_sha256": "0cbe4c337fbd1f3e1911049c645eb8a8ea6ecab4156f8814bb3c5dd4256795c2",
+              "context_sha256": "915e1b9ed42eade5fecde3629f1f17d69e5e1756bde93a05819f4600cc11b4c2"
+            }
+          },
+          "equivalence": "unverified"
+        }
+      ],
       "touched_paths": [
         "dlls/ntdll/loader.c"
       ],
@@ -1595,6 +2055,7 @@
           "series_line": 101
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/ntdll/time.c"
       ],
@@ -1621,6 +2082,7 @@
           "series_line": null
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/win32u/vulkan.c",
         "include/wine/vulkan_driver.h"
@@ -1640,6 +2102,39 @@
       "proton_script_ref": null,
       "proton_explicit_skip": null,
       "wine_blob_matches": [],
+      "wine_port_routes": [
+        {
+          "definition": "patches/ge-proton-build_failure_prevention-add-nls/definition",
+          "definition_blob": "60ff7baa7b258df82624f09add2d556a06be1fce",
+          "definition_line": 2,
+          "provenance_scope": "file",
+          "source_claim": "patches/proton/build_failure_prevention-add-nls.patch",
+          "series_line": 95,
+          "target_match": "explicit_file_provenance",
+          "targets": [
+            {
+              "path": "patches/ge-proton-build_failure_prevention-add-nls/0001-build_failure_prevention-add-nls.patch",
+              "blob": "f3ae2a0a5ce9562ed07cb678f6500f7f01abce65"
+            }
+          ],
+          "comparison": {
+            "status": "different_signed_edits",
+            "source": {
+              "hunks": 1,
+              "edits": 2,
+              "signed_sha256": "0bbdcbaabab4b0ae60d46019e4e9fc47bae9d4f6e0918f168f5a27671323337b",
+              "context_sha256": "0784c488fbb55ffa38ba6aff9e3a8e914d5e4a69c9171959025e1beac7076b94"
+            },
+            "destination": {
+              "hunks": 1,
+              "edits": 2,
+              "signed_sha256": "1d1166c34319d3f69c1c5b7b1a4409902abef81d8c2cad6b2fd1e0d68e44984c",
+              "context_sha256": "a5891fabb604f6b8d9d5d4030533a203cb452331bc812daccb627c9d3e646ea4"
+            }
+          },
+          "equivalence": "unverified"
+        }
+      ],
       "touched_paths": [
         "tools/makedep.c"
       ],
@@ -1658,6 +2153,39 @@
       "proton_script_ref": null,
       "proton_explicit_skip": null,
       "wine_blob_matches": [],
+      "wine_port_routes": [
+        {
+          "definition": "patches/ge-proton-wine_host_block_envvar/definition",
+          "definition_blob": "841745204b098c9c9397c38fb7bc825df0947552",
+          "definition_line": 2,
+          "provenance_scope": "file",
+          "source_claim": "patches/proton/wine_host_block_envvar.patch",
+          "series_line": 97,
+          "target_match": "explicit_file_provenance",
+          "targets": [
+            {
+              "path": "patches/ge-proton-wine_host_block_envvar/0001-wine_host_block_envvar.patch",
+              "blob": "a68419f49f5dd53dd1d96bc959c58ec4e9a33761"
+            }
+          ],
+          "comparison": {
+            "status": "different_signed_edits",
+            "source": {
+              "hunks": 3,
+              "edits": 46,
+              "signed_sha256": "a6594cd849a15d9c8c2cd5ad57529911ff2a5ea88291ea8133647c61a4c0fe25",
+              "context_sha256": "8622758bc161d69a7f3702a6ffb5c41dcdd8f1b63a76b15c5181c20d62d312c9"
+            },
+            "destination": {
+              "hunks": 2,
+              "edits": 46,
+              "signed_sha256": "a4197b4db8e60e4d636f77eb0f55e1d636df591f31f2bb1ec4065342e218e1c7",
+              "context_sha256": "ecbc938e247484bcb19c870ffc973be5e8d618cd64c44e119fb4f90603759e67"
+            }
+          },
+          "equivalence": "unverified"
+        }
+      ],
       "touched_paths": [
         "dlls/ws2_32/protocol.c"
       ],
@@ -1681,6 +2209,7 @@
           "series_line": 91
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/winealsa.drv/alsa.c"
       ],
@@ -1706,6 +2235,7 @@
         717
       ],
       "wine_blob_matches": [],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/mmdevapi/Makefile.in",
         "dlls/mmdevapi/devenum.c",
@@ -1737,6 +2267,7 @@
           "series_line": 33
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/setupapi/devinst.c"
       ],
@@ -1762,6 +2293,7 @@
       ],
       "proton_explicit_skip": null,
       "wine_blob_matches": [],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/mmdevapi/devenum.c",
         "dlls/setupapi/devinst.c"
@@ -1788,6 +2320,7 @@
         719
       ],
       "wine_blob_matches": [],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/mmdevapi/devenum.c",
         "dlls/mmdevapi/main.c",
@@ -1818,6 +2351,7 @@
         720
       ],
       "wine_blob_matches": [],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/setupapi/devinst.c"
       ],
@@ -1843,6 +2377,7 @@
         721
       ],
       "wine_blob_matches": [],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/mmdevapi/client.c",
         "dlls/winepulse.drv/pulse.c"
@@ -1874,6 +2409,7 @@
           "series_line": 33
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/hidclass.sys/device.c",
         "dlls/mmdevapi/devenum.c"
@@ -1899,6 +2435,7 @@
         723
       ],
       "wine_blob_matches": [],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/xaudio2_7/xaudio_dll.c",
         "libs/faudio/src/FAudio_platform_win32.c"
@@ -1924,6 +2461,7 @@
         724
       ],
       "wine_blob_matches": [],
+      "wine_port_routes": null,
       "touched_paths": [
         "libs/faudio/src/FAudio.c",
         "libs/faudio/src/FAudio_internal.h",
@@ -1951,6 +2489,7 @@
         725
       ],
       "wine_blob_matches": [],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/mmdevapi/devenum.c",
         "dlls/mmdevapi/main.c",
@@ -1980,6 +2519,7 @@
         726
       ],
       "wine_blob_matches": [],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/mmdevapi/devenum.c"
       ],
@@ -2005,6 +2545,7 @@
         727
       ],
       "wine_blob_matches": [],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/mmdevapi/devenum.c",
         "dlls/winepulse.drv/pulse.c"
@@ -2031,6 +2572,7 @@
         728
       ],
       "wine_blob_matches": [],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/winepulse.drv/Makefile.in",
         "dlls/winepulse.drv/pulse.c"
@@ -2056,6 +2598,7 @@
         729
       ],
       "wine_blob_matches": [],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/winebus.sys/bus_sdl.c",
         "dlls/winebus.sys/main.c"
@@ -2082,6 +2625,7 @@
         730
       ],
       "wine_blob_matches": [],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/winepulse.drv/pulse.c"
       ],
@@ -2107,6 +2651,7 @@
         731
       ],
       "wine_blob_matches": [],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/winepulse.drv/pulse.c"
       ],
@@ -2132,6 +2677,7 @@
         732
       ],
       "wine_blob_matches": [],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/mmdevapi/devenum.c"
       ],
@@ -2161,6 +2707,7 @@
           "series_line": 33
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/winebus.sys/bus_udev.c"
       ],
@@ -2191,6 +2738,7 @@
           "series_line": 33
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/mmdevapi/devenum.c"
       ],
@@ -2216,6 +2764,7 @@
       ],
       "proton_explicit_skip": null,
       "wine_blob_matches": [],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/winepulse.drv/pulse.c"
       ],
@@ -2246,6 +2795,7 @@
           "series_line": 33
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/mmdevapi/devenum.c",
         "dlls/winepulse.drv/pulse.c"
@@ -2272,6 +2822,7 @@
         736
       ],
       "wine_blob_matches": [],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/winepulse.drv/pulse.c"
       ],
@@ -2297,6 +2848,7 @@
         737
       ],
       "wine_blob_matches": [],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/winepulse.drv/pulse.c"
       ],
@@ -2327,6 +2879,7 @@
           "series_line": 33
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/winepulse.drv/pulse.c"
       ],
@@ -2352,6 +2905,7 @@
         739
       ],
       "wine_blob_matches": [],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/mmdevapi/devenum.c"
       ],
@@ -2382,6 +2936,7 @@
           "series_line": null
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/winepulse.drv/pulse.c"
       ],
@@ -2412,6 +2967,7 @@
           "series_line": null
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/winepulse.drv/pulse.c"
       ],
@@ -2442,6 +2998,7 @@
           "series_line": null
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/mmdevapi/devenum.c"
       ],
@@ -2467,6 +3024,7 @@
       ],
       "proton_explicit_skip": null,
       "wine_blob_matches": [],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/mmdevapi/devenum.c"
       ],
@@ -2497,6 +3055,7 @@
           "series_line": 33
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/mmdevapi/devenum.c"
       ],
@@ -2522,6 +3081,7 @@
       ],
       "proton_explicit_skip": null,
       "wine_blob_matches": [],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/mmdevapi/devenum.c"
       ],
@@ -2547,6 +3107,7 @@
       ],
       "proton_explicit_skip": null,
       "wine_blob_matches": [],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/winepulse.drv/pulse.c"
       ],
@@ -2571,6 +3132,7 @@
         741
       ],
       "wine_blob_matches": [],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/winebus.sys/bus_udev.c"
       ],
@@ -2596,6 +3158,7 @@
       ],
       "proton_explicit_skip": null,
       "wine_blob_matches": [],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/winepulse.drv/pulse.c"
       ],
@@ -2621,6 +3184,7 @@
         742
       ],
       "wine_blob_matches": [],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/winepulse.drv/pulse.c"
       ],
@@ -2651,6 +3215,7 @@
           "series_line": null
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/mmdevapi/devenum.c"
       ],
@@ -2681,6 +3246,7 @@
           "series_line": null
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/mmdevapi/devenum.c"
       ],
@@ -2706,6 +3272,7 @@
       ],
       "proton_explicit_skip": null,
       "wine_blob_matches": [],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/mmdevapi/devenum.c"
       ],
@@ -2736,6 +3303,7 @@
           "series_line": null
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/mmdevapi/devenum.c",
         "dlls/mmdevapi/mmdevapi_private.h"
@@ -2767,6 +3335,7 @@
           "series_line": null
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/mmdevapi/devenum.c",
         "dlls/mmdevapi/mmdevapi_private.h"
@@ -2793,6 +3362,7 @@
       ],
       "proton_explicit_skip": null,
       "wine_blob_matches": [],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/winepulse.drv/pulse.c"
       ],
@@ -2823,6 +3393,7 @@
           "series_line": null
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/winepulse.drv/pulse.c"
       ],
@@ -2848,6 +3419,7 @@
       ],
       "proton_explicit_skip": null,
       "wine_blob_matches": [],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/winepulse.drv/pulse.c"
       ],
@@ -2878,6 +3450,7 @@
           "series_line": null
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/mmdevapi/devenum.c"
       ],
@@ -2908,6 +3481,7 @@
           "series_line": null
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/mmdevapi/devenum.c"
       ],
@@ -2933,6 +3507,7 @@
       ],
       "proton_explicit_skip": null,
       "wine_blob_matches": [],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/winepulse.drv/pulse.c"
       ],
@@ -2963,6 +3538,7 @@
           "series_line": null
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/mmdevapi/devenum.c"
       ],
@@ -2993,6 +3569,7 @@
           "series_line": 33
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/winepulse.drv/pulse.c"
       ],
@@ -3023,6 +3600,7 @@
           "series_line": 33
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/winepulse.drv/pulse.c"
       ],
@@ -3053,6 +3631,7 @@
           "series_line": 33
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/winepulse.drv/pulse.c"
       ],
@@ -3083,6 +3662,7 @@
           "series_line": 33
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/mmdevapi/devenum.c"
       ],
@@ -3108,6 +3688,7 @@
       ],
       "proton_explicit_skip": null,
       "wine_blob_matches": [],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/winepulse.drv/pulse.c"
       ],
@@ -3138,6 +3719,7 @@
           "series_line": null
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/mmdevapi/devenum.c"
       ],
@@ -3163,6 +3745,7 @@
       ],
       "proton_explicit_skip": null,
       "wine_blob_matches": [],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/winepulse.drv/pulse.c"
       ],
@@ -3188,6 +3771,7 @@
       ],
       "proton_explicit_skip": null,
       "wine_blob_matches": [],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/winepulse.drv/pulse.c"
       ],
@@ -3218,6 +3802,7 @@
           "series_line": null
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/mmdevapi/devenum.c"
       ],
@@ -3243,6 +3828,7 @@
       ],
       "proton_explicit_skip": null,
       "wine_blob_matches": [],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/winepulse.drv/pulse.c"
       ],
@@ -3273,6 +3859,7 @@
           "series_line": null
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/winepulse.drv/pulse.c"
       ],
@@ -3303,6 +3890,7 @@
           "series_line": null
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/winepulse.drv/pulse.c"
       ],
@@ -3328,6 +3916,7 @@
       ],
       "proton_explicit_skip": null,
       "wine_blob_matches": [],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/winepulse.drv/pulse.c"
       ],
@@ -3358,6 +3947,7 @@
           "series_line": null
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/mmdevapi/devenum.c"
       ],
@@ -3388,6 +3978,7 @@
           "series_line": null
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/mmdevapi/devenum.c"
       ],
@@ -3418,6 +4009,7 @@
           "series_line": null
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/winepulse.drv/pulse.c"
       ],
@@ -3443,6 +4035,7 @@
       ],
       "proton_explicit_skip": null,
       "wine_blob_matches": [],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/winepulse.drv/pulse.c"
       ],
@@ -3473,6 +4066,7 @@
           "series_line": null
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/winepulse.drv/pulse.c"
       ],
@@ -3503,6 +4097,7 @@
           "series_line": null
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/winepulse.drv/pulse.c"
       ],
@@ -3533,6 +4128,7 @@
           "series_line": null
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/winepulse.drv/pulse.c"
       ],
@@ -3563,6 +4159,7 @@
           "series_line": null
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/mmdevapi/devenum.c",
         "dlls/mmdevapi/mmdevapi_private.h"
@@ -3589,6 +4186,7 @@
       ],
       "proton_explicit_skip": null,
       "wine_blob_matches": [],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/winepulse.drv/pulse.c"
       ],
@@ -3619,6 +4217,7 @@
           "series_line": null
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/mmdevapi/devenum.c"
       ],
@@ -3649,6 +4248,7 @@
           "series_line": null
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/winepulse.drv/pulse.c"
       ],
@@ -3674,6 +4274,7 @@
       ],
       "proton_explicit_skip": null,
       "wine_blob_matches": [],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/mmdevapi/devenum.c",
         "dlls/winepulse.drv/pulse.c"
@@ -3705,6 +4306,7 @@
           "series_line": null
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/mmdevapi/devenum.c"
       ],
@@ -3735,6 +4337,7 @@
           "series_line": null
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/mmdevapi/devenum.c"
       ],
@@ -3760,6 +4363,7 @@
       ],
       "proton_explicit_skip": null,
       "wine_blob_matches": [],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/mmdevapi/devenum.c"
       ],
@@ -3790,6 +4394,7 @@
           "series_line": null
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/winepulse.drv/pulse.c"
       ],
@@ -3820,6 +4425,7 @@
           "series_line": null
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/winepulse.drv/pulse.c"
       ],
@@ -3850,6 +4456,7 @@
           "series_line": null
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/mmdevapi/devenum.c"
       ],
@@ -3875,6 +4482,7 @@
       ],
       "proton_explicit_skip": null,
       "wine_blob_matches": [],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/mmdevapi/devenum.c"
       ],
@@ -3905,6 +4513,7 @@
           "series_line": null
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/mmdevapi/devenum.c"
       ],
@@ -3935,6 +4544,7 @@
           "series_line": null
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/mmdevapi/devenum.c"
       ],
@@ -3965,6 +4575,7 @@
           "series_line": null
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/mmdevapi/devenum.c"
       ],
@@ -3995,6 +4606,7 @@
           "series_line": null
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/mmdevapi/devenum.c"
       ],
@@ -4020,6 +4632,7 @@
       ],
       "proton_explicit_skip": null,
       "wine_blob_matches": [],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/winepulse.drv/pulse.c"
       ],
@@ -4045,6 +4658,7 @@
       ],
       "proton_explicit_skip": null,
       "wine_blob_matches": [],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/mmdevapi/devenum.c"
       ],
@@ -4075,6 +4689,7 @@
           "series_line": null
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/mmdevapi/devenum.c"
       ],
@@ -4105,6 +4720,7 @@
           "series_line": null
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/mmdevapi/devenum.c"
       ],
@@ -4135,6 +4751,7 @@
           "series_line": null
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/mmdevapi/devenum.c"
       ],
@@ -4160,6 +4777,7 @@
       ],
       "proton_explicit_skip": null,
       "wine_blob_matches": [],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/winepulse.drv/pulse.c"
       ],
@@ -4190,6 +4808,7 @@
           "series_line": null
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/mmdevapi/Makefile.in",
         "dlls/mmdevapi/devenum.c",
@@ -4224,6 +4843,7 @@
           "series_line": null
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/sechost/service.c"
       ],
@@ -4254,6 +4874,7 @@
           "series_line": null
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/mmdevapi/devenum.c",
         "dlls/sechost/service.c"
@@ -4285,6 +4906,7 @@
           "series_line": null
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/mmdevapi/devenum.c"
       ],
@@ -4314,6 +4936,7 @@
           "series_line": null
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/setupapi/devinst.c",
         "dlls/setupapi/setupapi.spec"
@@ -4340,6 +4963,7 @@
       ],
       "proton_explicit_skip": null,
       "wine_blob_matches": [],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/mmdevapi/devenum.c",
         "dlls/setupapi/devinst.c"
@@ -4371,6 +4995,7 @@
           "series_line": null
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/mmdevapi/devenum.c"
       ],
@@ -4401,6 +5026,7 @@
           "series_line": null
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/mmdevapi/devenum.c"
       ],
@@ -4425,6 +5051,7 @@
         747
       ],
       "wine_blob_matches": [],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/winmm/waveform.c"
       ],
@@ -4449,6 +5076,7 @@
         748
       ],
       "wine_blob_matches": [],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/winebus.sys/bus_udev.c"
       ],
@@ -4473,6 +5101,7 @@
         749
       ],
       "wine_blob_matches": [],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/xinput1_3/main.c",
         "dlls/winexinput.sys/main.c"
@@ -4499,6 +5128,7 @@
       ],
       "proton_explicit_skip": null,
       "wine_blob_matches": [],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/hidclass.sys/device.c",
         "dlls/winebus.sys/main.c",
@@ -4531,6 +5161,7 @@
           "series_line": null
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/mmdevapi/devenum.c"
       ],
@@ -4556,6 +5187,7 @@
       ],
       "proton_explicit_skip": null,
       "wine_blob_matches": [],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/mmdevapi/devenum.c",
         "dlls/winepulse.drv/pulse.c"
@@ -4586,6 +5218,7 @@
           "series_line": null
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/sechost/service.c"
       ],
@@ -4611,6 +5244,7 @@
       ],
       "proton_explicit_skip": null,
       "wine_blob_matches": [],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/winepulse.drv/pulse.c"
       ],
@@ -4641,6 +5275,7 @@
           "series_line": null
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/winepulse.drv/pulse.c"
       ],
@@ -4671,6 +5306,7 @@
           "series_line": null
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/winepulse.drv/pulse.c"
       ],
@@ -4696,6 +5332,7 @@
       ],
       "proton_explicit_skip": null,
       "wine_blob_matches": [],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/winepulse.drv/pulse.c"
       ],
@@ -4726,6 +5363,7 @@
           "series_line": null
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/winepulse.drv/pulse.c"
       ],
@@ -4751,6 +5389,7 @@
       ],
       "proton_explicit_skip": null,
       "wine_blob_matches": [],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/winepulse.drv/pulse.c"
       ],
@@ -4776,6 +5415,7 @@
       ],
       "proton_explicit_skip": null,
       "wine_blob_matches": [],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/winepulse.drv/pulse.c"
       ],
@@ -4805,6 +5445,7 @@
           "series_line": null
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/sechost/service.c"
       ],
@@ -4830,6 +5471,7 @@
       ],
       "proton_explicit_skip": null,
       "wine_blob_matches": [],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/winepulse.drv/pulse.c"
       ],
@@ -4860,6 +5502,7 @@
           "series_line": null
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/mmdevapi/devenum.c"
       ],
@@ -4890,6 +5533,7 @@
           "series_line": null
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/mmdevapi/devenum.c",
         "dlls/winepulse.drv/pulse.c"
@@ -4915,6 +5559,7 @@
       ],
       "proton_explicit_skip": null,
       "wine_blob_matches": [],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/setupapi/devinst.c"
       ],
@@ -4940,6 +5585,7 @@
       ],
       "proton_explicit_skip": null,
       "wine_blob_matches": [],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/mmdevapi/devenum.c",
         "dlls/mmdevapi/client.c",
@@ -4970,6 +5616,7 @@
         750
       ],
       "wine_blob_matches": [],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/xinput1_3/main.c"
       ],
@@ -4999,6 +5646,7 @@
           "series_line": null
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/xinput1_3/Makefile.in",
         "dlls/xinput1_3/main.c",
@@ -5025,6 +5673,7 @@
       ],
       "proton_explicit_skip": null,
       "wine_blob_matches": [],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/winebus.sys/bus_udev.c",
         "dlls/winebus.sys/main.c",
@@ -5052,6 +5701,7 @@
         751
       ],
       "wine_blob_matches": [],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/mmdevapi/client.c"
       ],
@@ -5082,6 +5732,7 @@
           "series_line": 33
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/winepulse.drv/pulse.c"
       ],
@@ -5106,6 +5757,7 @@
         753
       ],
       "wine_blob_matches": [],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/winebus.sys/main.c"
       ],
@@ -5130,6 +5782,7 @@
         754
       ],
       "wine_blob_matches": [],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/winebus.sys/main.c"
       ],
@@ -5155,6 +5808,7 @@
       ],
       "proton_explicit_skip": null,
       "wine_blob_matches": [],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/winepulse.drv/pulse.c"
       ],
@@ -5185,6 +5839,7 @@
           "series_line": null
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/mmdevapi/devenum.c"
       ],
@@ -5214,6 +5869,7 @@
           "series_line": 33
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/xaudio2_7/xaudio_dll.c"
       ],
@@ -5244,6 +5900,7 @@
           "series_line": null
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/winepulse.drv/pulse.c"
       ],
@@ -5274,6 +5931,7 @@
           "series_line": null
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/winepulse.drv/pulse.c"
       ],
@@ -5304,6 +5962,7 @@
           "series_line": null
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/mmdevapi/devenum.c"
       ],
@@ -5334,6 +5993,7 @@
           "series_line": 33
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/mmdevapi/main.c"
       ],
@@ -5364,6 +6024,7 @@
           "series_line": 33
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/mmdevapi/main.c"
       ],
@@ -5389,6 +6050,7 @@
       ],
       "proton_explicit_skip": null,
       "wine_blob_matches": [],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/mmdevapi/main.c",
         "dlls/mmdevapi/devenum.c",
@@ -5420,6 +6082,7 @@
           "series_line": 33
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/xaudio2_7/xaudio_dll.c"
       ],
@@ -5450,6 +6113,7 @@
           "series_line": null
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/mmdevapi/main.c"
       ],
@@ -5475,6 +6139,7 @@
       ],
       "proton_explicit_skip": null,
       "wine_blob_matches": [],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/winepulse.drv/pulse.c"
       ],
@@ -5505,6 +6170,7 @@
           "series_line": null
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/mmdevapi/main.c"
       ],
@@ -5535,6 +6201,7 @@
           "series_line": null
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/winepulse.drv/pulse.c"
       ],
@@ -5565,6 +6232,7 @@
           "series_line": null
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/winepulse.drv/pulse.c"
       ],
@@ -5594,6 +6262,7 @@
           "series_line": 33
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/winebus.sys/main.c"
       ],
@@ -5619,6 +6288,7 @@
       ],
       "proton_explicit_skip": null,
       "wine_blob_matches": [],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/winepulse.drv/pulse.c"
       ],
@@ -5649,6 +6319,7 @@
           "series_line": null
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/winepulse.drv/pulse.c"
       ],
@@ -5679,6 +6350,7 @@
           "series_line": null
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/kernelbase/main.c",
         "dlls/mmdevapi/main.c"
@@ -5710,6 +6382,7 @@
           "series_line": null
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/kernelbase/main.c",
         "dlls/mmdevapi/main.c"
@@ -5740,6 +6413,7 @@
           "series_line": null
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/kernelbase/main.c"
       ],
@@ -5769,6 +6443,7 @@
           "series_line": null
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/kernelbase/main.c"
       ],
@@ -5798,6 +6473,7 @@
           "series_line": null
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/kernelbase/main.c"
       ],
@@ -5827,6 +6503,7 @@
           "series_line": null
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/kernelbase/main.c"
       ],
@@ -5856,6 +6533,7 @@
           "series_line": null
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/kernelbase/main.c"
       ],
@@ -5885,6 +6563,7 @@
           "series_line": null
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/kernelbase/main.c"
       ],
@@ -5909,6 +6588,7 @@
       ],
       "proton_explicit_skip": null,
       "wine_blob_matches": [],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/xinput1_3/main.c",
         "dlls/xinput1_3/xinput1_3.spec"
@@ -5934,6 +6614,7 @@
       ],
       "proton_explicit_skip": null,
       "wine_blob_matches": [],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/xinput1_3/main.c",
         "dlls/xinput1_3/xinput1_3.spec"
@@ -5965,6 +6646,7 @@
           "series_line": null
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/mmdevapi/devenum.c"
       ],
@@ -5995,6 +6677,7 @@
           "series_line": 33
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/winepulse.drv/pulse.c"
       ],
@@ -6025,6 +6708,7 @@
           "series_line": null
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/hidclass.sys/device.c",
         "dlls/mmdevapi/client.c",
@@ -6060,6 +6744,7 @@
           "series_line": null
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/winepulse.drv/pulse.c"
       ],
@@ -6090,6 +6775,7 @@
           "series_line": null
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/kernelbase/main.c",
         "dlls/mmdevapi/main.c"
@@ -6121,6 +6807,7 @@
           "series_line": null
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/winepulse.drv/pulse.c"
       ],
@@ -6146,6 +6833,7 @@
       ],
       "proton_explicit_skip": null,
       "wine_blob_matches": [],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/mmdevapi/devenum.c"
       ],
@@ -6176,6 +6864,7 @@
           "series_line": null
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/mmdevapi/devenum.c"
       ],
@@ -6206,6 +6895,7 @@
           "series_line": null
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/mmdevapi/devenum.c"
       ],
@@ -6236,6 +6926,7 @@
           "series_line": null
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/mmdevapi/devenum.c"
       ],
@@ -6261,6 +6952,7 @@
       ],
       "proton_explicit_skip": null,
       "wine_blob_matches": [],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/winepulse.drv/pulse.c",
         "dlls/mmdevapi/devenum.c"
@@ -6292,6 +6984,7 @@
           "series_line": null
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/mmdevapi/devenum.c",
         "dlls/mmdevapi/client.c",
@@ -6326,6 +7019,7 @@
           "series_line": null
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/mmdevapi/devenum.c"
       ],
@@ -6350,6 +7044,7 @@
       ],
       "proton_explicit_skip": null,
       "wine_blob_matches": [],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/winebus.sys/bus_udev.c",
         "dlls/winebus.sys/main.c",
@@ -6381,6 +7076,7 @@
           "series_line": 33
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/winebus.sys/bus_sdl.c"
       ],
@@ -6405,6 +7101,7 @@
       ],
       "proton_explicit_skip": null,
       "wine_blob_matches": [],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/winebus.sys/main.c"
       ],
@@ -6429,6 +7126,7 @@
       ],
       "proton_explicit_skip": null,
       "wine_blob_matches": [],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/winebus.sys/hid.c",
         "dlls/xinput1_3/main.c",
@@ -6456,6 +7154,7 @@
       ],
       "proton_explicit_skip": null,
       "wine_blob_matches": [],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/winepulse.drv/pulse.c"
       ],
@@ -6486,6 +7185,7 @@
           "series_line": null
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/winepulse.drv/pulse.c"
       ],
@@ -6511,6 +7211,7 @@
       ],
       "proton_explicit_skip": null,
       "wine_blob_matches": [],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/mmdevapi/devenum.c",
         "dlls/winepulse.drv/pulse.c"
@@ -6537,6 +7238,7 @@
       ],
       "proton_explicit_skip": null,
       "wine_blob_matches": [],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/winepulse.drv/pulse.c",
         "dlls/mmdevapi/devenum.c"
@@ -6568,6 +7270,7 @@
           "series_line": null
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/mmdevapi/mmdevapi_private.h",
         "dlls/mmdevapi/devenum.c",
@@ -6602,6 +7305,7 @@
           "series_line": null
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/winepulse.drv/pulse.c"
       ],
@@ -6632,6 +7336,7 @@
           "series_line": null
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/winepulse.drv/pulse.c"
       ],
@@ -6662,6 +7367,7 @@
           "series_line": null
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/winebus.sys/main.c",
         "dlls/winepulse.drv/pulse.c",
@@ -6694,6 +7400,7 @@
           "series_line": null
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/winebus.sys/bus_udev.c",
         "dlls/winebus.sys/main.c",
@@ -6726,6 +7433,7 @@
           "series_line": 33
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/winepulse.drv/pulse.c"
       ],
@@ -6756,6 +7464,7 @@
           "series_line": null
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/winepulse.drv/pulse.c"
       ],
@@ -6781,6 +7490,7 @@
       ],
       "proton_explicit_skip": null,
       "wine_blob_matches": [],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/xinput1_3/main.c",
         "dlls/xinput1_3/tests/xinput.c"
@@ -6806,6 +7516,7 @@
         763
       ],
       "wine_blob_matches": [],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/user32/Makefile.in",
         "dlls/user32/input.c"
@@ -6832,6 +7543,7 @@
       ],
       "proton_explicit_skip": null,
       "wine_blob_matches": [],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/dinput/tests/hid.c",
         "dlls/hidclass.sys/device.c",
@@ -6866,6 +7578,7 @@
           "series_line": 33
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/dinput/joystick_hid.c"
       ],
@@ -6890,6 +7603,7 @@
       ],
       "proton_explicit_skip": null,
       "wine_blob_matches": [],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/dinput/joystick_hid.c",
         "dlls/xinput1_3/main.c",
@@ -6921,6 +7635,7 @@
           "series_line": null
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/xinput1_3/main.c"
       ],
@@ -6950,6 +7665,7 @@
           "series_line": null
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/xinput1_3/main.c"
       ],
@@ -6980,6 +7696,7 @@
           "series_line": null
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/dinput/joystick_hid.c",
         "dlls/dinput/tests/hid.c",
@@ -7008,6 +7725,7 @@
       ],
       "proton_explicit_skip": null,
       "wine_blob_matches": [],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/sechost/service.c",
         "dlls/xinput1_1/Makefile.in",
@@ -7037,6 +7755,7 @@
       ],
       "proton_explicit_skip": null,
       "wine_blob_matches": [],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/xinput1_3/main.c"
       ],
@@ -7067,6 +7786,7 @@
           "series_line": null
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/mmdevapi/main.c"
       ],
@@ -7097,6 +7817,7 @@
           "series_line": null
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/mmdevapi/devenum.c"
       ],
@@ -7127,6 +7848,7 @@
           "series_line": 33
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/mmdevapi/devenum.c"
       ],
@@ -7151,6 +7873,7 @@
       ],
       "proton_explicit_skip": null,
       "wine_blob_matches": [],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/xinput1_3/main.c"
       ],
@@ -7175,6 +7898,7 @@
       ],
       "proton_explicit_skip": null,
       "wine_blob_matches": [],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/hidclass.sys/device.c",
         "dlls/winebus.sys/main.c",
@@ -7205,6 +7929,7 @@
       ],
       "proton_explicit_skip": null,
       "wine_blob_matches": [],
+      "wine_port_routes": null,
       "touched_paths": [
         "libs/vkd3d/swapchain.c"
       ],
@@ -7230,6 +7955,7 @@
       ],
       "proton_explicit_skip": null,
       "wine_blob_matches": [],
+      "wine_port_routes": null,
       "touched_paths": [
         "libs/vkd3d-common/platform.c"
       ],
@@ -7253,6 +7979,7 @@
       ],
       "proton_explicit_skip": null,
       "wine_blob_matches": [],
+      "wine_port_routes": null,
       "touched_paths": [
         "vrclient_x64/json_converter.cpp",
         "vrclient_x64/unix_private.h"
@@ -7277,6 +8004,7 @@
       ],
       "proton_explicit_skip": null,
       "wine_blob_matches": [],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/bluetoothapis/gatt.c",
         "dlls/windows.devices.bluetooth/Makefile.in",
@@ -7323,6 +8051,7 @@
           "series_line": null
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/windows.devices.radios/Makefile.in",
         "dlls/windows.devices.radios/main.c",
@@ -7353,6 +8082,7 @@
           "series_line": null
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/windows.devices.bluetooth/classes.idl",
         "dlls/windows.devices.bluetooth/gatt.c",
@@ -7385,6 +8115,7 @@
           "series_line": null
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/wintypes/classes.idl",
         "dlls/wintypes/main.c",
@@ -7417,6 +8148,7 @@
           "series_line": null
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/windows.devices.bluetooth/gatt.c"
       ],
@@ -7445,6 +8177,7 @@
           "series_line": null
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/windows.devices.bluetooth/gatt.c"
       ],
@@ -7473,6 +8206,7 @@
           "series_line": null
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/windows.devices.bluetooth/gatt.c"
       ],
@@ -7501,6 +8235,7 @@
           "series_line": null
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/winebth.sys/dbus.c",
         "dlls/winebth.sys/unixlib.c",
@@ -7529,6 +8264,7 @@
         274
       ],
       "wine_blob_matches": [],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/shell32/Makefile.in",
         "dlls/shell32/systray.c",
@@ -7578,6 +8314,7 @@
           "series_line": 32
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/shell32/systray.c",
         "dlls/win32u/ntuser_private.h",
@@ -7605,6 +8342,7 @@
         276
       ],
       "wine_blob_matches": [],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/winewayland.drv/wayland_surface.c",
         "dlls/winewayland.drv/waylanddrv.h",
@@ -7628,6 +8366,7 @@
         277
       ],
       "wine_blob_matches": [],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/win32u/d3dkmt.c",
         "dlls/win32u/driver.c",
@@ -7657,6 +8396,7 @@
           "series_line": 32
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "programs/explorer/desktop.c"
       ],
@@ -7678,6 +8418,7 @@
         279
       ],
       "wine_blob_matches": [],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/win32u/opengl.c"
       ],
@@ -7699,6 +8440,7 @@
         280
       ],
       "wine_blob_matches": [],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/win32u/cursoricon.c",
         "dlls/win32u/win32u_private.h",
@@ -7727,6 +8469,7 @@
           "series_line": null
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/kernelbase/process.c"
       ],
@@ -7755,6 +8498,7 @@
           "series_line": null
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/winewayland.drv/wayland_surface.c"
       ],
@@ -7783,6 +8527,7 @@
           "series_line": null
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/winewayland.drv/window.c"
       ],
@@ -7811,6 +8556,7 @@
           "series_line": null
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/winewayland.drv/window.c"
       ],
@@ -7839,6 +8585,7 @@
           "series_line": null
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/winewayland.drv/wayland.c",
         "dlls/winewayland.drv/wayland_output.c",
@@ -7869,6 +8616,7 @@
           "series_line": null
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/winewayland.drv/window.c"
       ],
@@ -7897,6 +8645,7 @@
           "series_line": null
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/winewayland.drv/wayland_surface.c",
         "dlls/winewayland.drv/waylanddrv.h",
@@ -7922,6 +8671,7 @@
       ],
       "proton_explicit_skip": null,
       "wine_blob_matches": [],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/ntdll/unix/signal_arm64.c",
         "dlls/winewayland.drv/dllmain.c",
@@ -7950,6 +8700,7 @@
           "series_line": 32
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "server/process.c"
       ],
@@ -7976,6 +8727,7 @@
           "series_line": null
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/win32u/window.c"
       ],
@@ -8000,6 +8752,7 @@
       ],
       "proton_explicit_skip": null,
       "wine_blob_matches": [],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/user32/tests/win.c",
         "dlls/win32u/message.c",
@@ -8037,6 +8790,7 @@
           "series_line": null
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/ntdll/loader.c",
         "dlls/ntdll/ntdll_misc.h",
@@ -8068,6 +8822,7 @@
           "series_line": null
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/winewayland.drv/wayland_surface.c",
         "dlls/winewayland.drv/window.c"
@@ -8092,6 +8847,7 @@
       ],
       "proton_explicit_skip": null,
       "wine_blob_matches": [],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/winex11.drv/mouse.c"
       ],
@@ -8120,6 +8876,7 @@
           "series_line": null
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/winewayland.drv/wayland_pointer.c"
       ],
@@ -8143,6 +8900,7 @@
       ],
       "proton_explicit_skip": null,
       "wine_blob_matches": [],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/winewayland.drv/wayland_keyboard.c"
       ],
@@ -8171,6 +8929,7 @@
           "series_line": null
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/winewayland.drv/wayland_surface.c",
         "dlls/winewayland.drv/waylanddrv.h"
@@ -8200,6 +8959,7 @@
           "series_line": null
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/winewayland.drv/window.c",
         "dlls/winewayland.drv/wayland_surface.c"
@@ -8222,6 +8982,7 @@
       ],
       "proton_explicit_skip": null,
       "wine_blob_matches": [],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/win32u/window.c"
       ],
@@ -8250,6 +9011,7 @@
           "series_line": null
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/winewayland.drv/wayland_surface.c"
       ],
@@ -8278,6 +9040,7 @@
           "series_line": null
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/winewayland.drv/wayland_data_device.c"
       ],
@@ -8304,6 +9067,7 @@
           "series_line": 32
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/win32u/cursoricon.c",
         "dlls/win32u/win32u_private.h"
@@ -8333,6 +9097,7 @@
           "series_line": 32
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/winewayland.drv/wayland_pointer.c"
       ],
@@ -8361,6 +9126,7 @@
           "series_line": null
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/winewayland.drv/window.c"
       ],
@@ -8382,6 +9148,7 @@
         284
       ],
       "wine_blob_matches": [],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/win32u/sni.c"
       ],
@@ -8405,6 +9172,7 @@
       ],
       "proton_explicit_skip": null,
       "wine_blob_matches": [],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/winewayland.drv/wayland_surface.c",
         "dlls/winewayland.drv/waylanddrv.h"
@@ -8432,6 +9200,7 @@
           "series_line": 32
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/win32u/sni.c"
       ],
@@ -8460,6 +9229,7 @@
           "series_line": 32
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/winewayland.drv/wayland_surface.c",
         "dlls/winewayland.drv/window.c"
@@ -8489,6 +9259,7 @@
           "series_line": null
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/winewayland.drv/wayland_pointer.c",
         "dlls/winewayland.drv/waylanddrv.h"
@@ -8518,6 +9289,7 @@
           "series_line": 32
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/winewayland.drv/wayland_surface.c"
       ],
@@ -8546,6 +9318,7 @@
           "series_line": 32
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/winex11.drv/window.c",
         "programs/explorer/systray.c"
@@ -8573,6 +9346,7 @@
           "series_line": 32
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/win32u/systray.c",
         "include/ntuser.h",
@@ -8605,6 +9379,7 @@
           "series_line": null
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/winewayland.drv/window.c"
       ],
@@ -8631,6 +9406,7 @@
           "series_line": 32
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/win32u/ntuser_private.h",
         "dlls/win32u/sni.c",
@@ -8661,6 +9437,7 @@
           "series_line": null
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/winewayland.drv/display.c"
       ],
@@ -8690,6 +9467,7 @@
           "series_line": null
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/winex11.drv/display.c",
         "dlls/winex11.drv/event.c",
@@ -8722,6 +9500,7 @@
           "series_line": null
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/winewayland.drv/wayland_output.c",
         "dlls/winewayland.drv/wayland.c"
@@ -8751,6 +9530,7 @@
           "series_line": null
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/winewayland.drv/wayland_surface.c",
         "dlls/winewayland.drv/waylanddrv.h",
@@ -8779,6 +9559,7 @@
           "series_line": 32
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/win32u/sni.c"
       ],
@@ -8807,6 +9588,7 @@
           "series_line": null
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/winewayland.drv/display.c"
       ],
@@ -8828,6 +9610,7 @@
       ],
       "proton_explicit_skip": null,
       "wine_blob_matches": [],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/cfgmgr32/cfgmgr32.c",
         "dlls/setupapi/devinst.c"
@@ -8857,6 +9640,7 @@
           "series_line": 32
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/winewayland.drv/wayland_surface.c"
       ],
@@ -8882,6 +9666,7 @@
           "series_line": 83
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/ntdll/unix/server.c"
       ],
@@ -8902,6 +9687,39 @@
       "proton_script_ref": null,
       "proton_explicit_skip": null,
       "wine_blob_matches": [],
+      "wine_port_routes": [
+        {
+          "definition": "patches/ge-llvm-libc-0002-loader-Do-not-warn-when-the-interpreter-has-no-_r_de/definition",
+          "definition_blob": "a77ee686e59879a102c0ba7dcd1632efff94e7e5",
+          "definition_line": 2,
+          "provenance_scope": "file",
+          "source_claim": "patches/wine-hotfixes/llvm-libc/0002-loader-Do-not-warn-when-the-interpreter-has-no-_r_de.patch",
+          "series_line": 84,
+          "target_match": "explicit_file_provenance",
+          "targets": [
+            {
+              "path": "patches/ge-llvm-libc-0002-loader-Do-not-warn-when-the-interpreter-has-no-_r_de/0002-loader-Do-not-warn-when-the-interpreter-has-no-_r_de.patch",
+              "blob": "2a1357d5be1e5249c5179115c8acce19dc4d1119"
+            }
+          ],
+          "comparison": {
+            "status": "identical_signed_edits",
+            "source": {
+              "hunks": 1,
+              "edits": 1,
+              "signed_sha256": "d1c242796a42c96e494c764249ed751589722a662a4f8648281728a1516422f9",
+              "context_sha256": "a7c41a6099a37c81616033be27b02a132bd9a525e0b32c68a470aadc85035f91"
+            },
+            "destination": {
+              "hunks": 1,
+              "edits": 1,
+              "signed_sha256": "d1c242796a42c96e494c764249ed751589722a662a4f8648281728a1516422f9",
+              "context_sha256": "a7c41a6099a37c81616033be27b02a132bd9a525e0b32c68a470aadc85035f91"
+            }
+          },
+          "equivalence": "unverified"
+        }
+      ],
       "touched_paths": [
         "loader/preloader.c"
       ],
@@ -8928,6 +9746,7 @@
           "series_line": 59
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/crypt32/cert.c",
         "dlls/crypt32/tests/cert.c",
@@ -8948,6 +9767,39 @@
       "proton_script_ref": null,
       "proton_explicit_skip": null,
       "wine_blob_matches": [],
+      "wine_port_routes": [
+        {
+          "definition": "patches/ge-pending-decouple-wineopenxr-from-steamvr-and-integrate-it-in/definition",
+          "definition_blob": "e1fa516eb1130395f71c6bd8a481b854ff65cb84",
+          "definition_line": 2,
+          "provenance_scope": "file",
+          "source_claim": "patches/wine-hotfixes/pending/0001-decouple-wineopenxr-from-steamvr-and-integrate-it-in.patch",
+          "series_line": 88,
+          "target_match": "explicit_file_provenance",
+          "targets": [
+            {
+              "path": "patches/ge-pending-decouple-wineopenxr-from-steamvr-and-integrate-it-in/0001-decouple-wineopenxr-from-steamvr-and-integrate-it-in.patch",
+              "blob": "ad2bead9d93e5567a097f3a3ef8b1d5e60a938fe"
+            }
+          ],
+          "comparison": {
+            "status": "different_signed_edits",
+            "source": {
+              "hunks": 3,
+              "edits": 8,
+              "signed_sha256": "c482da10f0db01ff2e592f62027f8bc44f8b26e248fb142ccd0f3a835c458a69",
+              "context_sha256": "cb734f780346e3d579e8384d8e125b02350c44bf39d4f4d86b1dd277ad058854"
+            },
+            "destination": {
+              "hunks": 2,
+              "edits": 7,
+              "signed_sha256": "b8c340c244cccbfa94348fdbe54916d6fc20567df5212a128df683b15cf1b824",
+              "context_sha256": "6285a93dbe9d9cebde1d6c84b9e661f9ac94c4698d978710d217d6a2dfaadb3c"
+            }
+          },
+          "equivalence": "unverified"
+        }
+      ],
       "touched_paths": [
         "configure.ac",
         "loader/wine.inf.in"
@@ -8967,6 +9819,39 @@
       "proton_script_ref": null,
       "proton_explicit_skip": null,
       "wine_blob_matches": [],
+      "wine_port_routes": [
+        {
+          "definition": "patches/ge-pending-server-Dynamically-relocate-.exes-by-default-too/definition",
+          "definition_blob": "e1347ea7191915c01ac3346324016d9e32736509",
+          "definition_line": 2,
+          "provenance_scope": "file",
+          "source_claim": "patches/wine-hotfixes/pending/0001-server-Dynamically-relocate-.exes-by-default-too.patch",
+          "series_line": 89,
+          "target_match": "explicit_file_provenance",
+          "targets": [
+            {
+              "path": "patches/ge-pending-server-Dynamically-relocate-.exes-by-default-too/0001-server-Dynamically-relocate-.exes-by-default-too.patch",
+              "blob": "3d39de5deb3a6e843f976f1767b63720008e4956"
+            }
+          ],
+          "comparison": {
+            "status": "different_signed_edits",
+            "source": {
+              "hunks": 3,
+              "edits": 5,
+              "signed_sha256": "a7eb3ef844e8e7ebf2f2af3805aa5dc52a1bd932cf3b4fc218b973f618cc00b2",
+              "context_sha256": "0e25aac4ca278bfb5493c071dd4b2c9b77e55fcd9f0dc79c63d3cb7420496f49"
+            },
+            "destination": {
+              "hunks": 1,
+              "edits": 2,
+              "signed_sha256": "bbf429d298fdaea9d61dd168a843b0d5d03d0284dda4b69569910c7a9ce08a14",
+              "context_sha256": "c15d93dcd17112aa785a5a87e5cc7538b35170306b9800d2caba948b3d30bfb7"
+            }
+          },
+          "equivalence": "unverified"
+        }
+      ],
       "touched_paths": [
         "dlls/ntdll/unix/virtual.c",
         "server/mapping.c"
@@ -8986,6 +9871,39 @@
       "proton_script_ref": null,
       "proton_explicit_skip": null,
       "wine_blob_matches": [],
+      "wine_port_routes": [
+        {
+          "definition": "patches/ge-pending-ntdll-allow-disabling-executable-ASLR/definition",
+          "definition_blob": "16ab77d6a68906bca1d278a035794f25964b2d73",
+          "definition_line": 2,
+          "provenance_scope": "file",
+          "source_claim": "patches/wine-hotfixes/pending/0002-ntdll-allow-disabling-executable-ASLR.patch",
+          "series_line": 90,
+          "target_match": "explicit_file_provenance",
+          "targets": [
+            {
+              "path": "patches/ge-pending-ntdll-allow-disabling-executable-ASLR/0002-ntdll-allow-disabling-executable-ASLR.patch",
+              "blob": "be8312d8fc455cde20da29d66aa081d04295eb68"
+            }
+          ],
+          "comparison": {
+            "status": "different_signed_edits",
+            "source": {
+              "hunks": 2,
+              "edits": 3,
+              "signed_sha256": "cf393717410825417cafb03aa7b67a10b90e5517ac81880a089e0451da11d012",
+              "context_sha256": "04e3d674621988545fd8c66f444ddc8e58867ac208140f8ef4f7875e4b0d54b4"
+            },
+            "destination": {
+              "hunks": 2,
+              "edits": 3,
+              "signed_sha256": "a2216f67ccce3324112c53d4461dc6f6846ef430a159b7e6c0439f816e04992e",
+              "context_sha256": "5e8b05005e5e6e3859e0b648a54af8d2a84e2b39d28c7bd75ad98688a350e8a6"
+            }
+          },
+          "equivalence": "unverified"
+        }
+      ],
       "touched_paths": [
         "dlls/ntdll/unix/virtual.c"
       ],
@@ -9009,6 +9927,7 @@
           "series_line": 86
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/kernel32/module.c"
       ],
@@ -9032,6 +9951,7 @@
           "series_line": 115
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "programs/cmd/builtins.c"
       ],
@@ -9050,6 +9970,39 @@
       "proton_script_ref": null,
       "proton_explicit_skip": null,
       "wine_blob_matches": [],
+      "wine_port_routes": [
+        {
+          "definition": "patches/ge-pending-crypt32-pfx-record-machine-keyset-in-prov-info/definition",
+          "definition_blob": "02acfe37f85376863fca5bf427db3f2ea55eb544",
+          "definition_line": 2,
+          "provenance_scope": "file",
+          "source_claim": "patches/wine-hotfixes/pending/crypt32-pfx-record-machine-keyset-in-prov-info.patch",
+          "series_line": 55,
+          "target_match": "explicit_file_provenance",
+          "targets": [
+            {
+              "path": "patches/ge-pending-crypt32-pfx-record-machine-keyset-in-prov-info/0001-crypt32-pfx-record-machine-keyset-in-prov-info.patch",
+              "blob": "9c90c3ea6aa5dbda21f534a4d1ac06f43336330f"
+            }
+          ],
+          "comparison": {
+            "status": "different_signed_edits",
+            "source": {
+              "hunks": 3,
+              "edits": 10,
+              "signed_sha256": "c8209334208eff10ff8bd3be408696e0754f8d6b4f18ebc71f31c1a7ded20faf",
+              "context_sha256": "43860548ffadec258b1d9a038c8c8656d7b41973866fdaaf5058c0a1bd1709e9"
+            },
+            "destination": {
+              "hunks": 3,
+              "edits": 10,
+              "signed_sha256": "46a418aaae030b75084146127803c8855090ba65fea81178af0e6e582ad613d6",
+              "context_sha256": "e02d0ed0e46a10e3f82677fffb1df1bab5ab784aae965d560012f28e73d5fa53"
+            }
+          },
+          "equivalence": "unverified"
+        }
+      ],
       "touched_paths": [
         "dlls/crypt32/pfx.c"
       ],
@@ -9068,6 +10021,39 @@
       "proton_script_ref": null,
       "proton_explicit_skip": null,
       "wine_blob_matches": [],
+      "wine_port_routes": [
+        {
+          "definition": "patches/ge-pending-crypt32-pfx-use-the-container-key-spec/definition",
+          "definition_blob": "8b629f43b770e30f4e4c5d55ab17b13abb2c9d05",
+          "definition_line": 2,
+          "provenance_scope": "file",
+          "source_claim": "patches/wine-hotfixes/pending/crypt32-pfx-use-the-container-key-spec.patch",
+          "series_line": 56,
+          "target_match": "explicit_file_provenance",
+          "targets": [
+            {
+              "path": "patches/ge-pending-crypt32-pfx-use-the-container-key-spec/0001-crypt32-pfx-use-the-container-key-spec.patch",
+              "blob": "7999d4b7dc503cbd615fa6acaba935d79e400243"
+            }
+          ],
+          "comparison": {
+            "status": "identical_signed_edits",
+            "source": {
+              "hunks": 2,
+              "edits": 24,
+              "signed_sha256": "3261784a270bfa5c5aca079a056a2ebd923e8bd38c24adce92c2d78e53380a72",
+              "context_sha256": "f9410e5d43892ed7c5ce234324b3d95345dd6b315bbe2607a1e27037c357cea6"
+            },
+            "destination": {
+              "hunks": 2,
+              "edits": 24,
+              "signed_sha256": "3261784a270bfa5c5aca079a056a2ebd923e8bd38c24adce92c2d78e53380a72",
+              "context_sha256": "f9410e5d43892ed7c5ce234324b3d95345dd6b315bbe2607a1e27037c357cea6"
+            }
+          },
+          "equivalence": "unverified"
+        }
+      ],
       "touched_paths": [
         "dlls/crypt32/pfx.c"
       ],
@@ -9091,6 +10077,7 @@
           "series_line": 57
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "include/wincrypt.h",
         "dlls/crypt32/cert.c"
@@ -9117,6 +10104,7 @@
           "series_line": 58
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/crypt32/chain.c",
         "dlls/crypt32/tests/chain.c"
@@ -9143,6 +10131,7 @@
           "series_line": 62
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/d2d1/d2d1_private.h",
         "dlls/d2d1/device.c",
@@ -9165,6 +10154,39 @@
       "proton_script_ref": null,
       "proton_explicit_skip": null,
       "wine_blob_matches": [],
+      "wine_port_routes": [
+        {
+          "definition": "patches/ge-pending-d2d1-register-tint-effect/definition",
+          "definition_blob": "2815bdc383b55f33d59f14d6f4e19bb647a66bb9",
+          "definition_line": 2,
+          "provenance_scope": "file",
+          "source_claim": "patches/wine-hotfixes/pending/d2d1-register-tint-effect.patch",
+          "series_line": 60,
+          "target_match": "explicit_file_provenance",
+          "targets": [
+            {
+              "path": "patches/ge-pending-d2d1-register-tint-effect/0001-d2d1-register-tint-effect.patch",
+              "blob": "e5322884fcd9dd2bf035de380ae9339feda6b733"
+            }
+          ],
+          "comparison": {
+            "status": "identical_signed_edits",
+            "source": {
+              "hunks": 6,
+              "edits": 123,
+              "signed_sha256": "ec6268db385263da6af68edbd3898cc0e1e739c3440a6007be085169a8373d9c",
+              "context_sha256": "75607b503de0c65017a1deb799a50a967527deed4c4d7ddc101a5d00ed8ad00c"
+            },
+            "destination": {
+              "hunks": 6,
+              "edits": 123,
+              "signed_sha256": "ec6268db385263da6af68edbd3898cc0e1e739c3440a6007be085169a8373d9c",
+              "context_sha256": "dd63bb159568fb6e513a08e0219b101fe5118664d60e9589345c3d46a31e287d"
+            }
+          },
+          "equivalence": "unverified"
+        }
+      ],
       "touched_paths": [
         "dlls/d2d1/effect.c",
         "include/d2d1effects_2.idl",
@@ -9187,6 +10209,39 @@
       "proton_script_ref": null,
       "proton_explicit_skip": null,
       "wine_blob_matches": [],
+      "wine_port_routes": [
+        {
+          "definition": "patches/ge-pending-d2d1-render-bitmap-sprites-tint-and-layers/definition",
+          "definition_blob": "93cf650421b807004234251243b49293349d8cd9",
+          "definition_line": 2,
+          "provenance_scope": "file",
+          "source_claim": "patches/wine-hotfixes/pending/d2d1-render-bitmap-sprites-tint-and-layers.patch",
+          "series_line": 61,
+          "target_match": "explicit_file_provenance",
+          "targets": [
+            {
+              "path": "patches/ge-pending-d2d1-render-bitmap-sprites-tint-and-layers/0001-d2d1-render-bitmap-sprites-tint-and-layers.patch",
+              "blob": "489f189a6fcd274ba891cee19f64c9c464620150"
+            }
+          ],
+          "comparison": {
+            "status": "identical_signed_edits",
+            "source": {
+              "hunks": 31,
+              "edits": 673,
+              "signed_sha256": "853585bc275a155709a533f4ae757ece3b14ef525b3516519ce18ac7233ddc6a",
+              "context_sha256": "0eabfdd56c1257e43fb4558d559fb1f6a845cc5b8b45674957f10075ca3c0376"
+            },
+            "destination": {
+              "hunks": 31,
+              "edits": 673,
+              "signed_sha256": "853585bc275a155709a533f4ae757ece3b14ef525b3516519ce18ac7233ddc6a",
+              "context_sha256": "bae4ec158d84553adbfe6cf63645f51e5549f73b02061031ac66d2c8af841b9e"
+            }
+          },
+          "equivalence": "unverified"
+        }
+      ],
       "touched_paths": [
         "dlls/d2d1/brush.c",
         "dlls/d2d1/d2d1_private.h",
@@ -9211,6 +10266,7 @@
       ],
       "proton_explicit_skip": null,
       "wine_blob_matches": [],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/icuin/Makefile.in",
         "dlls/icuuc/Makefile.in"
@@ -9237,6 +10293,7 @@
           "series_line": 65
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/kernel32/powermgnt.c",
         "dlls/kernel32/tests/power.c"
@@ -9256,6 +10313,39 @@
       "proton_script_ref": null,
       "proton_explicit_skip": null,
       "wine_blob_matches": [],
+      "wine_port_routes": [
+        {
+          "definition": "patches/ge-pending-ntdll-block-apcs-until-process-exit-state-is-set/definition",
+          "definition_blob": "89bca0efc00906d57bb6d07000e3b12833cc26fa",
+          "definition_line": 2,
+          "provenance_scope": "file",
+          "source_claim": "patches/wine-hotfixes/pending/ntdll-block-apcs-until-process-exit-state-is-set.patch",
+          "series_line": 79,
+          "target_match": "explicit_file_provenance",
+          "targets": [
+            {
+              "path": "patches/ge-pending-ntdll-block-apcs-until-process-exit-state-is-set/0001-ntdll-block-apcs-until-process-exit-state-is-set.patch",
+              "blob": "c3bd191402a37397ef423418f459c889b7e0dc32"
+            }
+          ],
+          "comparison": {
+            "status": "identical_signed_edits",
+            "source": {
+              "hunks": 3,
+              "edits": 7,
+              "signed_sha256": "f8fab9ec0f97555e68bb4aa8262acd923265417fd554f55e6112676dddcb9863",
+              "context_sha256": "3ecc56b6568c6b4178526fc1374cb0e86538ebd00c54b27f609289ae36210d9f"
+            },
+            "destination": {
+              "hunks": 2,
+              "edits": 7,
+              "signed_sha256": "f8fab9ec0f97555e68bb4aa8262acd923265417fd554f55e6112676dddcb9863",
+              "context_sha256": "d170025ec7e90c032652b224b734754b16a7f0dbf7fb48d04e1de70ea1c200fa"
+            }
+          },
+          "equivalence": "unverified"
+        }
+      ],
       "touched_paths": [
         "dlls/ntdll/unix/process.c"
       ],
@@ -9274,6 +10364,39 @@
       "proton_script_ref": null,
       "proton_explicit_skip": null,
       "wine_blob_matches": [],
+      "wine_port_routes": [
+        {
+          "definition": "patches/ge-pending-ntdll-keep-builtin-amd-ags-ahead-of-version-heuristic/definition",
+          "definition_blob": "0185e3c779a8f00bb870c7f3f5c2783b66902245",
+          "definition_line": 2,
+          "provenance_scope": "file",
+          "source_claim": "patches/wine-hotfixes/pending/ntdll-keep-builtin-amd-ags-ahead-of-version-heuristic.patch",
+          "series_line": 81,
+          "target_match": "explicit_file_provenance",
+          "targets": [
+            {
+              "path": "patches/ge-pending-ntdll-keep-builtin-amd-ags-ahead-of-version-heuristic/0001-ntdll-keep-builtin-amd-ags-ahead-of-version-heuristic.patch",
+              "blob": "3f1d76ab8adb746bde7d3bbf412bcc0a6b9fa6ec"
+            }
+          ],
+          "comparison": {
+            "status": "different_signed_edits",
+            "source": {
+              "hunks": 2,
+              "edits": 4,
+              "signed_sha256": "e177afd1491cb5fcc6b263ef1c8109dfdd86585ce60a54e399d3c196d5632559",
+              "context_sha256": "876046d06055a9f7b2b3b3540902d99202b0a02f4f62e6ec6c3d2dfc8f32fc8d"
+            },
+            "destination": {
+              "hunks": 2,
+              "edits": 11,
+              "signed_sha256": "e4cb72016910268f5ebfbbee5092ac773c4bc58d1cc56809b90333b0b69b411b",
+              "context_sha256": "1bb568b60e9a484c9e180ddf2ca6b2f5aa0330baa125a20353288d885cd30ed8"
+            }
+          },
+          "equivalence": "unverified"
+        }
+      ],
       "touched_paths": [
         "dlls/ntdll/unix/loadorder.c"
       ],
@@ -9292,6 +10415,39 @@
       "proton_script_ref": null,
       "proton_explicit_skip": null,
       "wine_blob_matches": [],
+      "wine_port_routes": [
+        {
+          "definition": "patches/ge-pending-ntdll-keep-nvidia-dlss-address-range-free/definition",
+          "definition_blob": "c02f191f2205a9370ba3507ae1fb47270571f3f7",
+          "definition_line": 2,
+          "provenance_scope": "file",
+          "source_claim": "patches/wine-hotfixes/pending/ntdll-keep-nvidia-dlss-address-range-free.patch",
+          "series_line": 77,
+          "target_match": "explicit_file_provenance",
+          "targets": [
+            {
+              "path": "patches/ge-pending-ntdll-keep-nvidia-dlss-address-range-free/0001-ntdll-keep-nvidia-dlss-address-range-free.patch",
+              "blob": "b4587912d2abfad58cdd702a3d52b3c6ba43b4b4"
+            }
+          ],
+          "comparison": {
+            "status": "different_signed_edits",
+            "source": {
+              "hunks": 2,
+              "edits": 32,
+              "signed_sha256": "fea251b318a285a1d2b6517fadb24baa987d9562418610dd778d09cb1e8f8279",
+              "context_sha256": "e2d8480c3d5a60d91978755361edc83287749bb3731e110411ed88614b68d24b"
+            },
+            "destination": {
+              "hunks": 2,
+              "edits": 39,
+              "signed_sha256": "8cf5efcf056f74c406b37a73d60864d4a70126df981caae5f88db69d588b3c06",
+              "context_sha256": "8f30abdf0843a3334cec8ccf6c07db62a526592c04985874eb56a903f28ab789"
+            }
+          },
+          "equivalence": "unverified"
+        }
+      ],
       "touched_paths": [
         "dlls/ntdll/unix/virtual.c"
       ],
@@ -9310,6 +10466,39 @@
       "proton_script_ref": null,
       "proton_explicit_skip": null,
       "wine_blob_matches": [],
+      "wine_port_routes": [
+        {
+          "definition": "patches/ge-pending-ntdll-remove-redundant-packed-split-lock/definition",
+          "definition_blob": "daf4069c1e4bbbe90f477a5c6dce38b6946724e4",
+          "definition_line": 2,
+          "provenance_scope": "file",
+          "source_claim": "patches/wine-hotfixes/pending/ntdll-remove-redundant-packed-split-lock.patch",
+          "series_line": 78,
+          "target_match": "explicit_file_provenance",
+          "targets": [
+            {
+              "path": "patches/ge-pending-ntdll-remove-redundant-packed-split-lock/0001-ntdll-remove-redundant-packed-split-lock.patch",
+              "blob": "aa444b5bc02c7df1dd6a7254c75d1cd422510bef"
+            }
+          ],
+          "comparison": {
+            "status": "identical_signed_edits",
+            "source": {
+              "hunks": 2,
+              "edits": 102,
+              "signed_sha256": "9eec9223cf06e3da1b48981b57663f571d91e4d1ddab79102b8defabf7d8bc56",
+              "context_sha256": "110cc97eacb728c4f4b195fe47230817527fb2ddb23e1ace5d9bf2bd4ed36c2c"
+            },
+            "destination": {
+              "hunks": 2,
+              "edits": 102,
+              "signed_sha256": "9eec9223cf06e3da1b48981b57663f571d91e4d1ddab79102b8defabf7d8bc56",
+              "context_sha256": "ed72626152f21b0cbf3889b9a166aaf509efaeaceeace936836b9bfd790362ba"
+            }
+          },
+          "equivalence": "unverified"
+        }
+      ],
       "touched_paths": [
         "dlls/ntdll/unix/loader.c"
       ],
@@ -9328,6 +10517,39 @@
       "proton_script_ref": null,
       "proton_explicit_skip": null,
       "wine_blob_matches": [],
+      "wine_port_routes": [
+        {
+          "definition": "patches/ge-pending-ntdll-retry-native-view-allocation-with-effective-range/definition",
+          "definition_blob": "4748d6e1f1d1d4388f54706feffe6788764adc27",
+          "definition_line": 2,
+          "provenance_scope": "file",
+          "source_claim": "patches/wine-hotfixes/pending/ntdll-retry-native-view-allocation-with-effective-range.patch",
+          "series_line": 76,
+          "target_match": "explicit_file_provenance",
+          "targets": [
+            {
+              "path": "patches/ge-pending-ntdll-retry-native-view-allocation-with-effective-range/0001-ntdll-retry-native-view-allocation-with-effective-range.patch",
+              "blob": "5894cadf534a0ea7dec824e847eb4584f77acf66"
+            }
+          ],
+          "comparison": {
+            "status": "different_signed_edits",
+            "source": {
+              "hunks": 1,
+              "edits": 2,
+              "signed_sha256": "2811e5f5f79ac1a0135aa225ed43922ec34b4a34ec6da1d0332cd1f5dd79abc9",
+              "context_sha256": "45c2a74a15e63db9ef3dba4af7635aa38a96855272b6489ca82ee15eb8ff0983"
+            },
+            "destination": {
+              "hunks": 1,
+              "edits": 2,
+              "signed_sha256": "784a5626c6e531cd1a476dd8375e8a75605b5e58032b679ed7eccf40f168d240",
+              "context_sha256": "c296f1ea3cce342e6c26fb026f3514d3ef95e8f57db2ea956a28d7ddac8018d8"
+            }
+          },
+          "equivalence": "unverified"
+        }
+      ],
       "touched_paths": [
         "dlls/ntdll/unix/virtual.c"
       ],
@@ -9346,6 +10568,39 @@
       "proton_script_ref": null,
       "proton_explicit_skip": null,
       "wine_blob_matches": [],
+      "wine_port_routes": [
+        {
+          "definition": "patches/ge-pending-ntdll-run-purple-agent-in-new-wow64-mode/definition",
+          "definition_blob": "10bbf96241c721b8609973ebcad2bfbd7b3e4288",
+          "definition_line": 2,
+          "provenance_scope": "file",
+          "source_claim": "patches/wine-hotfixes/pending/ntdll-run-purple-agent-in-new-wow64-mode.patch",
+          "series_line": 114,
+          "target_match": "explicit_file_provenance",
+          "targets": [
+            {
+              "path": "patches/ge-pending-ntdll-run-purple-agent-in-new-wow64-mode/0001-ntdll-run-purple-agent-in-new-wow64-mode.patch",
+              "blob": "92841b0caeac21c2444a944a126a9e823f937bd0"
+            }
+          ],
+          "comparison": {
+            "status": "identical_signed_edits",
+            "source": {
+              "hunks": 1,
+              "edits": 11,
+              "signed_sha256": "2b9c6d7bdd66e5c27d774ebed4fbbaaae87f60420f02a9739de48c616c5fdd54",
+              "context_sha256": "04a51a44d374d6a4bac97c79883a0acdddb318cdb41e168af2232ae7a72c7a96"
+            },
+            "destination": {
+              "hunks": 1,
+              "edits": 11,
+              "signed_sha256": "2b9c6d7bdd66e5c27d774ebed4fbbaaae87f60420f02a9739de48c616c5fdd54",
+              "context_sha256": "8c6e9ea796d869fc8aed0796c96ac151dfdaf738f02439fe5a0cd40c9a6dbaa1"
+            }
+          },
+          "equivalence": "unverified"
+        }
+      ],
       "touched_paths": [
         "dlls/ntdll/unix/loader.c"
       ],
@@ -9369,6 +10624,7 @@
           "series_line": 112
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/ntdll/sync.c"
       ],
@@ -9392,6 +10648,7 @@
           "series_line": 113
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/ntdll/sync.c"
       ],
@@ -9415,6 +10672,7 @@
           "series_line": 85
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/kernelbase/registry.c"
       ],
@@ -9433,6 +10691,39 @@
       "proton_script_ref": null,
       "proton_explicit_skip": null,
       "wine_blob_matches": [],
+      "wine_port_routes": [
+        {
+          "definition": "patches/ge-pending-secur32-fallback-without-no-shuffle-extensions/definition",
+          "definition_blob": "b7dc27a75490251bb144199ff36150946c280a50",
+          "definition_line": 2,
+          "provenance_scope": "file",
+          "source_claim": "patches/wine-hotfixes/pending/secur32-fallback-without-no-shuffle-extensions.patch",
+          "series_line": 66,
+          "target_match": "explicit_file_provenance",
+          "targets": [
+            {
+              "path": "patches/ge-pending-secur32-fallback-without-no-shuffle-extensions/0001-secur32-fallback-without-no-shuffle-extensions.patch",
+              "blob": "9200f196d2d1ab77267ae89b0b9710cca9bb87a3"
+            }
+          ],
+          "comparison": {
+            "status": "different_signed_edits",
+            "source": {
+              "hunks": 3,
+              "edits": 16,
+              "signed_sha256": "516c9bb568c302a43494af3d9eb20e2bba63ff1c2204285814c742b2e770812d",
+              "context_sha256": "f9e0debbc34b6c37048bd775e34c5465bbcec2cee6f3371c5c0813c58bb76840"
+            },
+            "destination": {
+              "hunks": 3,
+              "edits": 16,
+              "signed_sha256": "0c6ab02da779fe17e8fdb1c58ae3daa7ffaab584bb43a101bc07b713abd3c51e",
+              "context_sha256": "7017ce12dd6bb91bbd08d421eec63627ea2f99b0cf29a62596999daa43492a67"
+            }
+          },
+          "equivalence": "unverified"
+        }
+      ],
       "touched_paths": [
         "dlls/secur32/schannel_gnutls.c"
       ],
@@ -9458,6 +10749,7 @@
           "series_line": 71
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "server/window.c",
         "dlls/user32/tests/dce.c"
@@ -9477,6 +10769,39 @@
       "proton_script_ref": null,
       "proton_explicit_skip": null,
       "wine_blob_matches": [],
+      "wine_port_routes": [
+        {
+          "definition": "patches/ge-pending-server-dont-touch-freed-handle-table-in-close-handle/definition",
+          "definition_blob": "e3dd6142e554c3bdf73a3f47b88bd8f93551fefe",
+          "definition_line": 2,
+          "provenance_scope": "file",
+          "source_claim": "patches/wine-hotfixes/pending/server-dont-touch-freed-handle-table-in-close-handle.patch",
+          "series_line": 80,
+          "target_match": "explicit_file_provenance",
+          "targets": [
+            {
+              "path": "patches/ge-pending-server-dont-touch-freed-handle-table-in-close-handle/0001-server-dont-touch-freed-handle-table-in-close-handle.patch",
+              "blob": "3568d04b3b66d0ffab7644602aa36af41dd3323a"
+            }
+          ],
+          "comparison": {
+            "status": "different_signed_edits",
+            "source": {
+              "hunks": 1,
+              "edits": 25,
+              "signed_sha256": "28029c39fa998e6bba8009355aa5cf61c4f7d07f0b9b394e7760fa055717800b",
+              "context_sha256": "704189524834089862d80bded33d08a5e03ec151d6e65df24fde9e8ae9510aff"
+            },
+            "destination": {
+              "hunks": 1,
+              "edits": 26,
+              "signed_sha256": "9c61a673f7aa078efc3a260194f7ded2405a4298a83efc0da805a014c255caf2",
+              "context_sha256": "3c03bef781460158067766cd8710d30f7526c8e0f57136741fea2d547dd1f927"
+            }
+          },
+          "equivalence": "unverified"
+        }
+      ],
       "touched_paths": [
         "server/handle.c"
       ],
@@ -9500,6 +10825,7 @@
           "series_line": 82
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/dxgi/dxgi_main.c"
       ],
@@ -9523,6 +10849,7 @@
           "series_line": 54
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/urlmon/binding.c"
       ],
@@ -9546,6 +10873,7 @@
           "series_line": 63
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/kernelbase/kernelbase.spec",
         "dlls/kernelbase/version.c",
@@ -9567,6 +10895,39 @@
       "proton_script_ref": null,
       "proton_explicit_skip": null,
       "wine_blob_matches": [],
+      "wine_port_routes": [
+        {
+          "definition": "patches/ge-pending-win32u-defer-nvidia-wayland-host-instance-destroy/definition",
+          "definition_blob": "73a0fe384cac4f2ae4bbf258de3e683acf129593",
+          "definition_line": 2,
+          "provenance_scope": "file",
+          "source_claim": "patches/wine-hotfixes/pending/win32u-defer-nvidia-wayland-host-instance-destroy.patch",
+          "series_line": 119,
+          "target_match": "explicit_file_provenance",
+          "targets": [
+            {
+              "path": "patches/ge-pending-win32u-defer-nvidia-wayland-host-instance-destroy/0001-win32u-defer-nvidia-wayland-host-instance-destroy.patch",
+              "blob": "6a98a185a23175b7c7cbae3c387d5fdd1be75fb6"
+            }
+          ],
+          "comparison": {
+            "status": "different_signed_edits",
+            "source": {
+              "hunks": 6,
+              "edits": 121,
+              "signed_sha256": "3ee068a8d63ee8bc25d972657e9a7d5de8dcd5c50f5fbbb562e53af5479b01cb",
+              "context_sha256": "ae1e4fbdd48c297c82892c591384e61b78ee8c6bf44fdd44e778525425d95198"
+            },
+            "destination": {
+              "hunks": 6,
+              "edits": 122,
+              "signed_sha256": "74ef80889068eb089f0eb2bff26e0b423f9f2dedfe5509ba88f1268c5b0f6e90",
+              "context_sha256": "865b02b598aaca05a98deb3c9845c244755816d1473d1ef7b7c8fe0c1ac1174b"
+            }
+          },
+          "equivalence": "unverified"
+        }
+      ],
       "touched_paths": [
         "dlls/win32u/vulkan.c"
       ],
@@ -9588,6 +10949,7 @@
       ],
       "proton_explicit_skip": null,
       "wine_blob_matches": [],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/win32u/vulkan.c"
       ],
@@ -9614,6 +10976,7 @@
           "series_line": null
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "include/wine/vulkan_driver.h",
         "dlls/win32u/vulkan.c"
@@ -9633,6 +10996,39 @@
       "proton_script_ref": null,
       "proton_explicit_skip": null,
       "wine_blob_matches": [],
+      "wine_port_routes": [
+        {
+          "definition": "patches/ge-pending-win32u-report-b8g8r8a8-unorm-surface-format-first/definition",
+          "definition_blob": "204a9ae1fb939a943f3c0947ecbbfed10430a255",
+          "definition_line": 2,
+          "provenance_scope": "file",
+          "source_claim": "patches/wine-hotfixes/pending/win32u-report-b8g8r8a8-unorm-surface-format-first.patch",
+          "series_line": 117,
+          "target_match": "explicit_file_provenance",
+          "targets": [
+            {
+              "path": "patches/ge-pending-win32u-report-b8g8r8a8-unorm-surface-format-first/0001-win32u-report-b8g8r8a8-unorm-surface-format-first.patch",
+              "blob": "dd49b36c099451fdec9d33a5bd570e41af62cd95"
+            }
+          ],
+          "comparison": {
+            "status": "different_signed_edits",
+            "source": {
+              "hunks": 2,
+              "edits": 50,
+              "signed_sha256": "8f0f7fe47ff11a6b43c21cee5497e15d781f09a404adc15338fd507c73230264",
+              "context_sha256": "6b4db4f91e22bbaf2893ebb5007f65f0c3fa69e33206c54e45149ac6825fd922"
+            },
+            "destination": {
+              "hunks": 2,
+              "edits": 50,
+              "signed_sha256": "55904950cf1943cf14d726ee3fc73bdc0b8a70a12a76351d516e13806dc7b21d",
+              "context_sha256": "b2bc7174d31b6e58ae821f0fda3e5f55b3157789e9692b874edb4be062d3cb53"
+            }
+          },
+          "equivalence": "unverified"
+        }
+      ],
       "touched_paths": [
         "dlls/win32u/vulkan.c"
       ],
@@ -9653,6 +11049,39 @@
       "proton_script_ref": null,
       "proton_explicit_skip": null,
       "wine_blob_matches": [],
+      "wine_port_routes": [
+        {
+          "definition": "patches/ge-pending-win32u-share-selected-cursors-across-processes/definition",
+          "definition_blob": "0a7c30abdbadfbe21d54a786c936d59ab2fec457",
+          "definition_line": 2,
+          "provenance_scope": "file",
+          "source_claim": "patches/wine-hotfixes/pending/win32u-share-selected-cursors-across-processes.patch",
+          "series_line": 72,
+          "target_match": "explicit_file_provenance",
+          "targets": [
+            {
+              "path": "patches/ge-pending-win32u-share-selected-cursors-across-processes/0001-win32u-share-selected-cursors-across-processes.patch",
+              "blob": "1ae3f865ba7fbc85bf572c519bcefcab02191b6c"
+            }
+          ],
+          "comparison": {
+            "status": "identical_signed_edits",
+            "source": {
+              "hunks": 12,
+              "edits": 293,
+              "signed_sha256": "9259f97e7c62718fc1c894bda56e655af1af5d0472f86207d6587abe11aa78db",
+              "context_sha256": "f6f534ad817ebb2f6d05206461d70e06feaa1c42da2273855d455a5470c147bc"
+            },
+            "destination": {
+              "hunks": 12,
+              "edits": 293,
+              "signed_sha256": "9259f97e7c62718fc1c894bda56e655af1af5d0472f86207d6587abe11aa78db",
+              "context_sha256": "578ad467c033737dae42102c908776459b369aae81c7c0c62868d484bd1f73d4"
+            }
+          },
+          "equivalence": "unverified"
+        }
+      ],
       "touched_paths": [
         "dlls/win32u/cursoricon.c",
         "dlls/user32/tests/cursoricon.c"
@@ -9672,6 +11101,39 @@
       "proton_script_ref": null,
       "proton_explicit_skip": null,
       "wine_blob_matches": [],
+      "wine_port_routes": [
+        {
+          "definition": "patches/ge-pending-win32u-use-three-image-present-modes-for-hades-wayland/definition",
+          "definition_blob": "9e070124326af8b4ef918d424fe43d19da876ef1",
+          "definition_line": 2,
+          "provenance_scope": "file",
+          "source_claim": "patches/wine-hotfixes/pending/win32u-use-three-image-present-modes-for-hades-wayland.patch",
+          "series_line": 74,
+          "target_match": "explicit_file_provenance",
+          "targets": [
+            {
+              "path": "patches/ge-pending-win32u-use-three-image-present-modes-for-hades-wayland/0001-win32u-use-three-image-present-modes-for-hades-wayland.patch",
+              "blob": "8394281031f94a44e080c8b6e07458d296f239df"
+            }
+          ],
+          "comparison": {
+            "status": "identical_signed_edits",
+            "source": {
+              "hunks": 10,
+              "edits": 116,
+              "signed_sha256": "61fe31f8d14f8d22ad26ce2f496f7b6ccf28a1c4fa3a9d1d47936da4f59ede8e",
+              "context_sha256": "e73b6ae8740e36e30401db5cd0e96bb80232c37c563631a17c55d705691e4fc8"
+            },
+            "destination": {
+              "hunks": 10,
+              "edits": 116,
+              "signed_sha256": "61fe31f8d14f8d22ad26ce2f496f7b6ccf28a1c4fa3a9d1d47936da4f59ede8e",
+              "context_sha256": "d6bc58fa0e44781798548ae7d79b8a8bb204eb38a0b306a80fa3d823f9734a0c"
+            }
+          },
+          "equivalence": "unverified"
+        }
+      ],
       "touched_paths": [
         "dlls/win32u/vulkan.c"
       ],
@@ -9690,6 +11152,39 @@
       "proton_script_ref": null,
       "proton_explicit_skip": null,
       "wine_blob_matches": [],
+      "wine_port_routes": [
+        {
+          "definition": "patches/ge-pending-win32u-use-three-image-present-modes-for-path-of-exile/definition",
+          "definition_blob": "f3a6e130315cc103f7ae4efb09244ddc6a863607",
+          "definition_line": 2,
+          "provenance_scope": "file",
+          "source_claim": "patches/wine-hotfixes/pending/win32u-use-three-image-present-modes-for-path-of-exile.patch",
+          "series_line": 75,
+          "target_match": "explicit_file_provenance",
+          "targets": [
+            {
+              "path": "patches/ge-pending-win32u-use-three-image-present-modes-for-path-of-exile/0001-win32u-use-three-image-present-modes-for-path-of-exile.patch",
+              "blob": "4dbb81b23952a5b37c82f52f878e34a407e27183"
+            }
+          ],
+          "comparison": {
+            "status": "identical_signed_edits",
+            "source": {
+              "hunks": 12,
+              "edits": 61,
+              "signed_sha256": "260a8fb288cc3feff4b54e54999a73b11a0ef117390349fc6ac5ccd434293cd0",
+              "context_sha256": "1e974e5ff0a5743ab69ab1d4f3a234b221f0344d584c61467c8357ae42014a6f"
+            },
+            "destination": {
+              "hunks": 12,
+              "edits": 61,
+              "signed_sha256": "260a8fb288cc3feff4b54e54999a73b11a0ef117390349fc6ac5ccd434293cd0",
+              "context_sha256": "515ff7f4cd4c75470eeaa24213ec0b91d1a302b35d40a63ae754526fd9f45a40"
+            }
+          },
+          "equivalence": "unverified"
+        }
+      ],
       "touched_paths": [
         "dlls/win32u/vulkan.c"
       ],
@@ -9718,6 +11213,7 @@
           "series_line": null
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/winebus.sys/bus_udev.c",
         "dlls/winebus.sys/main.c",
@@ -9743,6 +11239,7 @@
       ],
       "proton_explicit_skip": null,
       "wine_blob_matches": [],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/winebus.sys/bus_sdl.c",
         "dlls/winebus.sys/main.c",
@@ -9770,6 +11267,7 @@
           "series_line": 67
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/wined3d/adapter_gl.c",
         "dlls/wined3d/adapter_vk.c",
@@ -9802,6 +11300,7 @@
           "series_line": null
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/winewayland.drv/vulkan.c"
       ],
@@ -9830,6 +11329,7 @@
           "series_line": null
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/winex11.drv/window.c",
         "dlls/winex11.drv/x11drv.h",
@@ -9860,6 +11360,7 @@
           "series_line": null
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/winex11.drv/window.c"
       ],
@@ -9880,6 +11381,39 @@
       "proton_script_ref": null,
       "proton_explicit_skip": null,
       "wine_blob_matches": [],
+      "wine_port_routes": [
+        {
+          "definition": "patches/ge-pending-winex11-use-x11-drawables-for-steam-opengl-overlay/definition",
+          "definition_blob": "ac9566502a22049d104aad20ee3e60df81100b87",
+          "definition_line": 2,
+          "provenance_scope": "file",
+          "source_claim": "patches/wine-hotfixes/pending/winex11-use-x11-drawables-for-steam-opengl-overlay.patch",
+          "series_line": 68,
+          "target_match": "explicit_file_provenance",
+          "targets": [
+            {
+              "path": "patches/ge-pending-winex11-use-x11-drawables-for-steam-opengl-overlay/0001-winex11-use-x11-drawables-for-steam-opengl-overlay.patch",
+              "blob": "34f7f35bb7cd454c02a7025472e49004b1539b90"
+            }
+          ],
+          "comparison": {
+            "status": "different_signed_edits",
+            "source": {
+              "hunks": 4,
+              "edits": 23,
+              "signed_sha256": "b2b9e4281520fd62c2efa9bb1101b36107926d869709781fb5751781a8b86766",
+              "context_sha256": "049ae3508e65c512636c0beecd507f01e64b699afb7cb4b4b336a10ec0a165f2"
+            },
+            "destination": {
+              "hunks": 4,
+              "edits": 23,
+              "signed_sha256": "ab1ed1dc42a5ca6a56ee1388821cdf866a79b56b9c3e3bcb3fde7edf1044a812",
+              "context_sha256": "8493d89c444ec1ab965c0c8e2cd1088d440d0b0230731fd134664f36b4bc4df8"
+            }
+          },
+          "equivalence": "unverified"
+        }
+      ],
       "touched_paths": [
         "dlls/winex11.drv/opengl.c"
       ],
@@ -9898,6 +11432,34 @@
       "proton_script_ref": null,
       "proton_explicit_skip": null,
       "wine_blob_matches": [],
+      "wine_port_routes": [
+        {
+          "definition": "patches/ge-pending-ws2_32-validate-connect-address/definition",
+          "definition_blob": "fb932d0b87068919ff11f3ca6d951ec76be414d3",
+          "definition_line": 2,
+          "provenance_scope": "file",
+          "source_claim": "patches/wine-hotfixes/pending/ws2_32-validate-connect-address.patch",
+          "series_line": 64,
+          "target_match": "explicit_file_provenance",
+          "targets": [
+            {
+              "path": "patches/ge-pending-ws2_32-validate-connect-address/0001-ws2_32-validate-connect-address.patch",
+              "blob": "b619d2a5f95628a244878a428d241c440b422c4f"
+            }
+          ],
+          "comparison": {
+            "status": "not_comparable",
+            "source": {
+              "hunks": 2,
+              "edits": 11,
+              "signed_sha256": "2ed25b77efe8f1a43e919477b3338270a4d7a488c0a3973698a9c6ede52f4f42",
+              "context_sha256": "67287a955fc2af8242f2f6026890f34049a2a7a6620918f221a2cff10a7bd925"
+            },
+            "destination": null
+          },
+          "equivalence": "unverified"
+        }
+      ],
       "touched_paths": [
         "dlls/ws2_32/socket.c"
       ],
@@ -9925,6 +11487,7 @@
           "series_line": 53
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/qcap/smartteefilter.c",
         "dlls/qcap/tests/smartteefilter.c"
@@ -9953,6 +11516,7 @@
           "series_line": 53
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/qcap/tests/videocapture.c",
         "dlls/qcap/v4l.c"
@@ -9977,6 +11541,7 @@
       ],
       "proton_explicit_skip": null,
       "wine_blob_matches": [],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/d3drm/viewport.c"
       ],
@@ -10002,6 +11567,7 @@
       ],
       "proton_explicit_skip": null,
       "wine_blob_matches": [],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/dcomp/dcomp_private.h",
         "dlls/dcomp/device.c",
@@ -10031,6 +11597,39 @@
       "proton_script_ref": null,
       "proton_explicit_skip": null,
       "wine_blob_matches": [],
+      "wine_port_routes": [
+        {
+          "definition": "patches/ge-staging-kernel32-debugger/definition",
+          "definition_blob": "9337cd4cb6d1a32eb21d49c10bc9be2f697218d2",
+          "definition_line": 2,
+          "provenance_scope": "directory",
+          "source_claim": "patches/wine-hotfixes/wine-staging/kernel32-Debugger",
+          "series_line": 105,
+          "target_match": "same_basename_candidate",
+          "targets": [
+            {
+              "path": "patches/ge-staging-kernel32-debugger/0001-kernel32-Always-start-debugger-on-WinSta0.patch",
+              "blob": "edcc06b8c186ec92130bc78d156c8b9110be6b0e"
+            }
+          ],
+          "comparison": {
+            "status": "identical_signed_edits",
+            "source": {
+              "hunks": 1,
+              "edits": 1,
+              "signed_sha256": "4b40d87251dcc0ac662b1a086472b6795a7a9c0aabf42679ebc6a93697c14f43",
+              "context_sha256": "445a046f597b9c42e180deeee0e604ef1e02cfd70593ec1725c49d4f22066d75"
+            },
+            "destination": {
+              "hunks": 1,
+              "edits": 1,
+              "signed_sha256": "4b40d87251dcc0ac662b1a086472b6795a7a9c0aabf42679ebc6a93697c14f43",
+              "context_sha256": "445a046f597b9c42e180deeee0e604ef1e02cfd70593ec1725c49d4f22066d75"
+            }
+          },
+          "equivalence": "unverified"
+        }
+      ],
       "touched_paths": [
         "dlls/kernelbase/debug.c"
       ],
@@ -10051,6 +11650,34 @@
       "proton_script_ref": null,
       "proton_explicit_skip": null,
       "wine_blob_matches": [],
+      "wine_port_routes": [
+        {
+          "definition": "patches/ge-staging-ntdll-hide-wine-exports/definition",
+          "definition_blob": "34a42e83f431b381ca61d2518416ad1731bae195",
+          "definition_line": 2,
+          "provenance_scope": "directory",
+          "source_claim": "patches/wine-hotfixes/wine-staging/ntdll-Hide_Wine_Exports",
+          "series_line": 104,
+          "target_match": "same_basename_candidate",
+          "targets": [
+            {
+              "path": "patches/ge-staging-ntdll-hide-wine-exports/0001-ntdll-Add-support-for-hiding-wine-version-informatio.patch",
+              "blob": "36d38d28a085bd8a005b6262502c75bc98fc6452"
+            }
+          ],
+          "comparison": {
+            "status": "not_comparable",
+            "source": {
+              "hunks": 6,
+              "edits": 104,
+              "signed_sha256": "23836afcbbda90dc53e77f850c07dd8423bbd3f83be0e218750780677ff1e111",
+              "context_sha256": "0877f9c4029b4312c8eb521dcd743484082ce5f873ac97461028b9fbf06cddec"
+            },
+            "destination": null
+          },
+          "equivalence": "unverified"
+        }
+      ],
       "touched_paths": [
         "dlls/ntdll/loader.c",
         "dlls/ntdll/ntdll_misc.h"
@@ -10072,6 +11699,39 @@
       "proton_script_ref": null,
       "proton_explicit_skip": null,
       "wine_blob_matches": [],
+      "wine_port_routes": [
+        {
+          "definition": "patches/ge-staging-ntdll-ext4-case-folder/definition",
+          "definition_blob": "5ebe6453b542f79ca3f7946bce2ae9db8e319f18",
+          "definition_line": 2,
+          "provenance_scope": "directory",
+          "source_claim": "patches/wine-hotfixes/wine-staging/ntdll-ext4-case-folder",
+          "series_line": 106,
+          "target_match": "same_basename_candidate",
+          "targets": [
+            {
+              "path": "patches/ge-staging-ntdll-ext4-case-folder/0002-ntdll-server-Mark-drive_c-as-case-insensitive-when-c.patch",
+              "blob": "fd11807ed517eb43d8e06c73890c1caf41b3851e"
+            }
+          ],
+          "comparison": {
+            "status": "identical_signed_edits",
+            "source": {
+              "hunks": 4,
+              "edits": 43,
+              "signed_sha256": "23587720fcbc1d77da8b877749751d5c4dfae227ac9749ed0641015e42644f6f",
+              "context_sha256": "f1e18f8fd905d318f92eb00914d621bf02165abf704a041784eee4e449275614"
+            },
+            "destination": {
+              "hunks": 4,
+              "edits": 43,
+              "signed_sha256": "23587720fcbc1d77da8b877749751d5c4dfae227ac9749ed0641015e42644f6f",
+              "context_sha256": "1a46503c38a8b1863af572abf76de1e51ce6344c04a41d9b2738fb789b1caeb0"
+            }
+          },
+          "equivalence": "unverified"
+        }
+      ],
       "touched_paths": [
         "dlls/ntdll/unix/server.c"
       ],
@@ -10095,6 +11755,7 @@
       ],
       "proton_explicit_skip": null,
       "wine_blob_matches": [],
+      "wine_port_routes": null,
       "touched_paths": [
         "programs/winecfg/Makefile.in",
         "programs/winecfg/main.c",
@@ -10120,6 +11781,39 @@
       "proton_script_ref": null,
       "proton_explicit_skip": null,
       "wine_blob_matches": [],
+      "wine_port_routes": [
+        {
+          "definition": "patches/ge-staging-winedevice-default-drivers/definition",
+          "definition_blob": "00796eb22762e3e827ff2af0732fd7c064d118b1",
+          "definition_line": 2,
+          "provenance_scope": "directory",
+          "source_claim": "patches/wine-hotfixes/wine-staging/winedevice-Default_Drivers",
+          "series_line": 103,
+          "target_match": "same_basename_candidate",
+          "targets": [
+            {
+              "path": "patches/ge-staging-winedevice-default-drivers/0001-win32k.sys-Add-stub-driver.patch",
+              "blob": "f0d62e4e07d277aa82e31abfa421be754a575807"
+            }
+          ],
+          "comparison": {
+            "status": "identical_signed_edits",
+            "source": {
+              "hunks": 6,
+              "edits": 295,
+              "signed_sha256": "82546d0a2d454f4e484c76d83fdb41c94a38d69821a40d8f894ac79202c48fb2",
+              "context_sha256": "125edcb0635f3ce093fdfcf1adfabacc9bf7bcb0b14f67396225eea7ee6e250f"
+            },
+            "destination": {
+              "hunks": 6,
+              "edits": 295,
+              "signed_sha256": "82546d0a2d454f4e484c76d83fdb41c94a38d69821a40d8f894ac79202c48fb2",
+              "context_sha256": "e9ebd7c8f666c8e779605c0a99cdcd8f376cb80761708a1f0da49887d51d3eb2"
+            }
+          },
+          "equivalence": "unverified"
+        }
+      ],
       "touched_paths": [
         "configure.ac",
         "dlls/win32k.sys/Makefile.in",
@@ -10150,6 +11844,7 @@
           "series_line": 103
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "configure.ac",
         "dlls/dxgkrnl.sys/Makefile.in",
@@ -10178,6 +11873,7 @@
           "series_line": 103
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "configure.ac",
         "dlls/dxgmms1.sys/Makefile.in",
@@ -10202,6 +11898,39 @@
       "proton_script_ref": null,
       "proton_explicit_skip": null,
       "wine_blob_matches": [],
+      "wine_port_routes": [
+        {
+          "definition": "patches/ge-staging-winedevice-default-drivers/definition",
+          "definition_blob": "00796eb22762e3e827ff2af0732fd7c064d118b1",
+          "definition_line": 2,
+          "provenance_scope": "directory",
+          "source_claim": "patches/wine-hotfixes/wine-staging/winedevice-Default_Drivers",
+          "series_line": 103,
+          "target_match": "same_basename_candidate",
+          "targets": [
+            {
+              "path": "patches/ge-staging-winedevice-default-drivers/0004-programs-winedevice-Load-some-common-drivers-and-fix.patch",
+              "blob": "ff04881a6286dd73cd660fb06459cc9b3809e230"
+            }
+          ],
+          "comparison": {
+            "status": "identical_signed_edits",
+            "source": {
+              "hunks": 7,
+              "edits": 76,
+              "signed_sha256": "3bcdf0672a5c9db3099250d972352b61aa492265b46a8753bfcfb537c05dadbf",
+              "context_sha256": "efbaa0640a71ff1325c8e48c660bd917d4367a28aa224456cab1ef125aef04da"
+            },
+            "destination": {
+              "hunks": 7,
+              "edits": 76,
+              "signed_sha256": "3bcdf0672a5c9db3099250d972352b61aa492265b46a8753bfcfb537c05dadbf",
+              "context_sha256": "2cd773849ecadb0ffa9ead9063fc383b9e71a6d881b93919700813b4ade8c4fb"
+            }
+          },
+          "equivalence": "unverified"
+        }
+      ],
       "touched_paths": [
         "dlls/ntoskrnl.exe/tests/driver.c",
         "programs/winedevice/device.c"
@@ -10227,6 +11956,7 @@
       ],
       "proton_explicit_skip": null,
       "wine_blob_matches": [],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/winepulse.drv/pulse.c"
       ],
@@ -10247,6 +11977,34 @@
       "proton_script_ref": null,
       "proton_explicit_skip": null,
       "wine_blob_matches": [],
+      "wine_port_routes": [
+        {
+          "definition": "patches/ge-staging-winex11-fixed-scancodes/definition",
+          "definition_blob": "9eec61b0bb422856b05b2b46fa2c62271c43d77a",
+          "definition_line": 2,
+          "provenance_scope": "directory",
+          "source_claim": "patches/wine-hotfixes/wine-staging/winex11-Fixed-scancodes",
+          "series_line": 109,
+          "target_match": "same_basename_candidate",
+          "targets": [
+            {
+              "path": "patches/ge-staging-winex11-fixed-scancodes/0001-winecfg-Move-input-config-options-to-a-dedicated-tab.patch",
+              "blob": "57755ea1de6c42abc9c2dec274cc4570bfd03a94"
+            }
+          ],
+          "comparison": {
+            "status": "not_comparable",
+            "source": {
+              "hunks": 18,
+              "edits": 185,
+              "signed_sha256": "11798ceb72da69ec4655c76eb16319e5b2446d8cc207267cb3b15e5c0a1faf5e",
+              "context_sha256": "a7d8c22e6337a07e4602e434f0f4a594746a3c929cbce5526b660ecaa378a262"
+            },
+            "destination": null
+          },
+          "equivalence": "unverified"
+        }
+      ],
       "touched_paths": [
         "MAINTAINERS",
         "programs/winecfg/Makefile.in",
@@ -10280,6 +12038,7 @@
           "series_line": 109
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/winex11.drv/x11drv_main.c"
       ],
@@ -10301,6 +12060,39 @@
       "proton_script_ref": null,
       "proton_explicit_skip": null,
       "wine_blob_matches": [],
+      "wine_port_routes": [
+        {
+          "definition": "patches/ge-staging-winex11-fixed-scancodes/definition",
+          "definition_blob": "9eec61b0bb422856b05b2b46fa2c62271c43d77a",
+          "definition_line": 2,
+          "provenance_scope": "directory",
+          "source_claim": "patches/wine-hotfixes/wine-staging/winex11-Fixed-scancodes",
+          "series_line": 109,
+          "target_match": "same_basename_candidate",
+          "targets": [
+            {
+              "path": "patches/ge-staging-winex11-fixed-scancodes/0003-winex11-Write-supported-keyboard-layout-list-in-regi.patch",
+              "blob": "ae796b43bdcc4309954bd1728107b7b0b3982103"
+            }
+          ],
+          "comparison": {
+            "status": "identical_signed_edits",
+            "source": {
+              "hunks": 4,
+              "edits": 43,
+              "signed_sha256": "ea0415e5690d3acd3bf22cda2675c6d8987780338270320b9e5119f187f2e345",
+              "context_sha256": "d4fdd6d8badfe1702f8e289d7806877066972a72ea1938d0c66a457655f6ed9e"
+            },
+            "destination": {
+              "hunks": 4,
+              "edits": 43,
+              "signed_sha256": "ea0415e5690d3acd3bf22cda2675c6d8987780338270320b9e5119f187f2e345",
+              "context_sha256": "7930c0d27db812d3638b2d7eb2854ed3df31e77f8f7b0999182c474419bc23fb"
+            }
+          },
+          "equivalence": "unverified"
+        }
+      ],
       "touched_paths": [
         "dlls/winex11.drv/keyboard.c",
         "dlls/winex11.drv/x11drv.h",
@@ -10328,6 +12120,7 @@
           "series_line": 109
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "programs/winecfg/input.c",
         "programs/winecfg/resource.h",
@@ -10351,6 +12144,39 @@
       "proton_script_ref": null,
       "proton_explicit_skip": null,
       "wine_blob_matches": [],
+      "wine_port_routes": [
+        {
+          "definition": "patches/ge-staging-winex11-fixed-scancodes/definition",
+          "definition_blob": "9eec61b0bb422856b05b2b46fa2c62271c43d77a",
+          "definition_line": 2,
+          "provenance_scope": "directory",
+          "source_claim": "patches/wine-hotfixes/wine-staging/winex11-Fixed-scancodes",
+          "series_line": 109,
+          "target_match": "same_basename_candidate",
+          "targets": [
+            {
+              "path": "patches/ge-staging-winex11-fixed-scancodes/0005-winex11-Use-the-user-configured-keyboard-layout-if-a.patch",
+              "blob": "f5aafcf7b8afd8f73c488ea7848bdeb4422ade7a"
+            }
+          ],
+          "comparison": {
+            "status": "different_signed_edits",
+            "source": {
+              "hunks": 10,
+              "edits": 39,
+              "signed_sha256": "2d75b6d7ee4296de88fddf7b10f595cc91522078d1f7ebb0a526358bbc4ce0dc",
+              "context_sha256": "bb98a91f33ed0f6b49bab7458792f60c96574554d5f214f0a95eca73bc5d599b"
+            },
+            "destination": {
+              "hunks": 6,
+              "edits": 30,
+              "signed_sha256": "4d7029614a7fd3de51e9b1be23c813ded6285c3234caf11a0abc990430faf11d",
+              "context_sha256": "14f2c62ebe12aeb22121229b6190069029b6a05ed0424deec0c139230cada256"
+            }
+          },
+          "equivalence": "unverified"
+        }
+      ],
       "touched_paths": [
         "dlls/winex11.drv/keyboard.c",
         "dlls/winex11.drv/x11drv.h",
@@ -10378,6 +12204,7 @@
           "series_line": 109
         }
       ],
+      "wine_port_routes": null,
       "touched_paths": [
         "programs/winecfg/input.c",
         "programs/winecfg/resource.h",
@@ -10401,6 +12228,39 @@
       "proton_script_ref": null,
       "proton_explicit_skip": null,
       "wine_blob_matches": [],
+      "wine_port_routes": [
+        {
+          "definition": "patches/ge-staging-winex11-fixed-scancodes/definition",
+          "definition_blob": "9eec61b0bb422856b05b2b46fa2c62271c43d77a",
+          "definition_line": 2,
+          "provenance_scope": "directory",
+          "source_claim": "patches/wine-hotfixes/wine-staging/winex11-Fixed-scancodes",
+          "series_line": 109,
+          "target_match": "same_basename_candidate",
+          "targets": [
+            {
+              "path": "patches/ge-staging-winex11-fixed-scancodes/0007-winex11-Use-scancode-high-bit-to-set-KEYEVENTF_EXTEN.patch",
+              "blob": "a09072a58f2f65fb55a34e9025061af7a86de1f6"
+            }
+          ],
+          "comparison": {
+            "status": "different_signed_edits",
+            "source": {
+              "hunks": 3,
+              "edits": 12,
+              "signed_sha256": "f1751eb85946b55f0c1a667b5982200024ddba39df409ee23555c6a5b65c5672",
+              "context_sha256": "23fbeead556ff0adf0e6df23592c8db3dd3d2ec3301c98e9a08c54ed32159b85"
+            },
+            "destination": {
+              "hunks": 1,
+              "edits": 1,
+              "signed_sha256": "21588da3fca5d0665c058c0b3ed422b13e1e6e2e6cdb88c6790c3a58c2af2b7c",
+              "context_sha256": "fc144ef2f10877d1a2a60993fc7ece17ef14e1d739af6a321fcf2ea7727eb060"
+            }
+          },
+          "equivalence": "unverified"
+        }
+      ],
       "touched_paths": [
         "dlls/winex11.drv/keyboard.c"
       ],
@@ -10422,6 +12282,34 @@
       "proton_script_ref": null,
       "proton_explicit_skip": null,
       "wine_blob_matches": [],
+      "wine_port_routes": [
+        {
+          "definition": "patches/ge-staging-winex11-fixed-scancodes/definition",
+          "definition_blob": "9eec61b0bb422856b05b2b46fa2c62271c43d77a",
+          "definition_line": 2,
+          "provenance_scope": "directory",
+          "source_claim": "patches/wine-hotfixes/wine-staging/winex11-Fixed-scancodes",
+          "series_line": 109,
+          "target_match": "same_basename_candidate",
+          "targets": [
+            {
+              "path": "patches/ge-staging-winex11-fixed-scancodes/0008-winex11-Support-fixed-X11-keycode-to-scancode-conver.patch",
+              "blob": "260e143e05053b39a2e141004ef89ae0f870e1c4"
+            }
+          ],
+          "comparison": {
+            "status": "not_comparable",
+            "source": {
+              "hunks": 6,
+              "edits": 50,
+              "signed_sha256": "44e9db26dd613a8d454d7ee9c4a47fe77d27038afb66849ffc27f73c21091e0d",
+              "context_sha256": "027af2eb0b8ec46816e22ce91b11f86528120ec1b7eaddb1180bed75cf849cc5"
+            },
+            "destination": null
+          },
+          "equivalence": "unverified"
+        }
+      ],
       "touched_paths": [
         "dlls/winex11.drv/keyboard.c",
         "dlls/winex11.drv/x11drv.h",
@@ -10445,6 +12333,39 @@
       "proton_script_ref": null,
       "proton_explicit_skip": null,
       "wine_blob_matches": [],
+      "wine_port_routes": [
+        {
+          "definition": "patches/ge-staging-winex11-fixed-scancodes/definition",
+          "definition_blob": "9eec61b0bb422856b05b2b46fa2c62271c43d77a",
+          "definition_line": 2,
+          "provenance_scope": "directory",
+          "source_claim": "patches/wine-hotfixes/wine-staging/winex11-Fixed-scancodes",
+          "series_line": 109,
+          "target_match": "same_basename_candidate",
+          "targets": [
+            {
+              "path": "patches/ge-staging-winex11-fixed-scancodes/0009-winex11-Disable-keyboard-scancode-auto-detection-by-.patch",
+              "blob": "9ca06493bb5962f4e62d1dc11f70632325903124"
+            }
+          ],
+          "comparison": {
+            "status": "different_signed_edits",
+            "source": {
+              "hunks": 2,
+              "edits": 4,
+              "signed_sha256": "19b76e05b027e52041b505e65197639964abe7e848942f0910969eb6477b9de9",
+              "context_sha256": "a6c143415b25e62e17f55e48986f8ecac4e5fd800909549985026e2c558c13a3"
+            },
+            "destination": {
+              "hunks": 1,
+              "edits": 1,
+              "signed_sha256": "83c1c8b8dd49f79f7305fae1cef21600dc9d7245d750e5d29974acb121b1684d",
+              "context_sha256": "2edc9e1a6e4c25c2d82d989030e4f47aebdc6d6662bca4bc3b2c05e5180ae85b"
+            }
+          },
+          "equivalence": "unverified"
+        }
+      ],
       "touched_paths": [
         "dlls/winex11.drv/x11drv_main.c",
         "programs/winecfg/input.c"
@@ -10467,6 +12388,39 @@
       "proton_script_ref": null,
       "proton_explicit_skip": null,
       "wine_blob_matches": [],
+      "wine_port_routes": [
+        {
+          "definition": "patches/ge-staging-winex11-window-style/definition",
+          "definition_blob": "68f2cfe63fad06097da263eb98dffd105a70cb80",
+          "definition_line": 2,
+          "provenance_scope": "directory",
+          "source_claim": "patches/wine-hotfixes/wine-staging/winex11-Window_Style",
+          "series_line": 107,
+          "target_match": "same_basename_candidate",
+          "targets": [
+            {
+              "path": "patches/ge-staging-winex11-window-style/0001-winex11-Fix-handling-of-window-attributes-for-WS_EX_.patch",
+              "blob": "618fc0dad8c237129e1d9942c72d80d29017dd10"
+            }
+          ],
+          "comparison": {
+            "status": "identical_signed_edits",
+            "source": {
+              "hunks": 2,
+              "edits": 4,
+              "signed_sha256": "91c607ae07945758568f2aade9df4367f2372f468097ec5d7370c62874154aa0",
+              "context_sha256": "c4a4a4657466e4bd5eede1121fb3a24b52e9454b33e5bf01a14f5d1c49c29b39"
+            },
+            "destination": {
+              "hunks": 2,
+              "edits": 4,
+              "signed_sha256": "91c607ae07945758568f2aade9df4367f2372f468097ec5d7370c62874154aa0",
+              "context_sha256": "7fb42b1f0319eaa6a99029b365faed9b0c37148c90ac120ce7bae290ab0ab0fb"
+            }
+          },
+          "equivalence": "unverified"
+        }
+      ],
       "touched_paths": [
         "dlls/winex11.drv/window.c"
       ],
@@ -10491,6 +12445,7 @@
       ],
       "proton_explicit_skip": null,
       "wine_blob_matches": [],
+      "wine_port_routes": null,
       "touched_paths": [
         "dlls/winex11.drv/xim.c"
       ],
@@ -10514,6 +12469,7 @@
       ],
       "proton_explicit_skip": null,
       "wine_blob_matches": [],
+      "wine_port_routes": null,
       "touched_paths": [
         "mono/metadata/class.c",
         "mono/metadata/metadata-internals.h",
@@ -10539,6 +12495,7 @@
       ],
       "proton_explicit_skip": null,
       "wine_blob_matches": [],
+      "wine_port_routes": null,
       "touched_paths": [
         "mono/metadata/class.c",
         "mono/metadata/icall.c"
@@ -10563,6 +12520,7 @@
       ],
       "proton_explicit_skip": null,
       "wine_blob_matches": [],
+      "wine_port_routes": null,
       "touched_paths": [
         "mcs/class/System.Drawing/System.Drawing/Icon.cs",
         "mcs/class/System.Drawing/Test/System.Drawing/TestIcon.cs"
@@ -10587,6 +12545,7 @@
       ],
       "proton_explicit_skip": null,
       "wine_blob_matches": [],
+      "wine_port_routes": null,
       "touched_paths": [
         "mono/mini/mini-trampolines.c",
         "mono/mini/method-to-ir.c"
@@ -10611,6 +12570,7 @@
       ],
       "proton_explicit_skip": null,
       "wine_blob_matches": [],
+      "wine_port_routes": null,
       "touched_paths": [
         "src/Graphics/GraphicsDevice.cs"
       ],
@@ -10634,6 +12594,7 @@
       ],
       "proton_explicit_skip": null,
       "wine_blob_matches": [],
+      "wine_port_routes": null,
       "touched_paths": [
         "src/Graphics/PipelineCache.cs"
       ],
@@ -10657,6 +12618,7 @@
       ],
       "proton_explicit_skip": null,
       "wine_blob_matches": [],
+      "wine_port_routes": null,
       "touched_paths": [
         "Makefile.in",
         "openxr.c",
