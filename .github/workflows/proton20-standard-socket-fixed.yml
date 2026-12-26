@@ -1,0 +1,153 @@
+name: Proton 20 paired protected Docker repair (no build)
+on:
+  push:
+    branches: [dot/diag-proton20-standard-socket-fixed]
+    paths: [.github/workflows/proton20-standard-socket-fixed.yml]
+permissions:
+  contents: read
+concurrency:
+  group: proton20-standard-socket-fixed
+  cancel-in-progress: false
+env:
+  PRODUCT_COMMIT: db0423602c57f72b0f4543104abb45cd6e339310
+  PRODUCT_TREE: 4c931df443b352efd2ae9bc4b7fd92dab426a50d
+  SDK_IMAGE: registry.gitlab.steamos.cloud/proton/steamrt4/sdk/x86_64:4.0.20260714.251823-0
+  EXPECTED_DIGEST: sha256:6c1789cad862fd8ed9d46d71bbf8752bb7cb2336ab5e9680c0f0e3e7c88d77f1
+jobs:
+  standard-unix:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - name: Initialize isolated receipt
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$GITHUB_REPOSITORY" == CaskPort/proton-ge-custom &&
+             "$GITHUB_EVENT_NAME" == push && "$GITHUB_REF_NAME" == dot/diag-proton20-standard-socket-fixed &&
+             "$RUNNER_ENVIRONMENT" == github-hosted && "$GITHUB_RUN_ATTEMPT" == 1 ]]
+          mkdir "$RUNNER_TEMP/proton20-socket"
+          printf 'INITIALIZED\n' > "$RUNNER_TEMP/proton20-socket/status.txt"
+      - name: Verify diagnostic scope and immutable standard source
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          fetch-tags: true
+          submodules: false
+          persist-credentials: false
+      - name: Validate exact source and add-only paths
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$(git rev-parse HEAD)" == "$GITHUB_SHA" &&
+             "$(git show -s --format=%P HEAD)" == 54c148a76070d768e12ea329ab747a6fb195396e &&
+             "$(git show -s --format=%P 54c148a76070d768e12ea329ab747a6fb195396e)" == "$PRODUCT_COMMIT" &&
+             "$(git rev-parse HEAD:scripts/ci/proton20-standard-unix-socket.c)" == 79e637dc35c35b708d304f00ff479e24295a2963 &&
+             "$(git rev-parse HEAD:.github/workflows/proton20-standard-socket.yml)" == b0ce5958f1b14e291d120ebbcc3c8d300bd930d8 &&
+             "$(git rev-parse "$PRODUCT_COMMIT^{tree}")" == "$PRODUCT_TREE" &&
+             "$(git rev-parse "$PRODUCT_COMMIT:.github/workflows/_job_build.yml")" == bb1eeb2e9700646164c75131764c36bac8cb86c9 &&
+             "$(git rev-parse "$PRODUCT_COMMIT:Makefile.in")" == e42da70f33e1f9f7ba2c11e2aecea8da0a21377c ]]
+          git diff --name-status --no-renames 54c148a76070d768e12ea329ab747a6fb195396e HEAD | cmp - <(printf 'A\t.github/workflows/proton20-standard-socket-fixed.yml\nA\tdocs/verification/proton20-standard-socket-fixed.md\nA\tscripts/ci/proton20-socket-result.py\nA\tscripts/ci/proton20-standard-protected-engine.sh\nA\tscripts/ci/proton20-standard-socket-run.sh\n')
+          [[ "$(make --silent "SRCDIR=$PWD" --file Makefile.in "TARGET_ARCH=x86_64" get-steamrt-image)" == "$SDK_IMAGE" ]]
+          printf 'SOURCE_VERIFIED\n' > "$RUNNER_TEMP/proton20-socket/status.txt"
+      - name: Cleanup disk space
+        uses: endersonmenezes/free-disk-space@v3
+        with:
+          remove_android: true
+          remove_dotnet: true
+          remove_haskell: true
+          remove_tool_cache: true
+          remove_codeql: true
+          remove_docker_images: true
+          remove_swap: true
+          remove_packages: |
+            azure-cli google-cloud-cli google-chrome-stable firefox microsoft-edge-stable
+            postgresql* mysql* php* temurin-* *llvm* clang* mono-devel powershell dotnet-sdk-*
+          remove_folders: |
+            /usr/share/swift /usr/share/miniconda /usr/local/lib/node_modules
+            /usr/local/share/chromium /usr/local/share/powershell /usr/local/julia*
+            /usr/local/aws-cli /usr/local/aws-sam-cli /usr/share/gradle /usr/share/az*
+            /usr/local/.ghcup
+
+      - name: Prepare host
+        run: sudo apt update && sudo apt-get install -y ccache fontforge-nox
+
+      - name: Record untouched runner Docker and host version
+        id: host
+        shell: bash
+        run: |
+          set -euo pipefail
+          docker version --format '{{json .}}' > "$RUNNER_TEMP/proton20-raw-version.json"
+          docker info --format '{{json .SecurityOptions}}' > "$RUNNER_TEMP/proton20-raw-security.json"
+          python3 - <<'PYHOST'
+          import json,os,pathlib
+          temp=pathlib.Path(os.environ['RUNNER_TEMP'])
+          version=json.loads((temp/'proton20-raw-version.json').read_text())
+          security=json.loads((temp/'proton20-raw-security.json').read_text())
+          result={'client_version':version['Client']['Version'],'server_version':version['Server']['Version'],
+                  'kernel':version['Server']['KernelVersion'],'runner_os':os.environ.get('ImageOS','unknown'),
+                  'runner_image_version':os.environ.get('ImageVersion','unknown'),
+                  'default_seccomp':any(s.startswith('name=seccomp,profile=builtin') for s in security),
+                  'apparmor':any(s.startswith('name=apparmor') for s in security)}
+          (temp/'proton20-socket/host.json').write_text(json.dumps(result,sort_keys=True)+'\n')
+          if not(result['default_seccomp'] and result['apparmor'] and result['server_version']=='29.4.2' and result['client_version']=='29.4.2'): raise SystemExit('ordinary protections not established')
+          PYHOST
+      - name: Verify standard SDK tag against independently verified digest
+        id: sdk
+        shell: bash
+        run: |
+          set -euo pipefail
+          timeout --kill-after=15s 600s docker pull "$SDK_IMAGE"
+          docker image inspect "$SDK_IMAGE" --format '{{json .RepoDigests}}' > "$RUNNER_TEMP/proton20-raw-digests.json"
+          python3 - <<'PYSDK'
+          import json,os,pathlib
+          temp=pathlib.Path(os.environ['RUNNER_TEMP'])
+          digests=json.loads((temp/'proton20-raw-digests.json').read_text())
+          expected=os.environ['SDK_IMAGE'].rsplit(':',1)[0]+'@'+os.environ['EXPECTED_DIGEST']
+          valid=expected in digests
+          (temp/'proton20-socket/sdk.json').write_text(json.dumps({'expected':expected,'tag_match':valid},sort_keys=True)+'\n')
+          if not valid: raise SystemExit('SDK digest mismatch')
+          PYSDK
+      - name: Reproduce exact ordinary i386 libc ENOSYS before repair
+        id: baseline
+        shell: bash
+        run: |
+          set -euo pipefail
+          receipt="$RUNNER_TEMP/proton20-socket/baseline.txt"
+          bash scripts/ci/proton20-standard-socket-run.sh "$receipt"
+          python3 -B scripts/ci/proton20-socket-result.py baseline "$receipt"
+          printf 'BASELINE_ENOSYS_REPRODUCED\n' > "$RUNNER_TEMP/proton20-socket/status.txt"
+      - name: Apply prior verified signed official protected Docker correction
+        id: engine
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash scripts/ci/proton20-standard-protected-engine.sh "$RUNNER_TEMP/proton20-socket/engine.txt"
+      - name: Verify same SDK digest after correction
+        shell: bash
+        run: |
+          set -euo pipefail
+          docker image inspect "$SDK_IMAGE" --format '{{json .RepoDigests}}' |
+            python3 -c 'import sys,json,os; assert os.environ["SDK_IMAGE"].rsplit(":",1)[0]+"@"+os.environ["EXPECTED_DIGEST"] in json.load(sys.stdin)'
+      - name: Re-run identical ordinary socket witness after correction
+        id: fixed
+        shell: bash
+        run: |
+          set -euo pipefail
+          receipt="$RUNNER_TEMP/proton20-socket/fixed.txt"
+          bash scripts/ci/proton20-standard-socket-run.sh "$receipt"
+          python3 -B scripts/ci/proton20-socket-result.py fixed "$receipt"
+          printf 'PAIRED_SOCKET_REPAIR_PASS\n' > "$RUNNER_TEMP/proton20-socket/status.txt"
+      - name: Upload bounded paired evidence
+        if: always()
+        uses: actions/upload-artifact@v5
+        with:
+          name: proton20-standard-socket-fixed-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/proton20-socket/status.txt
+            ${{ runner.temp }}/proton20-socket/host.json
+            ${{ runner.temp }}/proton20-socket/sdk.json
+            ${{ runner.temp }}/proton20-socket/baseline.txt
+            ${{ runner.temp }}/proton20-socket/engine.txt
+            ${{ runner.temp }}/proton20-socket/fixed.txt
+          retention-days: 7
+          if-no-files-found: error
