@@ -1,0 +1,102 @@
+name: Proton 18 secure Docker SDK replay (no build)
+on:
+  push:
+    branches: [dot/diag-proton18-registry-build]
+    paths: [.github/workflows/proton18-secure-sdk-replay.yml]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: proton18-secure-sdk-replay
+  cancel-in-progress: false
+jobs:
+  replay:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Exact diagnostic parent and controls
+        shell: bash
+        run: |
+          set -euo pipefail
+          parent=ad5249af5610f763121aac902ad5d38562d8cedb
+          [[ "$GITHUB_REPOSITORY" == CaskPort/proton-ge-custom && "$GITHUB_EVENT_NAME" == push &&
+             "$GITHUB_REF_NAME" == dot/diag-proton18-registry-build && "$RUNNER_ENVIRONMENT" == github-hosted &&
+             "$GITHUB_RUN_ATTEMPT" == 1 && "$(git rev-parse HEAD)" == "$GITHUB_SHA" &&
+             "$(git show -s --format=%P HEAD)" == "$parent" &&
+             "$(git rev-parse "$parent^{tree}")" == d7d70c8fbf877ddb7ad126a859835fbe63c70d50 ]]
+          git diff --name-status --no-renames "$parent" HEAD > "$RUNNER_TEMP/secure-scope"
+          printf 'A\t.github/workflows/proton18-secure-sdk-replay.yml\nA\tscripts/ci/proton18-secure-engine.sh\nA\tscripts/ci/proton18-secure-sdk-replay.sh\nA\tscripts/ci/proton18-secure-socket-gate.c\n' | cmp - "$RUNNER_TEMP/secure-scope"
+          [[ "$(git rev-parse HEAD:scripts/ci/proton18-secure-engine.sh)" == f7025484bd0ce8d99d5dabf1beb6542a5c9fa7ee ]]
+          [[ "$(git rev-parse HEAD:scripts/ci/proton18-secure-sdk-replay.sh)" == 41a1587c575414bbc83826dd4f9a4a79c1a75ee0 ]]
+          [[ "$(git rev-parse HEAD:scripts/ci/proton18-secure-socket-gate.c)" == 0c20631fd840c86f879a4123922fdf1046ff97f5 ]]
+          python3 scripts/tests/test_proton18_replay_unpack.py
+          bash -n scripts/ci/proton18-secure-engine.sh
+          bash -n scripts/ci/proton18-secure-sdk-replay.sh
+          cc -Wall -Wextra -Werror scripts/ci/proton18-secure-socket-gate.c -o "$RUNNER_TEMP/socket-gate-test"
+          "$RUNNER_TEMP/socket-gate-test" --selftest
+      - name: Verify safe default engine and official signed upgrade if necessary
+        id: engine
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/secure-replay"
+          bash scripts/ci/proton18-secure-engine.sh "$RUNNER_TEMP/secure-replay/engine.txt"
+      - name: Read-only fallback receipt if supported protected engine unavailable
+        if: failure() && steps.engine.outcome == 'failure'
+        shell: bash
+        run: |
+          set +e
+          out="$RUNNER_TEMP/secure-replay/engine.txt"
+          echo 'REPLAY_BLOCKED no supported protected engine; no alternative profile or host-generated release prefix' >> "$out"
+          docker version --format 'FALLBACK_ENGINE {{.Server.Version}}' >> "$out" 2>/dev/null
+          docker info --format 'FALLBACK_SECURITY {{json .SecurityOptions}}' >> "$out" 2>/dev/null
+          dpkg-query -W -f='FALLBACK_PACKAGE ${Package} ${Version}\n' docker-ce docker-ce-cli >> "$out" 2>/dev/null
+          exit 0
+      - name: Verify exact archived failed-runtime evidence
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          timeout --kill-after=15s 420s gh api repos/CaskPort/proton-ge-custom/actions/artifacts/17916891501/zip > "$RUNNER_TEMP/runtime.zip"
+          timeout --kill-after=5s 60s gh api repos/CaskPort/proton-ge-custom/actions/artifacts/17916542384/zip > "$RUNNER_TEMP/receipt.zip"
+          python3 scripts/ci/proton18-replay-unpack.py "$RUNNER_TEMP/runtime.zip" "$RUNNER_TEMP/receipt.zip" "$RUNNER_TEMP/verified"
+          rm "$RUNNER_TEMP/runtime.zip" "$RUNNER_TEMP/receipt.zip"
+      - name: Protected exact SDK replay without a product build
+        shell: bash
+        run: |
+          set -euo pipefail
+          root="$RUNNER_TEMP/verified/files"
+          out="$RUNNER_TEMP/secure-replay"
+          sdk=registry.gitlab.steamos.cloud/proton/steamrt4/sdk/x86_64@sha256:6c1789cad862fd8ed9d46d71bbf8752bb7cb2336ab5e9680c0f0e3e7c88d77f1
+          timeout --kill-after=15s 300s docker pull "$sdk"
+          docker image inspect --format '{{json .RepoDigests}}' "$sdk" > "$out/sdk-image.txt"
+          name="proton18-diag-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          set +e
+          timeout --kill-after=10s 210s docker run --rm --name "$name" --label "io.caskport.proton18.run=$name" \
+            -u "$(id -u):$(id -g)" -e USER -e "USERID=$(id -u)" \
+            -v "$root:$root:ro" -v "$out:$out" -v "$GITHUB_WORKSPACE:$GITHUB_WORKSPACE:ro" \
+            "$sdk" /bin/bash "$GITHUB_WORKSPACE/scripts/ci/proton18-secure-sdk-replay.sh" "$root" "$out" "$GITHUB_WORKSPACE"
+          status=$?
+          set -e
+          bash scripts/ci/proton18-container-quiesce.sh "$name"
+          echo "SDK_SECURE_REPLAY_EXIT $status" >> "$out/sdk-image.txt"
+          [[ "$status" == 0 ]]
+      - name: Upload bounded receipts only
+        if: always() && steps.engine.outcome != 'skipped'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: proton18-secure-sdk-replay-receipt-${{ github.run_attempt }}
+          retention-days: 3
+          if-no-files-found: warn
+          path: |
+            ${{ runner.temp }}/secure-replay/engine.txt
+            ${{ runner.temp }}/secure-replay/sdk-image.txt
+            ${{ runner.temp }}/secure-replay/security-gate.txt
+            ${{ runner.temp }}/secure-replay/baseline/platform.txt
+            ${{ runner.temp }}/secure-replay/baseline/status.txt
+            ${{ runner.temp }}/secure-replay/baseline/excerpt.txt
