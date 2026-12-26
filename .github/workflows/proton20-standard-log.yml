@@ -1,0 +1,99 @@
+name: Proton 20 standard failure log receipt
+'on':
+  push:
+    branches: [dot/diag-proton20-standard-log]
+    paths: [.github/workflows/proton20-standard-log.yml]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: proton20-standard-log
+  cancel-in-progress: false
+jobs:
+  receipt:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Verify direct exact clean product parent and four added files
+        shell: bash
+        run: |
+          set -euo pipefail
+          parent=db0423602c57f72b0f4543104abb45cd6e339310
+          [[ "$GITHUB_REPOSITORY" == CaskPort/proton-ge-custom &&
+             "$GITHUB_REPOSITORY_ID" == 1389971584 &&
+             "$GITHUB_EVENT_NAME" == push &&
+             "$GITHUB_REF_NAME" == dot/diag-proton20-standard-log &&
+             "$RUNNER_ENVIRONMENT" == github-hosted && "$GITHUB_RUN_ATTEMPT" == 1 &&
+             "$(git rev-parse HEAD)" == "$GITHUB_SHA" &&
+             "$(git show -s --format=%P HEAD)" == "$parent" &&
+             "$(git rev-parse "$parent^{tree}")" == 4c931df443b352efd2ae9bc4b7fd92dab426a50d &&
+             "$(git rev-parse HEAD:.github/workflows/_job_build.yml)" == bb1eeb2e9700646164c75131764c36bac8cb86c9 &&
+             "$(git rev-parse HEAD:.github/workflows/smoke.yml)" == 7f0f12a9f98830bc8c1af9aea1ad2adbcff5dd68 &&
+             "$(git rev-parse HEAD:scripts/ci/proton-smoke-build-excerpt.py)" == 3e196458a205b02c27b8438b081ca40b84c87beb ]]
+          git diff --name-status --no-renames "$parent" HEAD | LC_ALL=C sort |
+            cmp - <(printf 'A\t%s\n' .github/workflows/proton20-standard-log.yml \
+              docs/verification/proton20-standard-log.md \
+              scripts/ci/proton20-standard-log/{extract.py,test_extract.py} | LC_ALL=C sort)
+          python3 -B scripts/ci/proton20-standard-log/test_extract.py
+          mkdir -m 700 "$RUNNER_TEMP/proton20-log-receipt"
+      - name: Read exact completed Actions job metadata and stream log privately
+        timeout-minutes: 8
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          umask 077
+          out="$RUNNER_TEMP/proton20-log-receipt"
+          work="$(mktemp -d "$RUNNER_TEMP/proton20-private-log.XXXXXX")"
+          trap 'rm -rf -- "$work"' EXIT
+          # All gh output (including errors) is private and disposable. Do not
+          # reuse a job token for any other repository or publish a raw log.
+          (
+            ulimit -f 1048576
+            timeout 30s gh api 'repos/CaskPort/proton-ge-custom/actions/runs/51989186598' >"$work/run.json" 2>"$work/error" &&
+            timeout 30s gh api 'repos/CaskPort/proton-ge-custom/actions/jobs/160743331586' >"$work/job.json" 2>"$work/error"
+          ) || { printf '%s\n' '{"status":"METADATA_RETRIEVAL_FAILED","build_replayed":false}' >"$out/status.json"; exit 2; }
+          if ! python3 -B - "$work" <<'PY'
+          import sys,json,pathlib
+          sys.path.insert(0,"scripts/ci/proton20-standard-log")
+          import extract
+          w=pathlib.Path(sys.argv[1])
+          try:
+              extract.provenance(json.loads((w/"run.json").read_text()),json.loads((w/"job.json").read_text()))
+          except (OSError,ValueError,KeyError,TypeError):
+              raise SystemExit("TARGET_METADATA_NOT_PROVEN")
+          PY
+          then
+            printf '%s\n' '{"status":"TARGET_METADATA_NOT_PROVEN","build_replayed":false}' >"$out/status.json"
+            exit 2
+          fi
+          (
+            ulimit -f 1048576
+            timeout --kill-after=10s 300s gh api 'repos/CaskPort/proton-ge-custom/actions/jobs/160743331586/logs' >"$work/job.log" 2>"$work/error"
+          ) || { printf '%s\n' '{"status":"LOG_RETRIEVAL_FAILED","build_replayed":false}' >"$out/status.json"; exit 2; }
+          unset GH_TOKEN GITHUB_TOKEN
+          set +e
+          python3 -B scripts/ci/proton20-standard-log/extract.py \
+            "$work/run.json" "$work/job.json" "$work/job.log" \
+            scripts/ci/proton-smoke-build-excerpt.py "$out/receipt.json"
+          status=$?
+          set -e
+          if [[ ! -s "$out/receipt.json" ]]; then
+            printf '%s\n' '{"status":"LOG_EXTRACTION_NOT_PROVEN","build_replayed":false}' >"$out/status.json"
+          fi
+          exit "$status"
+      - name: Upload bounded JSON receipt only
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: proton20-standard-log-receipt-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/proton20-log-receipt/receipt.json
+            ${{ runner.temp }}/proton20-log-receipt/status.json
+          retention-days: 7
+          if-no-files-found: error
