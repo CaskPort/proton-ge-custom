@@ -93,5 +93,5 @@ if "stat" in sys.argv:
     cache=workflow.index("Verify restored cache in configured Steam SDK")
     make=workflow.index("      - name: Make")
     assert secure<restore<cache<make
-    assert "ccache-proton-51955897061" in workflow and "ccache-proton-51606153953" not in workflow
+    assert "ccache-proton-51965667888" in workflow and "ccache-proton-51955897061" not in workflow
 print("configure old syntax red; new exact workflow parser/generated Makefile/Docker argv control green")

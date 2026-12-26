@@ -16,8 +16,9 @@ with tempfile.TemporaryDirectory() as directory:
         elif kind=="OpenXR-json":p.write_text('{"runtime":{"library_path":"wineopenxr.dll"}}')
         else:p.write_text("synthetic only")
     for row in a.requirements():
-        if row["condition"]=="default-required":put(row)
-    good=a.inventory(d);assert good["missing_or_invalid_default"]==0
+        if row["condition"] in ("default-required","feature-required"):put(row)
+    good=a.inventory(d);assert good["missing_or_invalid_default"]==0 and good["missing_or_invalid_feature"]==0
+    assert all(r["match"] and r["observed"]["state"]=="absent" for r in good["rows"] if r["condition"]=="not-built")
     expected=d/"files/lib/wine/x86_64-windows/vrclient_x64.dll";alias=expected.with_name("vrclient.dll")
     expected.rename(alias)
     red=a.inventory(d)
@@ -32,4 +33,4 @@ with tempfile.TemporaryDirectory() as directory:
     assert a.inventory(d)["missing_or_invalid_default"]==0
     # Optional d3d12core absent remains reported, not a default false positive.
     assert any(not r["match"] and r["condition"]=="optional" and r["path"].endswith("d3d12core.dll") for r in a.inventory(d)["rows"])
-print("6 synthetic inventory controls passed: complete default, wrong filename/ABI, dangling/safe link, optional classification")
+print("7 synthetic inventory controls passed: complete default/feature, intentional ABI absences, wrong filename/ABI, dangling/safe link, optional classification")

@@ -175,7 +175,7 @@ def main():
     assert workspace == Path(env["GITHUB_WORKSPACE"]).resolve(strict=True)
     head = git(workspace, "rev-parse", "HEAD")
     wine = git(workspace, "rev-parse", "HEAD:wine")
-    assert head == env["GITHUB_SHA"] and wine == "c58c5af3568aad567ba0c10b72c75976618e33e5"
+    assert head == env["GITHUB_SHA"] and wine == "0207a72c5853a286b0f2ced8cd466ea8d5e888e5"
     # Exact first failure only; never publish arbitrary or incomplete builds.
     evidence = args.excerpt.read_text()
     assert re.search(r"(?m)^\d+: PROTON_DEFAULT_PFX wineboot begin$", evidence)

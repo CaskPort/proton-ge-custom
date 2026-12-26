@@ -92,7 +92,12 @@ jobs:
             [[ "$GITHUB_REPOSITORY" == CaskPort/proton-ge-custom &&
                "$GITHUB_REF_NAME" == dot/diag-proton18-registry-build &&
                "$RUNNER_ENVIRONMENT" == github-hosted && "$GITHUB_RUN_ATTEMPT" == 1 ]]
+            [[ "$(git -C wine rev-parse HEAD)" == 0207a72c5853a286b0f2ced8cd466ea8d5e888e5 ]]
+            [[ "$(git -C wine hash-object patches/valve-build/0005-valve-makedep-use-arch-module-output-name.patch)" == 597d8151c432e7e81a699baa40603001b2a642c3 ]]
             bash scripts/ci/proton18-prep-gate.sh
+            git -C wine apply --check -R patches/valve-build/0005-valve-makedep-use-arch-module-output-name.patch
+            grep -Fxq '        module_name = arch_module_name( module, arch );' wine/tools/makedep.c
+            if grep -Fxq '        module_name = arch_module_name( make->module, arch );' wine/tools/makedep.c; then exit 1; fi
           else
             ./patches/protonprep-valve-staging.sh
           fi
@@ -164,7 +169,7 @@ jobs:
           path: ~/.ccache
           key: ccache-proton-${{ github.run_id }}
           restore-keys: |
-            ccache-proton-51955897061
+            ccache-proton-51965667888
 
       - name: Validate xrandr archive via configured Make target
         if: inputs.diagnostic_redist
@@ -181,7 +186,7 @@ jobs:
           MATCHED_CACHE: ${{ steps.ccache-restore.outputs.cache-matched-key }}
         run: |
           set -euo pipefail
-          [[ "$MATCHED_CACHE" == ccache-proton-51955897061 ]]
+          [[ "$MATCHED_CACHE" == ccache-proton-51965667888 ]]
           test -d "$HOME/.ccache"
           du -sh "$HOME/.ccache"
           timeout --kill-after=15s 120s make -f Makefile -f ../scripts/ci/proton18-budget.mk proton18-cache-witness
@@ -238,6 +243,42 @@ jobs:
         if: always() && inputs.diagnostic_redist && steps.prep.outcome == 'success'
         shell: bash
         run: bash scripts/ci/proton18-container-quiesce.sh "proton18-diag-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+
+      - name: Verify assembled launcher asset contract after successful Make
+        id: redist-assets
+        if: inputs.diagnostic_redist && steps.make-redist.outcome == 'success' && steps.redist-quiesce.outcome == 'success'
+        shell: bash
+        working-directory: ./build
+        env:
+          BUILD_NAME: ${{ inputs.name }}
+        run: |
+          set -euo pipefail
+          python3 - "$BUILD_NAME" "$RUNNER_TEMP/proton18-built-assets.json" <<'PY'
+          import importlib.util, json, pathlib, sys
+          spec=importlib.util.spec_from_file_location("assets","../scripts/ci/proton18-redist-assets.py")
+          assets=importlib.util.module_from_spec(spec);spec.loader.exec_module(assets)
+          product=pathlib.Path(sys.argv[1]).resolve(strict=True)
+          assert product.parent==pathlib.Path.cwd()
+          data=assets.inventory(product)
+          core_ok=False
+          try:
+              data["core"]=assets.v.inspect_product(product,"c03c7609e98db2f1c3af43f9e8a81f9d3e509a49")
+              core_ok=True
+          except ValueError as exc:
+              data["core_error"]=str(exc)[:200]
+          pathlib.Path(sys.argv[2]).write_text(json.dumps(data,sort_keys=True,indent=2)+"\n")
+          print("BUILT_ASSET_GATE",data["status"],"default",data["missing_or_invalid_default"],"feature",data["missing_or_invalid_feature"],"core",core_ok)
+          sys.exit(not core_ok or bool(data["missing_or_invalid_default"] or data["missing_or_invalid_feature"]))
+          PY
+
+      - name: Upload bounded assembled asset receipt
+        if: always() && inputs.diagnostic_redist && steps.redist-assets.outcome != 'skipped'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: proton18-built-assets-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/proton18-built-assets.json
+          retention-days: 3
+          if-no-files-found: warn
 
       - name: Sweep both Wine build targets with keep-going
         id: wine-sweep
@@ -304,7 +345,7 @@ jobs:
           key: ${{ inputs.diagnostic_redist && steps.ccache-restore.outputs.cache-primary-key || steps.ccache-restore-normal.outputs.cache-primary-key }}
 
       - name: Upload artifact ${{ inputs.name }}.tar.gz
-        if: ${{ !inputs.wine_compile_sweep }}
+        if: ${{ !inputs.wine_compile_sweep && (success() || (always() && inputs.diagnostic_redist && steps.make-redist.outcome == 'success' && steps.redist-quiesce.outcome == 'success')) }}
         uses: actions/upload-artifact@v5
         with:
           name: ${{ inputs.name }}.tar.gz
@@ -312,7 +353,7 @@ jobs:
           if-no-files-found: ${{ inputs.diagnostic_redist && 'error' || 'warn' }}
 
       - name: Upload artifact ${{ inputs.name }}.sha512sum
-        if: ${{ !inputs.wine_compile_sweep }}
+        if: ${{ !inputs.wine_compile_sweep && (success() || (always() && inputs.diagnostic_redist && steps.make-redist.outcome == 'success' && steps.redist-quiesce.outcome == 'success')) }}
         uses: actions/upload-artifact@v5
         with:
           name: ${{ inputs.name }}.sha512sum

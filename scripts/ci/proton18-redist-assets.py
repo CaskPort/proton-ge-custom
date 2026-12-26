@@ -33,9 +33,11 @@ def requirements():
     pair("dxvk/",["d3d11.dll","d3d10core.dll","d3d9.dll","dxgi.dll"],"default-required","proton:1417-1449")
     pair("vkd3d-proton/",["d3d12.dll"],"default-required","proton:1451-1459")
     pair("vkd3d-proton/",["d3d12core.dll"],"optional","proton:1453 optional")
-    prefix_pair(["d3d8.dll","nvcuda.dll"],"default-required","proton:1431-1442,1514-1526")
+    add("files/share/default_pfx/drive_c/windows/syswow64/d3d8.dll","PE32",reason="Wine d3d8 ENABLE_ARCHS=i386; launcher copies required i386 builtin")
+    add("files/share/default_pfx/drive_c/windows/system32/d3d8.dll","PE64","not-built","Wine builtin intentionally i386-only")
+    pair("dxvk/",["d3d8.dll"],"conditional","DXVK D3D8 opt-in both ABI")
+    prefix_pair(["nvcuda.dll"],"default-required","proton:1514-1526")
     prefix_pair(["d3d12.dll","d3d11.dll","d3d10.dll","d3d10core.dll","d3d10_1.dll","d3d9.dll","dxgi.dll"],"conditional","proton:1417-1442 wined3d")
-    pair("dxvk/",["d3d8.dll"],"conditional","proton:1431 dxvkd3d8")
     pair("icu/",["icuin68.dll","icuuc68.dll","icudt68.dll"],"default-required","proton:1436,1461-1470")
     add("files/lib/wine/nvapi/i386-windows/nvapi.dll","PE32",reason="proton:1274,1483-1489 default nvapi")
     for dll in ("nvapi64.dll","nvofapi64.dll"):add(f"files/lib/wine/nvapi/x86_64-windows/{dll}","PE64",reason="proton:1274,1483-1489 default nvapi")
@@ -44,10 +46,14 @@ def requirements():
     add("files/lib/wine/discord-rpc-bridge/bridge.exe","PEany","optional","proton:1580 conditional existence")
     # Native+PE module pairs needed by advertised VR/Steam product features;
     # not conflated with unconditional launcher copy failure.
-    pair("",["wineopenxr.dll","lsteamclient.dll","ddraw.dll"],"feature-required","module declaration and proton:1170-1171")
+    pair("",["lsteamclient.dll","ddraw.dll"],"feature-required","module declaration and proton:1170-1171")
+    add("files/lib/wine/i386-windows/wineopenxr.dll","PE32","not-built","Makefile skips i386 OpenXR-SDK build and Wine dependency")
+    add("files/lib/wine/x86_64-windows/wineopenxr.dll","PE64","feature-required","64-bit OpenXR runtime")
     for arch,bits in (("i386-unix",32),("x86_64-unix",64)):
-        for name in ("vrclient.so","wineopenxr.so","lsteamclient.so"):
+        for name in ("vrclient.so","lsteamclient.so"):
             add(f"files/lib/wine/{arch}/{name}",f"ELF{bits}","feature-required","vrclient/OpenXR/lsteamclient Makefile.in UNIXLIB")
+    add("files/lib/wine/i386-unix/wineopenxr.so","ELF32","not-built","Makefile skips i386 OpenXR-SDK build and Wine dependency")
+    add("files/lib/wine/x86_64-unix/wineopenxr.so","ELF64","feature-required","64-bit OpenXR runtime")
     add("files/lib/wine/x86_64-unix/vrclient_x64.so","ELF64","feature-required","vrclient_x64/Makefile.in x86_64_UNIXLIB")
     for path in ("files/share/fonts","files/share/wine/fonts","files/share/default_pfx"):
         add(path,"directory",reason="proton:725,1149-1159")
@@ -108,7 +114,7 @@ def inventory(root):
     report=[]
     for expected in requirements():
         path=root/expected["path"]; observed=describe(root,path)
-        row=dict(expected,observed=observed,match=matches(observed,expected["kind"]))
+        row=dict(expected,observed=observed,match=(observed["state"]=="absent" if expected["condition"]=="not-built" else matches(observed,expected["kind"])))
         if not row["match"] or "vrclient" in path.name:
             names={path.name}
             if "vrclient" in path.name:names.update(("vrclient.dll","vrclient_x64.dll","vrclient.so","vrclient_x64.so"))
@@ -117,7 +123,8 @@ def inventory(root):
             row["alias_count"]=len(candidates)
         report.append(row)
     count=sum(1 for row in report if not row["match"] and row["condition"]=="default-required")
-    return {"rows":report,"missing_or_invalid_default":count,"status":"PRODUCT_ASSET_GATE_FAIL" if count else "DEFAULT_ASSETS_PRESENT_NOT_RUNTIME"}
+    feature=sum(1 for row in report if not row["match"] and row["condition"]=="feature-required")
+    return {"rows":report,"missing_or_invalid_default":count,"missing_or_invalid_feature":feature,"status":"PRODUCT_ASSET_GATE_FAIL" if count or feature else "DEFAULT_AND_FEATURE_ASSETS_PRESENT_NOT_RUNTIME"}
 
 if __name__=="__main__":
     p=argparse.ArgumentParser();p.add_argument("product",type=Path);p.add_argument("manifest",type=Path);p.add_argument("receipt",type=Path)
@@ -126,4 +133,4 @@ if __name__=="__main__":
     data=inventory(a.product);data.update({"run_id":v.RUN,"head_sha":v.HEAD,"manifest_sha256":MANIFEST})
     a.receipt.write_text(json.dumps(data,indent=2,sort_keys=True)+"\n")
     print(data["status"],"default missing/invalid",data["missing_or_invalid_default"],"all rows",len(data["rows"]))
-    raise SystemExit(bool(data["missing_or_invalid_default"]))
+    raise SystemExit(bool(data["missing_or_invalid_default"] or data["missing_or_invalid_feature"]))
