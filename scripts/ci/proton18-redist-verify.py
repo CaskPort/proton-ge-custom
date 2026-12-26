@@ -12,9 +12,9 @@ import tarfile
 import zipfile
 
 BUILD="devel-base-20261209-24-g880f2519-diag-p9-winepulse-8cd755ee"
-RUN=51965667888
-HEAD="6d5871077d677d9693f0890bd2be4e2382a220aa"
-LAUNCHER_BLOB="18193e3628da80cb34ef0df61f81e55ac3edaaea"
+RUN=51973939368
+HEAD="c1ed2438d9ce60cf9140e45dd0a19bffec97b50a"
+LAUNCHER_BLOB="c03c7609e98db2f1c3af43f9e8a81f9d3e509a49"
 
 def require(condition,message):
     if not condition:raise ValueError(message)

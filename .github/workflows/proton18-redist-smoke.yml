@@ -18,27 +18,36 @@ jobs:
         with:
           fetch-depth: 2
           persist-credentials: false
-      - name: Scope exact failed smoke parent and local synthetic controls
+      - name: Scope exact successful repair source parent and local synthetic controls
         shell: bash
         run: |
           set -euo pipefail
-          parent=9ff198e6839174ef270e67dc855e78e3be4b8272
+          parent=c1ed2438d9ce60cf9140e45dd0a19bffec97b50a
           [[ "$GITHUB_REPOSITORY" == CaskPort/proton-ge-custom && "$GITHUB_EVENT_NAME" == push &&
              "$GITHUB_REF_NAME" == dot/diag-proton18-registry-build && "$RUNNER_ENVIRONMENT" == github-hosted &&
              "$GITHUB_RUN_ATTEMPT" == 1 && "$(git rev-parse HEAD)" == "$GITHUB_SHA" &&
              "$(git show -s --format=%P HEAD)" == "$parent" &&
-             "$(git rev-parse "$parent^{tree}")" == e79d1337a62a28ce26e6a22805d669b1ea86fe26 ]]
+             "$(git rev-parse "$parent^{tree}")" == 5b3fa38a8050f71916baaf2e2fce2ec5871228b7 ]]
           git diff --name-status --no-renames "$parent" HEAD > "$RUNNER_TEMP/redist-scope"
-          printf 'M\t.github/workflows/proton18-redist-smoke.yml\nA\tscripts/ci/proton18-redist-failure-excerpt.py\nM\tscripts/ci/proton18-redist-smoke.sh\nA\tscripts/tests/test_proton18_redist_failure_excerpt.py\n' | cmp - "$RUNNER_TEMP/redist-scope"
-          [[ "$(git rev-parse HEAD:scripts/ci/proton18-redist-pe.c)" == 3629bca885c8143cc29819f69687bb141e4986f3 ]]
-          [[ "$(git rev-parse HEAD:scripts/ci/proton18-redist-smoke.sh)" == 531734c6760343e70e9914bcc6704d4abe7f7245 ]]
-          [[ "$(git rev-parse HEAD:scripts/ci/proton18-redist-verify.py)" == fcdf899d1aab6743826136e632e772d277213483 ]]
+          printf 'M\t.github/workflows/proton18-redist-smoke.yml\nM\tscripts/ci/proton18-redist-smoke.sh\nM\tscripts/ci/proton18-redist-source.json\nA\tscripts/ci/proton18-redist-stage-proof.py\nM\tscripts/ci/proton18-redist-verify.py\nM\tscripts/tests/test_proton18_redist_failure_excerpt.py\nA\tscripts/tests/test_proton18_redist_stage_proof.py\n' | cmp - "$RUNNER_TEMP/redist-scope"
+          [[ "$(git rev-parse HEAD:scripts/ci/proton18-redist-source.json)" == 60e3f53a31ef1446c4ade81be156f2e2a33e39a3 ]]
+          [[ "$(git rev-parse HEAD:proton)" == c03c7609e98db2f1c3af43f9e8a81f9d3e509a49 ]]
+          [[ "$(git rev-parse HEAD:wine)" == 0207a72c5853a286b0f2ced8cd466ea8d5e888e5 ]]
+          [[ "$(git rev-parse HEAD:scripts/ci/proton18-redist-smoke.sh)" == 1ffb3e5219daf4002a94310695b8c4bc6617a3cc ]]
+          [[ "$(git rev-parse HEAD:scripts/ci/proton18-redist-verify.py)" == 9951b19303f460a7da6aa97838640cf2be0b16ef ]]
+          [[ "$(git rev-parse HEAD:scripts/ci/proton18-redist-stage-proof.py)" == cf58c04a4721f57cdc6b02a6f405bb68ab594a77 ]]
+          [[ "$(git rev-parse HEAD:scripts/tests/test_proton18_redist_stage_proof.py)" == 95be6f529beccef2960f32c7ea0d8b8941309e85 ]]
+          [[ "$(git rev-parse HEAD:scripts/ci/proton18-redist-assets.py)" == 6c0db2e584b047a920f586e17ac02a17e961cb24 ]]
+          [[ "$(git rev-parse HEAD:scripts/tests/test_proton18_redist_assets.py)" == 22c053b78aa6105aadff2c314f5ad94e5be82c2b ]]
           [[ "$(git rev-parse HEAD:scripts/tests/test_proton18_redist_verify.py)" == e24b3e1ba658f7596ad896da68b87886d5257f7a ]]
-          [[ "$(git rev-parse HEAD:scripts/ci/proton18-redist-source.json)" == ca5944959d4c0126bb891275f3c94847913b3b8b ]]
           [[ "$(git rev-parse HEAD:scripts/ci/proton18-redist-failure-excerpt.py)" == 7ce50c04d07f0b6e7fc8bb356a318da49e617800 ]]
-          [[ "$(git rev-parse HEAD:scripts/tests/test_proton18_redist_failure_excerpt.py)" == 43aff3effb2f209354822752c52733b3bb6d70d3 ]]
+          [[ "$(git rev-parse HEAD:scripts/tests/test_proton18_redist_failure_excerpt.py)" == 5004414b1c1d97e37b547c4c6baaddf551586b79 ]]
+          [[ "$(git rev-parse HEAD:scripts/ci/proton-smoke-build-excerpt.py)" == 5147c730efc35eecd9e98b53579bb82d27fa08cb ]]
+          [[ "$(git rev-parse HEAD:scripts/ci/proton18-redist-pe.c)" == 3629bca885c8143cc29819f69687bb141e4986f3 ]]
           python3 scripts/tests/test_proton18_redist_verify.py
           python3 scripts/tests/test_proton18_redist_failure_excerpt.py
+          python3 scripts/tests/test_proton18_redist_assets.py
+          python3 scripts/tests/test_proton18_redist_stage_proof.py
           bash -n scripts/ci/proton18-redist-smoke.sh
       - name: Verify successful source run and exact artifact metadata
         shell: bash
@@ -47,21 +56,26 @@ jobs:
         run: |
           set -euo pipefail
           source=scripts/ci/proton18-redist-source.json
-          run=51965667888
-          head=6d5871077d677d9693f0890bd2be4e2382a220aa
+          run=51973939368
+          head=c1ed2438d9ce60cf9140e45dd0a19bffec97b50a
           name=devel-base-20261209-24-g880f2519-diag-p9-winepulse-8cd755ee
-          jq -e --arg head "$head" --argjson run "$run" '.run_id==$run and .head_sha==$head and .conclusion=="success" and .run_attempt==1 and ([.archive,.checksum] | all(.id|type=="number")) and ([.archive,.checksum] | all(.size|type=="number")) and ([.archive,.checksum] | all(.sha256|test("^[0-9a-f]{64}$"))) and (.archive.inner_sha512|test("^[0-9a-f]{128}$"))' "$source" >/dev/null
+          jq -e --arg head "$head" --argjson run "$run" '.run_id==$run and .head_sha==$head and .conclusion=="success" and .run_attempt==1 and ([.archive,.checksum,.stage_assets] | all(.id|type=="number")) and ([.archive,.checksum,.stage_assets] | all(.size|type=="number")) and ([.archive,.checksum,.stage_assets] | all(.sha256|test("^[0-9a-f]{64}$"))) and (.archive.inner_sha512|test("^[0-9a-f]{128}$"))' "$source" >/dev/null
           gh api "repos/CaskPort/proton-ge-custom/actions/runs/$run" | jq -e --arg head "$head" --argjson run "$run" '.id==$run and .head_sha==$head and .head_branch=="dot/diag-proton18-registry-build" and .run_attempt==1 and .status=="completed" and .conclusion=="success"' >/dev/null
-          for kind in archive checksum; do
+          for kind in archive checksum stage_assets; do
             id="$(jq -r --arg kind "$kind" '.[$kind].id' "$source")"
             size="$(jq -r --arg kind "$kind" '.[$kind].size' "$source")"
             sha="$(jq -r --arg kind "$kind" '.[$kind].sha256' "$source")"
-            suffix=tar.gz; [[ "$kind" == archive ]] || suffix=sha512sum
-            gh api "repos/CaskPort/proton-ge-custom/actions/artifacts/$id" | jq -e --argjson aid "$id" --argjson size "$size" --arg sha "sha256:$sha" --arg name "$name.$suffix" --argjson run "$run" --arg head "$head" '.id==$aid and .name==$name and .size_in_bytes==$size and .digest==$sha and .expired==false and .workflow_run.id==$run and .workflow_run.head_sha==$head' >/dev/null
+            case "$kind" in
+              archive) artifact_name="$name.tar.gz" ;;
+              checksum) artifact_name="$name.sha512sum" ;;
+              stage_assets) artifact_name="proton18-built-assets-1" ;;
+            esac
+            gh api "repos/CaskPort/proton-ge-custom/actions/artifacts/$id" | jq -e --argjson aid "$id" --argjson size "$size" --arg sha "sha256:$sha" --arg name "$artifact_name" --argjson run "$run" --arg head "$head" '.id==$aid and .name==$name and .size_in_bytes==$size and .digest==$sha and .expired==false and .workflow_run.id==$run and .workflow_run.head_sha==$head' >/dev/null
             timeout --kill-after=15s 420s gh api "repos/CaskPort/proton-ge-custom/actions/artifacts/$id/zip" > "$RUNNER_TEMP/redist-$kind.zip"
           done
           python3 scripts/ci/proton18-redist-verify.py "$RUNNER_TEMP/redist-archive.zip" "$RUNNER_TEMP/redist-checksum.zip" "$RUNNER_TEMP/redist-verified" "$source"
-          rm "$RUNNER_TEMP/redist-archive.zip" "$RUNNER_TEMP/redist-checksum.zip"
+          python3 scripts/ci/proton18-redist-stage-proof.py stage "$RUNNER_TEMP/redist-verified/product/$name" "$RUNNER_TEMP/redist-verified/manifest-receipt.json" "$RUNNER_TEMP/redist-stage_assets.zip" "$source" "$RUNNER_TEMP/redist-verified/stage-receipt.json"
+          rm "$RUNNER_TEMP/redist-archive.zip" "$RUNNER_TEMP/redist-checksum.zip" "$RUNNER_TEMP/redist-stage_assets.zip"
       - name: Compile independent PE32 and PE64 test witnesses (no product build)
         shell: bash
         run: |
@@ -114,5 +128,7 @@ jobs:
           if-no-files-found: warn
           path: |
             ${{ runner.temp }}/redist-verified/manifest-receipt.json
+            ${{ runner.temp }}/redist-verified/stage-receipt.json
+            ${{ runner.temp }}/redist-smoke/*/prefix-assets.json
             ${{ runner.temp }}/redist-smoke/*/receipt.txt
             ${{ runner.temp }}/redist-smoke/*/failure-excerpt.txt

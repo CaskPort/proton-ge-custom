@@ -8,8 +8,11 @@ mkdir -p "$work"
 check="$source/scripts/ci/proton18-replay-unpack.py"
 runtime="$product/files"
 overall=0
-for bits in 32 64; do
-    lane="$work/pe$bits"
+for variant in default32 default64 dxvk64; do
+    bits="${variant: -2}"; mode="${variant%??}"
+    lane="$work/$variant"
+    extra=()
+    if [[ "$mode" == dxvk ]]; then extra=(PROTON_DXVK_D3D8=1); fi
     mkdir "$lane"
     mkdir "$lane/home" "$lane/steam" "$lane/compat"
     [[ ! -e "$lane/compat/pfx" ]]
@@ -18,7 +21,7 @@ for bits in 32 64; do
     python3 "$check" --snapshot-proc "$lane/proc-before.json"
     set +e
     (cd "$lane"; env -i PATH=/usr/bin:/bin HOME="$lane/home" USER="$(id -un)" \
-       STEAM_COMPAT_DATA_PATH="$lane/compat" STEAM_COMPAT_CLIENT_INSTALL_PATH="$lane/steam" \
+       "${extra[@]}" STEAM_COMPAT_DATA_PATH="$lane/compat" STEAM_COMPAT_CLIENT_INSTALL_PATH="$lane/steam" \
        timeout --kill-after=10s 180s xvfb-run -a "$product/proton" run "$work/probe-$bits.exe" "$token") \
        > "$lane/stdout.log" 2> "$lane/stderr.log"
     status=$?
@@ -48,10 +51,20 @@ for bits in 32 64; do
     if [[ "$status" == 0 && "$sentinel" == 0 &&
           -d "$prefix" && -f "$prefix/system.reg" && -f "$prefix/user.reg" &&
           ! -L "$prefix/system.reg" && ! -L "$prefix/user.reg" ]]; then
-        echo "PROTON_PE${bits}_FRESH_PREFIX PASS" >> "$lane/receipt.txt"
+        if python3 "$source/scripts/ci/proton18-redist-stage-proof.py" prefix "$product" "$prefix" "$mode" "$lane/prefix-assets.json" >> "$lane/receipt.txt"; then
+            echo "PROTON_PE${bits}_FRESH_PREFIX PASS" >> "$lane/receipt.txt"
+        else
+            echo "PROTON_PE${bits}_FRESH_PREFIX_ASSET_FAIL" >> "$lane/receipt.txt"
+            overall=1
+        fi
     else
         echo "PROTON_PE${bits}_FRESH_PREFIX FAIL" >> "$lane/receipt.txt"
         overall=1
+    fi
+    # DXVK is a separate optional capability, not a substitute for default.
+    if [[ "$variant" == default64 && "$overall" != 0 ]]; then
+        echo "DXVK_LANE_SKIPPED_DEFAULT_FAILURE" >> "$lane/receipt.txt"
+        exit "$overall"
     fi
     # A red lane only permits the next independent prefix after exact process
     # quiescence succeeded above. Any cleanup uncertainty exits immediately.

@@ -33,6 +33,11 @@ set -eu
 if [[ "$2" == *probe-32.exe && "${STEAM_COMPAT_DATA_PATH}" == *red* ]]; then
   echo 'ModuleNotFoundError: No module named synthetic' >&2;exit 1
 fi
+if [[ "$STEAM_COMPAT_DATA_PATH" == */dxvk64/compat ]]; then
+  [[ "${PROTON_DXVK_D3D8:-}" == 1 ]]
+else
+  [[ -z "${PROTON_DXVK_D3D8:-}" ]]
+fi
 mkdir -p "$STEAM_COMPAT_DATA_PATH/pfx"
 touch "$STEAM_COMPAT_DATA_PATH/pfx/system.reg" "$STEAM_COMPAT_DATA_PATH/pfx/user.reg"
 bits=64;[[ "$2" != *probe-32.exe ]] || bits=32
@@ -45,20 +50,22 @@ echo "PROTON18_PE_BITS=$bits TOKEN=$3"
         checker.write_text("""import pathlib,sys
 if sys.argv[1]=="--snapshot-proc":pathlib.Path(sys.argv[2]).write_text("[]")
 else:
-    if "cleanup-red32/pe32" in sys.argv[2]:
+    if "cleanup-red32/default32" in sys.argv[2]:
         print("PREFIX_PROC_QUIESCENCE live=1 unknown=0");sys.exit(1)
     print("PREFIX_PROC_QUIESCENCE live=0 unknown=0 preexisting_opaque=0")
 """)
+        (c/"proton18-redist-stage-proof.py").write_text("print('synthetic copy proof')\n")
         smoke=c/"proton18-redist-smoke.sh"
         smoke.write_text((ci/smoke.name).read_text().replace("xvfb-run -a",str(xvfb)+" -a"))
         work=d/case;work.mkdir()
         result=subprocess.run(["bash",str(smoke),str(launcher.parent),str(work),str(source),"P18_123_1"],capture_output=True,text=True)
         assert (result.returncode==0)==(case=="green"),(case,result)
-        assert (work/"pe64").exists()==(case!="cleanup-red32"),case
-        receipt=(work/"pe32/receipt.txt").read_text()
+        assert (work/"default64").exists()==(case!="cleanup-red32"),case
+        assert (work/"dxvk64").exists()==(case=="green"),case
+        receipt=(work/"default32/receipt.txt").read_text()
         if case=="green":assert "FRESH_PREFIX PASS" in receipt,receipt
         elif case=="red32":
-            assert "FRESH_PREFIX FAIL" in receipt and "FRESH_PREFIX PASS" in (work/"pe64/receipt.txt").read_text(),receipt
-            assert "ModuleNotFoundError" in (work/"pe32/failure-excerpt.txt").read_text()
+            assert "FRESH_PREFIX FAIL" in receipt and "FRESH_PREFIX PASS" in (work/"default64/receipt.txt").read_text(),receipt
+            assert "ModuleNotFoundError" in (work/"default32/failure-excerpt.txt").read_text()
         else:assert "live=1" in receipt
-print("3 synthetic shell lane controls: red32 continues after quiescence, unknown/live stops, both green succeeds")
+print("3 synthetic shell lane controls: red32 continues after quiescence, unknown/live stops, both defaults green enables isolated opt-in")

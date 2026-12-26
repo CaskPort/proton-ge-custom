@@ -1,17 +1,22 @@
 {
   "archive": {
-    "id": 17920591858,
-    "inner_sha512": "6721c5d8f2c43b24a810152d3c392e8d4693477f0ff5c118f942d57765d0f58a7c2757703b0c4c93f3ed5b5228b35cc1a155c1a35fd87a516ff3bbb6107fb3a2",
-    "sha256": "e11a309fa3d927712f099e7d49c747af235e36d894232319d7f2061a255b9bb4",
-    "size": 586952212
+    "id": 17922734431,
+    "inner_sha512": "7e3bda981c047cc9b5a1d6d4cdfb20462a95194ea7339fa73c160a819f7e0db7d1a8f0257f74795dd4d7491b0a2b9bb96773c1ac72ffb70023195b0325775df3",
+    "sha256": "6a71627dc9daa47b8395a4c3907a236e58b4f88df6d46165dfc48d9e995617ae",
+    "size": 586927942
   },
   "checksum": {
-    "id": 17919823960,
-    "sha256": "7d389fefa95bc90f6cbcacebbdc0b9eb2a13f5aa74ae60a49c8b995f5e86c0da",
-    "size": 395
+    "id": 17923357424,
+    "sha256": "38bc159a93c581e472a9fb0f48e5c10673a619768224215349cf7e4f614bd212",
+    "size": 397
   },
   "conclusion": "success",
-  "head_sha": "6d5871077d677d9693f0890bd2be4e2382a220aa",
+  "head_sha": "c1ed2438d9ce60cf9140e45dd0a19bffec97b50a",
   "run_attempt": 1,
-  "run_id": 51965667888
+  "run_id": 51973939368,
+  "stage_assets": {
+    "id": 17923546588,
+    "sha256": "b82830a73cf3e8a42bb949ad12e57968a7aa09dca85fe3ec0bb6e255c0a1ce19",
+    "size": 5349
+  }
 }
