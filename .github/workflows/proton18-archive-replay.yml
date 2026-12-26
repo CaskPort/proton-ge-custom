@@ -1,0 +1,99 @@
+name: Proton 18 sealed runtime archive replay
+on:
+  push:
+    branches: [dot/diag-proton18-registry-build]
+    paths: [.github/workflows/proton18-archive-replay.yml]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: proton18-archive-replay
+  cancel-in-progress: false
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Scope and synthetic tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          parent=1781ceb22eb1309fab689caf40adbf0f2377970c
+          [[ "$GITHUB_REPOSITORY" == CaskPort/proton-ge-custom && "$GITHUB_EVENT_NAME" == push &&
+             "$GITHUB_REF_NAME" == dot/diag-proton18-registry-build && "$RUNNER_ENVIRONMENT" == github-hosted &&
+             "$GITHUB_RUN_ATTEMPT" == 1 && "$(git rev-parse HEAD)" == "$GITHUB_SHA" &&
+             "$(git show -s --format=%P HEAD)" == "$parent" &&
+             "$(git rev-parse "$parent^{tree}")" == 35b5e912fbe48a3ce40a0734f1a5e16f779bb19d ]]
+          git diff --name-status --no-renames "$parent" HEAD > "$RUNNER_TEMP/replay-scope"
+          printf 'A\t.github/workflows/proton18-archive-replay.yml\nA\tscripts/ci/proton18-archive-replay.sh\nA\tscripts/ci/proton18-replay-unpack.py\nA\tscripts/tests/test_proton18_replay_unpack.py\n' | cmp - "$RUNNER_TEMP/replay-scope"
+          [[ "$(git rev-parse HEAD:scripts/ci/proton18-archive-replay.sh)" == b35ee68f9a95ddb12475237011e6dd91580a803e ]]
+          [[ "$(git rev-parse HEAD:scripts/ci/proton18-replay-unpack.py)" == 9c1aa3822eb06df5f587cdcaedc5d77c13740cf8 ]]
+          [[ "$(git rev-parse HEAD:scripts/tests/test_proton18_replay_unpack.py)" == f7f7f4f80e60b03ea3f51facda8940cf7002d249 ]]
+          python3 scripts/tests/test_proton18_replay_unpack.py
+          bash -n scripts/ci/proton18-archive-replay.sh
+      - name: Acquire and verify exact failed-runtime archives
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          timeout --kill-after=15s 420s gh api repos/CaskPort/proton-ge-custom/actions/artifacts/17916891501/zip > "$RUNNER_TEMP/runtime.zip"
+          timeout --kill-after=5s 60s gh api repos/CaskPort/proton-ge-custom/actions/artifacts/17916542384/zip > "$RUNNER_TEMP/receipt.zip"
+          python3 scripts/ci/proton18-replay-unpack.py "$RUNNER_TEMP/runtime.zip" "$RUNNER_TEMP/receipt.zip" "$RUNNER_TEMP/verified"
+          rm "$RUNNER_TEMP/runtime.zip" "$RUNNER_TEMP/receipt.zip"
+      - name: Exact SDK and hosted socket discriminator, no build
+        id: runtime
+        shell: bash
+        run: |
+          set -euo pipefail
+          root="$RUNNER_TEMP/verified/files"
+          out="$RUNNER_TEMP/replay"
+          mkdir -p "$out"
+          sdk=registry.gitlab.steamos.cloud/proton/steamrt4/sdk/x86_64:4.0.20260714.251823-0
+          docker pull "$sdk"
+          docker image inspect --format '{{json .RepoDigests}}' "$sdk" > "$out/sdk-image.txt"
+          # Actual SDK tag/default Docker security profile, with isolated HOME.
+          # The replay is not the original build environment; no host home is mounted.
+          for mode in baseline trace; do
+            name="proton18-diag-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+            set +e
+            timeout --kill-after=10s 180s docker run --rm --name "$name" --label "io.caskport.proton18.run=$name" \
+              -u "$(id -u):$(id -g)" -e USER -e "USERID=$(id -u)" \
+              -v "$root:$root:ro" -v "$out:$out" -v "$GITHUB_WORKSPACE:$GITHUB_WORKSPACE:ro" \
+              "$sdk" /bin/bash "$GITHUB_WORKSPACE/scripts/ci/proton18-archive-replay.sh" "$mode" "$root" "$out/sdk-$mode" "$GITHUB_WORKSPACE"
+            status=$?
+            set -e
+            echo "SDK_CONTAINER_EXIT $mode $status" >> "$out/sdk-image.txt"
+            bash scripts/ci/proton18-container-quiesce.sh "$name"
+          done
+          # Same verified runtime and independent fresh prefix; hosted environment is not SDK.
+          command -v strace || { sudo apt-get update && sudo apt-get install -y strace; }
+          for mode in baseline trace; do
+            set +e
+            env -i PATH=/usr/bin:/bin USER=runner /bin/bash scripts/ci/proton18-archive-replay.sh "$mode" "$root" "$out/host-$mode" "$GITHUB_WORKSPACE"
+            status=$?
+            set -e
+            echo "HOST_REPLAY_EXIT $mode $status" >> "$out/sdk-image.txt"
+            # Never start a second host lane without positive exact-prefix
+            # process absence, even if the helper reported nonzero.
+            [[ "$status" == 0 ]] || { echo 'Host prefix quiescence not proven; stop replay.'; exit 1; }
+          done
+          sha256sum "$root/bin/wine" "$root/bin/wineserver" | awk '{print $1}' > "$out/launcher-hashes.txt"
+      - name: Upload strictly bounded replay receipts (no runtime, prefix or raw traces)
+        if: always() && steps.runtime.outcome != 'skipped'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: proton18-archive-replay-receipt-${{ github.run_attempt }}
+          retention-days: 3
+          if-no-files-found: warn
+          path: |
+            ${{ runner.temp }}/replay/sdk-image.txt
+            ${{ runner.temp }}/replay/launcher-hashes.txt
+            ${{ runner.temp }}/replay/*/platform.txt
+            ${{ runner.temp }}/replay/*/status.txt
+            ${{ runner.temp }}/replay/*/excerpt.txt
+            ${{ runner.temp }}/replay/*/trace-summary.txt

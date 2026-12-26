@@ -1,0 +1,68 @@
+import importlib.util, pathlib, tempfile, zipfile
+root=pathlib.Path(__file__).resolve().parents[1]/"ci"
+spec=importlib.util.spec_from_file_location("unpack",root/"proton18-replay-unpack.py")
+u=importlib.util.module_from_spec(spec);spec.loader.exec_module(u)
+for case in ("ok","bad-outer","bad-evidence","wrong-head","bad-archive","wrong-count"):
+    with tempfile.TemporaryDirectory() as directory:
+        d=pathlib.Path(directory);files=d/"files";(files/"bin").mkdir(parents=True);(files/"lib").mkdir()
+        (files/"bin"/"wine").write_bytes(b"\x7fELFtest");(files/"bin"/"wine").chmod(0o755)
+        (files/"bin"/"wineserver").symlink_to("wine")
+        (files/"lib"/"test").write_text("runtime only")
+        evidence=d/u.EVIDENCE
+        evidence.write_text("\n".join("1: PROTON_DEFAULT_PFX "+m for m in ("wineboot begin","wineboot direct-exit 1","wineboot pipe-drain deadline","wineboot failed child-exit 1"))+"\n")
+        prov=dict(u.EXPECTED,evidence_sha256=u.producer.sha256(evidence));out=d/"packed"
+        u.producer.pack(files,out,prov)
+        import json
+        m=json.loads((out/u.MANIFEST).read_text())
+        if case=="bad-evidence":evidence.write_text(evidence.read_text()+"changed")
+        if case=="wrong-head":m["head"]="wrong"
+        if case=="bad-archive":m["archive_sha256"]="0"*64
+        if case=="wrong-count":m["members"]+=1
+        (out/u.MANIFEST).write_text(json.dumps(m))
+        bundle=d/"bundle.zip";receipt=d/"receipt.zip"
+        with zipfile.ZipFile(bundle,"w") as z:
+            for name in (u.ARCHIVE,u.MANIFEST):z.write(out/name,name)
+        with zipfile.ZipFile(receipt,"w") as z:z.write(evidence,u.EVIDENCE)
+        sha=u.producer.sha256(bundle) if case!="bad-outer" else "0"*64
+        try:
+            u.verify(bundle,receipt,d/"unpacked",u.EXPECTED,sha,u.producer.sha256(receipt))
+            assert case=="ok"
+            assert (d/"unpacked/files/bin/wineserver").is_symlink()
+            assert (d/"unpacked/files/bin/wine").stat().st_mode&0o111
+        except ValueError:
+            assert case!="ok",case
+print("6 archive replay synthetic verification controls passed")
+# Exact-prefix/actual runtime process witnesses and fixed trace output only.
+with tempfile.TemporaryDirectory() as directory:
+    d=pathlib.Path(directory);proc=d/"proc";proc.mkdir();runtime=d/"runtime";runtime.mkdir();prefix=d/"pfx"
+    def process(pid,uid,state,exe,env,missing_env=False):
+        p=proc/str(pid);p.mkdir()
+        (p/"status").write_text(f"State:\t{state}\nUid:\t{uid}\t{uid}\t{uid}\t{uid}\n")
+        if exe is not None:(p/"exe").symlink_to(exe)
+        if not missing_env:(p/"environ").write_bytes(env)
+        return p
+    import os,shutil
+    marker=b"WINEPREFIX="+os.fsencode(prefix)
+    uid=os.getuid()
+    process(1,uid+1,"S",runtime/"bin/wine",marker) # foreign UID untouched
+    process(2,uid,"Z",None,b"") # dead process ignored
+    process(3,uid,"S","/usr/bin/bash",b"WINEPREFIX=/different\0")
+    assert u.scan_prefix_processes(proc,prefix,runtime,uid)==(0,0)
+    process(4,uid,"S","/usr/bin/other",marker+b"\0SECRET=not-retained")
+    assert u.scan_prefix_processes(proc,prefix,runtime,uid)==(1,0)
+    process(5,uid,"S",runtime/"bin/wineserver",b"",True)
+    assert u.scan_prefix_processes(proc,prefix,runtime,uid)==(2,0)
+    process(6,uid,"S","/usr/bin/other",b"",True)
+    assert u.scan_prefix_processes(proc,prefix,runtime,uid)==(2,1)
+    shutil.rmtree(proc/"4");shutil.rmtree(proc/"5");shutil.rmtree(proc/"6")
+    assert u.scan_prefix_processes(proc,prefix,runtime,uid)==(0,0)
+    (d/"raw.log").write_bytes(b"wine: socket : Function not implemented\nSECRET=no-log\n")
+    (d/"syscall.42").write_text('socket(AF_UNIX, SOCK_STREAM|SOCK_CLOEXEC, 0) = -1 ENOSYS (Function not implemented)\nconnect(5, {sun_path="/private-secret"}, 100) = -1 ECONNREFUSED\n')
+    u.summarize_trace(d)
+    summary=(d/"trace-summary.txt").read_text()
+    assert 'TRACE_WINE_SOCKET_ENOSYS yes' in summary and 'socket AF_UNIX SOCK_STREAM|SOCK_CLOEXEC 0 ENOSYS' in summary
+    assert 'connect ECONNREFUSED' in summary and 'secret' not in summary.lower() and '42' not in summary
+    (d/"raw.log").write_bytes(b"noise wine: socket : Function not implemented\n")
+    u.summarize_trace(d)
+    assert "TRACE_WINE_SOCKET_ENOSYS no" in (d/"trace-summary.txt").read_text()
+print("7 additional synthetic process absence/foreign UID/live/unknown and bounded trace marker controls passed")
