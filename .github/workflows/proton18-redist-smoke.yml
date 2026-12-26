@@ -1,0 +1,110 @@
+name: Proton 18 assembled redist verification (no build)
+on:
+  push:
+    branches: [dot/diag-proton18-registry-build]
+    paths: [.github/workflows/proton18-redist-smoke.yml]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: proton18-redist-smoke
+  cancel-in-progress: false
+jobs:
+  smoke:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Scope exact assembled-source parent and local synthetic controls
+        shell: bash
+        run: |
+          set -euo pipefail
+          parent=6d5871077d677d9693f0890bd2be4e2382a220aa
+          [[ "$GITHUB_REPOSITORY" == CaskPort/proton-ge-custom && "$GITHUB_EVENT_NAME" == push &&
+             "$GITHUB_REF_NAME" == dot/diag-proton18-registry-build && "$RUNNER_ENVIRONMENT" == github-hosted &&
+             "$GITHUB_RUN_ATTEMPT" == 1 && "$(git rev-parse HEAD)" == "$GITHUB_SHA" &&
+             "$(git show -s --format=%P HEAD)" == "$parent" &&
+             "$(git rev-parse "$parent^{tree}")" == 49f997c2e435edca1d3524941e5251d827072e70 ]]
+          git diff --name-status --no-renames "$parent" HEAD > "$RUNNER_TEMP/redist-scope"
+          printf 'A\t.github/workflows/proton18-redist-smoke.yml\nA\tscripts/ci/proton18-redist-pe.c\nA\tscripts/ci/proton18-redist-smoke.sh\nA\tscripts/ci/proton18-redist-source.json\nA\tscripts/ci/proton18-redist-verify.py\nA\tscripts/tests/test_proton18_redist_verify.py\n' | cmp - "$RUNNER_TEMP/redist-scope"
+          [[ "$(git rev-parse HEAD:scripts/ci/proton18-redist-pe.c)" == 3629bca885c8143cc29819f69687bb141e4986f3 ]]
+          [[ "$(git rev-parse HEAD:scripts/ci/proton18-redist-smoke.sh)" == e4d6fa89eb3736ba796b55cd1c5c5a14e6b66b17 ]]
+          [[ "$(git rev-parse HEAD:scripts/ci/proton18-redist-verify.py)" == fcdf899d1aab6743826136e632e772d277213483 ]]
+          [[ "$(git rev-parse HEAD:scripts/tests/test_proton18_redist_verify.py)" == e24b3e1ba658f7596ad896da68b87886d5257f7a ]]
+          [[ "$(git rev-parse HEAD:scripts/ci/proton18-redist-source.json)" == ca5944959d4c0126bb891275f3c94847913b3b8b ]]
+          python3 scripts/tests/test_proton18_redist_verify.py
+          bash -n scripts/ci/proton18-redist-smoke.sh
+      - name: Verify successful source run and exact artifact metadata
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          source=scripts/ci/proton18-redist-source.json
+          run=51965667888
+          head=6d5871077d677d9693f0890bd2be4e2382a220aa
+          name=devel-base-20261209-24-g880f2519-diag-p9-winepulse-8cd755ee
+          jq -e --arg head "$head" --argjson run "$run" '.run_id==$run and .head_sha==$head and .conclusion=="success" and .run_attempt==1 and ([.archive,.checksum] | all(.id|type=="number")) and ([.archive,.checksum] | all(.size|type=="number")) and ([.archive,.checksum] | all(.sha256|test("^[0-9a-f]{64}$"))) and (.archive.inner_sha512|test("^[0-9a-f]{128}$"))' "$source" >/dev/null
+          gh api "repos/CaskPort/proton-ge-custom/actions/runs/$run" | jq -e --arg head "$head" --argjson run "$run" '.id==$run and .head_sha==$head and .head_branch=="dot/diag-proton18-registry-build" and .run_attempt==1 and .status=="completed" and .conclusion=="success"' >/dev/null
+          for kind in archive checksum; do
+            id="$(jq -r --arg kind "$kind" '.[$kind].id' "$source")"
+            size="$(jq -r --arg kind "$kind" '.[$kind].size' "$source")"
+            sha="$(jq -r --arg kind "$kind" '.[$kind].sha256' "$source")"
+            suffix=tar.gz; [[ "$kind" == archive ]] || suffix=sha512sum
+            gh api "repos/CaskPort/proton-ge-custom/actions/artifacts/$id" | jq -e --argjson aid "$id" --argjson size "$size" --arg sha "sha256:$sha" --arg name "$name.$suffix" --argjson run "$run" --arg head "$head" '.id==$aid and .name==$name and .size_in_bytes==$size and .digest==$sha and .expired==false and .workflow_run.id==$run and .workflow_run.head_sha==$head' >/dev/null
+            timeout --kill-after=15s 420s gh api "repos/CaskPort/proton-ge-custom/actions/artifacts/$id/zip" > "$RUNNER_TEMP/redist-$kind.zip"
+          done
+          python3 scripts/ci/proton18-redist-verify.py "$RUNNER_TEMP/redist-archive.zip" "$RUNNER_TEMP/redist-checksum.zip" "$RUNNER_TEMP/redist-verified" "$source"
+          rm "$RUNNER_TEMP/redist-archive.zip" "$RUNNER_TEMP/redist-checksum.zip"
+      - name: Compile independent PE32 and PE64 test witnesses (no product build)
+        shell: bash
+        run: |
+          set -euo pipefail
+          if ! command -v i686-w64-mingw32-gcc || ! command -v x86_64-w64-mingw32-gcc || ! command -v xvfb-run || ! command -v xauth; then
+            sudo apt-get update
+            sudo apt-get install -y --no-install-recommends gcc-mingw-w64-i686 gcc-mingw-w64-x86-64 xvfb xauth
+          fi
+          work="$RUNNER_TEMP/redist-smoke"
+          mkdir "$work"
+          i686-w64-mingw32-gcc -Wall -Wextra -Werror -Os -static scripts/ci/proton18-redist-pe.c -o "$work/probe-32.exe"
+          x86_64-w64-mingw32-gcc -Wall -Wextra -Werror -Os -static scripts/ci/proton18-redist-pe.c -o "$work/probe-64.exe"
+          python3 - "$work" <<'PY'
+          import importlib.util,pathlib,sys
+          spec=importlib.util.spec_from_file_location("verify","scripts/ci/proton18-redist-verify.py")
+          v=importlib.util.module_from_spec(spec);spec.loader.exec_module(v)
+          d=pathlib.Path(sys.argv[1])
+          assert v.pe_class(d/"probe-32.exe")==32 and v.pe_class(d/"probe-64.exe")==64
+          print("independent PE32/PE64 machine+magic verified")
+          PY
+      - name: Execute actual packaged Proton in fresh prefixes through supported host route
+        id: smoke
+        shell: bash
+        run: |
+          set -euo pipefail
+          product="$RUNNER_TEMP/redist-verified/product/devel-base-20261209-24-g880f2519-diag-p9-winepulse-8cd755ee"
+          work="$RUNNER_TEMP/redist-smoke"
+          # Network isolation applies to this disposable unprivileged test only;
+          # no real Steam paths, game, credentials, or root Wine invocation.
+          sudo unshare --net -- runuser -u "$(id -un)" -- env -i PATH=/usr/bin:/bin /bin/bash "$GITHUB_WORKSPACE/scripts/ci/proton18-redist-smoke.sh" "$product" "$work" "$GITHUB_WORKSPACE" "P18_${GITHUB_RUN_ID}_${GITHUB_RUN_ATTEMPT}"
+          python3 - "$product" "$RUNNER_TEMP/redist-verified/manifest-receipt.json" <<'PY'
+          import importlib.util,json,pathlib,sys
+          spec=importlib.util.spec_from_file_location("verify","scripts/ci/proton18-redist-verify.py")
+          v=importlib.util.module_from_spec(spec);spec.loader.exec_module(v)
+          before=json.loads(pathlib.Path(sys.argv[2]).read_text())
+          after=v.inspect_product(pathlib.Path(sys.argv[1]),v.LAUNCHER_BLOB)
+          assert all(before[k]==after[k] for k in after),"assembled launcher/default prefix changed"
+          print("PRODUCT_KEY_BYTES_UNCHANGED")
+          PY
+      - name: Upload bounded verification receipts only
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: proton18-assembled-redist-smoke-receipt-${{ github.run_attempt }}
+          retention-days: 3
+          if-no-files-found: warn
+          path: |
+            ${{ runner.temp }}/redist-verified/manifest-receipt.json
+            ${{ runner.temp }}/redist-smoke/*/receipt.txt

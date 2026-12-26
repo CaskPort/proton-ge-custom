@@ -1,0 +1,17 @@
+{
+  "archive": {
+    "id": 17920591858,
+    "inner_sha512": "6721c5d8f2c43b24a810152d3c392e8d4693477f0ff5c118f942d57765d0f58a7c2757703b0c4c93f3ed5b5228b35cc1a155c1a35fd87a516ff3bbb6107fb3a2",
+    "sha256": "e11a309fa3d927712f099e7d49c747af235e36d894232319d7f2061a255b9bb4",
+    "size": 586952212
+  },
+  "checksum": {
+    "id": 17919823960,
+    "sha256": "7d389fefa95bc90f6cbcacebbdc0b9eb2a13f5aa74ae60a49c8b995f5e86c0da",
+    "size": 395
+  },
+  "conclusion": "success",
+  "head_sha": "6d5871077d677d9693f0890bd2be4e2382a220aa",
+  "run_attempt": 1,
+  "run_id": 51965667888
+}
