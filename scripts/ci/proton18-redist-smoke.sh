@@ -7,6 +7,7 @@ product="${1:?verified product}"; work="${2:?scratch}"; source="${3:?checkout}";
 mkdir -p "$work"
 check="$source/scripts/ci/proton18-replay-unpack.py"
 runtime="$product/files"
+overall=0
 for bits in 32 64; do
     lane="$work/pe$bits"
     mkdir "$lane"
@@ -23,7 +24,15 @@ for bits in 32 64; do
     status=$?
     set -e
     printf 'PROTON_PE%s_EXIT %s\n' "$bits" "$status" > "$lane/receipt.txt"
-    if tr -d '\r' < "$lane/stdout.log" | grep -Fx "$expected" >/dev/null; then echo "$expected" >> "$lane/receipt.txt"; sentinel=0; else sentinel=1; fi
+    if tr -d '\r' < "$lane/stdout.log" | grep -Fx "$expected" >/dev/null; then echo "$expected" >> "$lane/receipt.txt"; sentinel=0; else echo 'SENTINEL absent' >> "$lane/receipt.txt"; sentinel=1; fi
+    if ! python3 "$source/scripts/ci/proton18-redist-failure-excerpt.py" "$lane/stdout.log" "$lane/stderr.log" > "$lane/failure-excerpt.txt"; then
+        echo 'RUNTIME_EXCERPT_FAILED' >> "$lane/receipt.txt"
+        overall=1
+    fi
+    for receipt_file in system.reg user.reg; do
+        if [[ -f "$prefix/$receipt_file" && ! -L "$prefix/$receipt_file" ]]; then state=file; elif [[ -e "$prefix/$receipt_file" || -L "$prefix/$receipt_file" ]]; then state=other; else state=absent; fi
+        printf 'PREFIX_REGISTRY %s %s\n' "$receipt_file" "$state" >> "$lane/receipt.txt"
+    done
     set +e
     env -i PATH=/usr/bin:/bin HOME="$lane/home" WINEPREFIX="$prefix" \
        LD_LIBRARY_PATH="$runtime/lib/x86_64-linux-gnu:$runtime/lib/i386-linux-gnu" WINEDEBUG=-all \
@@ -36,8 +45,15 @@ for bits in 32 64; do
     set -e
     printf 'PREFIX_SERVER_CLEANUP kill=%s wait=%s\n' "$kill_status" "$wait_status" >> "$lane/receipt.txt"
     timeout --kill-after=3s 20s python3 "$check" --check-quiescence "$prefix" "$runtime" "$lane/proc-before.json" >> "$lane/receipt.txt"
-    [[ "$status" == 0 && "$sentinel" == 0 ]]
-    [[ -d "$prefix" && -f "$prefix/system.reg" && -f "$prefix/user.reg" ]]
-    [[ ! -L "$prefix/system.reg" && ! -L "$prefix/user.reg" ]]
-    echo "PROTON_PE${bits}_FRESH_PREFIX PASS" >> "$lane/receipt.txt"
+    if [[ "$status" == 0 && "$sentinel" == 0 &&
+          -d "$prefix" && -f "$prefix/system.reg" && -f "$prefix/user.reg" &&
+          ! -L "$prefix/system.reg" && ! -L "$prefix/user.reg" ]]; then
+        echo "PROTON_PE${bits}_FRESH_PREFIX PASS" >> "$lane/receipt.txt"
+    else
+        echo "PROTON_PE${bits}_FRESH_PREFIX FAIL" >> "$lane/receipt.txt"
+        overall=1
+    fi
+    # A red lane only permits the next independent prefix after exact process
+    # quiescence succeeded above. Any cleanup uncertainty exits immediately.
 done
+exit "$overall"

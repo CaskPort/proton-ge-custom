@@ -18,24 +18,27 @@ jobs:
         with:
           fetch-depth: 2
           persist-credentials: false
-      - name: Scope exact assembled-source parent and local synthetic controls
+      - name: Scope exact failed smoke parent and local synthetic controls
         shell: bash
         run: |
           set -euo pipefail
-          parent=6d5871077d677d9693f0890bd2be4e2382a220aa
+          parent=9ff198e6839174ef270e67dc855e78e3be4b8272
           [[ "$GITHUB_REPOSITORY" == CaskPort/proton-ge-custom && "$GITHUB_EVENT_NAME" == push &&
              "$GITHUB_REF_NAME" == dot/diag-proton18-registry-build && "$RUNNER_ENVIRONMENT" == github-hosted &&
              "$GITHUB_RUN_ATTEMPT" == 1 && "$(git rev-parse HEAD)" == "$GITHUB_SHA" &&
              "$(git show -s --format=%P HEAD)" == "$parent" &&
-             "$(git rev-parse "$parent^{tree}")" == 49f997c2e435edca1d3524941e5251d827072e70 ]]
+             "$(git rev-parse "$parent^{tree}")" == e79d1337a62a28ce26e6a22805d669b1ea86fe26 ]]
           git diff --name-status --no-renames "$parent" HEAD > "$RUNNER_TEMP/redist-scope"
-          printf 'A\t.github/workflows/proton18-redist-smoke.yml\nA\tscripts/ci/proton18-redist-pe.c\nA\tscripts/ci/proton18-redist-smoke.sh\nA\tscripts/ci/proton18-redist-source.json\nA\tscripts/ci/proton18-redist-verify.py\nA\tscripts/tests/test_proton18_redist_verify.py\n' | cmp - "$RUNNER_TEMP/redist-scope"
+          printf 'M\t.github/workflows/proton18-redist-smoke.yml\nA\tscripts/ci/proton18-redist-failure-excerpt.py\nM\tscripts/ci/proton18-redist-smoke.sh\nA\tscripts/tests/test_proton18_redist_failure_excerpt.py\n' | cmp - "$RUNNER_TEMP/redist-scope"
           [[ "$(git rev-parse HEAD:scripts/ci/proton18-redist-pe.c)" == 3629bca885c8143cc29819f69687bb141e4986f3 ]]
-          [[ "$(git rev-parse HEAD:scripts/ci/proton18-redist-smoke.sh)" == e4d6fa89eb3736ba796b55cd1c5c5a14e6b66b17 ]]
+          [[ "$(git rev-parse HEAD:scripts/ci/proton18-redist-smoke.sh)" == 531734c6760343e70e9914bcc6704d4abe7f7245 ]]
           [[ "$(git rev-parse HEAD:scripts/ci/proton18-redist-verify.py)" == fcdf899d1aab6743826136e632e772d277213483 ]]
           [[ "$(git rev-parse HEAD:scripts/tests/test_proton18_redist_verify.py)" == e24b3e1ba658f7596ad896da68b87886d5257f7a ]]
           [[ "$(git rev-parse HEAD:scripts/ci/proton18-redist-source.json)" == ca5944959d4c0126bb891275f3c94847913b3b8b ]]
+          [[ "$(git rev-parse HEAD:scripts/ci/proton18-redist-failure-excerpt.py)" == 7ce50c04d07f0b6e7fc8bb356a318da49e617800 ]]
+          [[ "$(git rev-parse HEAD:scripts/tests/test_proton18_redist_failure_excerpt.py)" == 43aff3effb2f209354822752c52733b3bb6d70d3 ]]
           python3 scripts/tests/test_proton18_redist_verify.py
+          python3 scripts/tests/test_proton18_redist_failure_excerpt.py
           bash -n scripts/ci/proton18-redist-smoke.sh
       - name: Verify successful source run and exact artifact metadata
         shell: bash
@@ -88,7 +91,10 @@ jobs:
           work="$RUNNER_TEMP/redist-smoke"
           # Network isolation applies to this disposable unprivileged test only;
           # no real Steam paths, game, credentials, or root Wine invocation.
+          set +e
           sudo unshare --net -- runuser -u "$(id -un)" -- env -i PATH=/usr/bin:/bin /bin/bash "$GITHUB_WORKSPACE/scripts/ci/proton18-redist-smoke.sh" "$product" "$work" "$GITHUB_WORKSPACE" "P18_${GITHUB_RUN_ID}_${GITHUB_RUN_ATTEMPT}"
+          smoke_status=$?
+          set -e
           python3 - "$product" "$RUNNER_TEMP/redist-verified/manifest-receipt.json" <<'PY'
           import importlib.util,json,pathlib,sys
           spec=importlib.util.spec_from_file_location("verify","scripts/ci/proton18-redist-verify.py")
@@ -98,6 +104,7 @@ jobs:
           assert all(before[k]==after[k] for k in after),"assembled launcher/default prefix changed"
           print("PRODUCT_KEY_BYTES_UNCHANGED")
           PY
+          exit "$smoke_status"
       - name: Upload bounded verification receipts only
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -108,3 +115,4 @@ jobs:
           path: |
             ${{ runner.temp }}/redist-verified/manifest-receipt.json
             ${{ runner.temp }}/redist-smoke/*/receipt.txt
+            ${{ runner.temp }}/redist-smoke/*/failure-excerpt.txt
