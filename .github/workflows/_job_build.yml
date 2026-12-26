@@ -108,7 +108,10 @@ jobs:
           args=()
           if [[ "${{ inputs.diagnostic_redist }}" == true ]]; then
             name="proton18-diag-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
-            args+=(--docker-opts="--name=$name --label=io.caskport.proton18.run=$name")
+            # configure.sh splits the option at its last "=" and rejects
+            # split values starting "--". A leading space preserves both
+            # Docker assignments via the separate-argument form.
+            args+=(--docker-opts " --name=$name --label=io.caskport.proton18.run=$name")
           fi
           ../configure.sh --build-name=${{ inputs.name }} --container-engine=docker "${args[@]}"
 

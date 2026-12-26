@@ -17,16 +17,16 @@ jobs:
         with:
           fetch-depth: 2
           persist-credentials: false
-      - name: Require exact cancelled prior head and bounded diagnostic scope
+      - name: Require exact failed configure parent and bounded diagnostic scope
         shell: bash
         run: |
           set -euo pipefail
-          original=6b9b51a3d73d76ec1eb1beda254f4e857956b815
+          original=ff7eea31e58f922a1653d02164f54c0cecb672ac
           [[ "$GITHUB_REPOSITORY" == CaskPort/proton-ge-custom && "$GITHUB_EVENT_NAME" == push &&
              "$GITHUB_REF_NAME" == dot/diag-proton18-registry-build && "$RUNNER_ENVIRONMENT" == github-hosted &&
              "$GITHUB_RUN_ATTEMPT" == 1 && "$(git rev-parse HEAD)" == "$GITHUB_SHA" &&
              "$(git show -s --format=%P HEAD)" == "$original" &&
-             "$(git rev-parse "$original^{tree}")" == db86a7d8af464638e0dcf05b1956311aaad43f06 &&
+             "$(git rev-parse "$original^{tree}")" == 4e84a44c27d083bf85d970d1c61ed64c2513a170 &&
              "$(git rev-parse HEAD:wine)" == c58c5af3568aad567ba0c10b72c75976618e33e5 ]]
           [[ "$(git rev-parse HEAD:patches/proton-ds5-haptic/0211-mmdevapi-remove-shadowed-sony-audioendpoint-helpers.patch)" == 62595ff31ea89f5035eae6fb412e3f88e229b065 ]]
           [[ "$(git rev-parse HEAD:patches/protonprep-valve-staging.sh)" == 35bf09520dcce719a0e223c0035055a04bb069f7 ]]
@@ -35,16 +35,16 @@ jobs:
           [[ "$(git rev-parse HEAD:patches/vrclient/0002-vrclient-omit-inactive-jsoncpp-amalgamation-includes.patch)" == aaa51ec59ab0b349304964871d63a6813ffffeba ]]
           [[ "$(git rev-parse HEAD:default_pfx.py)" == 705d91b192d3aec96e986bc66caa5ab163ef0567 ]]
           [[ "$(git rev-parse HEAD:scripts/ci/proton-smoke-build-excerpt.py)" == 5147c730efc35eecd9e98b53579bb82d27fa08cb ]]
-          [[ "$(git rev-parse HEAD:.github/workflows/_job_build.yml)" == d6530c266ea71788a66704e4d131aa574cf6d34f ]]
+          [[ "$(git rev-parse HEAD:.github/workflows/_job_build.yml)" == 143903dd612ed864790118e14d967b22f9f37795 ]]
           [[ "$(git rev-parse HEAD:scripts/ci/proton18-preprefix-archive.py)" == efccafa82b6773002298cb5cdcea1ac68b8e633c ]]
           [[ "$(git rev-parse HEAD:scripts/tests/test_proton18_default_pfx_diag.py)" == 33be612fecdf5c80b1dbf76bc2a61cc00b6cf225 ]]
           [[ "$(git rev-parse HEAD:scripts/tests/test_proton18_preprefix_archive.py)" == 171abfb88f3de8a6b489e28ec263a47ac91627d5 ]]
           [[ "$(git rev-parse HEAD:scripts/ci/proton18-budget.mk)" == 949e620d17c686aaa8e258853c8bbfa7ac11191a ]]
           [[ "$(git rev-parse HEAD:scripts/ci/proton18-cache-witness.sh)" == fea4b5a75c17777e6a4f71b156a2127c4dd387b6 ]]
           [[ "$(git rev-parse HEAD:scripts/ci/proton18-container-quiesce.sh)" == 8c9bd6d18d8a0e3c6a3cbd16df8537b575d04721 ]]
-          [[ "$(git rev-parse HEAD:scripts/tests/test_proton18_budget.py)" == f94e5dbdedd587cfdaad523e1604109d090c3f3d ]]
+          [[ "$(git rev-parse HEAD:scripts/tests/test_proton18_budget.py)" == a6f762633508fa86a545a892a159369082175913 ]]
           git diff --name-status --no-renames "$original" HEAD > "$RUNNER_TEMP/scope-diff"
-          printf 'M\t.github/workflows/_job_build.yml\nM\t.github/workflows/proton18-registry-build.yml\nM\tdefault_pfx.py\nM\tscripts/ci/proton-smoke-build-excerpt.py\nA\tscripts/ci/proton18-budget.mk\nA\tscripts/ci/proton18-cache-witness.sh\nA\tscripts/ci/proton18-container-quiesce.sh\nA\tscripts/tests/test_proton18_budget.py\nM\tscripts/tests/test_proton18_default_pfx_diag.py\n' | cmp - "$RUNNER_TEMP/scope-diff"
+          printf 'M\t.github/workflows/_job_build.yml\nM\t.github/workflows/proton18-registry-build.yml\nM\tscripts/tests/test_proton18_budget.py\n' | cmp - "$RUNNER_TEMP/scope-diff"
           python3 scripts/tests/test_proton18_default_pfx_diag.py
           python3 scripts/tests/test_proton18_preprefix_archive.py
           python3 scripts/tests/test_proton18_budget.py
