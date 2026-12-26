@@ -7,6 +7,7 @@ from collections import Counter
 from email.header import decode_header, make_header
 from email.utils import parsedate_to_datetime
 import json
+import port_evidence
 import os
 from pathlib import Path, PurePosixPath as P
 import re
@@ -14,7 +15,7 @@ import subprocess
 from urllib.parse import quote
 
 ROOT = P("patches")
-EVIDENCE_SCHEMA = 2
+EVIDENCE_SCHEMA = 3
 MARK = "<!-- generate_catalog.py: generated -->"
 PREP = "patches/protonprep-valve-staging.sh"
 MAKE = "Makefile.in"
@@ -260,23 +261,27 @@ def render(repo, rev, wine):
     patches = {p: sha for mode, kind, sha, p in all_tree if mode in ("100644", "100755") and p.suffix == ".patch"}
     dirs = {p for _, kind, _, p in tree(repo, rev, dirs=True) if kind == "tree"}
     inventory = validated_inventory(wine, wine_pin(repo, rev))
+    port_defs = port_evidence.validate_ports(wine, inventory)
     refs, skips, caveats, aux = scan_prep(repo, rev, patches)
-    rows, pages, metadata = {}, {}, []
+    rows, pages, metadata, port_rows = {}, {}, [], {}
     for p, sha in sorted(patches.items()):
         a = out_for(p)
         here = a.parent
-        subject, header_commit, header_date, files, hunks = attrs(repo, p, show(repo, rev, p))
+        raw = show(repo, rev, p)
+        subject, header_commit, header_date, files, hunks = attrs(repo, p, raw)
         matches = inventory.get(sha, [])
         wine_active = any(x["series_line"] for x in matches)
         status = refs[p][0] if p in refs else WINE if wine_active else SKIP if p in skips else NONE
         tags = tags_for(p, files)
+        ports = port_evidence.routes_for(p, raw, port_defs) if status == NONE else None
+        if ports is not None: port_rows[p] = ports
         rows[p] = (status, len(files), hunks)
         metadata.append(dict(source=str(p), page=doc(p).with_suffix(".md").relative_to(P("docs/patches")).as_posix(),
                              category=str(p.parent), tags=tags, subject=subject or None,
                              header_commit=header_commit or None, header_date=header_date, blob=sha,
                              configuration=status, proton_script_ref=list(refs[p][1:]) if p in refs else None,
                              proton_explicit_skip=list(skips[p]) if p in skips else None,
-                             wine_blob_matches=matches, touched_paths=files, hunks=hunks))
+                             wine_blob_matches=matches, wine_port_routes=ports, touched_paths=files, hunks=hunks))
         output = [MARK, f"# {p.name}", "", link("ディレクトリの説明", "README.md") + " · " +
                   link("パッチ台帳", rel(here, P("docs/patches/README.md"))), "", "## 出典と意図", "",
                   f"- ファイル: {link(code(p), rel(here, p))} ([基準版]({gh('CaskPort/proton-ge-custom', rev, p)}))",
@@ -310,6 +315,29 @@ def render(repo, rev, wine):
                 output.append("- Wine ピン経由と Proton 側の両方に同じ blob がある。再適用の成否や最終ツリーへの反映は未確認。")
         elif p not in refs:
             output.append("- 固定 Wine コミットの patches/ 配下に同一 blob はない。別の版や上流で同等の変更が入っているかは未確認。")
+        if ports is not None:
+            if ports:
+                output += ["", "### Wine 移植元の記載（直接適用とは独立）"]
+                for route in ports:
+                    w = wine["wine_commit"]
+                    d = route["definition"]
+                    scope = "元ファイルを明記" if route["provenance_scope"] == "file" else "元ディレクトリを明記（個別ファイルの同等性を示さない）"
+                    series = (f"[series.conf:{route['series_line']}]({gh('CaskPort/wine', w, 'patches/series.conf', route['series_line'])}) で指定" if route["series_line"] else "有効系列への指定なし")
+                    output.append(f"- [{code(d)}]({gh('CaskPort/wine', w, d, route['definition_line'])})（{scope}、blob {code(route['definition_blob'])}、{series}）。")
+                    if route["target_match"] == "directory_only":
+                        output.append("  - 個別の移植先は特定できない。")
+                    for target in route["targets"]:
+                        output.append(f"  - {'同名の候補' if route['target_match'] == 'same_basename_candidate' else '系列内の移植先'}: [{code(target['path'])}]({gh('CaskPort/wine', w, target['path'])})、blob {code(target['blob'])}。")
+                    comparison = route["comparison"]
+                    if comparison["status"] != "not_comparable":
+                        before, after = comparison["source"], comparison["destination"]
+                        result = "一致" if comparison["status"] == "identical_signed_edits" else "不一致"
+                        output.append(f"  - 順序付き変更パス・追加削除行の静的照合: {result}（hunk {before['hunks']}→{after['hunks']}、変更行 {before['edits']}→{after['edits']}）。")
+                    else:
+                        output.append("  - テキスト差分の比較は未確認。")
+                    output.append("  - 機能同等性、適用、ビルド、実行結果は未検証。")
+            else:
+                output.append("- 固定 Wine の definition からも移植先の由来を特定できない。")
         if p in aux and p not in refs:
             for path, line in aux[p]:
                 output.append(f"- 補助経路で参照: {line_link(rev, path, line)}。標準適用の証拠ではない。")
@@ -358,6 +386,16 @@ def render(repo, rev, wine):
                        "適用・ビルド・ランタイムは再検証していない。", "", "## 適用経路の内訳", ""]
         output += [f"- 直下: {len(direct)} 件、子ディレクトリを含む: {len(below)} 件。"]
         output += [f"- {status}: {count} 件" for status, count in sorted(category.items())]
+        inspected = [p for p in below if p in port_rows]
+        if inspected:
+            file_claim = sum(any(x["provenance_scope"] == "file" for x in port_rows[p]) for p in inspected)
+            dir_claim = sum(bool(port_rows[p]) and not any(x["provenance_scope"] == "file" for x in port_rows[p]) for p in inspected)
+            output += [f"- 主ラベル経路不明 {len(inspected)} 件の独立調査: 元ファイル記載 {file_claim}、元ディレクトリ記載 {dir_claim}、記載なし {len(inspected)-file_claim-dir_claim}。主ラベルの集計を変更しない。"]
+            comparisons = [route["comparison"]["status"] for p in inspected for route in port_rows[p]]
+            if comparisons:
+                output.append(f"- 移植候補の比較（経路単位）: 追加削除行一致 {comparisons.count('identical_signed_edits')}、異なる {comparisons.count('different_signed_edits')}、比較不可 {comparisons.count('not_comparable')}。")
+            if is_root:
+                output.append("  ディレクトリ記載＋同名は個別移植の候補であり、追加削除行一致も機能同等性・適用・ビルド・実行の証明ではない。経路不明以外はこの追加判定の対象外（catalog.json の wine_port_routes は null）。")
         if children:
             output += ["", "## 子ディレクトリ", ""]
             output += [f"- {link(code(x.name + '/'), x.name + '/README.md')}（配下 {sum(x in p.parents for p in rows)} パッチ）" for x in children]
@@ -379,7 +417,7 @@ def render(repo, rev, wine):
                        "同じ Wine ピンでは保存済みの全件目録を再利用する。ピンを更新した場合や旧形式の場合は、固定 Wine コミットを持つリポジトリを "
                        "`--wine-repo <path>` に指定して照合根拠も更新する。"]
         pages[here / "README.md"] = "\n".join(output) + "\n"
-    catalog = {"schema": 1, "baseline": rev, "wine_pin": wine["wine_commit"],
+    catalog = {"schema": 2, "baseline": rev, "wine_pin": wine["wine_commit"],
                "directories": [str(d) for d in sorted(dirs)], "patches": metadata}
     return pages, json.dumps(catalog, ensure_ascii=False, indent=2) + "\n", len(patches), len(dirs)
 
@@ -432,6 +470,7 @@ def refresh_evidence(repo, rev, wine_repo):
             raise ValueError(f"Wine series directory missing definition: {p.parent}")
         evidence["patch_inventory"].setdefault(sha, []).append({"path": str(p), "series_line": line})
         evidence["wine_patch_count"] += 1
+    evidence["port_definitions"] = port_evidence.build_port_evidence(wine_blobs, order, lambda p: show(wine_repo, pin, p))
     return evidence
 
 def main():

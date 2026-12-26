@@ -1,0 +1,39 @@
+name: Patch catalog port evidence
+on:
+  push:
+    branches: ['dot/fix-proton14-wine-port-evidence']
+  pull_request:
+    branches: ['dot/patch-catalog-docs']
+    paths:
+      - 'docs/patches/**'
+      - '.github/workflows/patch-catalog-port-evidence.yml'
+permissions:
+  contents: read
+jobs:
+  verify-catalog:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify checked-in evidence and fixtures
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -B docs/patches/test_generate_catalog.py
+          python3 -B docs/patches/generate_catalog.py --baseline 5fb10f6e657045ca5b59b74c395860d6f1b9098f --check
+      - name: Recompute from exact Wine gitlink
+        shell: bash
+        run: |
+          set -euo pipefail
+          wine_dir="$(mktemp -d)"
+          trap 'rm -rf "$wine_dir"' EXIT
+          wine_pin="$(git rev-parse 5fb10f6e657045ca5b59b74c395860d6f1b9098f:wine)"
+          test "$wine_pin" = 970db1881e1d5924d58f68cccac453587b149c75
+          git init -q "$wine_dir"
+          git -C "$wine_dir" fetch --no-tags --depth=1 https://github.com/CaskPort/wine.git "$wine_pin"
+          test "$(git -C "$wine_dir" rev-parse FETCH_HEAD)" = "$wine_pin"
+          python3 -B docs/patches/generate_catalog.py --baseline 5fb10f6e657045ca5b59b74c395860d6f1b9098f --wine-repo "$wine_dir" --check
+          git diff --exit-code

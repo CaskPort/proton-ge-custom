@@ -20,6 +20,12 @@
 **標準経路での指定を確認できず**（設定の静的確認）。
 - 固定 Wine コミットの patches/ 配下に同一 blob はない。別の版や上流で同等の変更が入っているかは未確認。
 
+### Wine 移植元の記載（直接適用とは独立）
+- [`patches/ge-llvm-libc-0002-loader-Do-not-warn-when-the-interpreter-has-no-_r_de/definition`](https://github.com/CaskPort/wine/blob/970db1881e1d5924d58f68cccac453587b149c75/patches/ge-llvm-libc-0002-loader-Do-not-warn-when-the-interpreter-has-no-_r_de/definition#L2)（元ファイルを明記、blob `a77ee686e59879a102c0ba7dcd1632efff94e7e5`、[series.conf:84](https://github.com/CaskPort/wine/blob/970db1881e1d5924d58f68cccac453587b149c75/patches/series.conf#L84) で指定）。
+  - 系列内の移植先: [`patches/ge-llvm-libc-0002-loader-Do-not-warn-when-the-interpreter-has-no-_r_de/0002-loader-Do-not-warn-when-the-interpreter-has-no-_r_de.patch`](https://github.com/CaskPort/wine/blob/970db1881e1d5924d58f68cccac453587b149c75/patches/ge-llvm-libc-0002-loader-Do-not-warn-when-the-interpreter-has-no-_r_de/0002-loader-Do-not-warn-when-the-interpreter-has-no-_r_de.patch)、blob `2a1357d5be1e5249c5179115c8acce19dc4d1119`。
+  - 順序付き変更パス・追加削除行の静的照合: 一致（hunk 1→1、変更行 1→1）。
+  - 機能同等性、適用、ビルド、実行結果は未検証。
+
 ## 差分の範囲
 
 - 対象ファイル: 1 件。テキストの変更ブロック（hunk）: 1 件。

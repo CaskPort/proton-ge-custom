@@ -108,7 +108,7 @@ class WineInventoryTest(unittest.TestCase):
         del full["schema"]
         self.evidence.write_text(json.dumps(full))
         self.generate(self.p0, "--check", reason="not a complete inventory")
-        full["schema"] = 2
+        full["schema"] = 3
         full["patch_inventory"].pop(next(iter(full["patch_inventory"])))
         self.evidence.write_text(json.dumps(full))
         self.generate(self.p0, "--check", reason="patch count does not match")
@@ -117,6 +117,70 @@ class WineInventoryTest(unittest.TestCase):
         self.pin(self.commit(self.wine, "different Wine pin"))
         p2 = self.commit(self.proton, "Proton changes the Wine pin")
         self.generate(p2, "--check", reason="does not match the pinned Wine submodule commit")
+
+    def test_port_claims_separate_from_direct_route_and_equivalence(self):
+        put(self.wine, "patches/series.conf", "set\nport-file\nport-dir\n")
+        put(self.wine, "patches/port-file/definition", "Description: Ported from GE-Proton group/C.patch. Explicit claim.\n")
+        put(self.wine, "patches/port-file/0001-rebased.patch", patch("C").replace("Fixture C", "Port C"))
+        put(self.wine, "patches/port-dir/definition", "Description: Ported from GE-Proton patches/other/. Directory claim.\n")
+        put(self.wine, "patches/port-dir/D.patch", patch("different"))
+        put(self.wine, "patches/port-dir/wrong.patch", patch("other"))
+        put(self.wine, "patches/disabled/definition", "Description: Ported from GE-Proton group/C.patch. Disabled.\n")
+        put(self.wine, "patches/disabled/0001-disabled.patch", patch("C").replace("Fixture C", "Disabled C"))
+        put(self.wine, "patches/false/definition", "Description: Unrelated text Ported from GE-Proton group/C.patch.\n")
+        put(self.wine, "patches/false/0001.patch", patch("false"))
+        self.pin(self.commit(self.wine, "explicit and directory port claims"))
+        put(self.proton, "patches/group/C.patch", patch("C"))
+        put(self.proton, "patches/other/D.patch", patch("D"))
+        put(self.proton, "patches/other/E.patch", patch("E"))
+        p1 = self.commit(self.proton, "old source files")
+        self.generate(p1, "--wine-repo", str(self.wine))
+        docs = self.proton / "docs/patches"
+        rows = {x["source"]: x for x in json.loads((docs / "catalog.json").read_text())["patches"]}
+        c = rows["patches/group/C.patch"]
+        self.assertEqual(c["configuration"], "標準経路での指定を確認できず")
+        routes = c["wine_port_routes"]
+        self.assertEqual(len(routes), 2)
+        enabled = next(x for x in routes if x["series_line"] is not None)
+        disabled = next(x for x in routes if x["series_line"] is None)
+        self.assertEqual(enabled["provenance_scope"], "file")
+        self.assertEqual(enabled["comparison"]["status"], "identical_signed_edits")
+        self.assertEqual(enabled["equivalence"], "unverified")
+        self.assertEqual(disabled["equivalence"], "unverified")
+        d = rows["patches/other/D.patch"]["wine_port_routes"][0]
+        self.assertEqual(d["provenance_scope"], "directory")
+        self.assertEqual(d["target_match"], "same_basename_candidate")
+        self.assertEqual(d["comparison"]["status"], "different_signed_edits")
+        e = rows["patches/other/E.patch"]["wine_port_routes"][0]
+        self.assertEqual(e["target_match"], "directory_only")
+        self.assertEqual(e["targets"], [])
+        self.assertEqual(e["comparison"]["status"], "not_comparable")
+        self.generate(p1, "--check")
+        self.generate(p1, "--wine-repo", str(self.wine), "--check")
+        broken = json.loads(self.evidence.read_text())
+        del broken["port_definitions"]
+        self.evidence.write_text(json.dumps(broken))
+        self.generate(p1, "--check", reason="port definitions")
+
+class PortParserTest(unittest.TestCase):
+    def test_blank_context_counts_and_truncation(self):
+        import port_evidence as p
+        normal=b"--- a/f\n+++ b/f\n@@ -1,2 +1,2 @@\n-old\n+new\n \n"
+        rebased=normal.replace(b" \n", b"\n")
+        self.assertEqual(p.signatures([normal]),p.signatures([rebased]))
+        self.assertIsNone(p.signatures([normal[:-2]]))
+        self.assertIsNone(p.signatures([normal+b"+extra\n"]))
+        self.assertEqual(p.signatures([normal]),p.signatures([normal+b"--\n2.53.0\n"]))
+        self.assertIsNone(p.signatures([normal+b"--\n+extra\n"]))
+        self.assertNotEqual(p.signatures([normal])["signed_sha256"],p.signatures([normal.replace(b"a/f",b"a/g")])["signed_sha256"])
+        self.assertIsNone(p.signatures([b"GIT binary patch\n"]))
+
+    def test_strict_claim_path(self):
+        import port_evidence as p
+        self.assertIsNone(p.source_claim("Description: Ported from GE-Proton patches/../a.patch. invalid"))
+        self.assertIsNone(p.source_claim("Description: Mention Ported from GE-Proton a.patch. unrelated"))
+        self.assertIsNone(p.source_claim("Description: Ported from GE-Proton a.patch.suffix fragment"))
+        self.assertIsNotNone(p.source_claim("Description: Ported from GE-Proton group/a.patch. Exact"))
 
 if __name__ == "__main__":
     unittest.main()
