@@ -22,15 +22,15 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          parent=ad5249af5610f763121aac902ad5d38562d8cedb
+          parent=aecd45691953d2ccc98643a8be21fe26b75df1d3
           [[ "$GITHUB_REPOSITORY" == CaskPort/proton-ge-custom && "$GITHUB_EVENT_NAME" == push &&
              "$GITHUB_REF_NAME" == dot/diag-proton18-registry-build && "$RUNNER_ENVIRONMENT" == github-hosted &&
              "$GITHUB_RUN_ATTEMPT" == 1 && "$(git rev-parse HEAD)" == "$GITHUB_SHA" &&
              "$(git show -s --format=%P HEAD)" == "$parent" &&
-             "$(git rev-parse "$parent^{tree}")" == d7d70c8fbf877ddb7ad126a859835fbe63c70d50 ]]
+             "$(git rev-parse "$parent^{tree}")" == 29f70db50ffaba1069b1c6b29e0c0353d622cdd2 ]]
           git diff --name-status --no-renames "$parent" HEAD > "$RUNNER_TEMP/secure-scope"
-          printf 'A\t.github/workflows/proton18-secure-sdk-replay.yml\nA\tscripts/ci/proton18-secure-engine.sh\nA\tscripts/ci/proton18-secure-sdk-replay.sh\nA\tscripts/ci/proton18-secure-socket-gate.c\n' | cmp - "$RUNNER_TEMP/secure-scope"
-          [[ "$(git rev-parse HEAD:scripts/ci/proton18-secure-engine.sh)" == f7025484bd0ce8d99d5dabf1beb6542a5c9fa7ee ]]
+          printf 'M\t.github/workflows/proton18-secure-sdk-replay.yml\nM\tscripts/ci/proton18-secure-engine.sh\n' | cmp - "$RUNNER_TEMP/secure-scope"
+          [[ "$(git rev-parse HEAD:scripts/ci/proton18-secure-engine.sh)" == d1ac6209e515f87f2516d457d5cc2b71226398e6 ]]
           [[ "$(git rev-parse HEAD:scripts/ci/proton18-secure-sdk-replay.sh)" == 41a1587c575414bbc83826dd4f9a4a79c1a75ee0 ]]
           [[ "$(git rev-parse HEAD:scripts/ci/proton18-secure-socket-gate.c)" == 0c20631fd840c86f879a4123922fdf1046ff97f5 ]]
           python3 scripts/tests/test_proton18_replay_unpack.py

@@ -56,7 +56,18 @@ docker info --format '{{json .SecurityOptions}}' > "$receipt.options"
 python3 - "$receipt.options" <<'PY' | tee -a "$receipt"
 import json,sys
 options=json.load(open(sys.argv[1]))
-assert any("name=apparmor"==x for x in options), options
+# Docker 29.10.2 reports the explicit default profile in SecurityOptions.
+# Accept only the default label(s); actual docker-default enforcement and
+# both AF_ALG denial routes are still tested inside the container.
+def default_apparmor(values):
+    matches=[x for x in values if x == "name=apparmor" or x.startswith("name=apparmor,")]
+    return len(matches)==1 and matches[0] in ("name=apparmor", "name=apparmor,profile=default")
+assert default_apparmor(["name=apparmor"])
+assert default_apparmor(["name=apparmor,profile=default", "name=seccomp,profile=builtin"])
+assert not default_apparmor(["name=apparmor,profile=unconfined"])
+assert not default_apparmor(["name=apparmor", "name=apparmor,profile=unconfined"])
+assert not default_apparmor(["name=seccomp,profile=builtin"])
+assert default_apparmor(options), options
 assert any("name=seccomp,profile=builtin"==x for x in options), options
 print("DOCKER_ENGINE_DEFAULT_SECURITY apparmor=yes seccomp=builtin")
 PY
