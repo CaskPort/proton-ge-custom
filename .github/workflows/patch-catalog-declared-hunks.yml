@@ -1,0 +1,44 @@
+name: Patch catalog secondary declared hunks
+on:
+  push:
+    branches: ['dot/fix-proton14-wine-port-evidence']
+    paths:
+      - 'docs/patches/verify_declared_hunks.py'
+      - 'docs/patches/test_declared_hunks.py'
+      - 'docs/patches/declared-hunk-evidence.json'
+      - '.github/workflows/patch-catalog-declared-hunks.yml'
+  pull_request:
+    branches: ['dot/patch-catalog-docs']
+    paths:
+      - 'docs/patches/verify_declared_hunks.py'
+      - 'docs/patches/test_declared_hunks.py'
+      - 'docs/patches/declared-hunk-evidence.json'
+      - '.github/workflows/patch-catalog-declared-hunks.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Test declared-hunk parser and exact Git statistics
+        shell: bash
+        run: |
+          python3 -B docs/patches/test_declared_hunks.py
+      - name: Verify both immutable patch sources
+        shell: bash
+        run: |
+          set -euo pipefail
+          d="$(mktemp -d)"
+          trap 'rm -rf "$d"' EXIT
+          pin="$(git rev-parse 5fb10f6e657045ca5b59b74c395860d6f1b9098f:wine)"
+          test "$pin" = 970db1881e1d5924d58f68cccac453587b149c75
+          git init -q "$d"
+          git -C "$d" fetch --no-tags --depth=1 https://github.com/CaskPort/wine.git "$pin"
+          test "$(git -C "$d" rev-parse FETCH_HEAD)" = "$pin"
+          python3 -B docs/patches/verify_declared_hunks.py --proton-repo . --wine-repo "$d" --catalog docs/patches/catalog.json --check docs/patches/declared-hunk-evidence.json
+          git diff --exit-code
