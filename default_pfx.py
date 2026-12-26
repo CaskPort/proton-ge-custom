@@ -7,6 +7,8 @@
 import os
 import subprocess
 import re
+import selectors
+import time
 
 def file_is_wine_builtin_dll(path):
     if not os.path.exists(path):
@@ -147,16 +149,48 @@ def diagnostic_phase(name, action, *args, **kwargs):
 def diagnostic_child(phase, args, *, env, check):
     # Tag merged child stdout/stderr for independent attribution in the
     # redacted excerpt. Preserve its real exit (including a signal).
+    # A descendant can inherit the pipe even after the direct child exits.
+    # Observe the direct status independently; drain only briefly after exit.
     with subprocess.Popen(args, env=env, stdout=subprocess.PIPE,
                           stderr=subprocess.STDOUT) as child:
-        while True:
-            line = child.stdout.readline(4096)
-            if not line:
-                break
-            # Prefix even continuation chunks; no child line can forge a phase
-            # marker. The full hosted Make log is never uploaded as an artifact.
+        fd = child.stdout.fileno()
+        os.set_blocking(fd, False)
+        pending = b""
+        eof = False
+        deadline = None
+        with selectors.DefaultSelector() as selector:
+            selector.register(fd, selectors.EVENT_READ)
+            while True:
+                rc = child.poll()
+                if rc is not None and deadline is None:
+                    print("PROTON_DEFAULT_PFX", phase, "direct-exit", rc, flush=True)
+                    deadline = time.monotonic() + 2.0
+                if deadline is not None and (eof or time.monotonic() >= deadline):
+                    break
+                if eof:
+                    time.sleep(0.05)
+                    continue
+                for key, event in selector.select(timeout=0.05):
+                    try:
+                        chunk = os.read(fd, 4096)
+                    except BlockingIOError:
+                        continue
+                    if not chunk:
+                        eof = True
+                        selector.unregister(fd)
+                        continue
+                    pending += chunk
+                    while b"\n" in pending or len(pending) >= 4096:
+                        end = pending.find(b"\n", 0, 4096)
+                        end = end + 1 if end >= 0 else 4096
+                        line, pending = pending[:end], pending[end:]
+                        print("PROTON_DEFAULT_PFX_CHILD", phase,
+                              line.decode("utf-8", errors="replace").rstrip("\r\n"), flush=True)
+        if pending:
             print("PROTON_DEFAULT_PFX_CHILD", phase,
-                  line.decode("utf-8", errors="replace").rstrip("\r\n"), flush=True)
+                  pending.decode("utf-8", errors="replace").rstrip("\r\n"), flush=True)
+        print("PROTON_DEFAULT_PFX", phase, "pipe-drain",
+              "eof" if eof else "deadline", flush=True)
         rc = child.wait()
     if check and rc:
         raise subprocess.CalledProcessError(rc, args)

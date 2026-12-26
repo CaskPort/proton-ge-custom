@@ -29,6 +29,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: ${{ inputs.wine_compile_sweep && 150 || 360 }}
     steps:
+      - name: Begin diagnostic job budget
+        if: inputs.diagnostic_redist
+        shell: bash
+        run: printf 'PROTON18_JOB_EPOCH=%s\n' "$(date +%s)" >> "$GITHUB_ENV"
+
       - name: Cleanup disk space
         uses: endersonmenezes/free-disk-space@v3
         with:
@@ -58,7 +63,7 @@ jobs:
           path: ~/.ccache
           key: ccache-proton-${{ github.run_id }}
           restore-keys: |
-            ccache-proton
+            ${{ inputs.diagnostic_redist && 'ccache-proton-51606153953' || 'ccache-proton' }}
 
       - name: Checkout
         uses: actions/checkout@v6
@@ -100,13 +105,32 @@ jobs:
       - name: Configure
         working-directory: ./build
         run: |
-          ../configure.sh --build-name=${{ inputs.name }} --container-engine=docker
+          args=()
+          if [[ "${{ inputs.diagnostic_redist }}" == true ]]; then
+            name="proton18-diag-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+            args+=(--docker-opts="--name=$name --label=io.caskport.proton18.run=$name")
+          fi
+          ../configure.sh --build-name=${{ inputs.name }} --container-engine=docker "${args[@]}"
 
       - name: Validate xrandr archive via configured Make target
         if: inputs.diagnostic_redist
         shell: bash
         working-directory: ./build
         run: bash ../scripts/ci/proton18-xrandr-preflight.sh
+
+      - name: Verify restored cache in configured Steam SDK
+        if: inputs.diagnostic_redist
+        shell: bash
+        working-directory: ./build
+        env:
+          MATCHED_CACHE: ${{ steps.ccache-restore.outputs.cache-matched-key }}
+        run: |
+          set -euo pipefail
+          [[ "$MATCHED_CACHE" == ccache-proton-51606153953 ]]
+          test -d "$HOME/.ccache"
+          du -sh "$HOME/.ccache"
+          timeout --kill-after=15s 120s make -f Makefile -f ../scripts/ci/proton18-budget.mk proton18-cache-witness
+          bash ../scripts/ci/proton18-container-quiesce.sh "proton18-diag-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
 
       - name: Make ${{ inputs.name }}
         id: make-redist
@@ -130,11 +154,22 @@ jobs:
           raw_log="$(mktemp "$RUNNER_TEMP/proton-smoke-make.XXXXXX")"
           trap 'rm -f -- "$raw_log"' EXIT
           # The temporary full log is never published. Return Make's status, not tee's.
+          command=(make -j"$(nproc)" "${make_args[@]}" redist)
+          if [[ "$DIAGNOSTIC_REDIST" == true ]]; then
+            # Retain at least 20 minutes for controlled shutdown, evidence and cache.
+            elapsed=$(( $(date +%s) - PROTON18_JOB_EPOCH ))
+            budget=$(( 340 * 60 - elapsed ))
+            (( budget <= 330 * 60 )) || budget=$((330 * 60))
+            (( budget > 0 )) || { echo "No remaining diagnostic build budget"; exit 1; }
+            echo "PROTON18_MAKE_BUDGET_SECONDS $budget"
+            command=(timeout --kill-after=30s "${budget}s" "${command[@]}")
+          fi
           set +e
-          make -j"$(nproc)" "${make_args[@]}" redist 2>&1 | tee "$raw_log"
+          "${command[@]}" 2>&1 | tee "$raw_log"
           status=${PIPESTATUS[0]}
           set -e
           if (( status != 0 )); then
+            echo "Make failed with status $status"
             excerpt="$RUNNER_TEMP/proton-smoke-make-excerpt.txt"
             if ! python3 ../scripts/ci/proton-smoke-build-excerpt.py "$raw_log" >"$excerpt"; then
               printf 'Diagnostic extraction failed; Make exit %s. See the Make step log.\n' \
@@ -142,6 +177,12 @@ jobs:
             fi
           fi
           exit "$status"
+
+      - name: Prove exact diagnostic container quiescent
+        id: redist-quiesce
+        if: always() && inputs.diagnostic_redist && steps.prep.outcome == 'success'
+        shell: bash
+        run: bash scripts/ci/proton18-container-quiesce.sh "proton18-diag-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
 
       - name: Sweep both Wine build targets with keep-going
         id: wine-sweep
@@ -174,7 +215,7 @@ jobs:
 
       - name: Seal generated public runtime on exact Wine boot failure
         id: preprefix
-        if: failure() && steps.make-redist.outcome == 'failure' && inputs.diagnostic_redist
+        if: failure() && steps.make-redist.outcome == 'failure' && inputs.diagnostic_redist && steps.redist-quiesce.outcome == 'success'
         shell: bash
         run: |
           set -euo pipefail
@@ -201,7 +242,7 @@ jobs:
 
       - name: Save cache
         id: ccache-save
-        if: always()
+        if: always() && (!inputs.diagnostic_redist || steps.redist-quiesce.outcome == 'success')
         uses: actions/cache/save@v4
         with:
           path: ~/.ccache

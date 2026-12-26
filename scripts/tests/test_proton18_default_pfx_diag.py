@@ -80,3 +80,34 @@ with tempfile.TemporaryDirectory() as d:
     p=pathlib.Path(d)/'Makefile';p.write_text('outer:\n\t$(MAKE) $(MFLAGS) $(MAKEOVERRIDES) inner\ninner:\n\t@test "$$PROTON_DEFAULT_PFX_DIAGNOSTIC" = 1\n')
     subprocess.run(['make','-f',str(p),'PROTON_DEFAULT_PFX_DIAGNOSTIC=1','outer'],check=True,capture_output=True,cwd=d)
 print('10 controls passed: 4 success parity invocations and 6 failure phases; Make override propagation also passed')
+
+# A child exits 1 while a descendant keeps its stderr pipe open. The direct
+# status must remain observable, and the helper must not wait for EOF.
+import importlib.util, time, signal
+spec=importlib.util.spec_from_file_location("default_pfx",script)
+mod=importlib.util.module_from_spec(spec);spec.loader.exec_module(mod)
+with tempfile.TemporaryDirectory() as directory:
+    pidfile=pathlib.Path(directory)/"descendant.pid"
+    child_code="""import os,sys,time
+pid=os.fork()
+if pid==0:
+    open(sys.argv[1],'w').write(str(os.getpid()))
+    time.sleep(30)
+    os._exit(0)
+while not os.path.exists(sys.argv[1]):
+    time.sleep(.01)
+print('direct child exit',file=sys.stderr,flush=True)
+os._exit(1)
+"""
+    start=time.monotonic()
+    try:
+        try:
+            mod.diagnostic_child("wineboot",[sys.executable,"-c",child_code,str(pidfile)],env=os.environ.copy(),check=True)
+            raise AssertionError("expected direct exit failure")
+        except subprocess.CalledProcessError as exc:
+            assert exc.returncode==1
+        assert time.monotonic()-start < 6
+    finally:
+        if pidfile.exists():
+            os.kill(int(pidfile.read_text()),signal.SIGTERM)
+print("retained stderr direct-exit control passed")

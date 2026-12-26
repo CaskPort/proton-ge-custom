@@ -39,7 +39,7 @@ RECOGNIZED = re.compile(
 PFX_MARKER = re.compile(
     r"^PROTON_DEFAULT_PFX "
     r"(?:(?:wineboot|wineserver-wait|dll-symlinks|drive-links|user-registry|system-registry) "
-    r"(?:begin|ok|failed child-exit -?\d{1,4}|failed os-error [A-Za-z]{1,40} -?\d{1,4} "
+    r"(?:begin|ok|direct-exit -?\d{1,4}|pipe-drain (?:eof|deadline)|failed child-exit -?\d{1,4}|failed os-error [A-Za-z]{1,40} -?\d{1,4} "
     r"(?:wine|wineserver|user\.reg|system\.reg|other)|failed python-error [A-Za-z]{1,40})"
     r"|(?:after-wineboot|after-wineserver) (?:user\.reg|system\.reg) (?:file|other|absent))$"
 )
