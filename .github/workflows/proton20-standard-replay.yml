@@ -1,0 +1,205 @@
+name: Proton 20 standard failure receipt (exact-cache gate)
+on:
+  push:
+    branches: [dot/diag-proton20-standard-replay]
+    paths: [.github/workflows/proton20-standard-replay.yml]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: proton20-standard-replay
+  cancel-in-progress: false
+env:
+  PRODUCT_COMMIT: db0423602c57f72b0f4543104abb45cd6e339310
+  PRODUCT_TREE: 4c931df443b352efd2ae9bc4b7fd92dab426a50d
+  BASE_COMMIT: 75e2e7034c24f4adb83a5dd49e279a46ee2e76c9
+  MERGE_COMMIT: ee00158e6a685e3430ee1f92ce0a4f80d970ee62
+  BUILD_NAME: devel-base-20261209-25-gee00158e-dot-fix-proton18-clean-external-build
+  CACHE_KEY: ccache-proton-51989186598
+  SDK_IMAGE: registry.gitlab.steamos.cloud/proton/steamrt4/sdk/x86_64:4.0.20260714.251823-0
+  KNOWN_SDK_DIGEST: sha256:6c1789cad862fd8ed9d46d71bbf8752bb7cb2336ab5e9680c0f0e3e7c88d77f1
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - name: Initialize bounded diagnostic and receipt
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$GITHUB_REPOSITORY" == CaskPort/proton-ge-custom &&
+             "$GITHUB_EVENT_NAME" == push && "$GITHUB_REF_NAME" == dot/diag-proton20-standard-replay &&
+             "$RUNNER_ENVIRONMENT" == github-hosted && "$GITHUB_RUN_ATTEMPT" == 1 ]]
+          printf 'START_EPOCH=%s\n' "$(date +%s)" >> "$GITHUB_ENV"
+          mkdir "$RUNNER_TEMP/proton20-receipts" "$RUNNER_TEMP/proton20-tools"
+          printf '{"status":"INITIALIZED"}\n' > "$RUNNER_TEMP/proton20-receipts/status.json"
+      - name: Checkout and verify immutable diagnostic scope
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          fetch-tags: true
+          submodules: false
+          persist-credentials: false
+      - name: Verify additions and exact standard source bytes
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$(git rev-parse HEAD)" == "$GITHUB_SHA" &&
+             "$(git show -s --format=%P HEAD)" == "$PRODUCT_COMMIT" &&
+             "$(git rev-parse "$PRODUCT_COMMIT^{tree}")" == "$PRODUCT_TREE" &&
+             "$(git rev-parse "$PRODUCT_COMMIT:.github/workflows/_job_build.yml")" == bb1eeb2e9700646164c75131764c36bac8cb86c9 &&
+             "$(git rev-parse "$PRODUCT_COMMIT:.github/workflows/smoke.yml")" == 7f0f12a9f98830bc8c1af9aea1ad2adbcff5dd68 &&
+             "$(git rev-parse "$PRODUCT_COMMIT:scripts/ci/proton-smoke-build-excerpt.py")" == 3e196458a205b02c27b8438b081ca40b84c87beb ]]
+          git diff --name-status --no-renames "$PRODUCT_COMMIT" HEAD | cmp - <(printf 'A\t.github/workflows/proton20-standard-replay.yml\nA\tdocs/verification/proton20-standard-replay.md\nA\tscripts/ci/proton20-standard-replay/collect.py\nA\tscripts/ci/proton20-standard-replay/test.py\n')
+          cp scripts/ci/proton20-standard-replay/{collect,test}.py "$RUNNER_TEMP/proton20-tools/"
+          python3 -B "$RUNNER_TEMP/proton20-tools/test.py" "$PWD/scripts/ci/proton-smoke-build-excerpt.py"
+      - name: Check exact failed-run cache via normal ref-scoped cache service
+        id: lookup
+        uses: actions/cache/restore@v4
+        with:
+          path: ~/.ccache
+          key: ccache-proton-51989186598
+          fail-on-cache-miss: false
+          lookup-only: true
+      - name: Record cache provenance and stop on scope miss
+        shell: bash
+        env:
+          MATCHED: ${{ steps.lookup.outputs.cache-matched-key }}
+          CACHE_HIT: ${{ steps.lookup.outputs.cache-hit }}
+        run: |
+          set -euo pipefail
+          if [[ "$MATCHED" != "$CACHE_KEY" || "$CACHE_HIT" != true ]]; then
+            printf '{"status":"CACHE_SCOPE_MISS_NO_BUILD","requested":"ccache-proton-51989186598"}\n' > "$RUNNER_TEMP/proton20-receipts/status.json"
+            exit 1
+          fi
+          printf '{"status":"EXACT_CACHE_VISIBLE","requested":"ccache-proton-51989186598"}\n' > "$RUNNER_TEMP/proton20-receipts/status.json"
+      - name: Cleanup disk space
+        uses: endersonmenezes/free-disk-space@v3
+        with:
+          remove_android: true
+          remove_dotnet: true
+          remove_haskell: true
+          remove_tool_cache: true
+          remove_codeql: true
+          remove_docker_images: true
+          remove_swap: true
+          remove_packages: |
+            azure-cli google-cloud-cli google-chrome-stable firefox microsoft-edge-stable
+            postgresql* mysql* php* temurin-* *llvm* clang* mono-devel powershell dotnet-sdk-*
+          remove_folders: |
+            /usr/share/swift /usr/share/miniconda /usr/local/lib/node_modules
+            /usr/local/share/chromium /usr/local/share/powershell /usr/local/julia*
+            /usr/local/aws-cli /usr/local/aws-sam-cli /usr/share/gradle /usr/share/az*
+            /usr/local/.ghcup
+
+      - name: Prepare host
+        run: sudo apt update && sudo apt-get install -y ccache fontforge-nox
+
+      - name: Restore only exact failed-run cache
+        id: restore
+        uses: actions/cache/restore@v4
+        with:
+          path: ~/.ccache
+          key: ccache-proton-51989186598
+          fail-on-cache-miss: true
+      - name: Validate exact restored cache key
+        shell: bash
+        env:
+          MATCHED: ${{ steps.restore.outputs.cache-matched-key }}
+          CACHE_HIT: ${{ steps.restore.outputs.cache-hit }}
+        run: |
+          set -euo pipefail
+          [[ "$MATCHED" == "$CACHE_KEY" && "$CACHE_HIT" == true && -d "$HOME/.ccache" ]]
+          printf '{"status":"EXACT_CACHE_RESTORED","requested":"ccache-proton-51989186598"}\n' > "$RUNNER_TEMP/proton20-receipts/status.json"
+      - name: Checkout exact prior standard synthetic merge
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ env.MERGE_COMMIT }}
+          fetch-depth: 0
+          fetch-tags: true
+          submodules: false
+          persist-credentials: false
+      - name: Verify exact merge identity, tree, original version and build name
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$(git rev-parse HEAD)" == "$MERGE_COMMIT" &&
+             "$(git rev-parse HEAD^{tree})" == "$PRODUCT_TREE" &&
+             "$(git show -s --format=%P HEAD)" == "$BASE_COMMIT $PRODUCT_COMMIT" &&
+             "$(git rev-parse HEAD:wine)" == 70b71981bd278d4c381f8ac3d8164d90e22bc3cb &&
+             "$(git describe --long --tags)-dot-fix-proton18-clean-external-build" == "$BUILD_NAME" ]]
+          printf '{"status":"EXACT_SOURCE_VERIFIED","runner_label":"ubuntu-latest"}\n' > "$RUNNER_TEMP/proton20-receipts/status.json"
+      - name: Patch
+        id: patch
+        shell: bash
+        run: |
+          git submodule update --init --filter=tree:0 --recursive
+          ./patches/protonprep-valve-staging.sh
+          patch -Np1 -i ./.github/patches/0001-build-strip-binaries-early.patch
+          mkdir ./build
+      - name: Record resolved standard SDK and host identity
+        shell: bash
+        run: |
+          set -euo pipefail
+          # Verify configured default tag resolves to the previously proved SDK.
+          # Prior standard job's image ID was not available: this is not proof of identical prior image.
+          timeout --kill-after=15s 600s docker pull "$SDK_IMAGE"
+          docker image inspect "$SDK_IMAGE" --format '{{json .RepoDigests}}' > "$RUNNER_TEMP/sdk-digests.json"
+          python3 - <<'PYSDK'
+          import json,os,pathlib
+          from platform import release
+          temp=pathlib.Path(os.environ['RUNNER_TEMP'])
+          repo=os.environ['SDK_IMAGE'].rsplit(':',1)[0]
+          expected=repo+'@'+os.environ['KNOWN_SDK_DIGEST']
+          digests=json.loads((temp/'sdk-digests.json').read_text())
+          status=expected in digests
+          (temp/'proton20-receipts'/'environment.json').write_text(json.dumps({
+              'sdk_expected':expected,'sdk_digest_verified':status,
+              'kernel':release(),'image_os':os.environ.get('ImageOS','unknown'),
+              'image_version':os.environ.get('ImageVersion','unknown'),
+              'cpu_count':os.cpu_count()},sort_keys=True)+'\n')
+          if not status: raise SystemExit('Resolved standard SDK mismatch; no build')
+          PYSDK
+      - name: Configure
+        id: configure
+        working-directory: ./build
+        shell: bash
+        run: |
+          ../configure.sh --build-name="$BUILD_NAME" --container-engine=docker
+      - name: Reproduce standard Make with bounded filtered evidence (one attempt)
+        id: make-redist
+        working-directory: ./build
+        shell: bash
+        run: |
+          set -euo pipefail
+          elapsed=$(( $(date +%s) - START_EPOCH ))
+          budget=$(( 220 * 60 - elapsed ))
+          (( budget > 0 )) || exit 1
+          (( budget <= 195 * 60 )) || budget=$((195*60))
+          set +e
+          timeout --kill-after=30s "${budget}s" make -j"$(nproc)" redist 2>&1 | python3 -B "$RUNNER_TEMP/proton20-tools/collect.py" ../scripts/ci/proton-smoke-build-excerpt.py "$RUNNER_TEMP/proton20-receipts/make-filtered.json"
+          statuses=("${PIPESTATUS[@]}")
+          set -e
+          printf '{"status":"MAKE_FINISHED","make_exit":%s,"collector_exit":%s,"budget_seconds":%s}\n' "${statuses[0]}" "${statuses[1]}" "$budget" > "$RUNNER_TEMP/proton20-receipts/status.json"
+          (( statuses[1] == 0 )) || exit 99
+          exit "${statuses[0]}"
+      - name: Record stage outcomes even if build never starts
+        if: always()
+        shell: bash
+        env:
+          RESTORE: ${{ steps.restore.outcome }}
+          PATCH: ${{ steps.patch.outcome }}
+          CONFIGURE: ${{ steps.configure.outcome }}
+          MAKE: ${{ steps.make-redist.outcome }}
+        run: |
+          set -euo pipefail
+          test -d "$RUNNER_TEMP/proton20-receipts"
+          printf '{"restore":"%s","patch":"%s","configure":"%s","make":"%s"}\n' "$RESTORE" "$PATCH" "$CONFIGURE" "$MAKE" > "$RUNNER_TEMP/proton20-receipts/stages.json"
+      - name: Upload only bounded filtered evidence
+        if: always()
+        uses: actions/upload-artifact@v5
+        with:
+          name: proton20-standard-replay-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/proton20-receipts/*.json
+          retention-days: 7
+          if-no-files-found: error
