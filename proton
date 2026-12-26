@@ -19,6 +19,7 @@ import shlex
 import uuid
 import json
 import time
+import tempfile
 
 from ctypes import CDLL
 from ctypes import CFUNCTYPE
@@ -1166,6 +1167,68 @@ class CompatData:
         if file_exists(path + ".debug", follow_symlinks=False):
             os.remove(path + ".debug")
 
+    def prepare_wined3d_d3d8(self):
+        # Wine's d3d8 module is i386-only. Require its actual builtin before
+        # replacing or removing any existing D3D8 files.
+        wine32 = g_proton.default_pfx_dir + "drive_c/windows/syswow64/d3d8.dll"
+        if not os.path.isfile(wine32):
+            raise FileNotFoundError(errno.ENOENT, os.strerror(errno.ENOENT), wine32)
+
+        # A prior DXVK opt-in may have installed 64-bit d3d8. Remove only
+        # files that Proton tracked and that still match this known DXVK
+        # payload/debug link. Retain unknown or user-supplied replacements.
+        rel = "drive_c/windows/system32/d3d8.dll"
+        src = g_proton.arch_pe_dir("wine/dxvk", False) + "d3d8.dll"
+        dst = os.path.join(self.prefix_dir, rel)
+        prefix_root = os.path.realpath(self.prefix_dir)
+        if os.path.commonpath((prefix_root, os.path.realpath(os.path.dirname(dst)))) != prefix_root:
+            return
+        try:
+            with open(self.tracked_files_file, "r") as tracked_files:
+                lines = tracked_files.readlines()
+        except FileNotFoundError:
+            return  # No ownership evidence: never delete anything.
+        tracked = {line.strip() for line in lines}
+
+        def known_dll():
+            filecmp.clear_cache()
+            return not os.path.islink(dst) and os.path.isfile(dst) and \
+                os.path.isfile(src) and filecmp.cmp(dst, src, shallow=False)
+
+        def known_debug():
+            return os.path.islink(dst + ".debug") and \
+                os.path.realpath(dst + ".debug") == os.path.realpath(src + ".debug")
+
+        candidates = {
+            name: check for name, check in ((rel, known_dll), (rel + ".debug", known_debug))
+            if name in tracked and check()
+        }
+
+        # Forget only known targets before unlink. A failed tracker update
+        # leaves all files intact. A failed unlink leaves stale data untracked
+        # and propagates the error, rather than risking later user-file removal.
+        if candidates:
+            mode = stat.S_IMODE(os.stat(self.tracked_files_file).st_mode)
+            temp = None
+            try:
+                with tempfile.NamedTemporaryFile(mode="w", dir=os.path.dirname(self.tracked_files_file),
+                                                 prefix="tracked-files-", delete=False) as tracked_files:
+                    temp = tracked_files.name
+                    tracked_files.writelines(line for line in lines if line.strip() not in candidates)
+                os.chmod(temp, mode)
+                os.replace(temp, self.tracked_files_file)
+            finally:
+                if temp is not None and os.path.exists(temp):
+                    os.unlink(temp)
+
+            # Revalidate before removing: preserve any replacement that
+            # changed while the ownership file was being updated.
+            if os.path.commonpath((prefix_root, os.path.realpath(os.path.dirname(dst)))) != prefix_root:
+                return
+            for name, check in candidates.items():
+                if check():
+                    os.unlink(os.path.join(self.prefix_dir, name))
+
     def setup_ddraw(self, use_d7vk):
         wine_ddraw64 = g_proton.arch_pe_dir("wine", False) + "ddraw.dll"
         wine_ddraw32 = g_proton.arch_pe_dir("wine", True) + "ddraw.dll"
@@ -1363,6 +1426,9 @@ class CompatData:
             #create font files symlinks
             self.create_fonts_symlinks()
 
+            if not use_dxvk_d3d8:
+                self.prepare_wined3d_d3d8()
+
             with open(self.tracked_files_file, "a") as tracked_files:
                 #copy steam files into place
                 makedirs(self.prefix_dir + self.steam_in_pfx_dir)
@@ -1431,7 +1497,9 @@ class CompatData:
                 if use_dxvk_d3d8:
                     dxvkfiles.append("d3d8")
                 else:
-                    wined3dfiles.append("d3d8")
+                    # Wine provides the D3D8 builtin only in syswow64.
+                    try_copy(g_proton.default_pfx_dir + "drive_c/windows/syswow64/d3d8.dll", "drive_c/windows/syswow64",
+                            prefix=self.prefix_dir, track_file=tracked_files, link_debug=True)
 
                 icufiles = ["icuin68", "icuuc68", "icudt68"]
 
