@@ -1,0 +1,48 @@
+name: Recursive submodule admission (offline fixtures)
+on:
+  push:
+    branches: [dot/diag-recursive-submodule-admission-20261230]
+    paths: [.github/workflows/test-submodule-admission.yml]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Require exact draft and diagnostic-only workflow addition
+        shell: bash
+        run: |
+          set -euo pipefail
+          parent=a43d43ef238d7e4fc41b931dc1c6a37890bba31e
+          [[ "$GITHUB_REPOSITORY" == CaskPort/proton-ge-custom && "$GITHUB_REPOSITORY_ID" == 1389971584 &&
+             "$GITHUB_EVENT_NAME" == push && "$GITHUB_REF_NAME" == dot/diag-recursive-submodule-admission-20261230 &&
+             "$RUNNER_ENVIRONMENT" == github-hosted && "$GITHUB_RUN_ATTEMPT" == 1 &&
+             "$(git rev-parse HEAD)" == "$GITHUB_SHA" && "$(git show -s --format=%P HEAD)" == "$parent" &&
+             "$(git rev-parse "$parent^{tree}")" == 64fbe621b46aecffdbdb642df58e39a5d2de4aa3 ]]
+          printf 'A\t.github/workflows/test-submodule-admission.yml\n' | cmp - <(git diff --name-status "$parent" HEAD)
+          [[ "$(git rev-parse HEAD:.github/workflows/_job_build.yml)" == a9537ea409a2c72cb06e216fec8dbd72d61f5661 &&
+             "$(git rev-parse HEAD:docs/SUBMODULE-ADMISSION.md)" == c1e7d25a0caf27eced44978396a9a65368d514cc &&
+             "$(git rev-parse HEAD:scripts/verify-submodule-pins.py)" == c5e35c27f08a81528e48fcbeaa584e1de8998fa2 &&
+             "$(git rev-parse HEAD:tests/test_submodule_pins.py)" == 93fd5213a916a61710cd145a80b4f42befa44be4 ]]
+      - name: Actual disposable local Git submodule fixtures and combined discovery
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -m 700 "$RUNNER_TEMP/submodule-evidence"
+          python3 -B tests/test_submodule_pins.py 2>&1 | tee "$RUNNER_TEMP/submodule-evidence/submodules.log"
+          python3 -B -m unittest discover -s tests 2>&1 | tee "$RUNNER_TEMP/submodule-evidence/combined.log"
+          printf 'scope=offline_local_git_fixtures_only\nparent=%s\n' "$(git show -s --format=%P HEAD)" > "$RUNNER_TEMP/submodule-evidence/scope.txt"
+          test -z "$(git status --porcelain --untracked-files=all)"
+      - name: Upload offline evidence (no real submodule fetch/build/release)
+        if: always()
+        uses: actions/upload-artifact@v5
+        with:
+          name: submodule-admission-${{ github.run_id }}
+          path: ${{ runner.temp }}/submodule-evidence/
+          retention-days: 7
+          if-no-files-found: error
