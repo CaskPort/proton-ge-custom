@@ -1,0 +1,90 @@
+name: Proton exact combined recursive dependency admission (no build)
+'on':
+  push:
+    branches: [dot/diag-proton-integration-dec30]
+    paths: [.github/workflows/proton-composite-dependency-admission.yml]
+permissions:
+  contents: read
+concurrency:
+  group: proton-composite-dependency-admission-dec30
+  cancel-in-progress: false
+jobs:
+  recursive-admission:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+          submodules: false
+      - name: Require exact previously verified source and diagnostic-only scope
+        run: |
+          set -euo pipefail
+          mkdir -m700 "$RUNNER_TEMP/dependency-evidence"
+          printf 'SCOPE_STARTED\n' > "$RUNNER_TEMP/dependency-evidence/stage.txt"
+          parent=8a2f734775b0a798ffbcf2f41b205ddf07726e16
+          [[ "$GITHUB_REPOSITORY" == CaskPort/proton-ge-custom && "$GITHUB_REPOSITORY_ID" == 1389971584 &&
+             "$GITHUB_EVENT_NAME" == push && "$GITHUB_REF_NAME" == dot/diag-proton-integration-dec30 &&
+             "$GITHUB_RUN_ATTEMPT" == 1 && "$RUNNER_ENVIRONMENT" == github-hosted &&
+             "$(git rev-parse HEAD)" == "$GITHUB_SHA" && "$(git show -s --format=%P HEAD)" == "$parent" &&
+             "$(git rev-parse "$parent^{tree}")" == 9ada34175772032de5ab76e84d8f0b8cfde82b26 &&
+             "$(git rev-parse HEAD:scripts/verify-submodule-pins.py)" == c5e35c27f08a81528e48fcbeaa584e1de8998fa2 &&
+             "$(git rev-parse HEAD:wine)" == 970db1881e1d5924d58f68cccac453587b149c75 ]]
+          git diff --name-status --no-renames "$parent" HEAD | cmp - <(printf 'A\t.github/workflows/proton-composite-dependency-admission.yml\n')
+          printf 'SCOPE_VERIFIED\n' > "$RUNNER_TEMP/dependency-evidence/stage.txt"
+      - name: Ordinary recursive dependency checkout only
+        timeout-minutes: 22
+        run: |
+          set -euo pipefail
+          unset GH_TOKEN GITHUB_TOKEN
+          export GIT_TERMINAL_PROMPT=0
+          df -Pk . > "$RUNNER_TEMP/dependency-evidence/disk-before.txt"
+          printf 'RECURSIVE_CHECKOUT_STARTED\n' > "$RUNNER_TEMP/dependency-evidence/stage.txt"
+          # Same normal build checkout command, no optional-module override,
+          # no clean/reset, origin change, product patch, build or release.
+          set +e
+          timeout --kill-after=10s 20m git -c credential.helper= submodule update --init --filter=tree:0 --recursive > "$RUNNER_TEMP/dependency-evidence/checkout-raw.log" 2>&1
+          rc=$?
+          set -e
+          tail -c 262144 "$RUNNER_TEMP/dependency-evidence/checkout-raw.log" > "$RUNNER_TEMP/dependency-evidence/checkout-tail.log"
+          rm "$RUNNER_TEMP/dependency-evidence/checkout-raw.log"
+          printf 'CHECKOUT_EXIT %s\n' "$rc" > "$RUNNER_TEMP/dependency-evidence/checkout-status.txt"
+          df -Pk . > "$RUNNER_TEMP/dependency-evidence/disk-after.txt"
+          [[ "$rc" == 0 ]]
+          printf 'RECURSIVE_CHECKOUT_COMPLETE\n' > "$RUNNER_TEMP/dependency-evidence/stage.txt"
+      - name: Verify every actual committed Gitlink and pristine source root
+        timeout-minutes: 5
+        run: |
+          set -euo pipefail
+          unset GH_TOKEN GITHUB_TOKEN
+          python3 -B scripts/verify-submodule-pins.py --expected-head "$GITHUB_SHA" | tee "$RUNNER_TEMP/dependency-evidence/admission.log"
+          python3 -B - "$RUNNER_TEMP/dependency-evidence/admission.log" "$RUNNER_TEMP/dependency-evidence/counts.json" <<'PY'
+          import ast,json,os,pathlib,re,subprocess,sys
+          actual={}
+          rows=pathlib.Path(sys.argv[1]).read_text().splitlines()
+          assert rows[-1]==f"SUBMODULE_PINS_VERIFIED root={os.environ['GITHUB_SHA']} count={len(rows)-1}"
+          for row in rows[:-1]:
+              m=re.fullmatch(r"GITLINK ([0-9a-f]{40}) (.+)",row)
+              assert m
+              path=ast.literal_eval(m[2]); assert type(path) is str and path not in actual
+              actual[path]=m[1]
+          root={}
+          for record in subprocess.check_output(["git","ls-tree","-r","-z","--full-tree","HEAD"]).split(b"\0"):
+              if not record:continue
+              spec,path=record.split(b"\t",1);mode,kind,oid=spec.decode().split()
+              if mode=="160000":assert kind=="commit";root[os.fsdecode(path)]=oid
+          assert len(root)==43 and all(actual.get(p)==oid for p,oid in root.items())
+          assert all(p in root or any(p.startswith(r+"/") for r in root) for p in actual)
+          assert len(actual)>=len(root)
+          pathlib.Path(sys.argv[2]).write_text(json.dumps({"root":os.environ["GITHUB_SHA"],"direct":len(root),"nested":len(actual)-len(root),"total":len(actual),"status":"ACTUAL_RECURSIVE_ADMISSION_PASS_NOT_BUILD"},sort_keys=True)+"\n")
+          PY
+          printf 'RECURSIVE_ADMISSION_PASS_NOT_BUILD_OR_RUNTIME\n' > "$RUNNER_TEMP/dependency-evidence/stage.txt"
+      - name: Preserve bounded source-checkout receipts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: proton-composite-dependency-admission-${{ github.run_id }}
+          path: ${{ runner.temp }}/dependency-evidence/
+          if-no-files-found: error
+          retention-days: 7
