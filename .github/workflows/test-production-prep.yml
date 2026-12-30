@@ -1,0 +1,50 @@
+name: Production preparation admission (offline fixture)
+on:
+  push:
+    branches: [dot/diag-production-prep-admission-20261230]
+    paths: [.github/workflows/test-production-prep.yml]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Require exact draft and only diagnostic workflow addition
+        shell: bash
+        run: |
+          set -euo pipefail
+          parent=2ce34ff5af78039c593348822f3350a62c781899
+          [[ "$GITHUB_REPOSITORY" == CaskPort/proton-ge-custom && "$GITHUB_REPOSITORY_ID" == 1389971584 &&
+             "$GITHUB_EVENT_NAME" == push && "$GITHUB_REF_NAME" == dot/diag-production-prep-admission-20261230 &&
+             "$RUNNER_ENVIRONMENT" == github-hosted && "$GITHUB_RUN_ATTEMPT" == 1 &&
+             "$(git rev-parse HEAD)" == "$GITHUB_SHA" && "$(git show -s --format=%P HEAD)" == "$parent" &&
+             "$(git rev-parse "$parent^{tree}")" == 00437b0c961a38488f8c0a004b41151230a9a843 ]]
+          printf 'A\t.github/workflows/test-production-prep.yml\n' | cmp - <(git diff --name-status "$parent" HEAD)
+          [[ "$(git rev-parse HEAD:patches/protonprep-valve-staging.sh)" == 79fdf0d1e98bb6ce48501acfe6d93a0ec0a8c9df &&
+             "$(git rev-parse HEAD:tests/test_production_stage_admission.py)" == ab6e2422ac89719139fb264956b1e207e980e4fb &&
+             "$(git rev-parse HEAD:docs/PRODUCTION-PREP.md)" == 4ed591792b95156b9f1cf6c199842f31a661730f ]]
+      - name: Execute exact old and new fixture with destructive operations stubbed
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -m 700 "$RUNNER_TEMP/prep-evidence"
+          old="$RUNNER_TEMP/prep-old.sh"
+          git show d5e7d578390142c97edefa1f45050c4b244e875b:patches/protonprep-valve-staging.sh > "$old"
+          [[ "$(git hash-object "$old")" == 73b765a6a79528247d6d74d0cd8a4855e209bc39 ]]
+          bash -n patches/protonprep-valve-staging.sh
+          python3 -B tests/test_production_stage_admission.py "$old" patches/protonprep-valve-staging.sh 2>&1 | tee "$RUNNER_TEMP/prep-evidence/tests.log"
+          printf 'scope=offline_literal_stage_fixtures_only\nparent=%s\n' "$(git show -s --format=%P HEAD)" > "$RUNNER_TEMP/prep-evidence/scope.txt"
+          git diff --exit-code
+      - name: Upload offline evidence (no build or release)
+        if: always()
+        uses: actions/upload-artifact@v5
+        with:
+          name: production-prep-admission-${{ github.run_id }}
+          path: ${{ runner.temp }}/prep-evidence/
+          retention-days: 7
+          if-no-files-found: error
