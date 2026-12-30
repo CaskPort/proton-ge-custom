@@ -1,0 +1,74 @@
+name: Proton 10 release admission fixture (no release)
+on:
+  push:
+    branches: [dot/diag-proton10-release-admission-20261230]
+    paths: [.github/workflows/proton10-release-admission-fixture.yml]
+permissions:
+  contents: read
+concurrency:
+  group: proton10-release-admission-fixture
+  cancel-in-progress: false
+jobs:
+  fixture:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+          submodules: false
+      - name: Check exact draft parent and diagnostic scope
+        shell: bash
+        run: |
+          set -euo pipefail
+          parent=226f4a84d76850789f45ac6bfbf47c344e01a7ec
+          [[ "$GITHUB_REPOSITORY" == CaskPort/proton-ge-custom &&
+             "$GITHUB_EVENT_NAME" == push && "$RUNNER_ENVIRONMENT" == github-hosted &&
+             "$GITHUB_REF_NAME" == dot/diag-proton10-release-admission-20261230 &&
+             "$(git rev-parse HEAD)" == "$GITHUB_SHA" &&
+             "$(git show -s --format=%P HEAD)" == "$parent" &&
+             "$(git rev-parse "$parent^{tree}")" == e6f2d51b9617111a377146effbd4f8c324f01985 ]]
+          [[ "$(git diff --name-status --no-renames "$parent" HEAD)" == $'A\t.github/workflows/proton10-release-admission-fixture.yml' ]]
+          [[ "$(git rev-parse HEAD:.github/workflows/release.yml)" == 87c1a3bd80c14c849023d3e3ccdc3881e3d92dc6 &&
+             "$(git rev-parse HEAD:scripts/ensure-release.py)" == b7eb79f3238f0881d33b060a406854bbd21713d5 &&
+             "$(git rev-parse HEAD:tests/test_release_admission.py)" == 0756cfb7cb0f615fcaf8052daa2d2290fa35e393 ]]
+      - name: Fixture dependencies only
+        shell: bash
+        run: python3 -c 'import yaml' || sudo apt-get -o Acquire::Retries=1 install -y --no-install-recommends python3-yaml
+      - name: Verify all workflow YAML and required reusable inputs
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path
+          import yaml
+          root=Path(".github/workflows")
+          for p in sorted(root.glob("*.yml")):
+              assert yaml.load(p.read_text(),Loader=yaml.BaseLoader)["jobs"]
+          release=yaml.load((root/"release.yml").read_text(),Loader=yaml.BaseLoader)
+          for n in ("build","upload"):
+              j=release["jobs"][n]
+              child=yaml.load((root/Path(j["uses"]).name).read_text(),Loader=yaml.BaseLoader)
+              required={k for k,v in child["on"]["workflow_call"]["inputs"].items() if v.get("required")=="true"}
+              assert required <= set(j["with"])
+          assert set(release["on"])=={"release","push"}
+          print("RELEASE YAML AND REUSABLE INPUTS PASS")
+          PY
+      - name: Execute checked-in release admission step with local fake gh
+        shell: bash
+        run: |
+          set -euo pipefail
+          unset GITHUB_TOKEN GH_TOKEN
+          export GIT_ALLOW_PROTOCOL=file GIT_CONFIG_NOSYSTEM=1 PYTHONDONTWRITEBYTECODE=1
+          mkdir -m 700 "$RUNNER_TEMP/proton10-release-fixture"
+          python3 -B tests/test_release_admission.py -v 2>&1 | tee "$RUNNER_TEMP/proton10-release-fixture/test.log"
+          grep -E '^Ran 9 tests in ' "$RUNNER_TEMP/proton10-release-fixture/test.log"
+          grep -Fx OK "$RUNNER_TEMP/proton10-release-fixture/test.log"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: proton10-release-fixture-${{ github.run_id }}
+          path: ${{ runner.temp }}/proton10-release-fixture/
+          retention-days: 7
+          if-no-files-found: error
