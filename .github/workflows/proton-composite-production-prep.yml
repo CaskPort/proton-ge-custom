@@ -1,0 +1,117 @@
+name: Proton combined production-source preparation (isolated no build)
+'on':
+  push:
+    branches: [dot/diag-proton-integration-dec30]
+    paths: [.github/workflows/proton-composite-production-prep.yml]
+permissions:
+  contents: read
+concurrency:
+  group: proton-composite-production-prep-dec30
+  cancel-in-progress: false
+jobs:
+  preparation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+          submodules: false
+      - name: Require exact verified source and disposable diagnostic scope
+        run: |
+          set -euo pipefail
+          mkdir -m700 "$RUNNER_TEMP/prep-evidence" "$RUNNER_TEMP/prep-private"
+          printf 'SCOPE_STARTED\n' > "$RUNNER_TEMP/prep-evidence/stage.txt"
+          parent=043cfd8b53966dad4904fc1261719c139a2ddcb9
+          [[ "$GITHUB_REPOSITORY" == CaskPort/proton-ge-custom && "$GITHUB_REPOSITORY_ID" == 1389971584 &&
+             "$GITHUB_EVENT_NAME" == push && "$GITHUB_REF_NAME" == dot/diag-proton-integration-dec30 &&
+             "$GITHUB_RUN_ATTEMPT" == 1 && "$RUNNER_ENVIRONMENT" == github-hosted &&
+             "$(git rev-parse HEAD)" == "$GITHUB_SHA" && "$(git show -s --format=%P HEAD)" == "$parent" &&
+             "$(git rev-parse "$parent^{tree}")" == 6beea18c616fb32d97c4633f5c0582e3756b51d5 &&
+             "$(git rev-parse HEAD:patches/protonprep-valve-staging.sh)" == 79fdf0d1e98bb6ce48501acfe6d93a0ec0a8c9df &&
+             "$(git rev-parse HEAD:scripts/verify-submodule-pins.py)" == c5e35c27f08a81528e48fcbeaa584e1de8998fa2 &&
+             "$(git rev-parse HEAD:.github/patches/0001-build-strip-binaries-early.patch)" == 285e7660e69d86b090c45115f8446f063122bf3b &&
+             "$(git rev-parse HEAD:patches/wine-mono/prepare.sh)" == 416816b441bf15c55703c6eb611bdd706547c3f6 &&
+             "$(git rev-parse HEAD:patches/wine-mono/source.conf)" == ad116ebbed3fd08ca8ba843d692d9d64d243bd98 ]]
+          git diff --name-status --no-renames "$parent" HEAD | cmp - <(printf 'A\t.github/workflows/proton-composite-production-prep.yml\n')
+          printf 'SCOPE_VERIFIED\n' > "$RUNNER_TEMP/prep-evidence/stage.txt"
+          grep -E '^(ID|VERSION_ID)=' /etc/os-release > "$RUNNER_TEMP/prep-evidence/runner-os.txt"
+      - name: Ordinary recursive checkout and identical 98-pin admission
+        timeout-minutes: 22
+        run: |
+          set -euo pipefail
+          unset GH_TOKEN GITHUB_TOKEN
+          export GIT_TERMINAL_PROMPT=0
+          df -Pk . > "$RUNNER_TEMP/prep-evidence/disk-before.txt"
+          set +e
+          timeout --kill-after=10s 20m git -c credential.helper= submodule update --init --filter=tree:0 --recursive > "$RUNNER_TEMP/prep-private/checkout.log" 2>&1
+          rc=$?
+          set -e
+          tail -c 262144 "$RUNNER_TEMP/prep-private/checkout.log" > "$RUNNER_TEMP/prep-evidence/checkout-tail.log"
+          printf 'CHECKOUT_EXIT %s\n' "$rc" > "$RUNNER_TEMP/prep-evidence/checkout-status.txt"
+          [[ "$rc" == 0 ]]
+          python3 -B scripts/verify-submodule-pins.py --expected-head "$GITHUB_SHA" | tee "$RUNNER_TEMP/prep-evidence/admission.log"
+          grep '^GITLINK ' "$RUNNER_TEMP/prep-evidence/admission.log" > "$RUNNER_TEMP/prep-evidence/pins.txt"
+          [[ "$(wc -l < "$RUNNER_TEMP/prep-evidence/pins.txt")" == 98 ]]
+          printf '%s  %s\n' 89e50f71a63ac768343e997430b773acd44c61675eed36bf4889aaf1a17f8019 "$RUNNER_TEMP/prep-evidence/pins.txt" | sha256sum -c -
+          printf 'ALL_98_EXACT_GITLINKS_ADMITTED\n' > "$RUNNER_TEMP/prep-evidence/stage.txt"
+      - name: Verify source preparation tools only
+        timeout-minutes: 4
+        run: |
+          set -euo pipefail
+          missing=()
+          for tool in autoreconf aclocal make perl python3 patch wget xz tar; do
+            command -v "$tool" >/dev/null || missing+=("$tool")
+          done
+          if (( ${#missing[@]} )); then
+            sudo apt-get -o Acquire::Retries=1 update -qq
+            sudo apt-get install -y --no-install-recommends autoconf automake libtool gettext make perl python3 patch wget xz-utils tar
+          fi
+          for tool in autoreconf aclocal make perl python3 patch wget xz tar; do command -v "$tool" >/dev/null; done
+      - name: Actual ordinary preparation and strip patch only (never configure or Make)
+        timeout-minutes: 12
+        run: |
+          set -euo pipefail
+          unset GH_TOKEN GITHUB_TOKEN DS5_MAX DS5_OVR SHADOW_REUSE
+          printf 'PREPARATION_STARTED\n' > "$RUNNER_TEMP/prep-evidence/stage.txt"
+          set +e
+          env -i PATH=/usr/bin:/bin HOME="$RUNNER_TEMP/prep-private" TMPDIR="$RUNNER_TEMP/prep-private" LC_ALL=C GIT_CONFIG_NOSYSTEM=1 GIT_TERMINAL_PROMPT=0 timeout --kill-after=10s 600s bash ./patches/protonprep-valve-staging.sh > "$RUNNER_TEMP/prep-private/protonprep.log" 2>&1
+          rc=$?
+          set -e
+          tail -c 524288 "$RUNNER_TEMP/prep-private/protonprep.log" > "$RUNNER_TEMP/prep-evidence/protonprep-tail.log"
+          printf 'PREPARATION_EXIT %s\n' "$rc" > "$RUNNER_TEMP/prep-evidence/preparation-status.txt"
+          [[ "$rc" == 0 ]]
+          ! grep -E '^FAILED|^OBSOLETE' "$RUNNER_TEMP/prep-private/protonprep.log"
+          grep -F '106 patchsets, 641 files' "$RUNNER_TEMP/prep-private/protonprep.log"
+          grep -Fx 'WINE: RUN AUTOCONF TOOLS/MAKE_REQUESTS' "$RUNNER_TEMP/prep-private/protonprep.log"
+          [[ -f wine-mono/.proton-prepared && ! -L wine-mono/.proton-prepared && -f wine/configure ]]
+          patch -Np1 -i ./.github/patches/0001-build-strip-binaries-early.patch > "$RUNNER_TEMP/prep-evidence/strip-source-patch.log" 2>&1
+          patch -R -Np1 --dry-run -i ./.github/patches/0001-build-strip-binaries-early.patch >> "$RUNNER_TEMP/prep-evidence/strip-source-patch.log" 2>&1
+          python3 -B - "$RUNNER_TEMP/prep-evidence/pins.txt" "$RUNNER_TEMP/prep-evidence/post-pins.json" <<'PY'
+          import ast,json,os,pathlib,re,subprocess,sys
+          root=pathlib.Path.cwd().resolve()
+          assert subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip()==os.environ["GITHUB_SHA"]
+          deps=[]
+          for row in pathlib.Path(sys.argv[1]).read_text().splitlines():
+              m=re.fullmatch(r"GITLINK ([0-9a-f]{40}) (.+)",row); assert m
+              path=ast.literal_eval(m[2]); child=root/path
+              assert child.resolve(strict=True)==child and child.is_relative_to(root)
+              actual=subprocess.check_output(["git","-C",str(child),"rev-parse","HEAD"],text=True).strip()
+              assert actual==m[1],path
+              deps.append(path)
+          assert len(deps)==len(set(deps))==98
+          pathlib.Path(sys.argv[2]).write_text(json.dumps({"count":98,"unchanged_dependency_heads":True,"root":os.environ["GITHUB_SHA"],"status":"PREP_AND_STRIP_SOURCE_PATCH_PASS_NOT_BUILD"},sort_keys=True)+"\n")
+          PY
+          # Wine-Mono archive is downloaded by the existing versioned prep
+          # script. Record observed bytes; do not claim publisher hash verification.
+          sha256sum contrib/wine-mono-11.3.0-src.tar.xz > "$RUNNER_TEMP/prep-evidence/wine-mono-observed.sha256"
+          printf 'ORDINARY_PREP_PASS_NOT_CONFIGURE_BUILD_OR_RUNTIME\n' > "$RUNNER_TEMP/prep-evidence/stage.txt"
+      - name: Preserve bounded preparation receipts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: proton-composite-production-prep-${{ github.run_id }}
+          path: ${{ runner.temp }}/prep-evidence/
+          if-no-files-found: error
+          retention-days: 7
