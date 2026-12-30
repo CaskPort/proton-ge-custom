@@ -33,9 +33,21 @@ case " $* " in
         "$REAL" -C "$D/origin" fetch -q "$PWD" "HEAD:$TARGET"
         printf '=\t%s:%s\t[up to date]\n' "$("$REAL" rev-parse HEAD)" "$TARGET"
         exit 0 ;;
+      postpush-master) "$REAL" "$@"; "$REAL" -C "$D/origin" update-ref refs/heads/master "$U2"; exit 0 ;;
+      postpush-ref|postpush-master-read-error) "$REAL" "$@"; touch "$D/after-push"; exit 0 ;;
       lost-push) "$REAL" "$@"; exit 1 ;;
     esac ;;
-  *" ls-remote "*) if [[ "$FAULT" == ls ]]; then exit 128; fi ;;
+  *" ls-remote "*)
+    if [[ "$FAULT" == ls ]]; then exit 128; fi
+    if [[ -e "$D/after-push" && "$*" == *" refs/heads/master" ]]; then
+      if [[ "$FAULT" == postpush-master-read-error ]]; then exit 128; fi
+      if [[ "$FAULT" == postpush-ref ]]; then
+        "$REAL" "$@"
+        "$REAL" -C "$D/origin" update-ref "$TARGET" "$B"
+        exit 0
+      fi
+    fi ;;
+
   *" merge --abort "*)
     "$REAL" "$@"
     "$REAL" update-ref refs/remotes/upstream/master "$U2"
@@ -195,7 +207,7 @@ class Fixture:
         self.git("checkout", "-q", "--detach", self.b)
         for f in ("env", "summary", "git.calls", "gh.calls", "writes", "applied"):
             (d / f).write_text("")
-        for f in ("aborted", "created"):
+        for f in ("aborted", "created", "after-push"):
             (d / f).unlink(missing_ok=True)
         if fault.startswith("late-"):
             hook = self.origin / "hooks/pre-receive"
@@ -221,7 +233,10 @@ class Fixture:
         expected = [k for k, n in zip(("push", "pr", "issue"), writes) for _ in range(int(n))]
         assert events == expected and bool(result.returncode) == fail, (
             name, events, result.stderr, summary, (d / "git.calls").read_text())
-        assert self.git("-C", self.origin, "rev-parse", "master") == before
+        # The synthetic external writer is permitted to advance master; the sync
+        # process itself must neither change nor roll back that ref.
+        assert self.git("-C", self.origin, "rev-parse", "master") == (
+            self.u2 if fault == "postpush-master" else before)
         if fail:
             assert "Stopped" in summary and "No automatic retry" in summary, summary
         if "push" in events:
@@ -411,6 +426,23 @@ def exercise():
         assert "up to date" in f.run("T25 behind zero")
         assert not (f.d / "gh.calls").read_text()
 
+    for paths in ([], ["README.md"]):
+        with tempfile.TemporaryDirectory() as tmp:
+            f = Fixture(Path(tmp), paths)
+            assert "Remote master moved" in f.run(
+                f"postpush master changed {paths}", "100", True, "postpush-master")
+            assert f.head() == f.git("rev-parse", "HEAD")
+            assert "Orphan" in f.run("postpush master changed: rerun", fail=True)
+
+    for fault, message in [
+        ("postpush-ref", "Published branch moved before PR creation"),
+        ("postpush-master-read-error", "Stopped"),
+    ]:
+        with tempfile.TemporaryDirectory() as tmp:
+            f = Fixture(Path(tmp))
+            assert message in f.run(fault, "100", True, fault)
+            assert f.head() == (f.b if fault == "postpush-ref" else f.git("rev-parse", "HEAD"))
+            assert "Orphan" in f.run(fault + ": rerun", fail=True)
     for fault in ("race-base", "race-same", "late-base", "late-same", "noop", "lost-push", "write", "lost", "blank"):
         with tempfile.TemporaryDirectory() as tmp:
             f = Fixture(Path(tmp))

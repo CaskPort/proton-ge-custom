@@ -278,6 +278,11 @@ if read -r extra; then exit 1; fi
             and remote_heads() == {target: head}, "New branch creation not confirmed")
 
 
+def verify_remote_master():
+    require(git("ls-remote", "--exit-code", "--heads", "origin", "refs/heads/master")
+            == f"{base}\trefs/heads/master", "Remote master moved")
+
+
 def publish(mode, paths, directory):
     issue = mode == "issue"
     title = issue_title if issue else merge_title + (trivial_suffix if paths else "")
@@ -295,14 +300,18 @@ def publish(mode, paths, directory):
 
     if reported():
         return
-    require(git("ls-remote", "--exit-code", "--heads", "origin", "refs/heads/master")
-            == f"{base}\trefs/heads/master", "Remote master moved")
+    verify_remote_master()
     if not issue:
         head = git("rev-parse", "HEAD")
         verify_parents(head)
         args.extend(["--base", "master", "--head", branch])
         summary(f"Creating {branch} at {head}")
         create_branch(directory, head)
+        # The receiver may accept our new ref while master advances separately.
+        # Stop before PR creation and retain the new branch for human inspection.
+        # The two reads cannot make the later API write atomic.
+        verify_remote_master()
+        require(remote_heads() == {target: head}, "Published branch moved before PR creation")
     url = sp.check_output(args, text=True).strip()
     summary("Created " + report_url(url, "issues" if issue else "pull"))
 
