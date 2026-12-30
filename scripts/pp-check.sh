@@ -1,5 +1,13 @@
 #!/bin/bash
 
+# A mandatory preparatory stage can leave a partially changed shadow.
+# Never continue to an apparently green verdict on that incomplete tree.
+require_stage() {
+    local stage="$1"
+    shift
+    "$@" || { echo "FAILED stage=$stage" >&2; exit 1; }
+}
+
 # patch functions
 apply_patch() {
     local patch_path="$1"
@@ -111,10 +119,10 @@ if [ "${1:-}" = "--check" ]; then
     # Export wine/HEAD into a git repo so the gate can diff/reverse-check it.
     export_shadow() {
         local shadow="$1"
-        rm -rf "$shadow"; mkdir -p "$shadow"
-        git -C wine archive HEAD | tar -x -C "$shadow"
-        git -C "$shadow" init -q
-        git -C "$shadow" -c user.email=check@local -c user.name=check add -A
+        rm -rf "$shadow" && mkdir -p "$shadow" || return 1
+        (set -o pipefail; git -C wine archive HEAD | tar -x -C "$shadow") || return 1
+        git -C "$shadow" init -q || return 1
+        git -C "$shadow" -c user.email=check@local -c user.name=check add -A || return 1
         git -C "$shadow" -c user.email=check@local -c user.name=check commit -qm base
     }
 
@@ -127,23 +135,25 @@ if [ "${1:-}" = "--check" ]; then
 
     if [ -n "${SHADOW_REUSE:-}" ]; then
         SHADOW="$SHADOW_REUSE"
-        [ -e "$SHADOW/.git" ] || export_shadow "$SHADOW"
+        [ -e "$SHADOW/.git" ] || require_stage shadow-export export_shadow "$SHADOW"
         echo "check: reusing shadow $SHADOW"
     else
         # The gate reaches sibling trees through ../ (patches/, wine-staging/,
         # wineopenxr/). Mirror the repo's top level in the shadow's parent so
         # those lookups resolve exactly as they did when the shadow lived in
         # the repo root, without writing anything into the repo.
-        SHADOW_PARENT="$(mktemp -d "${TMPDIR:-/tmp}/pp-check-XXXXXX")"
+        SHADOW_PARENT="$(mktemp -d "${TMPDIR:-/tmp}/pp-check-XXXXXX")" || { echo "FAILED stage=shadow-allocation" >&2; exit 1; }
         SHADOW="$SHADOW_PARENT/wine"
         trap 'cd / && rm -rf "$SHADOW_PARENT"' EXIT
-        export_shadow "$SHADOW"
+        require_stage shadow-export export_shadow "$SHADOW"
         for entry in "$REPO_ROOT"/* "$REPO_ROOT"/.[!.]*; do
             name="${entry##*/}"
             case "$name" in
                 wine|.git|.wine-check-*) continue ;;
             esac
-            [ -e "$entry" ] && ln -sfn "$entry" "$SHADOW_PARENT/$name"
+            if [ -e "$entry" ]; then
+                require_stage shadow-link ln -sfn "$entry" "$SHADOW_PARENT/$name"
+            fi
         done
     fi
     echo "check: running WINE sections (2-0 through 2-7) against $SHADOW"
@@ -259,7 +269,7 @@ fi
 ### (2) WINE PATCHING ###
 
     if [ "$CHECK_MODE" = "1" ]; then
-        pushd "$SHADOW" > /dev/null
+        require_stage shadow-enter pushd "$SHADOW" > /dev/null
     else
         pushd wine
         git reset --hard HEAD
@@ -296,8 +306,8 @@ fi
     # Import and exclusion details: wine-hotfixes/wine-wayland/README.md
 
     echo "WINE: -WINEOPENXR- copy files into wine"
-    mkdir -p dlls/wineopenxr
-    cp -R ../wineopenxr/* dlls/wineopenxr/
+    require_stage wineopenxr-directory mkdir -p dlls/wineopenxr
+    require_stage wineopenxr-copy cp -R ../wineopenxr/* dlls/wineopenxr/
 
     # REMOVED 2026-11-25 (repo-owner): wine-wayland/wineland-child-rendering は
     # c609faef で proton 側から撤去済み（wine 側 ge-wine-wayland/ge-wineland-child-rendering
@@ -342,7 +352,7 @@ fi
 
     echo "WINE: -STAGING- applying staging patches"
 
-    ../wine-staging/staging/patchinstall.py DESTDIR="." --all --no-autoconf\
+    require_stage wine-staging ../wine-staging/staging/patchinstall.py DESTDIR="." --all --no-autoconf\
     -W server-Signal_Thread \
     -W server-Stored_ACLs \
     -W server-File_Permissions \
