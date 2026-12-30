@@ -4,6 +4,7 @@ import json
 import os
 from pathlib import Path
 import subprocess
+import shutil
 import sys
 from tempfile import TemporaryDirectory
 import unittest
@@ -63,14 +64,22 @@ class WineInventoryTest(unittest.TestCase):
     def pin(self, rev):
         git(self.proton, "update-index", "--add", "--cacheinfo", f"160000,{rev},wine")
 
-    def generate(self, rev, *args, reason=None):
-        result = subprocess.run([sys.executable, str(GENERATOR), "--repo", str(self.proton),
+    def generate(self, rev, *args, reason=None, generator=GENERATOR):
+        result = subprocess.run([sys.executable, "-B", str(generator), "--repo", str(self.proton),
                                  "--baseline", rev, *args], text=True, capture_output=True)
         if reason:
             self.assertNotEqual(result.returncode, 0, result.stdout)
             self.assertIn(reason, result.stderr)
         else:
             self.assertEqual(result.returncode, 0, result.stderr)
+
+    def test_generator_child_leaves_no_bytecode(self):
+        with TemporaryDirectory() as d:
+            d = Path(d)
+            for name in ("generate_catalog.py", "port_evidence.py"):
+                shutil.copyfile(GENERATOR.with_name(name), d / name)
+            self.generate(self.p0, "--wine-repo", str(self.wine), generator=d / "generate_catalog.py")
+            self.assertEqual(list(d.rglob("__pycache__")), [])
 
     def test_current_source_scope_rejects_stale_catalog(self):
         self.generate(self.p0, "--wine-repo", str(self.wine))

@@ -409,9 +409,9 @@ def render(repo, rev, wine):
             output += ["", "## 再生成・検査", "", "パッチと適用スクリプトの変更を含むソースのコミットを基準にする。"
                        "ドキュメントだけの変更で基準を前進させる必要はない。作業ツリーではなく、指定したコミットに追跡された内容を読む。",
                        "", "```sh",
-                       f"python3 docs/patches/generate_catalog.py --baseline {rev}",
-                       f"python3 docs/patches/generate_catalog.py --baseline {rev} --check --check-current-source HEAD",
-                       "python3 docs/patches/test_generate_catalog.py",
+                       f"python3 -B docs/patches/generate_catalog.py --baseline {rev}",
+                       f"python3 -B docs/patches/generate_catalog.py --baseline {rev} --check --check-current-source HEAD",
+                       "python3 -B docs/patches/test_generate_catalog.py",
                        "```", "",
                        "ソースを解析するだけで、準備スクリプトの実行・パッチ適用・ビルド・ネットワークアクセスは行わない。"
                        "同じ Wine ピンでは保存済みの全件目録を再利用する。ピンを更新した場合や旧形式の場合は、固定 Wine コミットを持つリポジトリを "

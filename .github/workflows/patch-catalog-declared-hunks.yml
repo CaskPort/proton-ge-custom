@@ -47,3 +47,4 @@ jobs:
           test "$(git -C "$d" rev-parse FETCH_HEAD)" = "$pin"
           python3 -B docs/patches/verify_declared_hunks.py --proton-repo . --wine-repo "$d" --catalog docs/patches/catalog.json --check docs/patches/declared-hunk-evidence.json
           git diff --exit-code
+          test -z "$(git status --porcelain --untracked-files=all)"
