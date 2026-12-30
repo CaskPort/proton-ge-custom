@@ -1,0 +1,57 @@
+name: Proton pp-check exact gitlink and stage fixture (no Wine build)
+on:
+  push:
+    branches: [dot/diag-pp-check-pin-admission-20261230]
+    paths: [.github/workflows/pp-check-pin-fixture.yml]
+permissions:
+  contents: read
+concurrency:
+  group: pp-check-pin-fixture
+  cancel-in-progress: false
+jobs:
+  fixture:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+          submodules: false
+      - name: Validate exact draft and add-only scope
+        shell: bash
+        run: |
+          set -euo pipefail
+          parent=6dd5ca461dd64cd130d86c9958dbdafacb0d8d50
+          [[ "$GITHUB_REPOSITORY" == CaskPort/proton-ge-custom &&
+             "$GITHUB_EVENT_NAME" == push && "$RUNNER_ENVIRONMENT" == github-hosted &&
+             "$GITHUB_REF_NAME" == dot/diag-pp-check-pin-admission-20261230 &&
+             "$(git rev-parse HEAD)" == "$GITHUB_SHA" &&
+             "$(git show -s --format=%P HEAD)" == "$parent" &&
+             "$(git rev-parse "$parent^{tree}")" == a4d2ad099a2650aa00997348ae6087a998ad27b3 ]]
+          [[ "$(git diff --name-status --no-renames "$parent" HEAD)" == $'A\t.github/workflows/pp-check-pin-fixture.yml' ]]
+          [[ "$(git rev-parse HEAD:scripts/pp-check.sh)" == df7315de257630e5db42898964c12e951f0104ab &&
+             "$(git rev-parse HEAD:tests/test_pp_check_admission.py)" == 5563c03a52807875b6cbe920c5095bf59bc3daeb &&
+             "$(git rev-parse HEAD:tests/test_pp_check_pin.py)" == 5147748e3dec69683cc6e6dc80dc735d041cb9cf &&
+             "$(git rev-parse HEAD:scripts/README.md)" == 9e3b6e085de84f115c64f5fbf4b944cff0a6fcd4 ]]
+      - name: Execute exact local shell-stage witnesses only
+        shell: bash
+        run: |
+          set -euo pipefail
+          unset GH_TOKEN GITHUB_TOKEN
+          export GIT_ALLOW_PROTOCOL=file GIT_CONFIG_NOSYSTEM=1 PYTHONDONTWRITEBYTECODE=1
+          mkdir -m 700 "$RUNNER_TEMP/pp-check-stage"
+          bash -n scripts/pp-check.sh
+          python3 -B tests/test_pp_check_admission.py -v 2>&1 | tee "$RUNNER_TEMP/pp-check-stage/test.log"
+          grep -E '^Ran 9 tests in ' "$RUNNER_TEMP/pp-check-stage/test.log"
+          grep -Fx OK "$RUNNER_TEMP/pp-check-stage/test.log"
+          python3 -B tests/test_pp_check_pin.py -v 2>&1 | tee "$RUNNER_TEMP/pp-check-stage/pin.log"
+          grep -E '^Ran 9 tests in ' "$RUNNER_TEMP/pp-check-stage/pin.log"
+          grep -Fx OK "$RUNNER_TEMP/pp-check-stage/pin.log"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: pp-check-pin-fixture-${{ github.run_id }}
+          path: ${{ runner.temp }}/pp-check-stage/
+          retention-days: 7
+          if-no-files-found: error
