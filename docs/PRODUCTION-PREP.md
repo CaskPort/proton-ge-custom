@@ -44,7 +44,7 @@ records reset/clean in the root and reaches a sentinel; the corrected code
 stops before either. Other controls include ordinary nested paths, wrong
 SHA, symlink, wrong root, pinned submodule, tracked WineOpenXR subtree versus
 foreign nested repo, copy, Staging, revert, and generator results; policy
-functions remain byte-identical. Local 13 tests passed. This does not prove
+functions remain byte-identical. Local 15 tests passed. The legacy shadow controls also replay a complete tar stream followed by an archive failure, reject allocation and pin drift, and verify cleanup. Ordinary `python3 -B -m unittest discover -s tests` resolves the same immutable baseline from Git (a shallow checkout without the baseline fails closed). This does not prove
 that the full real production preparation/build or runtime is successful.
 The full correct candidate and same-artifact CI remain necessary before any
 integration.
