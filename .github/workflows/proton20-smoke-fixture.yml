@@ -1,0 +1,94 @@
+name: Proton 20 sealed archive revised reusable smoke (no Make)
+on:
+  push:
+    branches: [dot/diag-proton20-smoke-fixture]
+    paths: [.github/workflows/proton20-smoke-fixture.yml]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: proton20-smoke-fixture
+  cancel-in-progress: false
+jobs:
+  seal:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+          submodules: false
+      - name: Verify direct diagnostic-only commit and exact reusable job
+        shell: bash
+        run: |
+          set -euo pipefail
+          parent=036502e8e1ee4a36f3d383b4716b2d5b1471b168
+          [[ "$GITHUB_REPOSITORY" == CaskPort/proton-ge-custom &&
+             "$GITHUB_REPOSITORY_ID" == 1389971584 && "$GITHUB_EVENT_NAME" == push &&
+             "$GITHUB_REF_NAME" == dot/diag-proton20-smoke-fixture &&
+             "$RUNNER_ENVIRONMENT" == github-hosted && "$GITHUB_RUN_ATTEMPT" == 1 &&
+             "$(git rev-parse HEAD)" == "$GITHUB_SHA" &&
+             "$(git show -s --format=%P HEAD)" == "$parent" &&
+             "$(git rev-parse "$parent^{tree}")" == 56be5c1d798259bb06674614591e3d9cb419f386 &&
+             "$(git rev-parse HEAD:.github/workflows/_job_smoke.yml)" == 5d2c5b30653ff032b07d4c9bafc0d2e36976bee4 &&
+             "$(git rev-parse HEAD:scripts/ci/proton18-redist-verify.py)" == 9951b19303f460a7da6aa97838640cf2be0b16ef &&
+             "$(git rev-parse HEAD:scripts/ci/proton20-smoke-transport.py)" == 753f3bfaf6d2df7dfca836362040d16df16b91db ]]
+          git diff --name-status --no-renames "$parent" HEAD | cmp - <(printf 'M\t%s\nA\t%s\nA\t%s\n' .github/workflows/_job_smoke.yml .github/workflows/proton20-smoke-fixture.yml scripts/tests/test_proton20_smoke_fixture.py)
+          python3 -B scripts/tests/test_proton20_smoke_fixture.py
+      - name: Download exact completed producer and preserve original red receipt
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          printf '{"stage":"SOURCE_METADATA_STARTED"}\n' > "$RUNNER_TEMP/proton20-smoke-status.json"
+          d="$RUNNER_TEMP/proton20-smoke-download"
+          mkdir -m700 "$d"
+          repo=repos/CaskPort/proton-ge-custom
+          run=52010056726
+          gh api "$repo/actions/runs/$run" > "$d/run.json"
+          gh api "$repo/actions/runs/$run/attempts/1/jobs?per_page=100" > "$d/jobs.json"
+          for pair in archive:17938306599 checksum:17937619820 smoke:17938061932 build_receipt:17937729292; do
+            key="${pair%%:*}"; id="${pair##*:}"
+            gh api "$repo/actions/artifacts/$id" > "$d/$key.json"
+          done
+          python3 -B - "$d" <<'PY'
+          import importlib.util,json,pathlib,sys
+          spec=importlib.util.spec_from_file_location("diag","scripts/ci/proton20-smoke-transport.py")
+          m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
+          d=pathlib.Path(sys.argv[1])
+          m.validate_metadata(json.loads((d/"run.json").read_text()),json.loads((d/"jobs.json").read_text()),
+                              {key:json.loads((d/(key+".json")).read_text()) for key in m.ARTIFACTS})
+          PY
+          printf '{"stage":"ARTIFACT_METADATA_VERIFIED"}\n' > "$RUNNER_TEMP/proton20-smoke-status.json"
+          for pair in archive:17938306599 checksum:17937619820 smoke:17938061932 build_receipt:17937729292; do
+            key="${pair%%:*}"; id="${pair##*:}"
+            timeout --kill-after=15s 420s gh api "$repo/actions/artifacts/$id/zip" > "$d/$key.zip"
+          done
+          printf '{"stage":"ARCHIVE_BYTES_DOWNLOADED"}\n' > "$RUNNER_TEMP/proton20-smoke-status.json"
+          python3 -B scripts/ci/proton20-smoke-transport.py verify "$d" "$RUNNER_TEMP/proton20-smoke-verified"
+          printf '{"stage":"ARCHIVE_SEALED"}\n' > "$RUNNER_TEMP/proton20-smoke-status.json"
+      - name: Re-upload the identical sealed archive for ordinary reusable smoke
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: devel-base-20261209-25-gee00158e-dot-fix-proton18-clean-external-build.tar.gz
+          path: ${{ runner.temp }}/proton20-smoke-verified/devel-base-20261209-25-gee00158e-dot-fix-proton18-clean-external-build.tar.gz
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+      - name: Upload original source seal receipt
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: proton20-smoke-fixture-seal-${{ github.run_id }}
+          if-no-files-found: warn
+          retention-days: 7
+          path: |
+            ${{ runner.temp }}/proton20-smoke-status.json
+            ${{ runner.temp }}/proton20-smoke-verified/manifest-receipt.json
+  smoke:
+    needs: seal
+    uses: ./.github/workflows/_job_smoke.yml
+    with:
+      name: devel-base-20261209-25-gee00158e-dot-fix-proton18-clean-external-build
