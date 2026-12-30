@@ -8,6 +8,24 @@ require_stage() {
     "$@" || { echo "FAILED stage=$stage" >&2; exit 1; }
 }
 
+# Canonical --check cannot silently admit an intentionally shortened or
+# substituted DS5 patch series. Diagnostic overrides require explicit mode.
+admit_check_scope() {
+    DIAGNOSTIC_MODE=0
+    [[ "$1" == --check ]] || return 1
+    if [[ "$#" == 2 && "$2" == --diagnostic-overrides ]]; then
+        [[ -n "${DS5_MAX:-}" || -n "${DS5_OVR:-}" ]] || return 1
+        DIAGNOSTIC_MODE=1
+    elif [[ "$#" != 1 ]]; then
+        return 1
+    fi
+    if [[ -n "${DS5_MAX:-}" || -n "${DS5_OVR:-}" ]]; then
+        [[ "$DIAGNOSTIC_MODE" == 1 ]] || return 1
+        [[ -z "${DS5_MAX:-}" || "$DS5_MAX" =~ ^[0-9]{1,5}$ ]] || return 1
+        [[ -z "${DS5_OVR:-}" || -d "$DS5_OVR" ]] || return 1
+    fi
+}
+
 # Admit only the Wine commit recorded by the Proton source being checked.
 read_wine_pin() {
     local entry mode type pin name extra actual
@@ -138,6 +156,7 @@ apply_all_in_dir() {
 }
 
 CHECK_MODE=0
+DIAGNOSTIC_MODE=0
 SHADOW=""
 PASS_COUNT=0
 FAIL_COUNT=0
@@ -149,6 +168,7 @@ FAIL_COUNT=0
 # Known residuals are reported as FAILED, never repaired here.
 if [ "${1:-}" = "--check" ]; then
     CHECK_MODE=1
+    require_stage check-scope admit_check_scope "$@"
     REPO_ROOT="$PWD"
     require_stage wine-source-pin read_wine_pin
 
@@ -910,6 +930,10 @@ fi
         if [ "$FAIL_COUNT" -gt 0 ]; then
             echo "check FAILED: $FAIL_COUNT failed, $PASS_COUNT passed" >&2
             exit 1
+        fi
+        if [ "${DIAGNOSTIC_MODE:-0}" = "1" ]; then
+            echo "diagnostic scope completed; full gate NOT VERIFIED"
+            exit 2
         fi
         echo "check passed"
     fi
