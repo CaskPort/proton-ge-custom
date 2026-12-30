@@ -1,0 +1,36 @@
+<!-- generate_catalog.py: generated -->
+# 0001-ntdll-Read-QueryPerformanceCounter-from-the-TSC-in-us.patch
+
+[ディレクトリの説明](README.md) · [パッチ台帳](../README.md)
+
+## 出典と意図
+
+- ファイル: [`patches/proton/0001-ntdll-Read-QueryPerformanceCounter-from-the-TSC-in-us.patch`](../../../patches/proton/0001-ntdll-Read-QueryPerformanceCounter-from-the-TSC-in-us.patch) ([基準版](https://github.com/CaskPort/proton-ge-custom/blob/f24129607a5f66f0959338e462f73cda15a32984/patches/proton/0001-ntdll-Read-QueryPerformanceCounter-from-the-TSC-in-us.patch))
+- カテゴリ（所属）: `patches/proton`
+- タグ（所属・変更パスから分類）: 未分類
+- 原文の表題: `[PATCH] ntdll: Read QueryPerformanceCounter from the TSC in user mode.`
+- ヘッダー記載のコミット ID: `6416d5f57dcfbf333051483c2b1939c93b12382f`
+- ヘッダー記載の日付: `2026-09-11T00:13:32+02:00`
+- Git blob: `8db6a3545e375aa64e98e598c60dffa442832184`
+
+**パッチの意図（表題の記述）:** `ntdll: Read QueryPerformanceCounter from the TSC in user mode.`
+
+## 適用経路
+
+**標準経路での指定を確認できず**（設定の静的確認）。
+- 固定 Wine コミットの patches/ 配下に同一 blob はない。別の版や上流で同等の変更が入っているかは未確認。
+
+### Wine 移植元の記載（直接適用とは独立）
+- [`patches/ge-proton-ntdll-Read-QueryPerformanceCounter-from-the-TSC-in-us/definition`](https://github.com/CaskPort/wine/blob/970db1881e1d5924d58f68cccac453587b149c75/patches/ge-proton-ntdll-Read-QueryPerformanceCounter-from-the-TSC-in-us/definition#L2)（元ファイルを明記、blob `c9caa291de9aa467252dfe29935f17b758fb5693`、[series.conf:100](https://github.com/CaskPort/wine/blob/970db1881e1d5924d58f68cccac453587b149c75/patches/series.conf#L100) で指定）。
+  - 系列内の移植先: [`patches/ge-proton-ntdll-Read-QueryPerformanceCounter-from-the-TSC-in-us/0001-ntdll-Read-QueryPerformanceCounter-from-the-TSC-in-us.patch`](https://github.com/CaskPort/wine/blob/970db1881e1d5924d58f68cccac453587b149c75/patches/ge-proton-ntdll-Read-QueryPerformanceCounter-from-the-TSC-in-us/0001-ntdll-Read-QueryPerformanceCounter-from-the-TSC-in-us.patch)、blob `300995543f23ff0e27095faf7220ba9cbcfbd88e`。
+  - 順序付き変更パス・追加削除行の静的照合: 一致（hunk 2→2、変更行 347→347）。
+  - 機能同等性、適用、ビルド、実行結果は未検証。
+
+## 差分の範囲
+
+- 対象ファイル: 1 件。テキストの変更ブロック（hunk）: 2 件。
+  - `dlls/ntdll/time.c`
+
+## 検証範囲
+
+このページでは追跡ファイル・差分構造・適用指定だけを確認した。適用成功、ビルド成功、Steam・ゲームでの動作はこのページの根拠に含めない。

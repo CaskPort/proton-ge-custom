@@ -1,0 +1,38 @@
+<!-- generate_catalog.py: generated -->
+# ace-ntoskrnl-mmcopymemory-stub.patch
+
+[ディレクトリの説明](README.md) · [パッチ台帳](../README.md)
+
+## 出典と意図
+
+- ファイル: [`patches/game-patches/ace-ntoskrnl-mmcopymemory-stub.patch`](../../../patches/game-patches/ace-ntoskrnl-mmcopymemory-stub.patch) ([基準版](https://github.com/CaskPort/proton-ge-custom/blob/f24129607a5f66f0959338e462f73cda15a32984/patches/game-patches/ace-ntoskrnl-mmcopymemory-stub.patch))
+- カテゴリ（所属）: `patches/game-patches`
+- タグ（所属・変更パスから分類）: `game-compatibility`
+- 原文の表題: `[PATCH] ntoskrnl.exe: Add MmCopyMemory stub.`
+- ヘッダー記載のコミット ID: `4ef68081d57dc3f6b658f9ed9161da1c05e754f5`
+- ヘッダー記載の日付: `2026-10-15T21:25:05+02:00`
+- Git blob: `6cc0b3b33b28e1890229e6ccc5f5a7bcf5a31d2f`
+
+**パッチの意図（表題の記述）:** `ntoskrnl.exe: Add MmCopyMemory stub.`
+
+## 適用経路
+
+**標準経路での指定を確認できず**（設定の静的確認）。
+- 固定 Wine コミットの patches/ 配下に同一 blob はない。別の版や上流で同等の変更が入っているかは未確認。
+
+### Wine 移植元の記載（直接適用とは独立）
+- [`patches/ge-game-ace-ntoskrnl-mmcopymemory-stub/definition`](https://github.com/CaskPort/wine/blob/970db1881e1d5924d58f68cccac453587b149c75/patches/ge-game-ace-ntoskrnl-mmcopymemory-stub/definition#L2)（元ファイルを明記、blob `3c96ce393d9d9d626d707e0f5304a0cde608f6fb`、[series.conf:48](https://github.com/CaskPort/wine/blob/970db1881e1d5924d58f68cccac453587b149c75/patches/series.conf#L48) で指定）。
+  - 系列内の移植先: [`patches/ge-game-ace-ntoskrnl-mmcopymemory-stub/0001-ace-ntoskrnl-mmcopymemory-stub.patch`](https://github.com/CaskPort/wine/blob/970db1881e1d5924d58f68cccac453587b149c75/patches/ge-game-ace-ntoskrnl-mmcopymemory-stub/0001-ace-ntoskrnl-mmcopymemory-stub.patch)、blob `452652be05d15675c54d82061cc44a73e1ebac74`。
+  - テキスト差分の比較は未確認。
+  - 機能同等性、適用、ビルド、実行結果は未検証。
+
+## 差分の範囲
+
+- 対象ファイル: 3 件。テキストの変更ブロック（hunk）: 4 件。
+  - `dlls/ntoskrnl.exe/ntoskrnl.c`
+  - `dlls/ntoskrnl.exe/ntoskrnl.exe.spec`
+  - `include/ddk/wdm.h`
+
+## 検証範囲
+
+このページでは追跡ファイル・差分構造・適用指定だけを確認した。適用成功、ビルド成功、Steam・ゲームでの動作はこのページの根拠に含めない。

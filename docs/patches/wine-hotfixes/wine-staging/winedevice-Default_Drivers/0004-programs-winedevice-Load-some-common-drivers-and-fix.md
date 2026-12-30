@@ -1,0 +1,37 @@
+<!-- generate_catalog.py: generated -->
+# 0004-programs-winedevice-Load-some-common-drivers-and-fix.patch
+
+[ディレクトリの説明](README.md) · [パッチ台帳](../../../README.md)
+
+## 出典と意図
+
+- ファイル: [`patches/wine-hotfixes/wine-staging/winedevice-Default_Drivers/0004-programs-winedevice-Load-some-common-drivers-and-fix.patch`](../../../../../patches/wine-hotfixes/wine-staging/winedevice-Default_Drivers/0004-programs-winedevice-Load-some-common-drivers-and-fix.patch) ([基準版](https://github.com/CaskPort/proton-ge-custom/blob/f24129607a5f66f0959338e462f73cda15a32984/patches/wine-hotfixes/wine-staging/winedevice-Default_Drivers/0004-programs-winedevice-Load-some-common-drivers-and-fix.patch))
+- カテゴリ（所属）: `patches/wine-hotfixes/wine-staging/winedevice-Default_Drivers`
+- タグ（所属・変更パスから分類）: `changes-tests`, `wine-staging`
+- 原文の表題: `[PATCH] programs/winedevice: Load some common drivers and fix ldr order.`
+- ヘッダー記載のコミット ID: `2e3dfb8b8a87cadeb95143b4b67387af283b04e6`
+- ヘッダー記載の日付: `2017-06-08T23:50:03+02:00`
+- Git blob: `908ad1e9fe7b3a2944f917606fe8fa320b9f1a3a`
+
+**パッチの意図（表題の記述）:** `programs/winedevice: Load some common drivers and fix ldr order.`
+
+## 適用経路
+
+**標準経路での指定を確認できず**（設定の静的確認）。
+- 固定 Wine コミットの patches/ 配下に同一 blob はない。別の版や上流で同等の変更が入っているかは未確認。
+
+### Wine 移植元の記載（直接適用とは独立）
+- [`patches/ge-staging-winedevice-default-drivers/definition`](https://github.com/CaskPort/wine/blob/970db1881e1d5924d58f68cccac453587b149c75/patches/ge-staging-winedevice-default-drivers/definition#L2)（元ディレクトリを明記（個別ファイルの同等性を示さない）、blob `00796eb22762e3e827ff2af0732fd7c064d118b1`、[series.conf:103](https://github.com/CaskPort/wine/blob/970db1881e1d5924d58f68cccac453587b149c75/patches/series.conf#L103) で指定）。
+  - 同名の候補: [`patches/ge-staging-winedevice-default-drivers/0004-programs-winedevice-Load-some-common-drivers-and-fix.patch`](https://github.com/CaskPort/wine/blob/970db1881e1d5924d58f68cccac453587b149c75/patches/ge-staging-winedevice-default-drivers/0004-programs-winedevice-Load-some-common-drivers-and-fix.patch)、blob `ff04881a6286dd73cd660fb06459cc9b3809e230`。
+  - 順序付き変更パス・追加削除行の静的照合: 一致（hunk 7→7、変更行 76→76）。
+  - 機能同等性、適用、ビルド、実行結果は未検証。
+
+## 差分の範囲
+
+- 対象ファイル: 2 件。テキストの変更ブロック（hunk）: 7 件。
+  - `dlls/ntoskrnl.exe/tests/driver.c`
+  - `programs/winedevice/device.c`
+
+## 検証範囲
+
+このページでは追跡ファイル・差分構造・適用指定だけを確認した。適用成功、ビルド成功、Steam・ゲームでの動作はこのページの根拠に含めない。

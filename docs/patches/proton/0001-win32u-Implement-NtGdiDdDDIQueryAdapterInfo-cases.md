@@ -1,0 +1,37 @@
+<!-- generate_catalog.py: generated -->
+# 0001-win32u-Implement-NtGdiDdDDIQueryAdapterInfo-cases.patch
+
+[ディレクトリの説明](README.md) · [パッチ台帳](../README.md)
+
+## 出典と意図
+
+- ファイル: [`patches/proton/0001-win32u-Implement-NtGdiDdDDIQueryAdapterInfo-cases.patch`](../../../patches/proton/0001-win32u-Implement-NtGdiDdDDIQueryAdapterInfo-cases.patch) ([基準版](https://github.com/CaskPort/proton-ge-custom/blob/f24129607a5f66f0959338e462f73cda15a32984/patches/proton/0001-win32u-Implement-NtGdiDdDDIQueryAdapterInfo-cases.patch))
+- カテゴリ（所属）: `patches/proton`
+- タグ（所属・変更パスから分類）: 未分類
+- 原文の表題: `[PATCH] win32u: Implement NtGdiDdDDIQueryAdapterInfo cases`
+- ヘッダー記載のコミット ID: `ca31adff8e084293d9a7b0a1cd81f6916ff59c4e`
+- ヘッダー記載の日付: `2026-08-13T14:38:55+01:00`
+- Git blob: `854e9fb499cd7f218ba6c7eefdd58058a4629372`
+
+**パッチの意図（表題の記述）:** `win32u: Implement NtGdiDdDDIQueryAdapterInfo cases`
+
+## 適用経路
+
+**標準経路での指定を確認できず**（設定の静的確認）。
+- 固定 Wine コミットの patches/ 配下に同一 blob はない。別の版や上流で同等の変更が入っているかは未確認。
+
+### Wine 移植元の記載（直接適用とは独立）
+- [`patches/ge-proton-win32u-Implement-NtGdiDdDDIQueryAdapterInfo-cases/definition`](https://github.com/CaskPort/wine/blob/970db1881e1d5924d58f68cccac453587b149c75/patches/ge-proton-win32u-Implement-NtGdiDdDDIQueryAdapterInfo-cases/definition#L2)（元ファイルを明記、blob `63e00e51230a74ecc8d877ef72aca367e3e8710b`、[series.conf:93](https://github.com/CaskPort/wine/blob/970db1881e1d5924d58f68cccac453587b149c75/patches/series.conf#L93) で指定）。
+  - 系列内の移植先: [`patches/ge-proton-win32u-Implement-NtGdiDdDDIQueryAdapterInfo-cases/0001-win32u-Implement-NtGdiDdDDIQueryAdapterInfo-cases.patch`](https://github.com/CaskPort/wine/blob/970db1881e1d5924d58f68cccac453587b149c75/patches/ge-proton-win32u-Implement-NtGdiDdDDIQueryAdapterInfo-cases/0001-win32u-Implement-NtGdiDdDDIQueryAdapterInfo-cases.patch)、blob `1c48b89667238bb4157d3f5609e5ce0eb02f5e3c`。
+  - 順序付き変更パス・追加削除行の静的照合: 不一致（hunk 4→4、変更行 144→147）。
+  - 機能同等性、適用、ビルド、実行結果は未検証。
+
+## 差分の範囲
+
+- 対象ファイル: 2 件。テキストの変更ブロック（hunk）: 4 件。
+  - `dlls/win32u/d3dkmt.c`
+  - `include/ddk/d3dkmthk.h`
+
+## 検証範囲
+
+このページでは追跡ファイル・差分構造・適用指定だけを確認した。適用成功、ビルド成功、Steam・ゲームでの動作はこのページの根拠に含めない。

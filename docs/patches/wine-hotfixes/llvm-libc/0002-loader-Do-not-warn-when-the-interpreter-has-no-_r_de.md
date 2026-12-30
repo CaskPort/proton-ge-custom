@@ -1,0 +1,36 @@
+<!-- generate_catalog.py: generated -->
+# 0002-loader-Do-not-warn-when-the-interpreter-has-no-_r_de.patch
+
+[ディレクトリの説明](README.md) · [パッチ台帳](../../README.md)
+
+## 出典と意図
+
+- ファイル: [`patches/wine-hotfixes/llvm-libc/0002-loader-Do-not-warn-when-the-interpreter-has-no-_r_de.patch`](../../../../patches/wine-hotfixes/llvm-libc/0002-loader-Do-not-warn-when-the-interpreter-has-no-_r_de.patch) ([基準版](https://github.com/CaskPort/proton-ge-custom/blob/f24129607a5f66f0959338e462f73cda15a32984/patches/wine-hotfixes/llvm-libc/0002-loader-Do-not-warn-when-the-interpreter-has-no-_r_de.patch))
+- カテゴリ（所属）: `patches/wine-hotfixes/llvm-libc`
+- タグ（所属・変更パスから分類）: `llvm-libc`
+- 原文の表題: `[PATCH 2/2] loader: Do not warn when the interpreter has no _r_debug.`
+- ヘッダー記載のコミット ID: `7e2f430b58ae8ad43482a96d1accaff91abbef2f`
+- ヘッダー記載の日付: `2026-10-14T14:45:14+01:00`
+- Git blob: `4d4a59def980cb3259d6acfe1e8ec71683898b47`
+
+**パッチの意図（表題の記述）:** `loader: Do not warn when the interpreter has no _r_debug.`
+
+## 適用経路
+
+**標準経路での指定を確認できず**（設定の静的確認）。
+- 固定 Wine コミットの patches/ 配下に同一 blob はない。別の版や上流で同等の変更が入っているかは未確認。
+
+### Wine 移植元の記載（直接適用とは独立）
+- [`patches/ge-llvm-libc-0002-loader-Do-not-warn-when-the-interpreter-has-no-_r_de/definition`](https://github.com/CaskPort/wine/blob/970db1881e1d5924d58f68cccac453587b149c75/patches/ge-llvm-libc-0002-loader-Do-not-warn-when-the-interpreter-has-no-_r_de/definition#L2)（元ファイルを明記、blob `a77ee686e59879a102c0ba7dcd1632efff94e7e5`、[series.conf:84](https://github.com/CaskPort/wine/blob/970db1881e1d5924d58f68cccac453587b149c75/patches/series.conf#L84) で指定）。
+  - 系列内の移植先: [`patches/ge-llvm-libc-0002-loader-Do-not-warn-when-the-interpreter-has-no-_r_de/0002-loader-Do-not-warn-when-the-interpreter-has-no-_r_de.patch`](https://github.com/CaskPort/wine/blob/970db1881e1d5924d58f68cccac453587b149c75/patches/ge-llvm-libc-0002-loader-Do-not-warn-when-the-interpreter-has-no-_r_de/0002-loader-Do-not-warn-when-the-interpreter-has-no-_r_de.patch)、blob `2a1357d5be1e5249c5179115c8acce19dc4d1119`。
+  - 順序付き変更パス・追加削除行の静的照合: 一致（hunk 1→1、変更行 1→1）。
+  - 機能同等性、適用、ビルド、実行結果は未検証。
+
+## 差分の範囲
+
+- 対象ファイル: 1 件。テキストの変更ブロック（hunk）: 1 件。
+  - `loader/preloader.c`
+
+## 検証範囲
+
+このページでは追跡ファイル・差分構造・適用指定だけを確認した。適用成功、ビルド成功、Steam・ゲームでの動作はこのページの根拠に含めない。
