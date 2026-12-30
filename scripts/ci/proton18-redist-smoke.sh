@@ -9,46 +9,57 @@ runtime="$product/files"
 overall=0
 default_failed=0
 cleanup() {
-    local phase="$1" kill_status wait_status pre post pre_rc post_rc
-    local pre_live pre_unknown pre_opaque post_live post_unknown post_opaque
+    local phase="$1" wait_status pre post pre_rc post_rc
+    local pre_live=INVALID pre_unknown=INVALID pre_opaque=INVALID
+    local post_live=INVALID post_unknown=INVALID post_opaque=INVALID
+    local kill_status recovery_wait recovery_post recovery_rc
     local pattern='^PREFIX_PROC_QUIESCENCE live=([0-9]+) unknown=([0-9]+) preexisting_opaque=([0-9]+)$'
-    # Exit 1 from wineserver -k can mean no lock owner, or a failure to
-    # signal one. Do not interpret it as success by itself. Observe the
-    # exact test-owned runtime/prefix before and after the cleanup.
+    # The runtime's normal idle server timeout is 3 seconds. Waiting for
+    # its own lock retirement (bounded here) avoids racing a signal against
+    # an already-exiting server. -w alone is not proof: inspect the owned
+    # prefix/runtime both before and after, requiring zero live/unknown.
+    local -a server=(env -i PATH=/usr/bin:/bin HOME="$lane/home" WINEPREFIX="$prefix"
+       LD_LIBRARY_PATH="$runtime/lib/x86_64-linux-gnu:$runtime/lib/i386-linux-gnu" WINEDEBUG=-all)
     set +e
     pre=$(timeout --kill-after=3s 20s python3 "$check" --check-quiescence "$prefix" "$runtime" "$lane/$phase-proc-before.json")
     pre_rc=$?
-    env -i PATH=/usr/bin:/bin HOME="$lane/home" WINEPREFIX="$prefix" \
-       LD_LIBRARY_PATH="$runtime/lib/x86_64-linux-gnu:$runtime/lib/i386-linux-gnu" WINEDEBUG=-all \
-       timeout --kill-after=3s 10s "$runtime/bin/wineserver" -k >/dev/null 2>&1
-    kill_status=$?
-    env -i PATH=/usr/bin:/bin HOME="$lane/home" WINEPREFIX="$prefix" \
-       LD_LIBRARY_PATH="$runtime/lib/x86_64-linux-gnu:$runtime/lib/i386-linux-gnu" WINEDEBUG=-all \
-       timeout --kill-after=3s 10s "$runtime/bin/wineserver" -w >/dev/null 2>&1
+    "${server[@]}" timeout --kill-after=3s 20s "$runtime/bin/wineserver" -w >/dev/null 2>&1
     wait_status=$?
     post=$(timeout --kill-after=3s 20s python3 "$check" --check-quiescence "$prefix" "$runtime" "$lane/$phase-proc-before.json")
     post_rc=$?
     set -e
     if [[ "$pre" =~ $pattern ]]; then
         pre_live=${BASH_REMATCH[1]}; pre_unknown=${BASH_REMATCH[2]}; pre_opaque=${BASH_REMATCH[3]}
-        printf 'PREFIX_PROC_PRE_KILL phase=%s rc=%s live=%s unknown=%s preexisting_opaque=%s\n' "$phase" "$pre_rc" "$pre_live" "$pre_unknown" "$pre_opaque" >> "$lane/receipt.txt"
+        printf 'PREFIX_PROC_PRE_WAIT phase=%s rc=%s live=%s unknown=%s preexisting_opaque=%s\n' "$phase" "$pre_rc" "$pre_live" "$pre_unknown" "$pre_opaque" >> "$lane/receipt.txt"
     else
-        printf 'PREFIX_PROC_PRE_KILL_INVALID phase=%s rc=%s\n' "$phase" "$pre_rc" >> "$lane/receipt.txt"; return 1
+        printf 'PREFIX_PROC_PRE_WAIT_INVALID phase=%s rc=%s\n' "$phase" "$pre_rc" >> "$lane/receipt.txt"
     fi
-    printf 'PREFIX_SERVER_CLEANUP phase=%s kill=%s wait=%s\n' "$phase" "$kill_status" "$wait_status" >> "$lane/receipt.txt"
+    printf 'PREFIX_SERVER_CLEANUP phase=%s mode=natural wait=%s kill=not_needed\n' "$phase" "$wait_status" >> "$lane/receipt.txt"
     if [[ "$post" =~ $pattern ]]; then
         post_live=${BASH_REMATCH[1]}; post_unknown=${BASH_REMATCH[2]}; post_opaque=${BASH_REMATCH[3]}
         printf 'PREFIX_PROC_POST_WAIT phase=%s rc=%s live=%s unknown=%s preexisting_opaque=%s\n' "$phase" "$post_rc" "$post_live" "$post_unknown" "$post_opaque" >> "$lane/receipt.txt"
     else
-        printf 'PREFIX_PROC_POST_WAIT_INVALID phase=%s rc=%s\n' "$phase" "$post_rc" >> "$lane/receipt.txt"; return 1
+        printf 'PREFIX_PROC_POST_WAIT_INVALID phase=%s rc=%s\n' "$phase" "$post_rc" >> "$lane/receipt.txt"
     fi
-    [[ "$pre_unknown" == 0 && "$wait_status" == 0 && "$post_rc" == 0 && "$post_live" == 0 && "$post_unknown" == 0 ]] || return 1
-    if [[ "$pre_live" == 0 ]]; then [[ "$pre_rc" == 0 ]] || return 1
-    else [[ "$pre_rc" == 1 ]] || return 1; fi
-    # A nonzero kill is allowed only if the separate pre-check already
-    # established quiescence. A failed signal with a prior live/unknown
-    # process, timeout, or any nonzero wait remains a real red.
-    [[ "$kill_status" == 0 || ( "$kill_status" == 1 && "$pre_rc" == 0 && "$pre_live" == 0 ) ]]
+    if [[ "$pre_unknown" == 0 && "$wait_status" == 0 && "$post_rc" == 0 && "$post_live" == 0 && "$post_unknown" == 0 &&
+          ( ( "$pre_live" == 0 && "$pre_rc" == 0 ) || ( "$pre_live" != 0 && "$pre_live" != INVALID && "$pre_rc" == 1 ) ) ]]; then
+        return 0
+    fi
+    # Forced termination is recovery only on this isolated test prefix and
+    # never converts a failed natural-wait observation to a green lane.
+    set +e
+    "${server[@]}" timeout --kill-after=3s 10s "$runtime/bin/wineserver" -k >/dev/null 2>&1
+    kill_status=$?
+    "${server[@]}" timeout --kill-after=3s 10s "$runtime/bin/wineserver" -w >/dev/null 2>&1
+    recovery_wait=$?
+    recovery_post=$(timeout --kill-after=3s 20s python3 "$check" --check-quiescence "$prefix" "$runtime" "$lane/$phase-proc-before.json")
+    recovery_rc=$?
+    set -e
+    printf 'FORCED_RECOVERY_FAIL phase=%s kill=%s wait=%s rc=%s\n' "$phase" "$kill_status" "$recovery_wait" "$recovery_rc" >> "$lane/receipt.txt"
+    if [[ "$recovery_post" =~ $pattern ]]; then
+        printf 'FORCED_RECOVERY_OBSERVATION phase=%s live=%s unknown=%s preexisting_opaque=%s\n' "$phase" "${BASH_REMATCH[1]}" "${BASH_REMATCH[2]}" "${BASH_REMATCH[3]}" >> "$lane/receipt.txt"
+    fi
+    return 1
 }
 run_probe() {
     local phase="$1" verb="$2" filename="$3" mark="$4" rc

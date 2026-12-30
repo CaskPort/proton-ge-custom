@@ -161,15 +161,14 @@ def cleanup_receipt(lines,phase,exit_line,file_line):
         rows=[(i,m) for i,line in enumerate(lines) if (m:=re.fullmatch(pattern,line))]
         v.require(len(rows)==1,"missing/duplicate "+label+" "+phase)
         return rows[0]
-    pi,pre=one(r"PREFIX_PROC_PRE_KILL phase="+phase_pattern+r" rc=([01]) live=([0-9]+) unknown=([0-9]+) preexisting_opaque=([0-9]+)","pre-kill observation")
-    ki,kill=one(r"PREFIX_SERVER_CLEANUP phase="+phase_pattern+r" kill=([01]) wait=0","cleanup return")
+    pi,pre=one(r"PREFIX_PROC_PRE_WAIT phase="+phase_pattern+r" rc=([01]) live=([0-9]+) unknown=([0-9]+) preexisting_opaque=([0-9]+)","pre-wait observation")
+    ki,wait=one(r"PREFIX_SERVER_CLEANUP phase="+phase_pattern+r" mode=natural wait=0 kill=not_needed","natural wait return")
     wi,post=one(r"PREFIX_PROC_POST_WAIT phase="+phase_pattern+r" rc=0 live=0 unknown=0 preexisting_opaque=([0-9]+)","post-wait observation")
     rc,live,unknown,_=map(int,pre.groups())
-    v.require(unknown==0 and rc==int(live!=0),"uncertain pre-kill observation "+phase)
-    v.require(kill[1]=="0" or (rc==0 and live==0),"kill failed after live process "+phase)
+    v.require(unknown==0 and rc==int(live!=0),"uncertain pre-wait observation "+phase)
     v.require(lines.index(exit_line)<pi<ki<wi<lines.index(file_line),"out-of-order cleanup "+phase)
-    return {"kill":int(kill[1]),"wait":0,"pre_live":live,"pre_unknown":unknown,
-            "post_live":0,"post_unknown":0,"classification":"SIGNALED" if kill[1]=="0" else "ALREADY_QUIESCENT"}
+    return {"kill":"not_needed","wait":0,"pre_live":live,"pre_unknown":unknown,
+            "post_live":0,"post_unknown":0,"classification":"NATURALLY_QUIESCENT" if live else "ALREADY_QUIESCENT"}
 
 def classify(work,token,product):
     work=work.resolve(strict=True)
@@ -206,7 +205,7 @@ def classify(work,token,product):
                 actual=any(line.replace(b"\r",b"").rstrip(b"\n")==expected for line in f)
             v.require(actual==(stdout[index]=="present"),"stdout witness differs from route receipt")
             routes.append({"lane":lane,"phase":phase,"bits":int(bits),"stdout":stdout[index],"file":"exact","cleanup":cleanup})
-        for prefix_marker in ("PREFIX_PROC_PRE_KILL","PREFIX_SERVER_CLEANUP","PREFIX_PROC_POST_WAIT"):
+        for prefix_marker in ("PREFIX_PROC_PRE_WAIT","PREFIX_SERVER_CLEANUP","PREFIX_PROC_POST_WAIT"):
             v.require(sum(x.startswith(prefix_marker) for x in lines)==len(phases),"cleanup phase count "+prefix_marker)
         v.require(all(lines.count(x)==1 for x in ("PREFIX_REGISTRY system.reg file","PREFIX_REGISTRY user.reg file",f"PROTON_PE{bits}_FRESH_PREFIX PASS",
             "PREFIX_ASSET_COPY_MATCH_NOT_GRAPHICS_RUNTIME")),"fresh prefix incomplete")

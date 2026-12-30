@@ -16,7 +16,7 @@ jobs:
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
-          fetch-depth: 3
+          fetch-depth: 4
           persist-credentials: false
           submodules: false
       - name: Scope exact #22 direct parent, trusted observer and measured producer pin guard
@@ -25,13 +25,16 @@ jobs:
           set -euo pipefail
           printf '{"stage":"SCOPE_STARTED"}\n' > "$RUNNER_TEMP/proton22-stage.json"
           parent=d448a0ffc404d3fa6ccac3dbf7d2341a0b5bdc05
-          previous=9366241808b489771801f6ac498ee9efe036fce3
+          previous=6a253ee706b0a08b7ff721c3f376ba84af167e4a
+          first=9366241808b489771801f6ac498ee9efe036fce3
           [[ "$GITHUB_REPOSITORY" == CaskPort/proton-ge-custom && "$GITHUB_REPOSITORY_ID" == 1389971584 &&
              "$GITHUB_EVENT_NAME" == push && "$GITHUB_REF_NAME" == dot/diag-proton22-standard-runtime-replay &&
              "$RUNNER_ENVIRONMENT" == github-hosted && "$GITHUB_RUN_ATTEMPT" == 1 &&
              "$(git rev-parse HEAD)" == "$GITHUB_SHA" && "$(git show -s --format=%P HEAD)" == "$previous" &&
-             "$(git show -s --format=%P "$previous")" == "$parent" &&
-             "$(git rev-parse "$previous^{tree}")" == 5ab91c66914f3e5f75404cfaa83765ae952c4f63 &&
+             "$(git show -s --format=%P "$previous")" == "$first" &&
+             "$(git show -s --format=%P "$first")" == "$parent" &&
+             "$(git rev-parse "$previous^{tree}")" == 9e4215f478b7111d5871d8caf15269630fd0ceeb &&
+             "$(git rev-parse "$first^{tree}")" == 5ab91c66914f3e5f75404cfaa83765ae952c4f63 &&
              "$(git rev-parse "$parent^{tree}")" == 0c0ece7a0db10622a3f57fe9c68807ec15a88d22 &&
              "$(git rev-parse HEAD:wine)" == 70b71981bd278d4c381f8ac3d8164d90e22bc3cb &&
              "$(git rev-parse HEAD:proton)" == c03c7609e98db2f1c3af43f9e8a81f9d3e509a49 &&
@@ -39,23 +42,23 @@ jobs:
              "$(git rev-parse HEAD:.github/workflows/_job_build.yml)" == 81f23b996785e6a1a17a80006857230fbecf7599 &&
              "$(git rev-parse HEAD:scripts/ci/proton-smoke/socket-result.py)" == 7bb3369391d5f8a37615126ee628bf726bcf353d ]]
           git diff --name-status --no-renames "$parent" HEAD | cmp - <(printf 'A\t%s\n' .github/workflows/proton22-standard-runtime-replay.yml docs/verification/proton22-standard-runtime-replay.md scripts/ci/proton18-preprefix-archive.py scripts/ci/proton18-redist-assets.py scripts/ci/proton18-redist-failure-excerpt.py scripts/ci/proton18-redist-pe.c scripts/ci/proton18-redist-smoke.sh scripts/ci/proton18-redist-stage-proof.py scripts/ci/proton18-redist-verify.py scripts/ci/proton18-replay-unpack.py scripts/ci/proton22-replay-build-excerpt.py scripts/ci/proton22-standard-replay-pins.json scripts/ci/proton22-standard-replay-seal.py scripts/tests/test_proton18_redist_assets.py scripts/tests/test_proton18_redist_failure_excerpt.py scripts/tests/test_proton18_redist_stage_proof.py scripts/tests/test_proton18_redist_verify.py scripts/tests/test_proton22_standard_replay_seal.py)
-          git diff --name-status --no-renames "$previous" HEAD | cmp - <(printf 'M\t%s\n' .github/workflows/proton22-standard-runtime-replay.yml docs/verification/proton22-standard-runtime-replay.md scripts/ci/proton18-redist-smoke.sh scripts/ci/proton22-standard-replay-pins.json scripts/ci/proton22-standard-replay-seal.py scripts/tests/test_proton18_redist_failure_excerpt.py scripts/tests/test_proton22_standard_replay_seal.py)
-          [[ "$(git rev-parse HEAD:docs/verification/proton22-standard-runtime-replay.md)" == f3d9964a553c4724274c53614fb1489653e1bd3b ]]
+          git diff --name-status --no-renames "$previous" HEAD | cmp - <(printf 'M\t%s\n' .github/workflows/proton22-standard-runtime-replay.yml docs/verification/proton22-standard-runtime-replay.md scripts/ci/proton18-redist-smoke.sh scripts/ci/proton22-standard-replay-seal.py scripts/tests/test_proton18_redist_failure_excerpt.py scripts/tests/test_proton22_standard_replay_seal.py)
+          [[ "$(git rev-parse HEAD:docs/verification/proton22-standard-runtime-replay.md)" == b4ca0698c72251914df5da1889b6531631c75e93 ]]
           [[ "$(git rev-parse HEAD:scripts/ci/proton18-preprefix-archive.py)" == 342c2960d1fb945ddbc6c3e4033eb414d890d12c ]]
           [[ "$(git rev-parse HEAD:scripts/ci/proton18-redist-assets.py)" == 6c0db2e584b047a920f586e17ac02a17e961cb24 ]]
           [[ "$(git rev-parse HEAD:scripts/ci/proton18-redist-failure-excerpt.py)" == 61748dbdd3d94805d9b604a5e379e80cb50d97a8 ]]
           [[ "$(git rev-parse HEAD:scripts/ci/proton18-redist-pe.c)" == 56ffb76468fe117bbaa920ef3bc641b0bcf9addd ]]
-          [[ "$(git rev-parse HEAD:scripts/ci/proton18-redist-smoke.sh)" == 2c523805d4d9b50a8a347292e38777040d34a8f4 ]]
+          [[ "$(git rev-parse HEAD:scripts/ci/proton18-redist-smoke.sh)" == 6093595b3d43138b19705a2d43829a346162e730 ]]
           [[ "$(git rev-parse HEAD:scripts/ci/proton18-redist-stage-proof.py)" == cf58c04a4721f57cdc6b02a6f405bb68ab594a77 ]]
           [[ "$(git rev-parse HEAD:scripts/ci/proton18-redist-verify.py)" == 9951b19303f460a7da6aa97838640cf2be0b16ef ]]
           [[ "$(git rev-parse HEAD:scripts/ci/proton18-replay-unpack.py)" == 05d67c65ebc22c5046d51dd512379aabcb526277 ]]
           [[ "$(git rev-parse HEAD:scripts/ci/proton22-replay-build-excerpt.py)" == 5147c730efc35eecd9e98b53579bb82d27fa08cb ]]
-          [[ "$(git rev-parse HEAD:scripts/ci/proton22-standard-replay-seal.py)" == 96a2adf03256d5abe3bf0d2d5e2684206b1240d4 ]]
+          [[ "$(git rev-parse HEAD:scripts/ci/proton22-standard-replay-seal.py)" == c0d4d75646a722890a7c077b306e5640a39cff07 ]]
           [[ "$(git rev-parse HEAD:scripts/tests/test_proton18_redist_assets.py)" == 22c053b78aa6105aadff2c314f5ad94e5be82c2b ]]
-          [[ "$(git rev-parse HEAD:scripts/tests/test_proton18_redist_failure_excerpt.py)" == 6606bb534f298a7558f1b6833c095d68e72df3a5 ]]
+          [[ "$(git rev-parse HEAD:scripts/tests/test_proton18_redist_failure_excerpt.py)" == 30e01b59fff30b671b7dced7908bb308cec21184 ]]
           [[ "$(git rev-parse HEAD:scripts/tests/test_proton18_redist_stage_proof.py)" == 95be6f529beccef2960f32c7ea0d8b8941309e85 ]]
           [[ "$(git rev-parse HEAD:scripts/tests/test_proton18_redist_verify.py)" == e24b3e1ba658f7596ad896da68b87886d5257f7a ]]
-          [[ "$(git rev-parse HEAD:scripts/tests/test_proton22_standard_replay_seal.py)" == 290888f708cf6961c220fe629829374da1b42474 ]]
+          [[ "$(git rev-parse HEAD:scripts/tests/test_proton22_standard_replay_seal.py)" == ec9e4732187c079acaf591b9b6d4d36de75e6b7d ]]
           [[ "$(git rev-parse HEAD:scripts/ci/proton22-standard-replay-pins.json)" == 135b6065c36d10dbef9936b4212598bd17d06384 ]]
           python3 -B scripts/ci/proton22-standard-replay-seal.py validate scripts/ci/proton22-standard-replay-pins.json
           for test in scripts/tests/test_proton18_redist_{verify,assets,stage_proof,failure_excerpt}.py scripts/tests/test_proton22_standard_replay_seal.py; do
