@@ -54,6 +54,9 @@ jobs:
         shell: bash
         run: |
           git submodule update --init --filter=tree:0 --recursive
+          # A successful update may skip an uninitialized nested Gitlink.
+          # Verify the exact HEAD tree before modifying any source directories.
+          python3 -B scripts/verify-submodule-pins.py --expected-head "$GITHUB_SHA"
           # Keep declared skips and GE fuzz inside protonprep. A failed
           # prerequisite or mandatory strict hunk must stop this job.
           ./patches/protonprep-valve-staging.sh
