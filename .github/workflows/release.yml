@@ -34,17 +34,7 @@ jobs:
     - name: Create Release
       id: create
       shell: bash
-      run: |
-        if gh release view "${{ github.ref_name }}" --repo "${{ github.server_url }}/${{ github.repository }}" &>/dev/null; then
-          echo "Release ${{ github.ref_name }} already exists. Skipping creation."
-        else
-          gh release create "${{ github.ref_name }}" \
-            --latest \
-            --title "${{ github.ref_name }} Released" \
-            --notes-from-tag \
-            --verify-tag \
-            --repo "${{ github.server_url }}/${{ github.repository }}"
-        fi
+      run: python3 -I scripts/ensure-release.py
       env:
         GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         
