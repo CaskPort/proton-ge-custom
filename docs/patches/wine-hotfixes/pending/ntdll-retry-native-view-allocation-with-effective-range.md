@@ -20,6 +20,12 @@
 **標準経路での指定を確認できず**（設定の静的確認）。
 - 固定 Wine コミットの patches/ 配下に同一 blob はない。別の版や上流で同等の変更が入っているかは未確認。
 
+### Wine 移植元の記載（直接適用とは独立）
+- [`patches/ge-pending-ntdll-retry-native-view-allocation-with-effective-range/definition`](https://github.com/CaskPort/wine/blob/970db1881e1d5924d58f68cccac453587b149c75/patches/ge-pending-ntdll-retry-native-view-allocation-with-effective-range/definition#L2)（元ファイルを明記、blob `4748d6e1f1d1d4388f54706feffe6788764adc27`、[series.conf:76](https://github.com/CaskPort/wine/blob/970db1881e1d5924d58f68cccac453587b149c75/patches/series.conf#L76) で指定）。
+  - 系列内の移植先: [`patches/ge-pending-ntdll-retry-native-view-allocation-with-effective-range/0001-ntdll-retry-native-view-allocation-with-effective-range.patch`](https://github.com/CaskPort/wine/blob/970db1881e1d5924d58f68cccac453587b149c75/patches/ge-pending-ntdll-retry-native-view-allocation-with-effective-range/0001-ntdll-retry-native-view-allocation-with-effective-range.patch)、blob `5894cadf534a0ea7dec824e847eb4584f77acf66`。
+  - 順序付き変更パス・追加削除行の静的照合: 不一致（hunk 1→1、変更行 2→2）。
+  - 機能同等性、適用、ビルド、実行結果は未検証。
+
 ## 差分の範囲
 
 - 対象ファイル: 1 件。テキストの変更ブロック（hunk）: 1 件。

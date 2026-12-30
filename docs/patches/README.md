@@ -24,6 +24,9 @@ Wine ピンの系列は [`patches/protonprep-valve-staging.sh:246`](https://gith
 - Proton 準備スクリプトで指定: 235 件
 - Wine-Mono 準備で指定: 6 件
 - 標準経路での指定を確認できず: 51 件
+- 主ラベル経路不明 51 件の独立調査: 元ファイル記載 38、元ディレクトリ記載 12、記載なし 1。主ラベルの集計を変更しない。
+- 移植候補の比較（経路単位）: 追加削除行一致 21、異なる 21、比較不可 8。
+  ディレクトリ記載＋同名は個別移植の候補であり、追加削除行一致も機能同等性・適用・ビルド・実行の証明ではない。経路不明以外はこの追加判定の対象外（catalog.json の wine_port_routes は null）。
 
 ## 子ディレクトリ
 
@@ -52,9 +55,9 @@ Wine ピンの系列は [`patches/protonprep-valve-staging.sh:246`](https://gith
 パッチと適用スクリプトの変更を含むソースのコミットを基準にする。ドキュメントだけの変更で基準を前進させる必要はない。作業ツリーではなく、指定したコミットに追跡された内容を読む。
 
 ```sh
-python3 docs/patches/generate_catalog.py --baseline 5fb10f6e657045ca5b59b74c395860d6f1b9098f
-python3 docs/patches/generate_catalog.py --baseline 5fb10f6e657045ca5b59b74c395860d6f1b9098f --check
-python3 docs/patches/test_generate_catalog.py
+python3 -B docs/patches/generate_catalog.py --baseline 5fb10f6e657045ca5b59b74c395860d6f1b9098f
+python3 -B docs/patches/generate_catalog.py --baseline 5fb10f6e657045ca5b59b74c395860d6f1b9098f --check --check-current-source HEAD
+python3 -B docs/patches/test_generate_catalog.py
 ```
 
 ソースを解析するだけで、準備スクリプトの実行・パッチ適用・ビルド・ネットワークアクセスは行わない。同じ Wine ピンでは保存済みの全件目録を再利用する。ピンを更新した場合や旧形式の場合は、固定 Wine コミットを持つリポジトリを `--wine-repo <path>` に指定して照合根拠も更新する。

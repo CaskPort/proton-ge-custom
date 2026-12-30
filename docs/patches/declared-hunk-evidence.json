@@ -1,0 +1,400 @@
+{
+  "git_version": "git version 2.56.1",
+  "evidence": {
+    "proton_baseline": "5fb10f6e657045ca5b59b74c395860d6f1b9098f",
+    "wine_pin": "970db1881e1d5924d58f68cccac453587b149c75",
+    "results": [
+      {
+        "source": "patches/game-patches/ace-ntoskrnl-mmcopymemory-stub.patch",
+        "source_blob": "6cc0b3b33b28e1890229e6ccc5f5a7bcf5a31d2f",
+        "target": "patches/ge-game-ace-ntoskrnl-mmcopymemory-stub/0001-ace-ntoskrnl-mmcopymemory-stub.patch",
+        "target_blob": "452652be05d15675c54d82061cc44a73e1ebac74",
+        "strict_status": "not_comparable",
+        "secondary_status": "same_declared_signed_edits",
+        "source_receipt": {
+          "hunks": 4,
+          "signed": "094a52abee84c78fb83f5ba8f40df8592498d7fb2c69983c1b1b6de0e53d6770",
+          "signed_records": 24,
+          "counts": {
+            "dlls/ntoskrnl.exe/ntoskrnl.c": [
+              12,
+              0
+            ],
+            "dlls/ntoskrnl.exe/ntoskrnl.exe.spec": [
+              1,
+              0
+            ],
+            "include/ddk/wdm.h": [
+              11,
+              0
+            ]
+          },
+          "excess_context_lines": []
+        },
+        "target_receipt": {
+          "hunks": 4,
+          "signed": "094a52abee84c78fb83f5ba8f40df8592498d7fb2c69983c1b1b6de0e53d6770",
+          "signed_records": 24,
+          "counts": {
+            "dlls/ntoskrnl.exe/ntoskrnl.c": [
+              12,
+              0
+            ],
+            "dlls/ntoskrnl.exe/ntoskrnl.exe.spec": [
+              1,
+              0
+            ],
+            "include/ddk/wdm.h": [
+              11,
+              0
+            ]
+          },
+          "excess_context_lines": [
+            35
+          ]
+        },
+        "equivalence": "unverified"
+      },
+      {
+        "source": "patches/game-patches/ace-wineboot-start-samss-service.patch",
+        "source_blob": "fc70ad9775d133e89ce78edcef71a0b95f05de12",
+        "target": "patches/ge-game-ace-wineboot-start-samss-service/0001-ace-wineboot-start-samss-service.patch",
+        "target_blob": "d3819f333fb6d0ba9fd6107ce51e85ba05605e33",
+        "strict_status": "not_comparable",
+        "secondary_status": "same_declared_signed_edits",
+        "source_receipt": {
+          "hunks": 2,
+          "signed": "0789af7aa69984aef377082ba371db50d8a9d600881135c163cb21d7d2bee334",
+          "signed_records": 22,
+          "counts": {
+            "programs/wineboot/wineboot.c": [
+              22,
+              0
+            ]
+          },
+          "excess_context_lines": []
+        },
+        "target_receipt": {
+          "hunks": 2,
+          "signed": "0789af7aa69984aef377082ba371db50d8a9d600881135c163cb21d7d2bee334",
+          "signed_records": 22,
+          "counts": {
+            "programs/wineboot/wineboot.c": [
+              22,
+              0
+            ]
+          },
+          "excess_context_lines": [
+            54
+          ]
+        },
+        "equivalence": "unverified"
+      },
+      {
+        "source": "patches/game-patches/layered-overlay-wine.patch",
+        "source_blob": "85c07dd2748380cfe3e46da4143728b2322d5e6b",
+        "target": "patches/ge-game-layered-overlay-wine/0001-layered-overlay-wine.patch",
+        "target_blob": "a407094f11070c30540ed0ce4e284674c77af571",
+        "strict_status": "not_comparable",
+        "secondary_status": "different_declared_signed_edits",
+        "source_receipt": {
+          "hunks": 15,
+          "signed": "9ecba5183027e4ce221dbad10b5923c39d8245232e23d70c0a68b2bbeb68ebe6",
+          "signed_records": 420,
+          "counts": {
+            "dlls/winex11.drv/init.c": [
+              382,
+              4
+            ],
+            "dlls/winex11.drv/window.c": [
+              26,
+              5
+            ],
+            "dlls/winex11.drv/x11drv.h": [
+              3,
+              0
+            ]
+          },
+          "excess_context_lines": []
+        },
+        "target_receipt": {
+          "hunks": 14,
+          "signed": "8d131069c26e22ac691d8e8c9408634007772d5120ec3751a8384668cf5018db",
+          "signed_records": 422,
+          "counts": {
+            "dlls/winex11.drv/init.c": [
+              367,
+              2
+            ],
+            "dlls/winex11.drv/window.c": [
+              26,
+              5
+            ],
+            "dlls/winex11.drv/x11drv.h": [
+              22,
+              0
+            ]
+          },
+          "excess_context_lines": [
+            496
+          ]
+        },
+        "equivalence": "unverified"
+      },
+      {
+        "source": "patches/proton/0001-HACK-kernelbase-allow-overriding-dlls-for-DLSS-XeSS-.patch",
+        "source_blob": "dabd6f8003ada6981c89befc762586b5e6dd865d",
+        "target": "patches/ge-proton-HACK-kernelbase-allow-overriding-dlls-for-DLSS-XeSS-/0001-HACK-kernelbase-allow-overriding-dlls-for-DLSS-XeSS-.patch",
+        "target_blob": "4b726ace2e38bc3e1700057fd6df05d0ea6c0edb",
+        "strict_status": "not_comparable",
+        "secondary_status": "same_declared_signed_edits",
+        "source_receipt": {
+          "hunks": 3,
+          "signed": "1f0c97cfd0f5760f173ebfbc51062023241af4cc783a6c6890eca2c78edf9b99",
+          "signed_records": 53,
+          "counts": {
+            "dlls/kernelbase/loader.c": [
+              51,
+              2
+            ]
+          },
+          "excess_context_lines": []
+        },
+        "target_receipt": {
+          "hunks": 3,
+          "signed": "1f0c97cfd0f5760f173ebfbc51062023241af4cc783a6c6890eca2c78edf9b99",
+          "signed_records": 53,
+          "counts": {
+            "dlls/kernelbase/loader.c": [
+              51,
+              2
+            ]
+          },
+          "excess_context_lines": [
+            105
+          ]
+        },
+        "equivalence": "unverified"
+      },
+      {
+        "source": "patches/wine-hotfixes/pending/ws2_32-validate-connect-address.patch",
+        "source_blob": "b22162c004ef59ac48891e7f099d6f84cead1469",
+        "target": "patches/ge-pending-ws2_32-validate-connect-address/0001-ws2_32-validate-connect-address.patch",
+        "target_blob": "b619d2a5f95628a244878a428d241c440b422c4f",
+        "strict_status": "not_comparable",
+        "secondary_status": "different_declared_signed_edits",
+        "source_receipt": {
+          "hunks": 2,
+          "signed": "2ed25b77efe8f1a43e919477b3338270a4d7a488c0a3973698a9c6ede52f4f42",
+          "signed_records": 11,
+          "counts": {
+            "dlls/ws2_32/socket.c": [
+              9,
+              2
+            ]
+          },
+          "excess_context_lines": []
+        },
+        "target_receipt": {
+          "hunks": 2,
+          "signed": "72282cc48f0f965823403a1a84614b5101d48211822079d875c2714db78952ef",
+          "signed_records": 9,
+          "counts": {
+            "dlls/ws2_32/socket.c": [
+              8,
+              1
+            ]
+          },
+          "excess_context_lines": [
+            43
+          ]
+        },
+        "equivalence": "unverified"
+      },
+      {
+        "source": "patches/wine-hotfixes/wine-staging/ntdll-Hide_Wine_Exports/0001-ntdll-Add-support-for-hiding-wine-version-informatio.patch",
+        "source_blob": "673c3b3d62c04c46d634d335e7e199cd74a9f09b",
+        "target": "patches/ge-staging-ntdll-hide-wine-exports/0001-ntdll-Add-support-for-hiding-wine-version-informatio.patch",
+        "target_blob": "36d38d28a085bd8a005b6262502c75bc98fc6452",
+        "strict_status": "not_comparable",
+        "secondary_status": "different_declared_signed_edits",
+        "source_receipt": {
+          "hunks": 6,
+          "signed": "23836afcbbda90dc53e77f850c07dd8423bbd3f83be0e218750780677ff1e111",
+          "signed_records": 104,
+          "counts": {
+            "dlls/ntdll/loader.c": [
+              98,
+              1
+            ],
+            "dlls/ntdll/ntdll_misc.h": [
+              5,
+              0
+            ]
+          },
+          "excess_context_lines": []
+        },
+        "target_receipt": {
+          "hunks": 6,
+          "signed": "7ac65d63b17148a122e7bc57bfea2f60dd149045045e51066f2928f6abffb5a1",
+          "signed_records": 109,
+          "counts": {
+            "dlls/ntdll/loader.c": [
+              104,
+              0
+            ],
+            "dlls/ntdll/ntdll_misc.h": [
+              5,
+              0
+            ]
+          },
+          "excess_context_lines": [
+            154,
+            155
+          ]
+        },
+        "equivalence": "unverified"
+      },
+      {
+        "source": "patches/wine-hotfixes/wine-staging/winex11-Fixed-scancodes/0001-winecfg-Move-input-config-options-to-a-dedicated-tab.patch",
+        "source_blob": "312affd01b64d5b937cc7fd15364afb8c6f91dd2",
+        "target": "patches/ge-staging-winex11-fixed-scancodes/0001-winecfg-Move-input-config-options-to-a-dedicated-tab.patch",
+        "target_blob": "57755ea1de6c42abc9c2dec274cc4570bfd03a94",
+        "strict_status": "not_comparable",
+        "secondary_status": "different_declared_signed_edits",
+        "source_receipt": {
+          "hunks": 18,
+          "signed": "11798ceb72da69ec4655c76eb16319e5b2446d8cc207267cb3b15e5c0a1faf5e",
+          "signed_records": 185,
+          "counts": {
+            "MAINTAINERS": [
+              1,
+              0
+            ],
+            "programs/winecfg/Makefile.in": [
+              1,
+              0
+            ],
+            "programs/winecfg/input.c": [
+              105,
+              0
+            ],
+            "programs/winecfg/main.c": [
+              11,
+              1
+            ],
+            "programs/winecfg/resource.h": [
+              5,
+              1
+            ],
+            "programs/winecfg/winecfg.h": [
+              4,
+              0
+            ],
+            "programs/winecfg/winecfg.rc": [
+              23,
+              15
+            ],
+            "programs/winecfg/x11drvdlg.c": [
+              1,
+              17
+            ]
+          },
+          "excess_context_lines": []
+        },
+        "target_receipt": {
+          "hunks": 18,
+          "signed": "797a0b45e688f7d218239f4e4c411e3457ec228f1640673704c1afc61de1c2e1",
+          "signed_records": 185,
+          "counts": {
+            "MAINTAINERS": [
+              1,
+              0
+            ],
+            "programs/winecfg/Makefile.in": [
+              1,
+              0
+            ],
+            "programs/winecfg/input.c": [
+              105,
+              0
+            ],
+            "programs/winecfg/main.c": [
+              11,
+              1
+            ],
+            "programs/winecfg/resource.h": [
+              5,
+              1
+            ],
+            "programs/winecfg/winecfg.h": [
+              4,
+              0
+            ],
+            "programs/winecfg/winecfg.rc": [
+              23,
+              15
+            ],
+            "programs/winecfg/x11drvdlg.c": [
+              1,
+              17
+            ]
+          },
+          "excess_context_lines": [
+            299,
+            300
+          ]
+        },
+        "equivalence": "unverified"
+      },
+      {
+        "source": "patches/wine-hotfixes/wine-staging/winex11-Fixed-scancodes/0008-winex11-Support-fixed-X11-keycode-to-scancode-conver.patch",
+        "source_blob": "39aba9a861cc4761880fd0e74422edcf9efb549a",
+        "target": "patches/ge-staging-winex11-fixed-scancodes/0008-winex11-Support-fixed-X11-keycode-to-scancode-conver.patch",
+        "target_blob": "260e143e05053b39a2e141004ef89ae0f870e1c4",
+        "strict_status": "not_comparable",
+        "secondary_status": "different_declared_signed_edits",
+        "source_receipt": {
+          "hunks": 6,
+          "signed": "44e9db26dd613a8d454d7ee9c4a47fe77d27038afb66849ffc27f73c21091e0d",
+          "signed_records": 50,
+          "counts": {
+            "dlls/winex11.drv/keyboard.c": [
+              42,
+              3
+            ],
+            "dlls/winex11.drv/x11drv.h": [
+              1,
+              0
+            ],
+            "dlls/winex11.drv/x11drv_main.c": [
+              4,
+              0
+            ]
+          },
+          "excess_context_lines": []
+        },
+        "target_receipt": {
+          "hunks": 1,
+          "signed": "8704b7b6acb458ffc161b4e3ed38f378ae1a23e33c0d8f93ccb6d8b4eb0bf277",
+          "signed_records": 1,
+          "counts": {
+            "dlls/winex11.drv/keyboard.c": [
+              1,
+              0
+            ]
+          },
+          "excess_context_lines": [
+            34,
+            35
+          ]
+        },
+        "equivalence": "unverified"
+      }
+    ],
+    "summary": {
+      "same_declared_signed_edits": 3,
+      "different_declared_signed_edits": 5
+    }
+  }
+}

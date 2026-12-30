@@ -20,6 +20,12 @@
 **標準経路での指定を確認できず**（設定の静的確認）。
 - 固定 Wine コミットの patches/ 配下に同一 blob はない。別の版や上流で同等の変更が入っているかは未確認。
 
+### Wine 移植元の記載（直接適用とは独立）
+- [`patches/ge-game-ace-wineboot-start-samss-service/definition`](https://github.com/CaskPort/wine/blob/970db1881e1d5924d58f68cccac453587b149c75/patches/ge-game-ace-wineboot-start-samss-service/definition#L2)（元ファイルを明記、blob `fab10afa0fa56521c36655e938107f2bcc269337`、[series.conf:52](https://github.com/CaskPort/wine/blob/970db1881e1d5924d58f68cccac453587b149c75/patches/series.conf#L52) で指定）。
+  - 系列内の移植先: [`patches/ge-game-ace-wineboot-start-samss-service/0001-ace-wineboot-start-samss-service.patch`](https://github.com/CaskPort/wine/blob/970db1881e1d5924d58f68cccac453587b149c75/patches/ge-game-ace-wineboot-start-samss-service/0001-ace-wineboot-start-samss-service.patch)、blob `d3819f333fb6d0ba9fd6107ce51e85ba05605e33`。
+  - テキスト差分の比較は未確認。
+  - 機能同等性、適用、ビルド、実行結果は未検証。
+
 ## 差分の範囲
 
 - 対象ファイル: 1 件。テキストの変更ブロック（hunk）: 2 件。

@@ -20,6 +20,12 @@
 **標準経路での指定を確認できず**（設定の静的確認）。
 - 固定 Wine コミットの patches/ 配下に同一 blob はない。別の版や上流で同等の変更が入っているかは未確認。
 
+### Wine 移植元の記載（直接適用とは独立）
+- [`patches/ge-pending-ntdll-block-apcs-until-process-exit-state-is-set/definition`](https://github.com/CaskPort/wine/blob/970db1881e1d5924d58f68cccac453587b149c75/patches/ge-pending-ntdll-block-apcs-until-process-exit-state-is-set/definition#L2)（元ファイルを明記、blob `89bca0efc00906d57bb6d07000e3b12833cc26fa`、[series.conf:79](https://github.com/CaskPort/wine/blob/970db1881e1d5924d58f68cccac453587b149c75/patches/series.conf#L79) で指定）。
+  - 系列内の移植先: [`patches/ge-pending-ntdll-block-apcs-until-process-exit-state-is-set/0001-ntdll-block-apcs-until-process-exit-state-is-set.patch`](https://github.com/CaskPort/wine/blob/970db1881e1d5924d58f68cccac453587b149c75/patches/ge-pending-ntdll-block-apcs-until-process-exit-state-is-set/0001-ntdll-block-apcs-until-process-exit-state-is-set.patch)、blob `c3bd191402a37397ef423418f459c889b7e0dc32`。
+  - 順序付き変更パス・追加削除行の静的照合: 一致（hunk 3→2、変更行 7→7）。
+  - 機能同等性、適用、ビルド、実行結果は未検証。
+
 ## 差分の範囲
 
 - 対象ファイル: 1 件。テキストの変更ブロック（hunk）: 3 件。

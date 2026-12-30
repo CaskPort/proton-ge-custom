@@ -20,6 +20,12 @@
 **標準経路での指定を確認できず**（設定の静的確認）。
 - 固定 Wine コミットの patches/ 配下に同一 blob はない。別の版や上流で同等の変更が入っているかは未確認。
 
+### Wine 移植元の記載（直接適用とは独立）
+- [`patches/ge-pending-ws2_32-validate-connect-address/definition`](https://github.com/CaskPort/wine/blob/970db1881e1d5924d58f68cccac453587b149c75/patches/ge-pending-ws2_32-validate-connect-address/definition#L2)（元ファイルを明記、blob `fb932d0b87068919ff11f3ca6d951ec76be414d3`、[series.conf:64](https://github.com/CaskPort/wine/blob/970db1881e1d5924d58f68cccac453587b149c75/patches/series.conf#L64) で指定）。
+  - 系列内の移植先: [`patches/ge-pending-ws2_32-validate-connect-address/0001-ws2_32-validate-connect-address.patch`](https://github.com/CaskPort/wine/blob/970db1881e1d5924d58f68cccac453587b149c75/patches/ge-pending-ws2_32-validate-connect-address/0001-ws2_32-validate-connect-address.patch)、blob `b619d2a5f95628a244878a428d241c440b422c4f`。
+  - テキスト差分の比較は未確認。
+  - 機能同等性、適用、ビルド、実行結果は未検証。
+
 ## 差分の範囲
 
 - 対象ファイル: 1 件。テキストの変更ブロック（hunk）: 2 件。

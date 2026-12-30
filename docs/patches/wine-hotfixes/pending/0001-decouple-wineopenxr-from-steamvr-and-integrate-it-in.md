@@ -19,6 +19,12 @@
 
 **標準経路での指定を確認できず**（設定の静的確認）。
 - 固定 Wine コミットの patches/ 配下に同一 blob はない。別の版や上流で同等の変更が入っているかは未確認。
+
+### Wine 移植元の記載（直接適用とは独立）
+- [`patches/ge-pending-decouple-wineopenxr-from-steamvr-and-integrate-it-in/definition`](https://github.com/CaskPort/wine/blob/970db1881e1d5924d58f68cccac453587b149c75/patches/ge-pending-decouple-wineopenxr-from-steamvr-and-integrate-it-in/definition#L2)（元ファイルを明記、blob `e1fa516eb1130395f71c6bd8a481b854ff65cb84`、[series.conf:88](https://github.com/CaskPort/wine/blob/970db1881e1d5924d58f68cccac453587b149c75/patches/series.conf#L88) で指定）。
+  - 系列内の移植先: [`patches/ge-pending-decouple-wineopenxr-from-steamvr-and-integrate-it-in/0001-decouple-wineopenxr-from-steamvr-and-integrate-it-in.patch`](https://github.com/CaskPort/wine/blob/970db1881e1d5924d58f68cccac453587b149c75/patches/ge-pending-decouple-wineopenxr-from-steamvr-and-integrate-it-in/0001-decouple-wineopenxr-from-steamvr-and-integrate-it-in.patch)、blob `ad2bead9d93e5567a097f3a3ef8b1d5e60a938fe`。
+  - 順序付き変更パス・追加削除行の静的照合: 不一致（hunk 3→2、変更行 8→7）。
+  - 機能同等性、適用、ビルド、実行結果は未検証。
 - 補助経路で参照: [`patches/em10debug.sh:218`](https://github.com/CaskPort/proton-ge-custom/blob/5fb10f6e657045ca5b59b74c395860d6f1b9098f/patches/em10debug.sh#L218)。標準適用の証拠ではない。
 - 補助経路で参照: [`patches/video-rework.sh:34`](https://github.com/CaskPort/proton-ge-custom/blob/5fb10f6e657045ca5b59b74c395860d6f1b9098f/patches/video-rework.sh#L34)。標準適用の証拠ではない。
 

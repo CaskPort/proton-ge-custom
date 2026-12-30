@@ -6,7 +6,7 @@ When adding, removing, moving, or retargeting any tracked `patches/**/*.patch`, 
 
 Distinguish source metadata, configured application, successful application, build, and runtime evidence. Cite the exact commit and relevant script or manifest for each verified claim. Record unknown subjects, provenance, and test results as unknown; do not infer activation from file presence or copy patch bodies into documentation.
 
-Run `python3 docs/patches/generate_catalog.py --baseline <source-commit> --check` after regenerating the catalog. See `docs/patches/README.md` for the pinned source and regeneration instructions.
+Run `python3 -B docs/patches/generate_catalog.py --baseline <source-commit> --check` after regenerating the catalog. See `docs/patches/README.md` for the pinned source and regeneration instructions.
 
 ## Integration branch rules and behavioral TDD
 

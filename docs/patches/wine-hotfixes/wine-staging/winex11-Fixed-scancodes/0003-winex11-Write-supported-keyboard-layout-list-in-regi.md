@@ -19,6 +19,12 @@
 
 **標準経路での指定を確認できず**（設定の静的確認）。
 - 固定 Wine コミットの patches/ 配下に同一 blob はない。別の版や上流で同等の変更が入っているかは未確認。
+
+### Wine 移植元の記載（直接適用とは独立）
+- [`patches/ge-staging-winex11-fixed-scancodes/definition`](https://github.com/CaskPort/wine/blob/970db1881e1d5924d58f68cccac453587b149c75/patches/ge-staging-winex11-fixed-scancodes/definition#L2)（元ディレクトリを明記（個別ファイルの同等性を示さない）、blob `9eec61b0bb422856b05b2b46fa2c62271c43d77a`、[series.conf:109](https://github.com/CaskPort/wine/blob/970db1881e1d5924d58f68cccac453587b149c75/patches/series.conf#L109) で指定）。
+  - 同名の候補: [`patches/ge-staging-winex11-fixed-scancodes/0003-winex11-Write-supported-keyboard-layout-list-in-regi.patch`](https://github.com/CaskPort/wine/blob/970db1881e1d5924d58f68cccac453587b149c75/patches/ge-staging-winex11-fixed-scancodes/0003-winex11-Write-supported-keyboard-layout-list-in-regi.patch)、blob `ae796b43bdcc4309954bd1728107b7b0b3982103`。
+  - 順序付き変更パス・追加削除行の静的照合: 一致（hunk 4→4、変更行 43→43）。
+  - 機能同等性、適用、ビルド、実行結果は未検証。
 - 補助経路で参照: [`patches/em10debug.sh:197`](https://github.com/CaskPort/proton-ge-custom/blob/5fb10f6e657045ca5b59b74c395860d6f1b9098f/patches/em10debug.sh#L197)。標準適用の証拠ではない。
 
 ## 差分の範囲

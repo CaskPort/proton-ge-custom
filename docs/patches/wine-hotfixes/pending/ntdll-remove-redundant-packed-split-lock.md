@@ -20,6 +20,12 @@
 **標準経路での指定を確認できず**（設定の静的確認）。
 - 固定 Wine コミットの patches/ 配下に同一 blob はない。別の版や上流で同等の変更が入っているかは未確認。
 
+### Wine 移植元の記載（直接適用とは独立）
+- [`patches/ge-pending-ntdll-remove-redundant-packed-split-lock/definition`](https://github.com/CaskPort/wine/blob/970db1881e1d5924d58f68cccac453587b149c75/patches/ge-pending-ntdll-remove-redundant-packed-split-lock/definition#L2)（元ファイルを明記、blob `daf4069c1e4bbbe90f477a5c6dce38b6946724e4`、[series.conf:78](https://github.com/CaskPort/wine/blob/970db1881e1d5924d58f68cccac453587b149c75/patches/series.conf#L78) で指定）。
+  - 系列内の移植先: [`patches/ge-pending-ntdll-remove-redundant-packed-split-lock/0001-ntdll-remove-redundant-packed-split-lock.patch`](https://github.com/CaskPort/wine/blob/970db1881e1d5924d58f68cccac453587b149c75/patches/ge-pending-ntdll-remove-redundant-packed-split-lock/0001-ntdll-remove-redundant-packed-split-lock.patch)、blob `aa444b5bc02c7df1dd6a7254c75d1cd422510bef`。
+  - 順序付き変更パス・追加削除行の静的照合: 一致（hunk 2→2、変更行 102→102）。
+  - 機能同等性、適用、ビルド、実行結果は未検証。
+
 ## 差分の範囲
 
 - 対象ファイル: 1 件。テキストの変更ブロック（hunk）: 2 件。

@@ -20,6 +20,12 @@
 **標準経路での指定を確認できず**（設定の静的確認）。
 - 固定 Wine コミットの patches/ 配下に同一 blob はない。別の版や上流で同等の変更が入っているかは未確認。
 
+### Wine 移植元の記載（直接適用とは独立）
+- [`patches/ge-pending-d2d1-render-bitmap-sprites-tint-and-layers/definition`](https://github.com/CaskPort/wine/blob/970db1881e1d5924d58f68cccac453587b149c75/patches/ge-pending-d2d1-render-bitmap-sprites-tint-and-layers/definition#L2)（元ファイルを明記、blob `93cf650421b807004234251243b49293349d8cd9`、[series.conf:61](https://github.com/CaskPort/wine/blob/970db1881e1d5924d58f68cccac453587b149c75/patches/series.conf#L61) で指定）。
+  - 系列内の移植先: [`patches/ge-pending-d2d1-render-bitmap-sprites-tint-and-layers/0001-d2d1-render-bitmap-sprites-tint-and-layers.patch`](https://github.com/CaskPort/wine/blob/970db1881e1d5924d58f68cccac453587b149c75/patches/ge-pending-d2d1-render-bitmap-sprites-tint-and-layers/0001-d2d1-render-bitmap-sprites-tint-and-layers.patch)、blob `489f189a6fcd274ba891cee19f64c9c464620150`。
+  - 順序付き変更パス・追加削除行の静的照合: 一致（hunk 31→31、変更行 673→673）。
+  - 機能同等性、適用、ビルド、実行結果は未検証。
+
 ## 差分の範囲
 
 - 対象ファイル: 4 件。テキストの変更ブロック（hunk）: 31 件。
