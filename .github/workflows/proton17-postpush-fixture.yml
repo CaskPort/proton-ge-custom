@@ -1,0 +1,60 @@
+name: Proton 17 post-publication ref revalidation offline fixture
+on:
+  push:
+    branches: [dot/diag-proton17-postpush-recheck-20261230]
+    paths: [.github/workflows/proton17-postpush-fixture.yml]
+permissions:
+  contents: read
+concurrency:
+  group: proton17-postpush-fixture
+  cancel-in-progress: false
+jobs:
+  fixture:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+          submodules: false
+      - name: Require exact draft source and diagnostic-only scope
+        shell: bash
+        run: |
+          set -euo pipefail
+          parent=7eeffd158f09d63e461c71bb51c459e3384aa2b4
+          [[ "$GITHUB_REPOSITORY" == CaskPort/proton-ge-custom &&
+             "$RUNNER_ENVIRONMENT" == github-hosted && "$GITHUB_EVENT_NAME" == push &&
+             "$GITHUB_REF_NAME" == dot/diag-proton17-postpush-recheck-20261230 &&
+             "$(git rev-parse HEAD)" == "$GITHUB_SHA" &&
+             "$(git show -s --format=%P HEAD)" == "$parent" &&
+             "$(git rev-parse "$parent^{tree}")" == 6583df012c914f7039a14350d251e30e913bdc91 ]]
+          [[ "$(git diff --name-status --no-renames "$parent" HEAD)" == $'A\t.github/workflows/proton17-postpush-fixture.yml' ]]
+          [[ "$(git rev-parse HEAD:docs/SYNC.md)" == 94d95a880bbd51e5af717ce6393eb24298f3654f &&
+             "$(git rev-parse HEAD:scripts/upstream-sync.py)" == e26ef27466fc55d4653c77f1c7cdca571b22c897 &&
+             "$(git rev-parse HEAD:tests/test_upstream_sync.py)" == f7b0154e506c5d04a8841664ecca46e7daf25aa2 ]]
+      - name: Ensure fixture dependencies only
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -c 'import yaml' || sudo apt-get -o Acquire::Retries=1 install -y --no-install-recommends python3-yaml
+      - name: Run actual sync steps with local bare remotes and fake gh only
+        shell: bash
+        run: |
+          set -euo pipefail
+          unset GH_TOKEN GITHUB_TOKEN
+          export GIT_ALLOW_PROTOCOL=file GIT_CONFIG_NOSYSTEM=1 PYTHONDONTWRITEBYTECODE=1
+          mkdir -m 700 "$RUNNER_TEMP/proton17-fixture"
+          { git --version; python3 --version; python3 -c 'import yaml; print(yaml.__version__)'; } > "$RUNNER_TEMP/proton17-fixture/versions.txt"
+          python3 tests/test_upstream_sync.py 2>&1 | tee "$RUNNER_TEMP/proton17-fixture/fixture.log"
+          grep -Fx 'PASS 95 workflow runs' "$RUNNER_TEMP/proton17-fixture/fixture.log"
+          grep -E '^PASS postpush master changed .*exit=1 push/pr/issue=1/0/0$' "$RUNNER_TEMP/proton17-fixture/fixture.log" | test "$(wc -l)" -eq 2
+          grep -E '^PASS postpush-ref +exit=1 push/pr/issue=1/0/0$' "$RUNNER_TEMP/proton17-fixture/fixture.log"
+          grep -E '^PASS postpush-master-read-error +exit=1 push/pr/issue=1/0/0$' "$RUNNER_TEMP/proton17-fixture/fixture.log"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: proton17-postpush-fixture-${{ github.run_id }}
+          path: ${{ runner.temp }}/proton17-fixture/
+          retention-days: 7
+          if-no-files-found: error
