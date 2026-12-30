@@ -1,0 +1,108 @@
+name: Proton 20 exact standard smoke transport discriminator (no build)
+on:
+  push:
+    branches: [dot/diag-proton20-smoke-transport]
+    paths: [.github/workflows/proton20-smoke-transport.yml]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: proton20-smoke-transport
+  cancel-in-progress: false
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 70
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+          submodules: false
+      - name: Verify exact diagnostic scope and immutable prior helpers
+        shell: bash
+        run: |
+          set -euo pipefail
+          printf '{"stage":"SCOPE_STARTED"}\n' > "$RUNNER_TEMP/proton20-smoke-status.json"
+          parent=85ce54a2ff74503f4c6f60266374ddef585bd710
+          [[ "$GITHUB_REPOSITORY" == CaskPort/proton-ge-custom &&
+             "$GITHUB_REPOSITORY_ID" == 1389971584 && "$GITHUB_EVENT_NAME" == push &&
+             "$GITHUB_REF_NAME" == dot/diag-proton20-smoke-transport &&
+             "$RUNNER_ENVIRONMENT" == github-hosted && "$GITHUB_RUN_ATTEMPT" == 1 &&
+             "$(git rev-parse HEAD)" == "$GITHUB_SHA" &&
+             "$(git show -s --format=%P HEAD)" == "$parent" &&
+             "$(git rev-parse "$parent^{tree}")" == 15fe3b48725f754bc11ebe4ffc9c88c52893570a &&
+             "$(git rev-parse HEAD:.github/workflows/_job_smoke.yml)" == a625f8efb74b02c645004d27e5cb42981a5b138b &&
+             "$(git rev-parse HEAD:scripts/ci/proton18-redist-verify.py)" == 9951b19303f460a7da6aa97838640cf2be0b16ef &&
+             "$(git rev-parse HEAD:scripts/ci/proton18-replay-unpack.py)" == 05d67c65ebc22c5046d51dd512379aabcb526277 &&
+             "$(git rev-parse HEAD:scripts/ci/proton18-redist-pe.c)" == 56ffb76468fe117bbaa920ef3bc641b0bcf9addd ]]
+          git diff --name-status --no-renames "$parent" HEAD | cmp - <(printf 'A\t%s\n' .github/workflows/proton20-smoke-transport.yml docs/verification/proton20-smoke-transport.md scripts/ci/proton20-smoke-transport.py scripts/tests/test_proton20_smoke_transport.py)
+          python3 -B scripts/tests/test_proton20_smoke_transport.py
+          printf '{"stage":"SCOPE_VERIFIED"}\n' > "$RUNNER_TEMP/proton20-smoke-status.json"
+      - name: Download exact completed producer and preserve original red receipt
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          printf '{"stage":"SOURCE_METADATA_STARTED"}\n' > "$RUNNER_TEMP/proton20-smoke-status.json"
+          d="$RUNNER_TEMP/proton20-smoke-download"
+          mkdir -m700 "$d"
+          repo=repos/CaskPort/proton-ge-custom
+          run=52010056726
+          gh api "$repo/actions/runs/$run" > "$d/run.json"
+          gh api "$repo/actions/runs/$run/attempts/1/jobs?per_page=100" > "$d/jobs.json"
+          for pair in archive:17938306599 checksum:17937619820 smoke:17938061932 build_receipt:17937729292; do
+            key="${pair%%:*}"; id="${pair##*:}"
+            gh api "$repo/actions/artifacts/$id" > "$d/$key.json"
+          done
+          python3 -B - "$d" <<'PY'
+          import importlib.util,json,pathlib,sys
+          spec=importlib.util.spec_from_file_location("diag","scripts/ci/proton20-smoke-transport.py")
+          m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
+          d=pathlib.Path(sys.argv[1])
+          m.validate_metadata(json.loads((d/"run.json").read_text()),json.loads((d/"jobs.json").read_text()),
+                              {key:json.loads((d/(key+".json")).read_text()) for key in m.ARTIFACTS})
+          PY
+          printf '{"stage":"ARTIFACT_METADATA_VERIFIED"}\n' > "$RUNNER_TEMP/proton20-smoke-status.json"
+          for pair in archive:17938306599 checksum:17937619820 smoke:17938061932 build_receipt:17937729292; do
+            key="${pair%%:*}"; id="${pair##*:}"
+            timeout --kill-after=15s 420s gh api "$repo/actions/artifacts/$id/zip" > "$d/$key.zip"
+          done
+          printf '{"stage":"ARCHIVE_BYTES_DOWNLOADED"}\n' > "$RUNNER_TEMP/proton20-smoke-status.json"
+          python3 -B scripts/ci/proton20-smoke-transport.py verify "$d" "$RUNNER_TEMP/proton20-smoke-verified"
+          printf '{"stage":"ARCHIVE_SEALED"}\n' > "$RUNNER_TEMP/proton20-smoke-status.json"
+      - name: Install only observer dependencies and compile independent PE64
+        timeout-minutes: 10
+        shell: bash
+        run: |
+          set -euo pipefail
+          if ! command -v x86_64-w64-mingw32-gcc || ! command -v xvfb-run || ! command -v xauth; then
+            sudo apt-get update
+            sudo apt-get install -y --no-install-recommends gcc-mingw-w64-x86-64 xvfb xauth
+          fi
+          x86_64-w64-mingw32-gcc -Wall -Wextra -Werror -Os -static scripts/ci/proton18-redist-pe.c -o "$RUNNER_TEMP/proton20-smoke-probe64.exe"
+          x86_64-w64-mingw32-objdump -f "$RUNNER_TEMP/proton20-smoke-probe64.exe" | grep -F 'file format pei-x86-64'
+          printf '{"stage":"OBSERVER_COMPILED"}\n' > "$RUNNER_TEMP/proton20-smoke-status.json"
+      - name: Actual fresh prefixes bare and suffix, stdout and file, direct control
+        shell: bash
+        timeout-minutes: 55
+        run: |
+          set -euo pipefail
+          product="$RUNNER_TEMP/proton20-smoke-verified/product/devel-base-20261209-25-gee00158e-dot-fix-proton18-clean-external-build"
+          # Synthetic unprivileged test only, no network or host/real Steam data.
+          printf '{"stage":"MATRIX_STARTED"}\n' > "$RUNNER_TEMP/proton20-smoke-status.json"
+          sudo unshare --net -- runuser -u "$(id -un)" -- env -i PATH=/usr/bin:/bin /usr/bin/python3 -B \
+            "$GITHUB_WORKSPACE/scripts/ci/proton20-smoke-transport.py" matrix "$product" "$RUNNER_TEMP/proton20-smoke-matrix" "$RUNNER_TEMP/proton20-smoke-probe64.exe"
+      - name: Upload bounded synthetic receipts only
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: proton20-smoke-transport-evidence-${{ github.run_id }}
+          retention-days: 7
+          if-no-files-found: error
+          path: |
+            ${{ runner.temp }}/proton20-smoke-status.json
+            ${{ runner.temp }}/proton20-smoke-verified/manifest-receipt.json
+            ${{ runner.temp }}/proton20-smoke-matrix/matrix.json
+            ${{ runner.temp }}/proton20-smoke-matrix/*/*-receipt.json
