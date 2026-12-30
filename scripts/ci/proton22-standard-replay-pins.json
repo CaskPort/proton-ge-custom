@@ -1,0 +1,32 @@
+{
+  "run_id": 52670617552,
+  "run_attempt": 1,
+  "head_sha": "d448a0ffc404d3fa6ccac3dbf7d2341a0b5bdc05",
+  "merge_sha": "6820dd25f3adba33c8a0097006bb3a3248c64e9b",
+  "product_tree": "0c0ece7a0db10622a3f57fe9c68807ec15a88d22",
+  "version_job": 163000760048,
+  "build_job": 163000886603,
+  "smoke_job": 163073929944,
+  "archive": {
+    "id": 18217170501,
+    "size": 587034665,
+    "sha256": "538e5f4e4adbd2a0c2b3a1abbc4b732e66632ceb2e9f8ef6bbe4a5752bed66e1",
+    "inner_sha512": "a954b5e4722a4611bb06a3eacadbf548bbbafeda5446dc62f3f2f57bb208c5d848ad87ebb87122f00b4766ceeab54b2755e6cf7e142eff4c9f450209b746dcdf",
+    "inner_bytes": "MEASURE_AFTER_OUTER_SHA256"
+  },
+  "checksum": {
+    "id": 18216013232,
+    "size": 428,
+    "sha256": "e3c52705bdb183bf0f00b3d7a6bb77a432a2c734f036c1a3944d45d099c71284"
+  },
+  "gate": {
+    "id": 18216283583,
+    "size": 729,
+    "sha256": "9365536b04934afdaeee84d3d489d34be1cdc4c6b24c880c8997fd27679de97d"
+  },
+  "smoke": {
+    "id": 18215224968,
+    "size": 683,
+    "sha256": "6932f0726df81f6bceb253ba03236dc560b7dbd0ac22a238806da0a4b2bacc02"
+  }
+}
