@@ -14,6 +14,8 @@ on:
       - .github/workflows/_job_smoke.yml
       - .github/workflows/_job_build.yml
       - scripts/ci/proton-smoke-build-excerpt.py
+      - scripts/ci/proton-smoke/**
+      - scripts/tests/test_proton_smoke_gate.py
       - patches/**
       - configure.sh
       - proton
@@ -60,6 +62,7 @@ jobs:
     uses: ./.github/workflows/_job_build.yml
     with:
       name: ${{ needs.version.outputs.full_desc }}-${{ needs.version.outputs.branch }}
+      protected_smoke: true
       # Temporary diagnostic for the same-repository prototype only.
       smoke_failure_excerpt: ${{ github.event.pull_request.number == 9 && github.event.pull_request.head.repo.full_name == github.repository }}
 

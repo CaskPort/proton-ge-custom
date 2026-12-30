@@ -6,6 +6,11 @@ on:
       name:
         required: true
         type: string
+      protected_smoke:
+        description: Verify the known compatible protected engine and bound Make for Smoke only.
+        required: false
+        type: boolean
+        default: false
       smoke_failure_excerpt:
         description: Publish a bounded, filtered Make failure excerpt (Smoke PR #9 only)
         required: false
@@ -16,7 +21,15 @@ jobs:
   proton:
     name: Build ${{ inputs.name }}
     runs-on: ubuntu-latest
+    timeout-minutes: 360
     steps:
+      - name: Start bounded protected Smoke budget
+        if: inputs.protected_smoke
+        shell: bash
+        run: |
+          set -euo pipefail
+          printf 'PROTON_SMOKE_START=%s\n' "$(date +%s)" >> "$GITHUB_ENV"
+
       - name: Cleanup disk space
         uses: endersonmenezes/free-disk-space@v3
         with:
@@ -54,7 +67,28 @@ jobs:
           fetch-depth: 0
           fetch-tags: true
           submodules: false
-          persist-credentials: ${{ !inputs.smoke_failure_excerpt }}
+          persist-credentials: ${{ !inputs.smoke_failure_excerpt && !inputs.protected_smoke }}
+
+      - name: Establish verified protected Docker and ordinary socket gate
+        if: inputs.protected_smoke
+        shell: bash
+        env:
+          SDK_IMAGE: registry.gitlab.steamos.cloud/proton/steamrt4/sdk/x86_64:4.0.20260714.251823-0
+          EXPECTED_DIGEST: sha256:6c1789cad862fd8ed9d46d71bbf8752bb7cb2336ab5e9680c0f0e3e7c88d77f1
+        run: |
+          set -euo pipefail
+          python3 -B scripts/tests/test_proton_smoke_gate.py
+          # Do not silently keep the old SDK if upstream changes its default.
+          grep -Fx -- $'\tSTEAMRT_IMAGE ?= '"$SDK_IMAGE" Makefile.in
+          bash scripts/ci/proton-smoke/engine.sh "$RUNNER_TEMP/proton-smoke-engine.txt"
+          timeout --kill-after=15s 600s docker pull "$SDK_IMAGE"
+          expected="${SDK_IMAGE%:*}@$EXPECTED_DIGEST"
+          docker image inspect "$SDK_IMAGE" --format '{{json .RepoDigests}}' |
+            python3 -c 'import json,sys; assert sys.argv[1] in json.load(sys.stdin)' "$expected"
+          receipt="$RUNNER_TEMP/proton-smoke-socket.txt"
+          bash scripts/ci/proton-smoke/socket-run.sh "$receipt"
+          python3 -B scripts/ci/proton-smoke/socket-result.py fixed "$receipt"
+          printf 'PROTON_SMOKE_SDK=%s\n' "$expected" >> "$GITHUB_ENV"
 
       - name: Patch
         shell: bash
@@ -68,27 +102,53 @@ jobs:
 
       - name: Configure
         working-directory: ./build
+        shell: bash
+        env:
+          PROTECTED_SMOKE: ${{ inputs.protected_smoke }}
+          BUILD_NAME: ${{ inputs.name }}
         run: |
-          ../configure.sh --build-name=${{ inputs.name }} --container-engine=docker
+          set -euo pipefail
+          sdk_arg=()
+          if [[ "$PROTECTED_SMOKE" == true ]]; then
+            sdk_arg=("--proton-sdk-image=${PROTON_SMOKE_SDK:?SDK gate missing}")
+          fi
+          ../configure.sh --build-name="$BUILD_NAME" --container-engine=docker "${sdk_arg[@]}"
 
       - name: Make ${{ inputs.name }}
         id: make-redist
         shell: bash
         working-directory: ./build
         env:
+          PROTECTED_SMOKE: ${{ inputs.protected_smoke }}
           SMOKE_FAILURE_EXCERPT: ${{ inputs.smoke_failure_excerpt }}
         run: |
           set -euo pipefail
+          bound=()
+          if [[ "$PROTECTED_SMOKE" == true ]]; then
+            active="$(docker ps -q)"
+            [[ -z "$active" ]]
+            budget="$(python3 ../scripts/ci/proton-smoke/budget.py "${PROTON_SMOKE_START:?start missing}" "$(date +%s)")"
+            bound=(timeout --kill-after=30s "${budget}s")
+          fi
           if [[ "$SMOKE_FAILURE_EXCERPT" != true ]]; then
-            exec make -j"$(nproc)" redist
+            exec "${bound[@]}" make -j"$(nproc)" redist
           fi
           raw_log="$(mktemp "$RUNNER_TEMP/proton-smoke-make.XXXXXX")"
           trap 'rm -f -- "$raw_log"' EXIT
           # The temporary full log is never published. Return Make's status, not tee's.
           set +e
-          make -j"$(nproc)" redist 2>&1 | tee "$raw_log"
-          status=${PIPESTATUS[0]}
+          if [[ "$PROTECTED_SMOKE" == true ]]; then
+            "${bound[@]}" make -j"$(nproc)" redist 2>&1 | timeout --kill-after=15s "$((budget+60))s" tee "$raw_log"
+            statuses=("${PIPESTATUS[@]}")
+          else
+            make -j"$(nproc)" redist 2>&1 | tee "$raw_log"
+            statuses=("${PIPESTATUS[@]}")
+          fi
+          status="${statuses[0]}"
           set -e
+          if [[ "$PROTECTED_SMOKE" == true ]]; then
+            (( statuses[1] == 0 )) || exit 99
+          fi
           if (( status != 0 )); then
             excerpt="$RUNNER_TEMP/proton-smoke-make-excerpt.txt"
             if ! python3 ../scripts/ci/proton-smoke-build-excerpt.py "$raw_log" >"$excerpt"; then
@@ -98,6 +158,25 @@ jobs:
           fi
           exit "$status"
 
+      - name: Confirm protected Smoke container quiescence
+        if: always() && inputs.protected_smoke && steps.make-redist.outcome != 'skipped'
+        shell: bash
+        run: |
+          set -euo pipefail
+          active="$(docker ps -q)"
+          [[ -z "$active" ]]
+
+      - name: Upload protected Smoke gate evidence
+        if: always() && inputs.protected_smoke
+        uses: actions/upload-artifact@v5
+        with:
+          name: proton-smoke-protected-gate-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/proton-smoke-engine.txt
+            ${{ runner.temp }}/proton-smoke-socket.txt
+          if-no-files-found: warn
+          retention-days: 3
+
       - name: Upload filtered Make failure evidence
         if: failure() && steps.make-redist.outcome == 'failure' && inputs.smoke_failure_excerpt
         uses: actions/upload-artifact@v5
@@ -106,6 +185,18 @@ jobs:
           path: ${{ runner.temp }}/proton-smoke-make-excerpt.txt
           if-no-files-found: warn
           retention-days: 3
+
+      - name: Verify protected Smoke redist checksum
+        if: inputs.protected_smoke
+        working-directory: ./build
+        shell: bash
+        env:
+          BUILD_NAME: ${{ inputs.name }}
+        run: |
+          set -euo pipefail
+          [[ -f "$BUILD_NAME.tar.gz" && -f "$BUILD_NAME.sha512sum" ]]
+          [[ "$(wc -l < "$BUILD_NAME.sha512sum")" == 1 ]]
+          [[ "$(cat "$BUILD_NAME.sha512sum")" == "$(sha512sum "$BUILD_NAME.tar.gz")" ]]
 
       - name: Save cache
         id: ccache-save
