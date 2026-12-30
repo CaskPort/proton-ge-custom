@@ -1,8 +1,65 @@
 #!/bin/bash
 
+# Reserved for mandatory strict Wine patch failures in production.
+readonly STRICT_WINE_PATCH_EXIT=42
+readonly PREP_STAGE_EXIT=43
+
+# Do not continue past a mandatory stage or run reset/clean in the wrong tree.
+prep_fail() {
+    printf 'FAILED stage=%s\n' "$1" >&2
+    exit "$PREP_STAGE_EXIT"
+}
+
+require_stage() {
+    local stage="$1"
+    shift
+    "$@" || prep_fail "$stage"
+}
+
+PREP_ROOT=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd -P) || prep_fail repo-root
+[[ "$(pwd -P)" == "$PREP_ROOT" && "$(git rev-parse --show-toplevel 2>/dev/null)" == "$PREP_ROOT" ]] ||
+    prep_fail repo-root
+readonly PREP_ROOT
+
+verify_pinned_submodule() {
+    local path="$1" entry mode type expected found root head resolved
+    [[ "$(pwd -P)" == "$PREP_ROOT" ]] || prep_fail "submodule-parent:$path"
+    entry=$(git ls-tree HEAD -- "$path") || prep_fail "submodule-pin:$path"
+    read -r mode type expected found <<< "$entry"
+    [[ "$mode" == 160000 && "$type" == commit && "$expected" =~ ^[0-9a-f]{40}$ && "$found" == "$path" ]] ||
+        prep_fail "submodule-pin:$path"
+    resolved=$(realpath -e -- "$path") || prep_fail "submodule-path:$path"
+    [[ "$resolved" == "$PREP_ROOT/$path" ]] || prep_fail "submodule-path:$path"
+    root=$(git -C "$path" rev-parse --show-toplevel 2>/dev/null) || prep_fail "submodule-root:$path"
+    head=$(git -C "$path" rev-parse --verify HEAD 2>/dev/null) || prep_fail "submodule-head:$path"
+    [[ "$root" == "$resolved" && "$head" == "$expected" ]] || prep_fail "submodule-identity:$path"
+}
+
+enter_pinned_submodule() {
+    verify_pinned_submodule "$1"
+    require_stage "submodule-enter:$1" pushd "$1"
+}
+
+# wineopenxr is tracked in Proton itself, not a gitlink. Do not confuse it
+# with the surrounding submodules or a foreign nested checkout.
+enter_tracked_subtree() {
+    local path="$1" entry mode type object found root resolved
+    [[ "$(pwd -P)" == "$PREP_ROOT" ]] || prep_fail "subtree-parent:$path"
+    entry=$(git ls-tree HEAD -- "$path") || prep_fail "subtree-tree:$path"
+    read -r mode type object found <<< "$entry"
+    [[ "$mode" == 040000 && "$type" == tree && "$object" =~ ^[0-9a-f]{40}$ && "$found" == "$path" ]] ||
+        prep_fail "subtree-tree:$path"
+    resolved=$(realpath -e -- "$path") || prep_fail "subtree-path:$path"
+    [[ "$resolved" == "$PREP_ROOT/$path" ]] || prep_fail "subtree-path:$path"
+    root=$(git -C "$path" rev-parse --show-toplevel 2>/dev/null) || prep_fail "subtree-root:$path"
+    [[ "$root" == "$PREP_ROOT" ]] || prep_fail "subtree-root:$path"
+    require_stage "subtree-enter:$path" pushd "$path"
+}
+
 # patch functions
 apply_patch() {
     local patch_path="$1"
+    local apply_mode="${2:-fallback}"
     # Guard against empty-PASS regressions (git apply exiting 0 in a pushd
     # subdirectory without touching anything): every patch must name at
     # least one target file, and the tree must show it applied afterwards.
@@ -25,6 +82,16 @@ apply_patch() {
             return 0
         fi
         echo "FAILED patch=$patch_path (not applied)" >&2
+        if [ "${CHECK_MODE:-0}" = "1" ]; then
+            FAIL_COUNT=$((FAIL_COUNT + 1))
+            return 0
+        fi
+        return 1
+    fi
+    # These patches were retargeted against their actual predecessors.
+    # A fallback would hide ordering/context drift from the build.
+    if [ "$apply_mode" = "strict" ]; then
+        echo "FAILED patch=$patch_path (strict git apply required)" >&2
         if [ "${CHECK_MODE:-0}" = "1" ]; then
             FAIL_COUNT=$((FAIL_COUNT + 1))
             return 0
@@ -59,6 +126,12 @@ apply_patch() {
         return 0
     fi
     return 1
+}
+
+# Called at top level (not in a pipeline or subshell). In --check the
+# helper collects errors instead; production must stop before configure.
+require_strict_wine_patch() {
+    apply_patch "$1" strict || exit "$STRICT_WINE_PATCH_EXIT"
 }
 
 # Directories known to legitimately contain no *.patch files. An empty,
@@ -106,15 +179,18 @@ FAIL_COUNT=0
 # Known residuals are reported as FAILED, never repaired here.
 if [ "${1:-}" = "--check" ]; then
     CHECK_MODE=1
-    SHADOW="$(mktemp -d "${PWD}/.wine-check-XXXXXX")"
+    verify_pinned_submodule wine
+    verify_pinned_submodule wine-staging
+    check_wine_pin=$(git rev-parse HEAD:wine) || prep_fail check-shadow-pin
+    SHADOW="$(mktemp -d "${PWD}/.wine-check-XXXXXX")" || prep_fail check-shadow-allocation
     trap 'cd / && rm -rf "$SHADOW"' EXIT
-    git -C wine archive HEAD | tar -x -C "$SHADOW"
+    (set -o pipefail; git -C wine archive "$check_wine_pin" | tar -x -C "$SHADOW") || prep_fail check-shadow-export
     # Make the shadow a git repo with committed base: bare `git apply`
     # silently skips `diff --git` patches in an untracked dir (verified:
     # 766 silent skips), which corrupts --check into cascade failures.
-    git -C "$SHADOW" init -q
-    git -C "$SHADOW" -c user.email=check@local -c user.name=check add -A
-    git -C "$SHADOW" -c user.email=check@local -c user.name=check commit -qm base
+    require_stage check-shadow-init git -C "$SHADOW" init -q
+    require_stage check-shadow-add git -C "$SHADOW" -c user.email=check@local -c user.name=check add -A
+    require_stage check-shadow-commit git -C "$SHADOW" -c user.email=check@local -c user.name=check commit -qm base
     echo "check: running WINE sections (2-0 through 2-7) against $SHADOW"
 fi
 
@@ -125,10 +201,10 @@ fi
     # Wine-Mono is reset from its pinned release archive rather than a Git submodule.
     bash ./patches/wine-mono/prepare.sh || exit 1
 
-    pushd dxvk
-    git reset --hard HEAD
-    git clean -xdf
-    patch -Np1 < ../patches/dxvk/layered-overlay-dxvk.patch
+    enter_pinned_submodule dxvk
+    require_stage submodule-reset git reset --hard HEAD
+    require_stage submodule-clean git clean -xdf
+    require_stage dxvk-overlay patch -Np1 < ../patches/dxvk/layered-overlay-dxvk.patch || prep_fail dxvk-overlay
     # Keep child-rendering backpressure from repeatedly recreating launcher swapchains.
     apply_patch "../patches/dxvk/dxvk-preserve-swapchain-on-acquire-backpressure.patch"
     apply_patch "../patches/dxvk/dxgi-defer-initial-fullscreen-for-probe-swapchains.patch"
@@ -146,61 +222,61 @@ fi
     apply_patch "../patches/dxvk/dxgi-auto-detect-hdr.patch"
     # StarCraft II: avoid GPU hangs with D3D9 constant buffer streaming (#790).
     apply_patch "../patches/dxvk/starcraft2-disable-constant-buffer-streaming.patch"
-    popd
+    require_stage leave-submodule popd
 
-    pushd d7vk
-    git reset --hard HEAD
-    git clean -xdf
+    enter_pinned_submodule d7vk
+    require_stage submodule-reset git reset --hard HEAD
+    require_stage submodule-clean git clean -xdf
     apply_patch "../patches/d7vk/d7vk-allow-avx-with-clang.patch"
-    popd
+    require_stage leave-submodule popd
 
-    pushd openvr
-    git reset --hard HEAD
-    git clean -xdf
+    enter_pinned_submodule openvr
+    require_stage submodule-reset git reset --hard HEAD
+    require_stage submodule-clean git clean -xdf
     apply_patch "../patches/openvr/openvr-no-msvc-assumption.patch"
-    popd
+    require_stage leave-submodule popd
 
-    pushd vkd3d-proton
-    git reset --hard HEAD
-    git clean -xdf
+    enter_pinned_submodule vkd3d-proton
+    require_stage submodule-reset git reset --hard HEAD
+    require_stage submodule-clean git clean -xdf
     echo "VKD3D-PROTON: prevent stalled present waits from deadlocking swapchain teardown"
     echo "VKD3D-PROTON: don't map the parent process image for engine detection (EAC untrusted file, Star Citizen/Hunt)"
     apply_all_in_dir "../patches/vkd3d-proton/"
-    popd
+    require_stage leave-submodule popd
 
-    pushd dxvk-nvapi
-    git reset --hard HEAD
-    git clean -xdf
-    popd
+    enter_pinned_submodule dxvk-nvapi
+    require_stage submodule-reset git reset --hard HEAD
+    require_stage submodule-clean git clean -xdf
+    require_stage leave-submodule popd
 
-    pushd protonfixes
-    git reset --hard HEAD
-    git clean -xdf
-    popd
+    enter_pinned_submodule protonfixes
+    require_stage submodule-reset git reset --hard HEAD
+    require_stage submodule-clean git clean -xdf
+    require_stage leave-submodule popd
 
-    pushd wineopenxr
-    git checkout .
-    git clean -xdf
+    enter_tracked_subtree wineopenxr
+    require_stage wineopenxr-checkout git checkout .
+    require_stage submodule-clean git clean -xdf
     echo "WINEOPENXR: patch wineopenxr so it can be built as part of wine"
     apply_all_in_dir "../patches/wineopenxr/"
-    popd
+    require_stage leave-submodule popd
 
-    pushd vklayers/low_latency_layer
-    git reset --hard HEAD
-    git clean -xdf
+    enter_pinned_submodule vklayers/low_latency_layer
+    require_stage submodule-reset git reset --hard HEAD
+    require_stage submodule-clean git clean -xdf
     echo "LOW_LATENCY_LAYER: use relative library path"
     apply_all_in_dir "../../patches/low_latency_layer"
-    popd
+    require_stage leave-submodule popd
 
 ### END PREP SECTION ###
 
-    git checkout steam_helper
-    git checkout umu_helper
+    require_stage checkout-steam-helper git checkout -- steam_helper
+    require_stage checkout-umu-helper git checkout -- umu_helper
 
     echo "DISCORD: -DISCORD RPC BRIDGE- patch steam/umu helpers"
     apply_all_in_dir "patches/discordrpc/helpers"
 
-    git checkout -- \
+    require_stage checkout-lsteamclient git checkout -- \
         lsteamclient/Makefile.in \
         lsteamclient/gen_wrapper.py \
         lsteamclient/steam_input_manual.c \
@@ -212,12 +288,12 @@ fi
         lsteamclient/winISteamInput.c
 
     # Regenerated by patch 0010; leave the custom overlay_bridge/ sources intact.
-    rm -f -- lsteamclient/steam_overlay_focus.h
+    require_stage remove-generated-focus rm -f -- lsteamclient/steam_overlay_focus.h
 
     echo "LSTEAMCLIENT: apply Steam Input and initialization fixes"
     apply_all_in_dir "patches/lsteamclient"
 
-    git checkout -- \
+    require_stage checkout-vrclient git checkout -- \
         vrclient_x64/json_converter.cpp \
         vrclient_x64/unix_private.h
 
@@ -228,11 +304,12 @@ fi
 ### (2) WINE PATCHING ###
 
     if [ "$CHECK_MODE" = "1" ]; then
-        pushd "$SHADOW" > /dev/null
+        require_stage check-shadow-entry pushd "$SHADOW" > /dev/null
     else
-        pushd wine
-        git reset --hard HEAD
-        git clean -xdf
+        verify_pinned_submodule wine-staging
+        enter_pinned_submodule wine
+        require_stage submodule-reset git reset --hard HEAD
+        require_stage submodule-clean git clean -xdf
     fi
 
 ### (2-0) FURDRA64/WINE-OWNED PATCHSET SECTION ###
@@ -254,7 +331,7 @@ fi
 # https://github.com/ValveSoftware/wine/commit/e813ca5771658b00875924ab88d525322e50d39f
 
     if [ "$CHECK_MODE" != "1" ]; then
-        git revert --no-commit e813ca5771658b00875924ab88d525322e50d39f
+        require_stage configure-revert git revert --no-commit e813ca5771658b00875924ab88d525322e50d39f
     fi
 
 ### END PROBLEMATIC COMMIT REVERT SECTION ###
@@ -265,8 +342,8 @@ fi
     # Wine applies ge-wine-wayland and ge-wineland-child-rendering in (2-0).
 
     echo "WINE: -WINEOPENXR- copy files into wine"
-    mkdir -p dlls/wineopenxr
-    cp -R ../wineopenxr/* dlls/wineopenxr/
+    require_stage wineopenxr-directory mkdir -p dlls/wineopenxr
+    require_stage wineopenxr-copy cp -R ../wineopenxr/* dlls/wineopenxr/
 
     echo "WINE: -CUSTOM- ETAASH WINE-WAYLAND+ FIXUPS"
     for patch in ../patches/wine-hotfixes/em-fixups/*.patch; do
@@ -300,7 +377,7 @@ fi
 
     echo "WINE: -STAGING- applying staging patches"
 
-    ../wine-staging/staging/patchinstall.py DESTDIR="." --all --no-autoconf\
+    require_stage staging ../wine-staging/staging/patchinstall.py DESTDIR="." --all --no-autoconf\
     -W server-Signal_Thread \
     -W server-Stored_ACLs \
     -W server-File_Permissions \
@@ -768,14 +845,14 @@ fi
     done
 
     echo "WINE: expose mapped Switch Pro controllers as Xbox when Steam Input is disabled"
-    apply_patch "../patches/wine-hotfixes/pending/winebus-switch-pro-xinput-identity.patch"
+    require_strict_wine_patch "../patches/wine-hotfixes/pending/winebus-switch-pro-xinput-identity.patch"
 
     echo "WINE: expose native DualSense Edge as DualSense for Diablo IV"
-    apply_patch "../patches/wine-hotfixes/pending/winebus-diablo-iv-dualsense-edge-identity.patch"
+    require_strict_wine_patch "../patches/wine-hotfixes/pending/winebus-diablo-iv-dualsense-edge-identity.patch"
 
     # https://github.com/GloriousEggroll/proton-ge-custom/issues/837
     echo "WINE: -GAME FIXES- win32u: release swapchain images presented to hidden windows instead of blocking the host present (RuneScape Vulkan on winewayland)"
-    apply_patch "../patches/wine-hotfixes/pending/win32u-release-images-presented-to-hidden-windows.patch"
+    require_strict_wine_patch "../patches/wine-hotfixes/pending/win32u-release-images-presented-to-hidden-windows.patch"
 
     # https://github.com/GloriousEggroll/proton-ge-custom/issues/837
 
@@ -793,11 +870,11 @@ fi
 
     if [ "$CHECK_MODE" != "1" ]; then
         echo "WINE: RUN AUTOCONF TOOLS/MAKE_REQUESTS"
-        autoreconf -f
-        ./tools/make_requests
+        require_stage autoreconf autoreconf -f
+        require_stage make-requests ./tools/make_requests
     fi
 
-    popd
+    require_stage leave-submodule popd
 
 
 

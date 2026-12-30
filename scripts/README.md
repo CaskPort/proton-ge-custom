@@ -19,11 +19,13 @@ bash scripts/run-check.sh /tmp/gate.log   # explicit log path
 bash scripts/pp-check.sh --check          # gate directly, must be run from the repo root
 ```
 
-`--check` exports `wine/HEAD` into a shadow git repo, applies the WINE sections
+`--check` first verifies that `wine/HEAD` matches the Proton gitlink, exports that exact commit into a shadow git repo, applies the WINE sections
 (2-0..2-7) there, and removes the shadow on exit. The working tree is never
 modified. Known residuals are reported as `FAILED`; nothing is repaired.
 
-Exit status: `0` = `check passed`, `1` = `check FAILED: N failed, M passed`.
+Exit status: `0` = complete `check passed`, `1` = failed admission or patch
+stage, `2` = explicit reduced diagnostic scope completed but full gate
+not verified.
 The summary's N counts OBSOLETE rows too — true failures are the `^FAILED`
 rows; `^OBSOLETE` rows are "already in tree, needs a removal decision".
 
@@ -39,8 +41,15 @@ rows; `^OBSOLETE` rows are "already in tree, needs a removal decision".
 
 ## Environment
 
-- `SHADOW_REUSE=<dir>` reuses an existing shadow tree instead of exporting a
-  fresh one (much faster when iterating).
+- `SHADOW_REUSE=<dir>` only accepts an existing pristine shadow created by
+  this gate: its recorded export commit/tree, clean worktree, and sibling
+  patch sources must match. Legacy or already patched shadows are rejected
+  without resetting or deleting them. Use a fresh default check instead.
+- `DS5_MAX` (prefix only) and `DS5_OVR` (alternate patch files) are
+  diagnostic controls. Canonical `--check` rejects either. To use deliberately,
+  run `DS5_MAX=0209 bash scripts/pp-check.sh --check --diagnostic-overrides`
+  (or explicitly set an existing `DS5_OVR` directory). A completed reduced
+  check returns 2, never canonical success. The wrapper runs only the full gate.
 - `EMPTY_OK_DIRS` (inside `pp-check.sh`) lists staging directories that are
   legitimately empty; an undeclared empty directory is a failure.
 - Network/build steps (`autoreconf`, `make_requests`, mono/dxvk fetch) run only

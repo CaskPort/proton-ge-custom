@@ -32,6 +32,7 @@
 
 - [Overview](#overview)
 	- [Notes](#notes)
+	- [CaskPort dependency maintenance](#caskport-dependency-maintenance)
 - [Installation](#installation)
 	- [Native](#native)
 	- [Flatpak](#flatpak)
@@ -68,6 +69,14 @@ Things it contains that Valve's Proton currently does not:
 - Various upstream Wine patches backported
 - Various wine-staging patches applied as they become needed
 - NTSync enablement if the kernel supports it.
+
+### CaskPort dependency maintenance
+
+CaskPort aims to keep all shipped dependencies, including every direct Git submodule in [`.gitmodules`](.gitmodules), close to their latest **compatible upstream versions** without sacrificing reproducibility or game compatibility. This is an ongoing maintenance goal, not a claim that every current pin is already up to date.
+
+- Check all pins weekly against their declared upstreams and relevant Valve, GE and CachyOS baselines. Prefer a supported stable release; use a reviewed upstream commit where releases are not appropriate. Record the old and new exact SHAs, comparison range, local patches and dependency constraints. Do not switch origins or track floating branches as a shortcut.
+- Track multimedia dependencies as actually integrated: FFmpeg (`ffmpeg`) and its codec dependencies are direct pins; track GStreamer through the Wine/media or runtime path wherever it is used. Do not add or re-enable GStreamer solely to count it as a submodule. Include graphics dependencies such as `vkd3d`, `vkd3d-proton` and DXVK, plus the other declared submodules.
+- Open small, independently testable update PRs; group only dependencies that must move together. Verify local patch order and behavior, build the supported targets on GitHub-hosted CI, and run targeted regressions plus an assembled-Proton smoke test before adoption. For media, test playback and any affected streaming paths; for graphics, test the affected API and game path when available. Keep the last known-good pin and record a concrete blocker if a candidate fails. Never call a skipped or mock-only runtime test a pass.
 
 ## Notes
 
