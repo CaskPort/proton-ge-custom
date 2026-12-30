@@ -9,8 +9,15 @@ runtime="$product/files"
 overall=0
 default_failed=0
 cleanup() {
-    local phase="$1" kill_status wait_status
+    local phase="$1" kill_status wait_status pre post pre_rc post_rc
+    local pre_live pre_unknown pre_opaque post_live post_unknown post_opaque
+    local pattern='^PREFIX_PROC_QUIESCENCE live=([0-9]+) unknown=([0-9]+) preexisting_opaque=([0-9]+)$'
+    # Exit 1 from wineserver -k can mean no lock owner, or a failure to
+    # signal one. Do not interpret it as success by itself. Observe the
+    # exact test-owned runtime/prefix before and after the cleanup.
     set +e
+    pre=$(timeout --kill-after=3s 20s python3 "$check" --check-quiescence "$prefix" "$runtime" "$lane/$phase-proc-before.json")
+    pre_rc=$?
     env -i PATH=/usr/bin:/bin HOME="$lane/home" WINEPREFIX="$prefix" \
        LD_LIBRARY_PATH="$runtime/lib/x86_64-linux-gnu:$runtime/lib/i386-linux-gnu" WINEDEBUG=-all \
        timeout --kill-after=3s 10s "$runtime/bin/wineserver" -k >/dev/null 2>&1
@@ -19,9 +26,29 @@ cleanup() {
        LD_LIBRARY_PATH="$runtime/lib/x86_64-linux-gnu:$runtime/lib/i386-linux-gnu" WINEDEBUG=-all \
        timeout --kill-after=3s 10s "$runtime/bin/wineserver" -w >/dev/null 2>&1
     wait_status=$?
+    post=$(timeout --kill-after=3s 20s python3 "$check" --check-quiescence "$prefix" "$runtime" "$lane/$phase-proc-before.json")
+    post_rc=$?
     set -e
+    if [[ "$pre" =~ $pattern ]]; then
+        pre_live=${BASH_REMATCH[1]}; pre_unknown=${BASH_REMATCH[2]}; pre_opaque=${BASH_REMATCH[3]}
+        printf 'PREFIX_PROC_PRE_KILL phase=%s rc=%s live=%s unknown=%s preexisting_opaque=%s\n' "$phase" "$pre_rc" "$pre_live" "$pre_unknown" "$pre_opaque" >> "$lane/receipt.txt"
+    else
+        printf 'PREFIX_PROC_PRE_KILL_INVALID phase=%s rc=%s\n' "$phase" "$pre_rc" >> "$lane/receipt.txt"; return 1
+    fi
     printf 'PREFIX_SERVER_CLEANUP phase=%s kill=%s wait=%s\n' "$phase" "$kill_status" "$wait_status" >> "$lane/receipt.txt"
-    timeout --kill-after=3s 20s python3 "$check" --check-quiescence "$prefix" "$runtime" "$lane/$phase-proc-before.json" >> "$lane/receipt.txt"
+    if [[ "$post" =~ $pattern ]]; then
+        post_live=${BASH_REMATCH[1]}; post_unknown=${BASH_REMATCH[2]}; post_opaque=${BASH_REMATCH[3]}
+        printf 'PREFIX_PROC_POST_WAIT phase=%s rc=%s live=%s unknown=%s preexisting_opaque=%s\n' "$phase" "$post_rc" "$post_live" "$post_unknown" "$post_opaque" >> "$lane/receipt.txt"
+    else
+        printf 'PREFIX_PROC_POST_WAIT_INVALID phase=%s rc=%s\n' "$phase" "$post_rc" >> "$lane/receipt.txt"; return 1
+    fi
+    [[ "$pre_unknown" == 0 && "$wait_status" == 0 && "$post_rc" == 0 && "$post_live" == 0 && "$post_unknown" == 0 ]] || return 1
+    if [[ "$pre_live" == 0 ]]; then [[ "$pre_rc" == 0 ]] || return 1
+    else [[ "$pre_rc" == 1 ]] || return 1; fi
+    # A nonzero kill is allowed only if the separate pre-check already
+    # established quiescence. A failed signal with a prior live/unknown
+    # process, timeout, or any nonzero wait remains a real red.
+    [[ "$kill_status" == 0 || ( "$kill_status" == 1 && "$pre_rc" == 0 && "$pre_live" == 0 ) ]]
 }
 run_probe() {
     local phase="$1" verb="$2" filename="$3" mark="$4" rc

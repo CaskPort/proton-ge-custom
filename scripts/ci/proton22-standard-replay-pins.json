@@ -12,7 +12,7 @@
     "size": 587034665,
     "sha256": "538e5f4e4adbd2a0c2b3a1abbc4b732e66632ceb2e9f8ef6bbe4a5752bed66e1",
     "inner_sha512": "a954b5e4722a4611bb06a3eacadbf548bbbafeda5446dc62f3f2f57bb208c5d848ad87ebb87122f00b4766ceeab54b2755e6cf7e142eff4c9f450209b746dcdf",
-    "inner_bytes": "MEASURE_AFTER_OUTER_SHA256"
+    "inner_bytes": 590480341
   },
   "checksum": {
     "id": 18216013232,

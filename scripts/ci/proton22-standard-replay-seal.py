@@ -155,6 +155,22 @@ def owned_file(path,root):
               "missing or aliased route file")
     return path
 
+def cleanup_receipt(lines,phase,exit_line,file_line):
+    phase_pattern=re.escape(phase)
+    def one(pattern,label):
+        rows=[(i,m) for i,line in enumerate(lines) if (m:=re.fullmatch(pattern,line))]
+        v.require(len(rows)==1,"missing/duplicate "+label+" "+phase)
+        return rows[0]
+    pi,pre=one(r"PREFIX_PROC_PRE_KILL phase="+phase_pattern+r" rc=([01]) live=([0-9]+) unknown=([0-9]+) preexisting_opaque=([0-9]+)","pre-kill observation")
+    ki,kill=one(r"PREFIX_SERVER_CLEANUP phase="+phase_pattern+r" kill=([01]) wait=0","cleanup return")
+    wi,post=one(r"PREFIX_PROC_POST_WAIT phase="+phase_pattern+r" rc=0 live=0 unknown=0 preexisting_opaque=([0-9]+)","post-wait observation")
+    rc,live,unknown,_=map(int,pre.groups())
+    v.require(unknown==0 and rc==int(live!=0),"uncertain pre-kill observation "+phase)
+    v.require(kill[1]=="0" or (rc==0 and live==0),"kill failed after live process "+phase)
+    v.require(lines.index(exit_line)<pi<ki<wi<lines.index(file_line),"out-of-order cleanup "+phase)
+    return {"kill":int(kill[1]),"wait":0,"pre_live":live,"pre_unknown":unknown,
+            "post_live":0,"post_unknown":0,"classification":"SIGNALED" if kill[1]=="0" else "ALREADY_QUIESCENT"}
+
 def classify(work,token,product):
     work=work.resolve(strict=True)
     product=product.resolve(strict=True)
@@ -173,9 +189,9 @@ def classify(work,token,product):
         v.require(all(x in ("present","absent") for x in stdout),"wrong stdout state")
         for index,phase in enumerate(phases):
             marker=token+"_"+(lane if phase=="run" else "direct"+bits)
-            checks=[f"PROTON_PE{bits}_EXIT phase={phase} 0",f"FILE_SENTINEL PASS phase={phase} PROTON18_PE_BITS={bits} TOKEN={marker}",
-                    f"PREFIX_SERVER_CLEANUP phase={phase} kill=0 wait=0"]
+            checks=[f"PROTON_PE{bits}_EXIT phase={phase} 0",f"FILE_SENTINEL PASS phase={phase} PROTON18_PE_BITS={bits} TOKEN={marker}"]
             v.require(all(lines.count(x)==1 for x in checks),"missing exact route witness: "+lane+"/"+phase)
+            cleanup=cleanup_receipt(lines,phase,*checks)
             v.require(phase!="direct" or stdout[index]=="present","direct PE stdout missing")
             # The runner already checked after each exit. Independently read
             # these same test-owned files again at finalization, after both
@@ -189,9 +205,9 @@ def classify(work,token,product):
             with output.open("rb") as f:
                 actual=any(line.replace(b"\r",b"").rstrip(b"\n")==expected for line in f)
             v.require(actual==(stdout[index]=="present"),"stdout witness differs from route receipt")
-            routes.append({"lane":lane,"phase":phase,"bits":int(bits),"stdout":stdout[index],"file":"exact"})
-        v.require(sum(re.fullmatch(r"PREFIX_PROC_QUIESCENCE live=0 unknown=0 preexisting_opaque=[0-9]+",x) is not None for x in lines)==len(phases),
-                  "quiescence incomplete")
+            routes.append({"lane":lane,"phase":phase,"bits":int(bits),"stdout":stdout[index],"file":"exact","cleanup":cleanup})
+        for prefix_marker in ("PREFIX_PROC_PRE_KILL","PREFIX_SERVER_CLEANUP","PREFIX_PROC_POST_WAIT"):
+            v.require(sum(x.startswith(prefix_marker) for x in lines)==len(phases),"cleanup phase count "+prefix_marker)
         v.require(all(lines.count(x)==1 for x in ("PREFIX_REGISTRY system.reg file","PREFIX_REGISTRY user.reg file",f"PROTON_PE{bits}_FRESH_PREFIX PASS",
             "PREFIX_ASSET_COPY_MATCH_NOT_GRAPHICS_RUNTIME")),"fresh prefix incomplete")
         v.require(not any("FAIL" in x or "SKIPPED" in x or "RUNTIME_EXCERPT_FAILED" in x for x in lines),"failure/skipped route")

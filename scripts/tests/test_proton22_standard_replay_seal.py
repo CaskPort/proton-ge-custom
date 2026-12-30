@@ -61,7 +61,8 @@ def route_fixture(work,token):
             put(prefix/"drive_c"/file,(witness+"\n").encode())
             put(root/(phase+"-stdout.log"),(witness+"\r\n").encode() if phase=="direct" else b"")
             lines += [f"PROTON_PE{bits}_EXIT phase={phase} 0","STDOUT_SENTINEL "+("present" if phase=="direct" else "absent"),
-                f"PREFIX_SERVER_CLEANUP phase={phase} kill=0 wait=0","PREFIX_PROC_QUIESCENCE live=0 unknown=0 preexisting_opaque=4",
+                f"PREFIX_PROC_PRE_KILL phase={phase} rc=1 live=1 unknown=0 preexisting_opaque=4",
+                f"PREFIX_SERVER_CLEANUP phase={phase} kill=0 wait=0",f"PREFIX_PROC_POST_WAIT phase={phase} rc=0 live=0 unknown=0 preexisting_opaque=4",
                 f"FILE_SENTINEL PASS phase={phase} PROTON18_PE_BITS={bits} TOKEN={mark}"]
         lines += ["PREFIX_REGISTRY system.reg file","PREFIX_REGISTRY user.reg file","PREFIX_ASSET_COPY_MATCH_NOT_GRAPHICS_RUNTIME",f"PROTON_PE{bits}_FRESH_PREFIX PASS"]
         (root/"receipt.txt").write_text("\n".join(lines)+"\n")
@@ -144,6 +145,29 @@ class SealTests(unittest.TestCase):
             w=pathlib.Path(d);product=route_fixture(w,token)
             p=w/"dxvk64/prefix-assets.json";r=json.loads(p.read_text());r["rows"].pop();p.write_text(json.dumps(r))
             with self.assertRaises(ValueError):s.classify(w,token,product)
+    def test_already_quiet_cleanup_is_distinct_from_kill_failure(self):
+        token="P18_123_1"
+        with tempfile.TemporaryDirectory() as d:
+            w=pathlib.Path(d);product=route_fixture(w,token)
+            p=w/"default64/receipt.txt"
+            r=p.read_text()
+            old="PREFIX_SERVER_CLEANUP phase=direct kill=0 wait=0"
+            pre="PREFIX_PROC_PRE_KILL phase=direct rc=1 live=1 unknown=0 preexisting_opaque=4"
+            valid=r.replace(old,"PREFIX_SERVER_CLEANUP phase=direct kill=1 wait=0").replace(pre,pre.replace("rc=1 live=1","rc=0 live=0"))
+            p.write_text(valid)
+            result=s.classify(w,token,product)
+            self.assertEqual(result["routes_passed"],7)
+            self.assertEqual(next(row for row in result["routes"] if row["lane"]=="default64" and row["phase"]=="direct")["cleanup"]["classification"],"ALREADY_QUIESCENT")
+            for old,new in (
+                ("rc=0 live=0 unknown=0 preexisting_opaque=4\nPREFIX_SERVER_CLEANUP phase=direct","rc=1 live=1 unknown=0 preexisting_opaque=4\nPREFIX_SERVER_CLEANUP phase=direct"),
+                ("rc=0 live=0 unknown=0 preexisting_opaque=4\nPREFIX_SERVER_CLEANUP phase=direct","rc=1 live=0 unknown=1 preexisting_opaque=4\nPREFIX_SERVER_CLEANUP phase=direct"),
+                ("kill=1 wait=0","kill=1 wait=1"),
+                ("kill=1 wait=0","kill=124 wait=0"),
+                ("PREFIX_PROC_POST_WAIT phase=direct rc=0 live=0","PREFIX_PROC_POST_WAIT phase=direct rc=1 live=1"),
+                ("PREFIX_PROC_PRE_KILL phase=direct","PREFIX_PROC_PRE_KILL phase=run"),
+                ("PREFIX_PROC_POST_WAIT phase=direct","PREFIX_PROC_POST_WAIT phase=run")):
+                self.assertIn(old,valid);p.write_text(valid.replace(old,new))
+                with self.assertRaises(ValueError):s.classify(w,token,product)
     def test_snapshot_helper_import_closure(self):
         with tempfile.TemporaryDirectory() as d:
             path=pathlib.Path(d)/"process-identities.json"
