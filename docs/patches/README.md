@@ -56,7 +56,7 @@ Wine ピンの系列は [`patches/protonprep-valve-staging.sh:246`](https://gith
 
 ```sh
 python3 docs/patches/generate_catalog.py --baseline 5fb10f6e657045ca5b59b74c395860d6f1b9098f
-python3 docs/patches/generate_catalog.py --baseline 5fb10f6e657045ca5b59b74c395860d6f1b9098f --check
+python3 docs/patches/generate_catalog.py --baseline 5fb10f6e657045ca5b59b74c395860d6f1b9098f --check --check-current-source HEAD
 python3 docs/patches/test_generate_catalog.py
 ```
 

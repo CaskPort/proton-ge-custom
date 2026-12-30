@@ -72,6 +72,35 @@ class WineInventoryTest(unittest.TestCase):
         else:
             self.assertEqual(result.returncode, 0, result.stderr)
 
+    def test_current_source_scope_rejects_stale_catalog(self):
+        self.generate(self.p0, "--wine-repo", str(self.wine))
+        put(self.proton, "README.md", "unrelated documentation\n")
+        docs_only = self.commit(self.proton, "docs only")
+        self.generate(self.p0, "--check", "--check-current-source", docs_only)
+        for path, data in (
+            ("patches/group/A.patch", patch("changed")),
+            ("patches/new/B.patch", patch("added")),
+            ("scripts/pp-check.sh", "# changed reference line\n"),
+            ("Makefile.in", "# changed make route\n"),
+            (".github/workflows/_job_build.yml", "# changed build step\n"),
+            (".gitmodules", "# changed source configuration\n"),
+        ):
+            with self.subTest(path=path):
+                git(self.proton, "checkout", "-q", "--detach", docs_only)
+                put(self.proton, path, data)
+                changed = self.commit(self.proton, "source scope change")
+                # Historical catalog remains internally reproducible, but
+                # must not certify this different current source tree.
+                self.generate(self.p0, "--check")
+                self.generate(self.p0, "--check", "--check-current-source", changed,
+                              reason="catalog source scope differs")
+        git(self.proton, "checkout", "-q", "--detach", docs_only)
+        put(self.wine, "patches/series.conf", "set\n# changed pin\n")
+        self.pin(self.commit(self.wine, "pin changed"))
+        changed_pin = self.commit(self.proton, "gitlink changed")
+        self.generate(self.p0, "--check", "--check-current-source", changed_pin,
+                      reason="catalog source scope differs")
+
     def test_same_pin_new_match_true_negative_and_pinned_script_lines(self):
         self.generate(self.p0, "--wine-repo", str(self.wine))
         initial_evidence = self.evidence.read_bytes()

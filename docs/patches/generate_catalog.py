@@ -410,7 +410,7 @@ def render(repo, rev, wine):
                        "ドキュメントだけの変更で基準を前進させる必要はない。作業ツリーではなく、指定したコミットに追跡された内容を読む。",
                        "", "```sh",
                        f"python3 docs/patches/generate_catalog.py --baseline {rev}",
-                       f"python3 docs/patches/generate_catalog.py --baseline {rev} --check",
+                       f"python3 docs/patches/generate_catalog.py --baseline {rev} --check --check-current-source HEAD",
                        "python3 docs/patches/test_generate_catalog.py",
                        "```", "",
                        "ソースを解析するだけで、準備スクリプトの実行・パッチ適用・ビルド・ネットワークアクセスは行わない。"
@@ -473,6 +473,32 @@ def refresh_evidence(repo, rev, wine_repo):
     evidence["port_definitions"] = port_evidence.build_port_evidence(wine_blobs, order, lambda p: show(wine_repo, pin, p))
     return evidence
 
+def catalog_source_scope(repo, rev):
+    # All files in patches, standalone route references, and the Wine gitlink.
+    # Keep mode and object identity, not merely path names or worktree bytes.
+    # .gitmodules is included because changing the pin source changes provenance.
+    raw = cmd(repo, "ls-tree", "-r", "-z", rev, "--", "patches",
+              MAKE, CI, "scripts/pp-check.sh", "wine", ".gitmodules")
+    records = {}
+    for record in raw.split(b"\0"):
+        if not record:
+            continue
+        identity, path = record.split(b"\t", 1)
+        if path in records:
+            raise ValueError("duplicate path in catalog source tree")
+        records[path] = identity
+    return records
+
+
+def require_current_source(repo, baseline, current):
+    old = catalog_source_scope(repo, baseline)
+    new = catalog_source_scope(repo, current)
+    changed = sorted(p for p in set(old) | set(new) if old.get(p) != new.get(p))
+    if changed:
+        sample = ", ".join(repr(p.decode("utf-8", "surrogateescape")) for p in changed[:8])
+        raise ValueError(f"catalog source scope differs in {len(changed)} tracked paths: {sample}")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--baseline", required=True, help="Git ref containing the tracked patch sources")
@@ -480,9 +506,21 @@ def main():
     parser.add_argument("--out", type=Path, help="output repo root, defaults to --repo")
     parser.add_argument("--wine-repo", type=Path, help="local Wine repo supplying the exact submodule commit")
     parser.add_argument("--check", action="store_true", help="compare only; do not write any files")
+    parser.add_argument("--check-current-source", metavar="REF",
+                        help="also require the current ref to match the documented source scope")
+
     args = parser.parse_args()
     out = args.out or args.repo
     rev = cmd(args.repo, "rev-parse", "--verify", f"{args.baseline}^{{commit}}").decode().strip()
+    if args.check_current_source:
+        if not args.check:
+            parser.error("--check-current-source requires --check")
+        current = cmd(args.repo, "rev-parse", "--verify",
+                      f"{args.check_current_source}^{{commit}}").decode().strip()
+        try:
+            require_current_source(args.repo, rev, current)
+        except ValueError as exc:
+            parser.exit(1, f"{exc}\n")
     fixture = out / "docs/patches/wine-pin-evidence.json"
     if args.wine_repo:
         wine = refresh_evidence(args.repo, rev, args.wine_repo)

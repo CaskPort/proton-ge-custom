@@ -23,7 +23,7 @@ jobs:
         run: |
           set -euo pipefail
           python3 -B docs/patches/test_generate_catalog.py
-          python3 -B docs/patches/generate_catalog.py --baseline 5fb10f6e657045ca5b59b74c395860d6f1b9098f --check
+          python3 -B docs/patches/generate_catalog.py --baseline 5fb10f6e657045ca5b59b74c395860d6f1b9098f --check --check-current-source HEAD
       - name: Recompute from exact Wine gitlink
         shell: bash
         run: |
@@ -35,5 +35,5 @@ jobs:
           git init -q "$wine_dir"
           git -C "$wine_dir" fetch --no-tags --depth=1 https://github.com/CaskPort/wine.git "$wine_pin"
           test "$(git -C "$wine_dir" rev-parse FETCH_HEAD)" = "$wine_pin"
-          python3 -B docs/patches/generate_catalog.py --baseline 5fb10f6e657045ca5b59b74c395860d6f1b9098f --wine-repo "$wine_dir" --check
+          python3 -B docs/patches/generate_catalog.py --baseline 5fb10f6e657045ca5b59b74c395860d6f1b9098f --wine-repo "$wine_dir" --check --check-current-source HEAD
           git diff --exit-code
