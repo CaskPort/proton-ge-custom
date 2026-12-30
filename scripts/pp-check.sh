@@ -8,6 +8,41 @@ require_stage() {
     "$@" || { echo "FAILED stage=$stage" >&2; exit 1; }
 }
 
+# Admit only the Wine commit recorded by the Proton source being checked.
+read_wine_pin() {
+    local entry mode type pin name extra actual
+    entry=$(git -C "$REPO_ROOT" ls-tree HEAD -- wine) || return 1
+    read -r mode type pin name extra <<< "$entry"
+    [[ "$mode" == 160000 && "$type" == commit && "$pin" =~ ^[0-9a-f]{40}$ &&
+       "$name" == wine && -z "$extra" && "$entry" == "160000 commit $pin"$'\t'wine ]] || return 1
+    actual=$(git -C "$REPO_ROOT/wine" rev-parse --verify 'HEAD^{commit}') || return 1
+    [[ "$actual" == "$pin" ]] || return 1
+    WINE_SOURCE_PIN="$pin"
+}
+
+# A reuse path is never silently reset or recreated. The marker is written
+# only after a successful complete export, and the checkout must still be
+# the clean captured tree with the correct Proton-side sibling directories.
+validate_reused_shadow() {
+    local shadow="$1" real top origin tree marker status name sibling expected
+    [[ -d "$shadow/.git" && ! -L "$shadow/.git" &&
+       -f "$shadow/.git/pp-check-pristine" && ! -L "$shadow/.git/pp-check-pristine" ]] || return 1
+    real=$(realpath -- "$shadow") || return 1
+    top=$(git -C "$shadow" rev-parse --show-toplevel) || return 1
+    origin=$(realpath -e -- "$REPO_ROOT/wine") || return 1
+    [[ "$real" == "$top" && "$real" != "$origin" ]] || return 1
+    tree=$(git -C "$shadow" rev-parse --verify 'HEAD^{tree}') || return 1
+    marker=$(cat -- "$shadow/.git/pp-check-pristine") || return 1
+    [[ "$marker" == "$WINE_SOURCE_PIN $tree" ]] || return 1
+    status=$(git -C "$shadow" status --porcelain=v1 --untracked-files=all --ignored=matching) || return 1
+    [[ -z "$status" ]] || return 1
+    for name in patches wine-staging wineopenxr; do
+        sibling=$(realpath -e -- "$real/../$name") || return 1
+        expected=$(realpath -e -- "$REPO_ROOT/$name") || return 1
+        [[ "$sibling" == "$expected" ]] || return 1
+    done
+}
+
 # patch functions
 apply_patch() {
     local patch_path="$1"
@@ -115,29 +150,30 @@ FAIL_COUNT=0
 if [ "${1:-}" = "--check" ]; then
     CHECK_MODE=1
     REPO_ROOT="$PWD"
+    require_stage wine-source-pin read_wine_pin
 
-    # Export wine/HEAD into a git repo so the gate can diff/reverse-check it.
+    # Export the exact admitted Wine gitlink into a git repo.
     export_shadow() {
-        local shadow="$1"
-        rm -rf "$shadow" && mkdir -p "$shadow" || return 1
-        (set -o pipefail; git -C wine archive HEAD | tar -x -C "$shadow") || return 1
+        local shadow="$1" tree
+        [[ ! -e "$shadow" && ! -L "$shadow" ]] || return 1
+        mkdir -p "$shadow" || return 1
+        (set -o pipefail; git -C wine archive "$WINE_SOURCE_PIN" | tar -x -C "$shadow") || return 1
         git -C "$shadow" init -q || return 1
         git -C "$shadow" -c user.email=check@local -c user.name=check add -A || return 1
-        git -C "$shadow" -c user.email=check@local -c user.name=check commit -qm base
+        git -C "$shadow" -c user.email=check@local -c user.name=check commit -qm base || return 1
+        tree=$(git -C "$shadow" rev-parse --verify 'HEAD^{tree}') || return 1
+        printf '%s %s\n' "$WINE_SOURCE_PIN" "$tree" > "$shadow/.git/pp-check-pristine"
     }
-
-    # Sweep leftovers first. Old gate versions created the shadow in the repo
-    # root ($PWD/.wine-check-*); a killed run could not fire its EXIT trap, so
-    # those accumulated as multi-GB trees. Shadows now live in ${TMPDIR:-/tmp},
-    # and stale ones (>24h, e.g. after a kill) are swept here too.
-    find "$REPO_ROOT" -maxdepth 1 -type d -name '.wine-check-*' -exec rm -rf {} + 2>/dev/null
-    find "${TMPDIR:-/tmp}" -maxdepth 1 -type d -name 'pp-check-*' -mmin +1440 -exec rm -rf {} + 2>/dev/null
 
     if [ -n "${SHADOW_REUSE:-}" ]; then
         SHADOW="$SHADOW_REUSE"
-        [ -e "$SHADOW/.git" ] || require_stage shadow-export export_shadow "$SHADOW"
-        echo "check: reusing shadow $SHADOW"
+        require_stage shadow-reuse validate_reused_shadow "$SHADOW"
+        echo "check: reusing validated pristine shadow $SHADOW"
     else
+        # Only sweep historical leftovers for a new disposable shadow, not an
+        # explicit reuse request which must never delete the requested tree.
+        find "$REPO_ROOT" -maxdepth 1 -type d -name '.wine-check-*' -exec rm -rf {} + 2>/dev/null
+        find "${TMPDIR:-/tmp}" -maxdepth 1 -type d -name 'pp-check-*' -mmin +1440 -exec rm -rf {} + 2>/dev/null
         # The gate reaches sibling trees through ../ (patches/, wine-staging/,
         # wineopenxr/). Mirror the repo's top level in the shadow's parent so
         # those lookups resolve exactly as they did when the shadow lived in

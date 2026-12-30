@@ -75,13 +75,13 @@ class Gate(unittest.TestCase):
         tar=self.d/"partial.tar"
         with tarfile.open(tar,"w") as a:
             i=tarfile.TarInfo("partial.txt");i.size=7;a.addfile(i,io.BytesIO(b"partial"))
-        self.fake("git",'''if [[ "$*" == "-C wine archive HEAD" ]]; then
+        self.fake("git",'''if [[ "$*" == "-C wine archive HEAD" || "$*" == "-C wine archive $WINE_SOURCE_PIN" ]]; then
 cat "$FIXTURE/partial.tar"
 exit 128
 fi
 exec "$REAL_GIT" "$@"\n''')
         dst=self.d/"shadow"
-        r=run(EXPORT+"\nexport_shadow "+str(dst)+"\n",self.d,self.env)
+        r=run(EXPORT+"\nexport_shadow "+str(dst)+"\n",self.d,dict(self.env,WINE_SOURCE_PIN="a"*40))
         self.assertNotEqual(r.returncode,0,(r.stdout,r.stderr))
         self.assertFalse((dst/".git").exists(),"partial archive initialized")
     def test_valid_archive_creates_complete_shadow(self):
@@ -90,7 +90,8 @@ exec "$REAL_GIT" "$@"\n''')
         subprocess.run([REAL_GIT,"-C",str(self.work),"add","source.txt"],env=self.env,check=True)
         subprocess.run([REAL_GIT,"-C",str(self.work),"commit","-qm","source"],env=self.env,check=True)
         dst=self.d/"shadow"
-        r=run(EXPORT+"\nexport_shadow "+str(dst)+"\n",self.d,self.env)
+        pin=subprocess.check_output([REAL_GIT,"-C",str(self.work),"rev-parse","HEAD"],text=True,env=self.env).strip()
+        r=run(EXPORT+"\nexport_shadow "+str(dst)+"\n",self.d,dict(self.env,WINE_SOURCE_PIN=pin))
         self.assertEqual(r.returncode,0,r.stderr)
         self.assertEqual((dst/"source.txt").read_text(),"exact source")
         self.assertTrue((dst/".git").is_dir())

@@ -19,7 +19,7 @@ bash scripts/run-check.sh /tmp/gate.log   # explicit log path
 bash scripts/pp-check.sh --check          # gate directly, must be run from the repo root
 ```
 
-`--check` exports `wine/HEAD` into a shadow git repo, applies the WINE sections
+`--check` first verifies that `wine/HEAD` matches the Proton gitlink, exports that exact commit into a shadow git repo, applies the WINE sections
 (2-0..2-7) there, and removes the shadow on exit. The working tree is never
 modified. Known residuals are reported as `FAILED`; nothing is repaired.
 
@@ -39,8 +39,10 @@ rows; `^OBSOLETE` rows are "already in tree, needs a removal decision".
 
 ## Environment
 
-- `SHADOW_REUSE=<dir>` reuses an existing shadow tree instead of exporting a
-  fresh one (much faster when iterating).
+- `SHADOW_REUSE=<dir>` only accepts an existing pristine shadow created by
+  this gate: its recorded export commit/tree, clean worktree, and sibling
+  patch sources must match. Legacy or already patched shadows are rejected
+  without resetting or deleting them. Use a fresh default check instead.
 - `EMPTY_OK_DIRS` (inside `pp-check.sh`) lists staging directories that are
   legitimately empty; an undeclared empty directory is a failure.
 - Network/build steps (`autoreconf`, `make_requests`, mono/dxvk fetch) run only
