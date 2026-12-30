@@ -1,0 +1,83 @@
+name: Proton combined infrastructure and fixed Wine source gate (diagnostic only)
+'on':
+  push:
+    branches: [dot/diag-proton-integration-dec30]
+    paths: [.github/workflows/proton-composite-source-gate.yml]
+permissions:
+  contents: read
+concurrency:
+  group: proton-composite-source-gate-dec30
+  cancel-in-progress: false
+jobs:
+  source-gate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 4
+          persist-credentials: false
+          submodules: false
+      - name: Require reviewed product source and generated catalog only
+        run: |
+          set -euo pipefail
+          mkdir -m700 "$RUNNER_TEMP/composite-evidence"
+          printf 'SCOPE_STARTED\n' > "$RUNNER_TEMP/composite-evidence/stage.txt"
+          source=f24129607a5f66f0959338e462f73cda15a32984
+          docs=844e71951fb94e3c2649d05c96b2324d03119f1b
+          [[ "$GITHUB_REPOSITORY" == CaskPort/proton-ge-custom && "$GITHUB_REPOSITORY_ID" == 1389971584 &&
+             "$GITHUB_EVENT_NAME" == push && "$GITHUB_REF_NAME" == dot/diag-proton-integration-dec30 &&
+             "$GITHUB_RUN_ATTEMPT" == 1 && "$RUNNER_ENVIRONMENT" == github-hosted &&
+             "$(git rev-parse HEAD)" == "$GITHUB_SHA" && "$(git show -s --format=%P HEAD)" == "$docs" &&
+             "$(git show -s --format=%P "$docs")" == "$source" &&
+             "$(git show -s --format=%P "$source")" == 5fb10f6e657045ca5b59b74c395860d6f1b9098f &&
+             "$(git rev-parse "$source^{tree}")" == 2d0ca9caf3801025e2a3a9eab5e44b27a8c89af4 &&
+             "$(git rev-parse "$docs^{tree}")" == 2c3c076efc50aa848f8d0998fb581b21987b89c2 &&
+             "$(git rev-parse HEAD:wine)" == 970db1881e1d5924d58f68cccac453587b149c75 &&
+             "$(git rev-parse HEAD:wine-staging)" == 04414fee61f7d283072d40905816b928875b2d4b ]]
+          git diff --name-status --no-renames "$docs" HEAD | cmp - <(printf 'A\t.github/workflows/proton-composite-source-gate.yml\n')
+          printf 'SOURCE_AND_DOC_TREE_VERIFIED\n' > "$RUNNER_TEMP/composite-evidence/stage.txt"
+      - name: Offline integration regressions (no live sync, release or build)
+        timeout-minutes: 5
+        run: |
+          set -euo pipefail
+          export PYTHONDONTWRITEBYTECODE=1
+          python3 -B -m unittest discover -s tests -v 2>&1 | tee "$RUNNER_TEMP/composite-evidence/unittest.log"
+          python3 -B tests/test_upstream_sync.py | tee "$RUNNER_TEMP/composite-evidence/sync.log"
+          python3 -B docs/patches/test_generate_catalog.py 2>&1 | tee "$RUNNER_TEMP/composite-evidence/catalog-fixture.log"
+          python3 -B docs/patches/test_declared_hunks.py 2>&1 | tee "$RUNNER_TEMP/composite-evidence/historical-declared-fixture.log"
+          printf 'OFFLINE_TESTS_COMPLETE\n' > "$RUNNER_TEMP/composite-evidence/stage.txt"
+      - name: Initialize only immutable public Wine and staging source pins
+        timeout-minutes: 10
+        run: |
+          set -euo pipefail
+          unset GH_TOKEN GITHUB_TOKEN
+          git -c credential.helper= submodule update --init --depth 1 -- wine wine-staging
+          [[ "$(git -C wine rev-parse HEAD)" == 970db1881e1d5924d58f68cccac453587b149c75 &&
+             "$(git -C wine-staging rev-parse HEAD)" == 04414fee61f7d283072d40905816b928875b2d4b &&
+             -z "$(git -C wine status --porcelain --untracked-files=all)" &&
+             -z "$(git -C wine-staging status --porcelain --untracked-files=all)" ]]
+          printf 'TWO_PINNED_SOURCE_TREES_VERIFIED\n' > "$RUNNER_TEMP/composite-evidence/stage.txt"
+      - name: Canonical Wine patch application and current catalog proof
+        timeout-minutes: 8
+        run: |
+          set -euo pipefail
+          unset GH_TOKEN GITHUB_TOKEN DS5_MAX DS5_OVR SHADOW_REUSE
+          mkdir -m700 "$RUNNER_TEMP/composite-private"
+          env -i PATH=/usr/bin:/bin HOME="$RUNNER_TEMP/composite-private" TMPDIR="$RUNNER_TEMP/composite-private" LC_ALL=C GIT_CONFIG_NOSYSTEM=1 GIT_TERMINAL_PROMPT=0 timeout --kill-after=10s 360s bash scripts/pp-check.sh --check 2>&1 | tee "$RUNNER_TEMP/composite-evidence/pp-check.log"
+          grep -F '106 patchsets, 641 files' "$RUNNER_TEMP/composite-evidence/pp-check.log"
+          grep -Fx 'check passed' "$RUNNER_TEMP/composite-evidence/pp-check.log"
+          ! grep -E '^FAILED|^OBSOLETE' "$RUNNER_TEMP/composite-evidence/pp-check.log"
+          python3 -B docs/patches/generate_catalog.py --baseline f24129607a5f66f0959338e462f73cda15a32984 --check --check-current-source HEAD --wine-repo wine | tee "$RUNNER_TEMP/composite-evidence/catalog-source.log"
+          [[ -z "$(git status --porcelain --untracked-files=all)" &&
+             -z "$(git -C wine status --porcelain --untracked-files=all)" &&
+             -z "$(git -C wine-staging status --porcelain --untracked-files=all)" ]]
+          printf 'COMBINED_SOURCE_GATE_PASS_NOT_BUILD_OR_RUNTIME\n' > "$RUNNER_TEMP/composite-evidence/stage.txt"
+      - name: Preserve bounded source-only receipts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: proton-composite-source-gate-${{ github.run_id }}
+          path: ${{ runner.temp }}/composite-evidence/
+          if-no-files-found: error
+          retention-days: 7
