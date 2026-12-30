@@ -15,7 +15,7 @@ jobs:
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
-          fetch-depth: 4
+          fetch-depth: 5
           persist-credentials: false
           submodules: false
       - name: Require reviewed product source and generated catalog only
@@ -25,10 +25,13 @@ jobs:
           printf 'SCOPE_STARTED\n' > "$RUNNER_TEMP/composite-evidence/stage.txt"
           source=f24129607a5f66f0959338e462f73cda15a32984
           docs=844e71951fb94e3c2649d05c96b2324d03119f1b
+          previous=10767297679f3827ec6fd3f91feaccdd4722b866
           [[ "$GITHUB_REPOSITORY" == CaskPort/proton-ge-custom && "$GITHUB_REPOSITORY_ID" == 1389971584 &&
              "$GITHUB_EVENT_NAME" == push && "$GITHUB_REF_NAME" == dot/diag-proton-integration-dec30 &&
              "$GITHUB_RUN_ATTEMPT" == 1 && "$RUNNER_ENVIRONMENT" == github-hosted &&
-             "$(git rev-parse HEAD)" == "$GITHUB_SHA" && "$(git show -s --format=%P HEAD)" == "$docs" &&
+             "$(git rev-parse HEAD)" == "$GITHUB_SHA" && "$(git show -s --format=%P HEAD)" == "$previous" &&
+             "$(git show -s --format=%P "$previous")" == "$docs" &&
+             "$(git rev-parse "$previous^{tree}")" == 069d5bbce6d35ee9d8d2fdbc17eca55983da681c &&
              "$(git show -s --format=%P "$docs")" == "$source" &&
              "$(git show -s --format=%P "$source")" == 5fb10f6e657045ca5b59b74c395860d6f1b9098f &&
              "$(git rev-parse "$source^{tree}")" == 2d0ca9caf3801025e2a3a9eab5e44b27a8c89af4 &&
@@ -36,7 +39,24 @@ jobs:
              "$(git rev-parse HEAD:wine)" == 970db1881e1d5924d58f68cccac453587b149c75 &&
              "$(git rev-parse HEAD:wine-staging)" == 04414fee61f7d283072d40905816b928875b2d4b ]]
           git diff --name-status --no-renames "$docs" HEAD | cmp - <(printf 'A\t.github/workflows/proton-composite-source-gate.yml\n')
+          git diff --name-status --no-renames "$previous" HEAD | cmp - <(printf 'M\t.github/workflows/proton-composite-source-gate.yml\n')
           printf 'SOURCE_AND_DOC_TREE_VERIFIED\n' > "$RUNNER_TEMP/composite-evidence/stage.txt"
+      - name: Fetch exact historical regression fixture (read-only)
+        timeout-minutes: 2
+        run: |
+          set -euo pipefail
+          unset GH_TOKEN GITHUB_TOKEN
+          export GIT_TERMINAL_PROMPT=0
+          fixture=d5e7d578390142c97edefa1f45050c4b244e875b
+          # The production-stage TDD test reads this exact historical script.
+          # A shallow checkout of our integration commit cannot contain a
+          # sibling PR commit, even when all current files are present.
+          timeout --kill-after=5s 75s git -c credential.helper= fetch --no-tags --depth 1 https://github.com/CaskPort/proton-ge-custom.git "$fixture"
+          [[ "$(git rev-parse FETCH_HEAD)" == "$fixture" &&
+             "$(git rev-parse "$fixture:patches/protonprep-valve-staging.sh")" == 73b765a6a79528247d6d74d0cd8a4855e209bc39 &&
+             "$(git rev-parse HEAD)" == "$GITHUB_SHA" && -z "$(git status --porcelain --untracked-files=all)" ]]
+          printf 'HISTORICAL_FIXTURE_VERIFIED %s %s\n' "$fixture" '73b765a6a79528247d6d74d0cd8a4855e209bc39' > "$RUNNER_TEMP/composite-evidence/fixture.txt"
+          printf 'HISTORICAL_FIXTURE_VERIFIED\n' > "$RUNNER_TEMP/composite-evidence/stage.txt"
       - name: Offline integration regressions (no live sync, release or build)
         timeout-minutes: 5
         run: |
