@@ -1,5 +1,66 @@
 #!/bin/bash
 
+# A mandatory preparatory stage can leave a partially changed shadow.
+# Never continue to an apparently green verdict on that incomplete tree.
+require_stage() {
+    local stage="$1"
+    shift
+    "$@" || { echo "FAILED stage=$stage" >&2; exit 1; }
+}
+
+# Canonical --check cannot silently admit an intentionally shortened or
+# substituted DS5 patch series. Diagnostic overrides require explicit mode.
+admit_check_scope() {
+    DIAGNOSTIC_MODE=0
+    [[ "$1" == --check ]] || return 1
+    if [[ "$#" == 2 && "$2" == --diagnostic-overrides ]]; then
+        [[ -n "${DS5_MAX:-}" || -n "${DS5_OVR:-}" ]] || return 1
+        DIAGNOSTIC_MODE=1
+    elif [[ "$#" != 1 ]]; then
+        return 1
+    fi
+    if [[ -n "${DS5_MAX:-}" || -n "${DS5_OVR:-}" ]]; then
+        [[ "$DIAGNOSTIC_MODE" == 1 ]] || return 1
+        [[ -z "${DS5_MAX:-}" || "$DS5_MAX" =~ ^[0-9]{1,5}$ ]] || return 1
+        [[ -z "${DS5_OVR:-}" || -d "$DS5_OVR" ]] || return 1
+    fi
+}
+
+# Admit only the Wine commit recorded by the Proton source being checked.
+read_wine_pin() {
+    local entry mode type pin name extra actual
+    entry=$(git -C "$REPO_ROOT" ls-tree HEAD -- wine) || return 1
+    read -r mode type pin name extra <<< "$entry"
+    [[ "$mode" == 160000 && "$type" == commit && "$pin" =~ ^[0-9a-f]{40}$ &&
+       "$name" == wine && -z "$extra" && "$entry" == "160000 commit $pin"$'\t'wine ]] || return 1
+    actual=$(git -C "$REPO_ROOT/wine" rev-parse --verify 'HEAD^{commit}') || return 1
+    [[ "$actual" == "$pin" ]] || return 1
+    WINE_SOURCE_PIN="$pin"
+}
+
+# A reuse path is never silently reset or recreated. The marker is written
+# only after a successful complete export, and the checkout must still be
+# the clean captured tree with the correct Proton-side sibling directories.
+validate_reused_shadow() {
+    local shadow="$1" real top origin tree marker status name sibling expected
+    [[ -d "$shadow/.git" && ! -L "$shadow/.git" &&
+       -f "$shadow/.git/pp-check-pristine" && ! -L "$shadow/.git/pp-check-pristine" ]] || return 1
+    real=$(realpath -- "$shadow") || return 1
+    top=$(git -C "$shadow" rev-parse --show-toplevel) || return 1
+    origin=$(realpath -e -- "$REPO_ROOT/wine") || return 1
+    [[ "$real" == "$top" && "$real" != "$origin" ]] || return 1
+    tree=$(git -C "$shadow" rev-parse --verify 'HEAD^{tree}') || return 1
+    marker=$(cat -- "$shadow/.git/pp-check-pristine") || return 1
+    [[ "$marker" == "$WINE_SOURCE_PIN $tree" ]] || return 1
+    status=$(git -C "$shadow" status --porcelain=v1 --untracked-files=all --ignored=matching) || return 1
+    [[ -z "$status" ]] || return 1
+    for name in patches wine-staging wineopenxr; do
+        sibling=$(realpath -e -- "$real/../$name") || return 1
+        expected=$(realpath -e -- "$REPO_ROOT/$name") || return 1
+        [[ "$sibling" == "$expected" ]] || return 1
+    done
+}
+
 # patch functions
 apply_patch() {
     local patch_path="$1"
@@ -95,6 +156,7 @@ apply_all_in_dir() {
 }
 
 CHECK_MODE=0
+DIAGNOSTIC_MODE=0
 SHADOW=""
 PASS_COUNT=0
 FAIL_COUNT=0
@@ -106,44 +168,48 @@ FAIL_COUNT=0
 # Known residuals are reported as FAILED, never repaired here.
 if [ "${1:-}" = "--check" ]; then
     CHECK_MODE=1
+    require_stage check-scope admit_check_scope "$@"
     REPO_ROOT="$PWD"
+    require_stage wine-source-pin read_wine_pin
 
-    # Export wine/HEAD into a git repo so the gate can diff/reverse-check it.
+    # Export the exact admitted Wine gitlink into a git repo.
     export_shadow() {
-        local shadow="$1"
-        rm -rf "$shadow"; mkdir -p "$shadow"
-        git -C wine archive HEAD | tar -x -C "$shadow"
-        git -C "$shadow" init -q
-        git -C "$shadow" -c user.email=check@local -c user.name=check add -A
-        git -C "$shadow" -c user.email=check@local -c user.name=check commit -qm base
+        local shadow="$1" tree
+        [[ ! -e "$shadow" && ! -L "$shadow" ]] || return 1
+        mkdir -p "$shadow" || return 1
+        (set -o pipefail; git -C wine archive "$WINE_SOURCE_PIN" | tar -x -C "$shadow") || return 1
+        git -C "$shadow" init -q || return 1
+        git -C "$shadow" -c user.email=check@local -c user.name=check add -A || return 1
+        git -C "$shadow" -c user.email=check@local -c user.name=check commit -qm base || return 1
+        tree=$(git -C "$shadow" rev-parse --verify 'HEAD^{tree}') || return 1
+        printf '%s %s\n' "$WINE_SOURCE_PIN" "$tree" > "$shadow/.git/pp-check-pristine"
     }
-
-    # Sweep leftovers first. Old gate versions created the shadow in the repo
-    # root ($PWD/.wine-check-*); a killed run could not fire its EXIT trap, so
-    # those accumulated as multi-GB trees. Shadows now live in ${TMPDIR:-/tmp},
-    # and stale ones (>24h, e.g. after a kill) are swept here too.
-    find "$REPO_ROOT" -maxdepth 1 -type d -name '.wine-check-*' -exec rm -rf {} + 2>/dev/null
-    find "${TMPDIR:-/tmp}" -maxdepth 1 -type d -name 'pp-check-*' -mmin +1440 -exec rm -rf {} + 2>/dev/null
 
     if [ -n "${SHADOW_REUSE:-}" ]; then
         SHADOW="$SHADOW_REUSE"
-        [ -e "$SHADOW/.git" ] || export_shadow "$SHADOW"
-        echo "check: reusing shadow $SHADOW"
+        require_stage shadow-reuse validate_reused_shadow "$SHADOW"
+        echo "check: reusing validated pristine shadow $SHADOW"
     else
+        # Only sweep historical leftovers for a new disposable shadow, not an
+        # explicit reuse request which must never delete the requested tree.
+        find "$REPO_ROOT" -maxdepth 1 -type d -name '.wine-check-*' -exec rm -rf {} + 2>/dev/null
+        find "${TMPDIR:-/tmp}" -maxdepth 1 -type d -name 'pp-check-*' -mmin +1440 -exec rm -rf {} + 2>/dev/null
         # The gate reaches sibling trees through ../ (patches/, wine-staging/,
         # wineopenxr/). Mirror the repo's top level in the shadow's parent so
         # those lookups resolve exactly as they did when the shadow lived in
         # the repo root, without writing anything into the repo.
-        SHADOW_PARENT="$(mktemp -d "${TMPDIR:-/tmp}/pp-check-XXXXXX")"
+        SHADOW_PARENT="$(mktemp -d "${TMPDIR:-/tmp}/pp-check-XXXXXX")" || { echo "FAILED stage=shadow-allocation" >&2; exit 1; }
         SHADOW="$SHADOW_PARENT/wine"
         trap 'cd / && rm -rf "$SHADOW_PARENT"' EXIT
-        export_shadow "$SHADOW"
+        require_stage shadow-export export_shadow "$SHADOW"
         for entry in "$REPO_ROOT"/* "$REPO_ROOT"/.[!.]*; do
             name="${entry##*/}"
             case "$name" in
                 wine|.git|.wine-check-*) continue ;;
             esac
-            [ -e "$entry" ] && ln -sfn "$entry" "$SHADOW_PARENT/$name"
+            if [ -e "$entry" ]; then
+                require_stage shadow-link ln -sfn "$entry" "$SHADOW_PARENT/$name"
+            fi
         done
     fi
     echo "check: running WINE sections (2-0 through 2-7) against $SHADOW"
@@ -259,7 +325,7 @@ fi
 ### (2) WINE PATCHING ###
 
     if [ "$CHECK_MODE" = "1" ]; then
-        pushd "$SHADOW" > /dev/null
+        require_stage shadow-enter pushd "$SHADOW" > /dev/null
     else
         pushd wine
         git reset --hard HEAD
@@ -296,8 +362,8 @@ fi
     # Import and exclusion details: wine-hotfixes/wine-wayland/README.md
 
     echo "WINE: -WINEOPENXR- copy files into wine"
-    mkdir -p dlls/wineopenxr
-    cp -R ../wineopenxr/* dlls/wineopenxr/
+    require_stage wineopenxr-directory mkdir -p dlls/wineopenxr
+    require_stage wineopenxr-copy cp -R ../wineopenxr/* dlls/wineopenxr/
 
     # REMOVED 2026-11-25 (repo-owner): wine-wayland/wineland-child-rendering は
     # c609faef で proton 側から撤去済み（wine 側 ge-wine-wayland/ge-wineland-child-rendering
@@ -342,7 +408,7 @@ fi
 
     echo "WINE: -STAGING- applying staging patches"
 
-    ../wine-staging/staging/patchinstall.py DESTDIR="." --all --no-autoconf\
+    require_stage wine-staging ../wine-staging/staging/patchinstall.py DESTDIR="." --all --no-autoconf\
     -W server-Signal_Thread \
     -W server-Stored_ACLs \
     -W server-File_Permissions \
@@ -864,6 +930,10 @@ fi
         if [ "$FAIL_COUNT" -gt 0 ]; then
             echo "check FAILED: $FAIL_COUNT failed, $PASS_COUNT passed" >&2
             exit 1
+        fi
+        if [ "${DIAGNOSTIC_MODE:-0}" = "1" ]; then
+            echo "diagnostic scope completed; full gate NOT VERIFIED"
+            exit 2
         fi
         echo "check passed"
     fi
